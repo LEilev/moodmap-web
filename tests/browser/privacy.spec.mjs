@@ -1,4 +1,5 @@
 import { test, expect, GA_TEST_ID, TOP_GUIDES, events } from "./fixtures.mjs";
+import { CONSENT_KEY } from "../../src/lib/site-consent.mjs";
 
 test("essential-only choice keeps analytics off through navigation", async ({ page, analyticsCalls }) => {
   await page.goto("/");
@@ -17,7 +18,8 @@ test("essential-only choice keeps analytics off through navigation", async ({ pa
   expect(events(analyticsCalls, "page_view")).toHaveLength(0);
   await page.getByRole("button", { name: "Privacy choices", exact: true }).click();
   await expect(page.getByRole("checkbox", { name: /Analytics/ })).not.toBeChecked();
-  await expect(page.getByRole("checkbox")).toHaveCount(1);
+  await expect(page.getByRole("checkbox", { name: /Referral attribution/ })).not.toBeChecked();
+  await expect(page.getByRole("checkbox")).toHaveCount(2);
 });
 
 test("opt-in sends one sanitized page view and one real store click", async ({ page, analyticsCalls }) => {
@@ -82,7 +84,7 @@ test("revoking analytics reloads without its script or cookies", async ({ page, 
     page.getByRole("button", { name: "Save choices", exact: true }).click(),
   ]);
   await expect(page.locator("#mm-ga4")).toHaveCount(0);
-  await expect.poll(async () => page.evaluate(() => JSON.parse(localStorage.getItem("mm_web_privacy_v1")).analytics)).toBe(false);
+  await expect.poll(async () => page.evaluate((key) => JSON.parse(localStorage.getItem(key)).analytics, CONSENT_KEY)).toBe(false);
   expect((await context.cookies()).some((cookie) => cookie.name.startsWith("_ga"))).toBe(false);
   expect(events(analyticsCalls, "page_view")).toHaveLength(1);
 });

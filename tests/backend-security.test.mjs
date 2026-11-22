@@ -5,6 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
 import { createHmac, webcrypto } from 'node:crypto';
+import { loadJsx } from './helpers/load-jsx.mjs';
 
 // Actual route modules run with isolated environment variables and fake Redis,
 // locks and mail I/O. A forgotten fetch mock throws rather than using a network.
@@ -464,23 +465,23 @@ test('legacy operator credential reports disabled even without mail or database 
   assert.equal(result.sent, 0);
 });
 
-test('legacy buy and go routes redirect only to clean /pro without parsing or forwarding query data', async () => {
-  const h = harness();
+test('affiliate entry routes strip private query values and never accept an external redirect', async () => {
   for (const filename of ['src/pages/buy.js', 'src/pages/go.js', 'src/pages/go/[type].js']) {
-    const route = await h.load(filename);
+    const route = await loadJsx(filename, { 'next/head': () => null });
     const headers = new Map();
     const result = await route.getServerSideProps({
       res: { setHeader: (key, value) => headers.set(key.toLowerCase(), value) },
-      req: { url: '/go?type=yearly?via=creator&bad=%ZZ&email=private%40example.test&token=private-token' },
       params: { type: 'yearly' },
-      query: { type: ['yearly', 'monthly'], uid: 'private-uid', ref: 'creator', email: 'private@example.test', token: 'private-token', to: 'https://untrusted.example.test/' },
+      query: { type: 'yearly', uid: 'private-uid', ref: 'creator', email: 'private@example.test', token: 'private-token', to: 'https://untrusted.example.test/' },
     });
-    assert.equal(result.redirect.destination, '/pro', filename);
+    assert.equal(result.redirect.destination, '/buy?type=yearly&via=creator', filename);
     assert.equal(result.redirect.permanent, false);
+    assert.doesNotMatch(JSON.stringify(result), /private|untrusted|uid|token|email/);
     assert.match(headers.get('cache-control'), /no-store/);
     assert.equal(headers.get('referrer-policy'), 'no-referrer');
     assert.equal(headers.get('x-robots-tag'), 'noindex, nofollow');
-    assert.equal(route.default(), null);
+    const unknown = await route.getServerSideProps({ res: { setHeader() {} }, params: { type: 'unknown' }, query: { type: ['yearly', 'monthly'], to: 'https://untrusted.example.test/' } });
+    assert.equal(unknown.redirect.destination, '/pro', filename);
   }
 });
 

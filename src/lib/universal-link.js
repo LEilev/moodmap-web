@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { createActivationToken } from "./activation-token.js";
 
 // Preserve the released app's u/s/exp/sig wire format. Only verified server
 // payment flows may issue links. RevenueCat remains the entitlement authority.
@@ -16,8 +17,15 @@ export function verifyHmacSignature(userId, sessionId, exp, sig) {
     return crypto.timingSafeEqual(Buffer.from(expected, "hex"), Buffer.from(sig, "hex"));
   } catch { return false; }
 }
-export function buildActivationLink(userId, sessionId, exp = Math.floor(Date.now() / 1000) + 600) {
-  const sig = generateHmacSignature(userId, sessionId, exp);
-  const query = new URLSearchParams({ u: userId, s: sessionId, exp: String(exp), sig });
+export function buildActivationLink(userId, sessionId, exp = Math.floor(Date.now() / 1000) + 600, options = {}) {
+  const token = createActivationToken(userId, sessionId, Number(exp), options);
+  const query = new URLSearchParams({ token });
+  // Older released apps still understand these fields. Updated apps prefer the
+  // server-only token and always verify the purchase through the redemption API.
+  // A deployment without the historical HMAC can use the updated app normally.
+  if (process.env.HMAC_SECRET) {
+    query.set("u", userId); query.set("s", sessionId); query.set("exp", String(exp));
+    query.set("sig", generateHmacSignature(userId, sessionId, exp));
+  }
   return `https://moodmap-app.com/activate?${query}`;
 }

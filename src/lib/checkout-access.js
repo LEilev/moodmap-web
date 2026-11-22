@@ -1,14 +1,18 @@
-import { createHash, createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import validator from "validator";
-import { getStripeClient, stripeId } from "./stripe-client.js";
+import { getStripeClient } from "./stripe-client.js";
+import { resolvePaymentIdentity } from "./payment-identity.js";
+import { isPremiumSubscription } from "./payment-products.js";
+import { paymentRedis } from "./payment-redis.js";
+
+export { hashCheckoutEmail } from "./payment-identity.js";
 
 export class CheckoutError extends Error {
   constructor(code, status = 400) { super(code); this.code = code; this.status = status; }
 }
 export const validSessionId = (id) => typeof id === "string" && /^cs_[A-Za-z0-9_]{10,256}$/.test(id);
-export const hashCheckoutEmail = (email) => createHash("sha256").update(email.trim().toLowerCase()).digest("hex");
 
-export async function verifyCheckout(sessionId, { stripe = getStripeClient(), env = process.env } = {}) {
+export async function verifyCheckout(sessionId, { stripe = getStripeClient(), env = process.env, command = paymentRedis, resolveIdentity = resolvePaymentIdentity } = {}) {
   if (!validSessionId(sessionId)) throw new CheckoutError("invalid_checkout");
   let session;
   try { session = await stripe.checkout.sessions.retrieve(sessionId, { expand: ["subscription", "customer"] }); }
@@ -21,15 +25,12 @@ export async function verifyCheckout(sessionId, { stripe = getStripeClient(), en
   let subscription = session.subscription;
   if (typeof subscription === "string") subscription = await stripe.subscriptions.retrieve(subscription);
   if (!subscription?.id || !["active", "trialing"].includes(subscription.status)) throw new CheckoutError("subscription_unavailable", 409);
-  // Set this allowlist when the Stripe account also sells unrelated products.
-  const allowedPrices = (env.STRIPE_PREMIUM_PRICE_IDS || "").split(",").map((v) => v.trim()).filter(Boolean);
-  if (allowedPrices.length && !subscription.items?.data?.some((item) => allowedPrices.includes(stripeId(item.price)))) throw new CheckoutError("invalid_product", 403);
+  if (!isPremiumSubscription(subscription, env)) throw new CheckoutError("invalid_product", 403);
   const customer = typeof session.customer === "object" && !session.customer?.deleted ? session.customer : null;
   const email = (session.customer_details?.email || session.customer_email || customer?.email || "").trim().toLowerCase();
   if (!validator.isEmail(email)) throw new CheckoutError("checkout_email_unavailable", 409);
-  const userId = subscription.metadata?.app_user_id || session.metadata?.app_user_id || customer?.metadata?.app_user_id || hashCheckoutEmail(email);
-  if (typeof userId !== "string" || !userId || userId.length > 256) throw new CheckoutError("invalid_identity", 409);
-  return { session, subscription, sessionId, email, userId };
+  const identity = await resolveIdentity({ stripe, subscription, session, customer, command });
+  return { session, subscription: identity.subscription, sessionId, email, userId: identity.userId };
 }
 function receiptSecret(env) {
   // Never use the legacy native-client HMAC here. This key stays server-side.

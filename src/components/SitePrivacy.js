@@ -2,14 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import {
-  CONSENT_KEY, PRIVACY_CHANGE_EVENT, PRIVACY_OPEN_EVENT,
-  browserRequestsPrivacy, migrateRetiredReferralConsent, readConsent, saveConsent,
+  CONSENT_KEY, LEGACY_CONSENT_KEY, PRIVACY_CHANGE_EVENT, PRIVACY_OPEN_EVENT,
+  browserRequestsPrivacy, migrateLegacyConsent, readConsent, saveConsent,
 } from "../lib/site-consent.mjs";
 import { analyticsPageAllowed, clickEventForLink, createAnalyticsController } from "../lib/site-analytics.mjs";
-import { clearReferral } from "../lib/referral-attribution.mjs";
+import { clearReferral, ensureReferralScript, referralPageAllowed } from "../lib/referral-attribution.mjs";
 
 const MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-const isPrivatePage = (pathname) => /^\/(?:activate|thanks|account|partner)(?:\/|$)/.test(pathname || "");
+const isPrivatePage = (pathname) => !referralPageAllowed(pathname);
 
 export function PrivacyPreferencesButton({ className = "mm-link" }) {
   return (
@@ -37,7 +37,7 @@ export default function SitePrivacy({ path }) {
   const [choice, setChoice] = useState(null);
   const [visible, setVisible] = useState(false);
   const [expanded, setExpanded] = useState(false);
-  const [draft, setDraft] = useState({ analytics: false });
+  const [draft, setDraft] = useState({ analytics: false, referral: false });
   const currentChoice = useRef(null);
   const heading = useRef(null);
   const returnFocus = useRef(null);
@@ -49,19 +49,20 @@ export default function SitePrivacy({ path }) {
     window.mmGaEvent = eventHelper;
 
     const sync = () => {
-      migrateRetiredReferralConsent(window);
-      clearReferral(window);
+      migrateLegacyConsent(window);
       const next = readConsent(window);
       const previous = currentChoice.current;
       currentChoice.current = next;
       setChoice(next);
-      setDraft({ analytics: next?.analytics === true });
+      setDraft({ analytics: next?.analytics === true, referral: next?.referral === true });
       if (!next) setVisible(true);
       if (!next?.analytics) controller.disable();
-      const revoked = previous?.analytics && !next?.analytics;
+      if (!next?.referral) clearReferral(window);
+      const analyticsRevoked = previous?.analytics && !next?.analytics;
+      const revoked = analyticsRevoked || (previous?.referral && !next?.referral);
       if (revoked && !window.__mmOptionalResetting && document.querySelector("#mm-ga4, #mm-promotekit")) {
         window.__mmOptionalResetting = true;
-        clearAnalyticsCookies();
+        if (analyticsRevoked) clearAnalyticsCookies();
         // A loaded third-party script cannot reliably be unloaded. Reload under the new choice.
         window.location.reload();
       }
@@ -71,7 +72,7 @@ export default function SitePrivacy({ path }) {
       setVisible(true);
       setExpanded(true);
     };
-    const storage = (event) => { if (event.key === CONSENT_KEY || event.key === null) sync(); };
+    const storage = (event) => { if ([CONSENT_KEY, LEGACY_CONSENT_KEY, null].includes(event.key)) sync(); };
     const visibility = () => { if (document.visibilityState === "visible") sync(); };
     const protectPrivateNavigation = (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -125,7 +126,7 @@ export default function SitePrivacy({ path }) {
       window.__mmOptionalResetting = true;
       window.__mmWebAnalytics?.disable();
       // Defensive fallback for programmatic SPA navigation into a token-bearing page.
-      // The fresh document will not initialize analytics on this route.
+      // The fresh document will not initialize either optional vendor on this route.
       window.location.reload();
     }
   }, [ready, path]);
@@ -137,6 +138,10 @@ export default function SitePrivacy({ path }) {
       return;
     }
     window.__mmWebAnalytics?.pageView();
+  }, [ready, choice, path]);
+
+  useEffect(() => {
+    if (ready && choice?.referral) ensureReferralScript(window);
   }, [ready, choice, path]);
 
   useEffect(() => {
@@ -159,7 +164,7 @@ export default function SitePrivacy({ path }) {
     <section className="mm-privacy-panel" aria-labelledby="privacy-choice-heading">
       <h2 ref={heading} tabIndex={-1} id="privacy-choice-heading">Your privacy choices</h2>
       <p>
-        Optional analytics help improve MoodMap and stay off until you choose. <a className="mm-link" href="/privacy-policy#website">Privacy policy</a>
+        Optional analytics help improve MoodMap. Optional referral tracking helps credit the partner who shared a link. Both stay off until you choose. <a className="mm-link" href="/privacy-policy#website">Privacy policy</a>
       </p>
       {browserOptOut && <p className="mm-privacy-note">Your browser’s privacy signal keeps optional tracking off.</p>}
       {expanded && (
@@ -170,13 +175,18 @@ export default function SitePrivacy({ path }) {
               onChange={(event) => setDraft((value) => ({ ...value, analytics: event.target.checked }))} />
             <span><strong>Analytics</strong><small>Understand which pages and download links are useful.</small></span>
           </label>
+          <label>
+            <input type="checkbox" checked={draft.referral}
+              onChange={(event) => setDraft((value) => ({ ...value, referral: event.target.checked }))} />
+            <span><strong>Referral attribution</strong><small>Allow PromoteKit to recognize a referral and connect it to a website purchase. You can buy without it.</small></span>
+          </label>
         </fieldset>
       )}
       <div className="mm-privacy-actions">
-        <button type="button" onClick={() => choose({ analytics: false })}>Essential only</button>
+        <button type="button" onClick={() => choose({ analytics: false, referral: false })}>Essential only</button>
         {expanded
           ? <button type="button" onClick={() => choose(draft)}>Save choices</button>
-          : <button type="button" disabled={browserOptOut} onClick={() => choose({ analytics: true })}>Allow analytics</button>}
+          : <button type="button" disabled={browserOptOut} onClick={() => choose({ analytics: true, referral: false })}>Allow analytics</button>}
         {expanded
           ? choice && <button type="button" onClick={close}>Cancel</button>
           : <button type="button" onClick={() => setExpanded(true)}>Choose</button>}

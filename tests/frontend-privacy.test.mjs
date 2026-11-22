@@ -1,10 +1,10 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
-import { CONSENT_KEY, CONSENT_MAX_AGE_MS, migrateRetiredReferralConsent, parseConsent, readConsent, saveConsent } from "../src/lib/site-consent.mjs";
+import { CONSENT_KEY, LEGACY_CONSENT_KEY, CONSENT_VERSION, CONSENT_MAX_AGE_MS, migrateLegacyConsent, parseConsent, readConsent, saveConsent } from "../src/lib/site-consent.mjs";
 import { analyticsPageAllowed, clickEventForLink, createAnalyticsController, safePagePath, sanitizeAnalyticsEvent } from "../src/lib/site-analytics.mjs";
 import { clearReferral } from "../src/lib/referral-attribution.mjs";
-import { checkoutHref } from "../src/lib/checkout-links.mjs";
+import { checkoutHref, PLAN_LINKS } from "../src/lib/checkout-links.mjs";
 
 function browser(path = "/") {
   return new JSDOM("<!doctype html><html><head></head><body></body></html>", {
@@ -92,9 +92,9 @@ test("GPC and DNT override stored acceptance, including a change after analytics
 
 test("invalid, expired and future consent never enable tracking; unavailable storage has session-only choice", () => {
   const now = Date.now();
-  for (const raw of ["bad json", null, { version: 1, analytics: "yes", referral: true, updatedAt: now },
-    { version: 1, analytics: true, referral: true, updatedAt: now - CONSENT_MAX_AGE_MS },
-    { version: 1, analytics: true, referral: true, updatedAt: now + 120000 }]) {
+  for (const raw of ["bad json", null, { version: CONSENT_VERSION, analytics: "yes", referral: true, updatedAt: now },
+    { version: CONSENT_VERSION, analytics: true, referral: true, updatedAt: now - CONSENT_MAX_AGE_MS },
+    { version: CONSENT_VERSION, analytics: true, referral: true, updatedAt: now + 120000 }]) {
     assert.equal(parseConsent(raw, now), null);
   }
   const dom = browser("/");
@@ -109,14 +109,14 @@ test("invalid, expired and future consent never enable tracking; unavailable sto
   dom.window.close();
 });
 
-test("retiring referral preserves the Analytics choice and expiry, and clears only old attribution data", () => {
+test("v1 migration preserves Analytics and expiry, resets referral, and clears only old attribution data", () => {
   for (const analytics of [true, false]) {
     const dom = browser("/pro?via=creator_7");
     const win = dom.window;
     const previous = { version: 1, analytics, referral: true, updatedAt: Date.now() - 10_000 };
     win.__mmPrivacySession = { ...previous };
     for (const storage of [win.localStorage, win.sessionStorage]) {
-      storage.setItem(CONSENT_KEY, JSON.stringify(previous));
+      storage.setItem(LEGACY_CONSENT_KEY, JSON.stringify(previous));
       storage.setItem("mm_referral_slug_v1", "creator_7");
       storage.setItem("promotekit_referral", "unique-id-123");
       storage.setItem("unrelated-setting", "keep");
@@ -124,32 +124,68 @@ test("retiring referral preserves the Analytics choice and expiry, and clears on
     win.promotekit_referral = "unique-id-123";
     win.document.cookie = "promotekit_referral=unique-id-123; Path=/";
     win.document.cookie = "_ga=keep; Path=/";
-    migrateRetiredReferralConsent(win);
+    migrateLegacyConsent(win);
     clearReferral(win);
-    assert.deepEqual(readConsent(win), { ...previous, referral: false });
-    assert.deepEqual(win.__mmPrivacySession, { ...previous, referral: false });
+    const expected = { ...previous, version: CONSENT_VERSION, referral: false };
+    assert.deepEqual(readConsent(win), expected);
+    assert.deepEqual(win.__mmPrivacySession, expected);
     for (const storage of [win.localStorage, win.sessionStorage]) {
-      assert.deepEqual(JSON.parse(storage.getItem(CONSENT_KEY)), { ...previous, referral: false });
+      assert.deepEqual(JSON.parse(storage.getItem(CONSENT_KEY)), expected);
+      assert.equal(storage.getItem(LEGACY_CONSENT_KEY), null);
       assert.equal(storage.getItem("mm_referral_slug_v1"), null);
       assert.equal(storage.getItem("promotekit_referral"), null);
       assert.equal(storage.getItem("unrelated-setting"), "keep");
     }
     assert.equal(win.promotekit_referral, undefined);
     assert.equal(win.document.cookie, "_ga=keep");
-    assert.equal(saveConsent(win, { analytics, referral: true }).referral, false);
+    assert.equal(saveConsent(win, { analytics, referral: true }).referral, true, "Only a new explicit choice may enable referrals");
     dom.window.close();
   }
 });
 
-test("retired checkout links always return the clean Premium information page", () => {
-  for (const plan of ["monthly", "yearly", "https://buy.stripe.com/retired", null]) {
+test("blocked migration still disables historical referrals, and a newer v2 choice survives migration", () => {
+  const dom = browser("/buy?type=monthly");
+  const win = dom.window;
+  const legacy = { version: 1, analytics: true, referral: true, updatedAt: Date.now() - 10000 };
+  const originalStorage = win.localStorage;
+  originalStorage.setItem(LEGACY_CONSENT_KEY, JSON.stringify(legacy));
+  Object.defineProperty(win, "localStorage", { configurable: true, value: {
+    getItem: (key) => originalStorage.getItem(key),
+    setItem() { throw new Error("storage unavailable"); },
+    removeItem() { throw new Error("storage unavailable"); },
+  } });
+  migrateLegacyConsent(win);
+  assert.deepEqual(readConsent(win), { ...legacy, version: CONSENT_VERSION, referral: false });
+  const fresh = saveConsent(win, { analytics: true, referral: true });
+  delete win.__mmPrivacySession;
+  migrateLegacyConsent(win);
+  assert.deepEqual(readConsent(win), fresh, "The new session choice takes precedence over the old persistent record");
+  const withdrawn = saveConsent(win, { analytics: false, referral: false });
+  delete win.__mmPrivacySession;
+  assert.deepEqual(readConsent(win), withdrawn, "A stale persisted opt-in cannot override a newer withdrawal");
+  dom.window.close();
+});
+
+test("checkout uses only fixed Payment Links and an explicitly enabled referral ID", () => {
+  for (const plan of ["monthly", "yearly"]) {
     for (const referralEnabled of [false, true]) {
       assert.equal(checkoutHref({
         plan, referralEnabled,
         pkParams: { pk_referral: "unique-id", pk_email: "private@example.com" },
         referral: { id: "unique-id" },
-      }), "/pro");
+        via: "creator_7",
+      }), PLAN_LINKS[plan], "Old slug and pk_* fallbacks are ignored");
     }
+    assert.equal(checkoutHref({ plan, referralEnabled: false, referralId: "vendor-id" }), PLAN_LINKS[plan]);
+    const attributed = new URL(checkoutHref({ plan, referralEnabled: true, referralId: "vendor-id" }));
+    assert.equal(attributed.searchParams.get("client_reference_id"), "vendor-id");
+    assert.equal(attributed.searchParams.size, 1);
+    for (const referralId of ["default", "DEFAULT", "bad id", "x".repeat(129), null]) {
+      assert.equal(checkoutHref({ plan, referralEnabled: true, referralId }), PLAN_LINKS[plan]);
+    }
+  }
+  for (const plan of ["https://buy.stripe.com/untrusted", "toString", "constructor", null]) {
+    assert.equal(checkoutHref({ plan }), "/pro");
   }
   assert.equal(checkoutHref(), "/pro");
 });

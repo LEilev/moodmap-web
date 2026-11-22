@@ -8,7 +8,7 @@ import { loadJsx } from "./helpers/load-jsx.mjs";
 test("receipt UI renders genuine HTTP/network failures and allows a successful retry; QR stays local", async () => {
   const dom = new JSDOM("<html><body><div id='root'></div></body></html>", { url: "https://moodmap-app.com/thanks?s=cs_test_local_12345&ce=private@example.com&sig=old" });
   const saved = new Map();
-  for (const [name, value] of Object.entries({ window: dom.window, document: dom.window.document, navigator: dom.window.navigator, HTMLElement: dom.window.HTMLElement, IS_REACT_ACT_ENVIRONMENT: true })) {
+  for (const [name, value] of Object.entries({ window: dom.window, self: dom.window, document: dom.window.document, navigator: dom.window.navigator, HTMLElement: dom.window.HTMLElement, IS_REACT_ACT_ENVIRONMENT: true })) {
     saved.set(name, Object.getOwnPropertyDescriptor(globalThis, name));
     Object.defineProperty(globalThis, name, { value, configurable: true, writable: true });
   }

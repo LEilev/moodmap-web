@@ -89,7 +89,7 @@ export const CONTENT_UPDATES = Object.freeze({
   "/learn/fertile-window-explained": "2026-11-10",
   "/learn/why-moodmap": "2026-11-10",
   "/support": "2026-11-10",
-  "/privacy-policy": "2026-11-12",
+  "/privacy-policy": "2026-11-22",
   "/terms": "2026-11-10",
 });
 

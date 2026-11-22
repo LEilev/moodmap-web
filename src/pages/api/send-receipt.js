@@ -3,10 +3,10 @@ import { CheckoutError, validSessionId, verifyCheckout, verifyReceiptToken } fro
 import { buildActivationLink } from "../../lib/universal-link.js";
 import { createEventStore } from "../../lib/redis-dedupe.js";
 import { paymentRateLimit } from "../../lib/payment-redis.js";
+import { sendActivationEmail } from "../../lib/activation-email.js";
 
 export const config = { api: { bodyParser: { sizeLimit: "4kb" } }, maxDuration: 30 };
 const receiptStore = createEventStore({ prefix: "receipt:v1", leaseSeconds: 90, retentionSeconds: 86400 });
-const escapeHtml = (value) => value.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
 export function createReceiptHandler({ verify = verifyCheckout, verifyProof = verifyReceiptToken, makeLink = buildActivationLink, store = receiptStore, limit = paymentRateLimit, fetcher = fetch, env = process.env } = {}) {
   return async function handler(req, res) {
@@ -38,20 +38,9 @@ export function createReceiptHandler({ verify = verifyCheckout, verifyProof = ve
         return res.status(429).json({ error: "Too many email requests. Please try later or contact support." });
       }
       // Stable payload across provider retries; an emailed link lasts 24 hours.
-      const link = makeLink(checkout.userId, sessionId, claims.iat + 86400);
-      const safeLink = escapeHtml(link);
-      const response = await fetcher("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, "Content-Type": "application/json", "Idempotency-Key": `moodmap-receipt/${deliveryId}` },
-        signal: AbortSignal.timeout(10000),
-        body: JSON.stringify({
-          from: "MoodMap <noreply@moodmap-app.com>", to: checkout.email,
-          subject: "Open your MoodMap Premium+ access",
-          text: `Open this link on your phone to finish setting up MoodMap Premium+: ${link}\n\nThe link expires in 24 hours. Need help? support@moodmap-app.com`,
-          html: `<p>Hi there,</p><p>Open this link on your phone to finish setting up MoodMap Premium+.</p><p><a href="${safeLink}">Open MoodMap</a></p><p>This link expires in 24 hours.</p><p>Need help? <a href="mailto:support@moodmap-app.com">support@moodmap-app.com</a></p>`,
-        }),
-      });
-      if (!response.ok) return res.status(502).json({ error: "The email could not be sent. Please try again." });
+      const link = makeLink(checkout.userId, sessionId, claims.iat + 86400, { now: claims.iat * 1000, idempotencyKey: deliveryId, env });
+      const sent = await sendActivationEmail({ email: checkout.email, link, deliveryId: `moodmap-receipt/${deliveryId}`, env, fetcher });
+      if (!sent) return res.status(502).json({ error: "The email could not be sent. Please try again." });
       await store.complete(deliveryId, lease.token);
       completed = true;
       return res.status(200).json({ ok: true });

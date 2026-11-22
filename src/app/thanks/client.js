@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Copy, Mail, Check, ArrowUpRight } from "lucide-react";
 
 export default function ThanksClient({ state = "invalid", deepLink = "", sessionId = "", receiptToken = "", maskedEmail = "" }) {
@@ -60,8 +61,8 @@ export default function ThanksClient({ state = "invalid", deepLink = "", session
       <div className="w-full max-w-xl bg-white/5 border border-white/15 p-6 sm:p-9 rounded-3xl">
         <Image src="/icon.png" alt="MoodMap" width={60} height={60} className="mx-auto mb-5 rounded-2xl" priority />
         {ready ? <>
-          <h1 className="text-3xl font-bold text-center mb-3">Your Premium+ access is ready</h1>
-          <p className="text-center mb-7 text-white/85">Open MoodMap on your phone to finish setup. Your subscription may take a moment to appear.</p>
+          <h1 className="text-3xl font-bold text-center mb-3">Your payment is confirmed</h1>
+          <p className="text-center mb-7 text-white/85">Open the latest version of MoodMap on your phone to activate Premium+. The app will confirm when your access is ready.</p>
           <a href={deepLink} rel="noreferrer" className="flex items-center justify-center gap-2 bg-white text-slate-950 font-semibold py-3 px-5 rounded-full mb-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
             Open MoodMap <ArrowUpRight size={19} aria-hidden="true" />
           </a>
@@ -86,9 +87,10 @@ export default function ThanksClient({ state = "invalid", deepLink = "", session
           </div>
         </> : <>
           <h1 className="text-3xl font-bold text-center mb-4">{pending ? "Your payment is processing" : state === "unavailable" ? "We’re checking your access" : "Let’s find your MoodMap access"}</h1>
-          <p className="text-center text-white/85 mb-6">{pending ? "Some payment methods take a little longer. Refresh this page once the payment is confirmed." : state === "unavailable" ? "We couldn’t reach the payment service just now. Please refresh in a moment." : "Open the confirmation link from your checkout, or use Restore purchases in the app. Contact us if you need help."}</p>
+          <p className="text-center text-white/85 mb-6">{pending ? "Some payment methods take a little longer. Refresh this page once the payment is confirmed." : state === "unavailable" ? "We couldn’t reach the payment service just now. Please refresh in a moment." : "Open the confirmation link from your checkout, or request a new activation link using your purchase email."}</p>
           {(pending || state === "unavailable") && <button type="button" onClick={() => window.location.reload()} className="block mx-auto bg-white text-slate-950 px-6 py-3 rounded-full font-semibold">Check again</button>}
         </>}
+        <p className="text-center text-sm text-white/80 mt-6"><Link href="/account" className="underline underline-offset-4">Recover a web purchase</Link></p>
         <p className="text-center text-sm text-white/80 mt-8">Need help? <a href="mailto:support@moodmap-app.com" className="underline underline-offset-4">Contact MoodMap support</a>.</p>
       </div>
     </main>

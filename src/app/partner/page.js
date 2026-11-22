@@ -1,24 +1,24 @@
 import "../polish.css";
 import Link from "next/link";
-import StoreButtons from "../../components/StoreButtons";
 import { PRODUCT } from "../../lib/product";
 
+const PARTNER_PORTAL_URL = "https://moodmap.promotekit.com";
 const DESCRIPTION =
-  "The previous MoodMap web referral program is closed. Download MoodMap from the App Store or Google Play and choose optional Premium+ access in the app.";
+  "Visit the MoodMap partner portal for referral links, program terms, and information about website purchases.";
 
 export const metadata = {
-  title: "Referral program closed",
+  title: "MoodMap partners",
   description: DESCRIPTION,
   robots: { index: false, follow: false },
   openGraph: {
-    title: "Referral program closed | MoodMap",
+    title: "Partners | MoodMap",
     description: DESCRIPTION,
     url: "/partner",
     type: "website",
   },
   twitter: {
     card: "summary",
-    title: "Referral program closed | MoodMap",
+    title: "Partners | MoodMap",
     description: DESCRIPTION,
   },
 };
@@ -31,15 +31,15 @@ export default function PartnerPage() {
         <div className="mm-container">
           <div className="mm-v2-subhero__copy max-w-3xl">
             <span className="mm-section-label">MoodMap</span>
-            <h1>The referral program has closed.</h1>
+            <h1>Share MoodMap.</h1>
             <p className="mm-v2-subhero__lead">
-              The previous web referral program is no longer offered. Download
-              MoodMap from the App Store or Google Play and choose optional
-              Premium+ access in the app.
+              Visit our PromoteKit partner portal for referral links and the
+              current program terms. Website purchases use Stripe. Referral
+              attribution is optional and depends on the visitor’s privacy choices.
             </p>
-            <StoreButtons placement="retired-program" context="/partner" />
+            <a className="mm-handoff-primary" href={PARTNER_PORTAL_URL} rel="noreferrer">Open partner portal</a>
             <p className="mm-v2-purchase-note">
-              Questions about an earlier invitation? Contact{" "}
+              Questions about the referral program? Contact{" "}
               <a className="mm-link" href={`mailto:${PRODUCT.supportEmail}`}>{PRODUCT.supportEmail}</a>.
             </p>
             <Link href="/pro" className="mm-v2-secondary-link">Explore MoodMap Premium+</Link>

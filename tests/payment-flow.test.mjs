@@ -29,13 +29,14 @@ function fakeStore() {
   };
 }
 function fakeStripe(session = paid()) {
-  return { checkout: { sessions: { retrieve: async () => session } }, subscriptions: { retrieve: async () => session.subscription, update: async () => ({}) }, customers: { retrieve: async () => session.customer, update: async () => ({}) }, invoices: { update: async () => ({}), retrieve: async () => ({ id: "in_local", subscription: "sub_local", customer_email: "buyer@example.com" }) } };
+  return { checkout: { sessions: { retrieve: async () => session, list: async () => ({ data: [session], has_more: false }) } }, subscriptions: { retrieve: async () => session.subscription, update: async (_id, { metadata }) => { Object.assign(session.subscription.metadata, metadata); return session.subscription; } }, customers: { retrieve: async () => session.customer, update: async () => ({}) }, invoices: { update: async () => ({}), retrieve: async () => ({ id: "in_local", subscription: "sub_local", customer_email: "buyer@example.com" }) } };
 }
+const identityCommand = async (command) => command[0] === "EVAL" ? ["bound", command[4]] : command[0] === "SETEX" ? "OK" : null;
 const event = () => ({ id: "evt_local_1", type: "checkout.session.completed", data: { object: paid() } });
 function webhookRequest() { const req = Readable.from([Buffer.from("local signed fixture")]); req.method = "POST"; req.headers = { "stripe-signature": "test" }; return req; }
 
 test("checkout verification accepts a paid active subscription and derives its identity", async () => {
-  const result = await verifyCheckout(SID, { stripe: fakeStripe(), env });
+  const result = await verifyCheckout(SID, { stripe: fakeStripe(), env, command: identityCommand });
   assert.equal(result.email, "buyer@example.com"); assert.equal(result.userId, USER);
 });
 for (const [description, mutate, code] of [
@@ -49,14 +50,14 @@ for (const [description, mutate, code] of [
 });
 test("checkout preserves the established subscription identity across email changes", async () => {
   const session = paid(); session.subscription.metadata.app_user_id = "mm_existing_identity";
-  assert.equal((await verifyCheckout(SID, { stripe: fakeStripe(session), env })).userId, "mm_existing_identity");
+  assert.equal((await verifyCheckout(SID, { stripe: fakeStripe(session), env, command: identityCommand })).userId, "mm_existing_identity");
 });
 test("checkout honors configured product restrictions", async () => {
   await assert.rejects(verifyCheckout(SID, { stripe: fakeStripe(), env: { ...env, STRIPE_PREMIUM_PRICE_IDS: "price_other" } }), { code: "invalid_product" });
 });
 test("a legitimate trial/coupon still requires an active or trialing subscription", async () => {
   const session = paid(); session.payment_status = "no_payment_required"; session.subscription.status = "trialing";
-  assert.equal((await verifyCheckout(SID, { stripe: fakeStripe(session), env })).sessionId, SID);
+  assert.equal((await verifyCheckout(SID, { stripe: fakeStripe(session), env, command: identityCommand })).sessionId, SID);
 });
 test("receipt proof rejects alteration, another session, expiry and the native shared secret", () => {
   const now = 1800000000000;
@@ -129,35 +130,40 @@ test("payment store fails closed on missing config and Redis application errors"
   await assert.rejects(paymentRedis(["GET", "test"], { env: {} }), /not configured/);
   await assert.rejects(paymentRedis(["GET", "test"], { env: { UPSTASH_REDIS_REST_URL: "https://redis.example", UPSTASH_REDIS_REST_TOKEN: "test" }, fetcher: async () => ({ ok: true, json: async () => ({ error: "permission denied" }) }) }), /rejected/);
 });
-test("fulfillment uses the correct SETEX order and makes RC failure retryable", async () => {
-  const fixture = event(); fixture.data.object.invoice = "in_local"; const commands = [];
-  await assert.rejects(fulfillStripeEvent(fixture, { stripe: fakeStripe(), command: async (c) => { commands.push(c); return c[0] === "SETEX" ? "OK" : null; }, sync: async () => false }), /sync failed/);
+test("fulfillment binds identity before RC and only enriches attribution after successful sync", async () => {
+  const fixture = event(); fixture.data.object.invoice = "in_local"; fixture.data.object.client_reference_id = "pk_unique_123";
+  const commands = []; const stripe = fakeStripe();
+  const command = async (c) => { commands.push(c); return identityCommand(c); };
+  await assert.rejects(fulfillStripeEvent(fixture, { stripe, command, sync: async () => false }), /sync failed/);
+  assert.equal(commands.some((c) => c[0] === "SETEX"), false);
+  assert.equal((await stripe.subscriptions.retrieve()).metadata.app_user_id, USER);
+  await fulfillStripeEvent(fixture, { stripe, command, sync: async () => true });
   const setex = commands.find((c) => c[0] === "SETEX");
   assert.equal(setex[1], "inv:in_local"); assert.equal(setex[2], "900"); assert.equal(JSON.parse(setex[3]).app_user_id, USER);
 });
 test("delayed checkout payment does not synchronize access until confirmed", async () => {
   const fixture = event(); fixture.data.object.payment_status = "unpaid"; let synced = 0;
-  await fulfillStripeEvent(fixture, { stripe: fakeStripe(), command: async () => null, sync: async () => { synced++; return true; } });
+  await fulfillStripeEvent(fixture, { stripe: fakeStripe(), command: identityCommand, sync: async () => { synced++; return true; } });
   assert.equal(synced, 0);
   fixture.type = "checkout.session.async_payment_succeeded"; fixture.data.object.payment_status = "paid";
-  await fulfillStripeEvent(fixture, { stripe: fakeStripe(), command: async () => null, sync: async () => { synced++; return true; } });
+  await fulfillStripeEvent(fixture, { stripe: fakeStripe(), command: identityCommand, sync: async () => { synced++; return true; } });
   assert.equal(synced, 1);
 });
-test("subscription lifecycle synchronization never writes back to the same subscription", async () => {
-  const stripe = fakeStripe(); let updates = 0, syncs = 0;
-  stripe.subscriptions.update = async () => { updates++; };
-  const subscription = paid().subscription;
+test("subscription lifecycle synchronization never rewrites established identity or unchanged attribution", async () => {
+  const checkout = paid(); const subscription = checkout.subscription;
   subscription.metadata.app_user_id = USER;
+  const stripe = fakeStripe(checkout); let updates = 0, syncs = 0;
+  stripe.subscriptions.update = async () => { updates++; };
   for (const type of ["customer.subscription.updated", "customer.subscription.deleted"]) {
     await fulfillStripeEvent({ id: `evt_${type.replaceAll(".", "_")}`, type, data: { object: subscription } }, {
-      stripe, command: async () => null, sync: async () => { syncs++; return true; },
+      stripe, command: identityCommand, sync: async () => { syncs++; return true; },
     });
   }
   assert.equal(updates, 0); assert.equal(syncs, 2);
 });
 test("webhook returns failure on RC failure, releases lease, then completes retry once", async () => {
   const store = fakeStore(); const stripe = fakeStripe(); stripe.webhooks = { constructEvent: () => event() }; let attempts = 0;
-  const handler = createStripeWebhookHandler({ env, getStripe: () => stripe, store, fulfill: (e) => fulfillStripeEvent(e, { stripe, command: async () => null, sync: async () => ++attempts > 1 }) });
+  const handler = createStripeWebhookHandler({ env, getStripe: () => stripe, store, fulfill: (e) => fulfillStripeEvent(e, { stripe, command: identityCommand, sync: async () => ++attempts > 1 }) });
   const first = response(); await handler(webhookRequest(), first);
   assert.equal(first.statusCode, 500); assert.equal(store.done.size, 0); assert.equal(store.locks.size, 0);
   const retry = response(); await handler(webhookRequest(), retry);

@@ -4,7 +4,8 @@ import React, { act } from "react";
 import { cleanup, fireEvent, render, within } from "@testing-library/react";
 import { installDom } from "./helpers/dom.mjs";
 import { loadJsx } from "./helpers/load-jsx.mjs";
-import { CONSENT_KEY, readConsent, saveConsent } from "../src/lib/site-consent.mjs";
+import { CONSENT_KEY, LEGACY_CONSENT_KEY, CONSENT_VERSION, readConsent, saveConsent } from "../src/lib/site-consent.mjs";
+import { PROMOTEKIT_SITE_ID, PROMOTEKIT_SCRIPT_URL } from "../src/lib/referral-attribution.mjs";
 
 const { default: MobileMenu } = await loadJsx("src/components/MobileMenu.js");
 const { default: ProductShowcase } = await loadJsx("src/components/ProductShowcase.js");
@@ -127,7 +128,7 @@ test("product tabs use one tab stop, automatic arrow activation, Home/End and a 
   assert.equal(result.getByAltText("Day Brief screen").getAttribute("height"), "1792");
 });
 
-test("privacy controls start off, offer only Analytics opt-in, and keep one delegated click listener", () => {
+test("privacy controls start off, offer separate opt-ins, and keep one delegated analytics listener", () => {
   const tree = (path) => h("div", { id: "site-shell" },
     h(SitePrivacy, { path }), h(PrivacyPreferencesButton),
     h("a", { href: "https://apps.apple.com/app/id6746102626", "data-mm-placement": "guide-end" }, "Download"));
@@ -138,8 +139,8 @@ test("privacy controls start off, offer only Analytics opt-in, and keep one dele
   fireEvent.click(result.getByRole("button", { name: "Choose", exact: true }));
   const analytics = result.getByRole("checkbox", { name: /Analytics/ });
   assert.equal(analytics.checked, false);
-  assert.equal(result.getAllByRole("checkbox").length, 1);
-  assert.equal(result.queryByRole("checkbox", { name: /Referral attribution/ }), null);
+  assert.equal(result.getAllByRole("checkbox").length, 2);
+  assert.equal(result.getByRole("checkbox", { name: /Referral attribution/ }).checked, false);
   fireEvent.click(analytics);
   fireEvent.click(result.getByRole("button", { name: "Save choices" }));
   assert.equal(readConsent(dom.window).analytics, true);
@@ -159,19 +160,46 @@ test("a historical referral opt-in never loads PromoteKit or leaks identifiers, 
   const win = dom.window;
   win.history.replaceState({}, "", "/pro?via=creator_7&pk_referral=old-private-id");
   const previous = { version: 1, analytics: true, referral: true, updatedAt: Date.now() - 10_000 };
-  win.localStorage.setItem(CONSENT_KEY, JSON.stringify(previous));
+  win.localStorage.setItem(LEGACY_CONSENT_KEY, JSON.stringify(previous));
   win.sessionStorage.setItem("mm_referral_slug_v1", "creator_7");
   win.document.cookie = "promotekit_referral=old-private-id; Path=/";
   win.promotekit_referral = "old-private-id";
   render(h(SitePrivacy, { path: "/pro" }));
   assert.equal(win.document.querySelectorAll("#mm-ga4").length, 1);
   assert.equal(win.document.querySelectorAll('#mm-promotekit, script[src*="promotekit"]').length, 0);
-  assert.deepEqual(JSON.parse(win.localStorage.getItem(CONSENT_KEY)), { ...previous, referral: false });
+  assert.deepEqual(JSON.parse(win.localStorage.getItem(CONSENT_KEY)), { ...previous, version: CONSENT_VERSION, referral: false });
+  assert.equal(win.localStorage.getItem(LEGACY_CONSENT_KEY), null);
   assert.equal(win.sessionStorage.getItem("mm_referral_slug_v1"), null);
   assert.equal(win.promotekit_referral, undefined);
   assert.doesNotMatch(win.document.cookie, /promotekit/);
   assert.doesNotMatch(JSON.stringify(win.dataLayer), /creator_7|old-private-id|pk_referral|via=/);
   assert.equal(readConsent(win).analytics, true);
+});
+
+test("new referral opt-in loads one known script without analytics or global Stripe-link mutation", () => {
+  const win = dom.window;
+  win.history.replaceState({}, "", "/buy?type=monthly&via=creator_7");
+  const originalLink = "https://buy.stripe.com/unrelated?client_reference_id=keep-existing";
+  const tree = (path) => h("div", null, h(SitePrivacy, { path }),
+    h(PrivacyPreferencesButton), h("a", { href: originalLink }, "Unrelated Stripe link"));
+  const result = render(tree("/buy"));
+  fireEvent.click(result.getByRole("button", { name: "Choose", exact: true }));
+  fireEvent.click(result.getByRole("checkbox", { name: /Referral attribution/ }));
+  fireEvent.click(result.getByRole("button", { name: "Save choices" }));
+  assert.equal(readConsent(win).analytics, false);
+  assert.equal(readConsent(win).referral, true);
+  const script = win.document.getElementById("mm-promotekit");
+  assert.equal(script.src, PROMOTEKIT_SCRIPT_URL);
+  assert.equal(script.dataset.promotekit, PROMOTEKIT_SITE_ID);
+  assert.equal(script.referrerPolicy, "origin");
+  assert.equal(win.document.getElementById("mm-ga4"), null);
+  win.promotekit_referral = "actual-vendor-id";
+  fireEvent.load(script);
+  win.history.replaceState({}, "", "/pro");
+  result.rerender(tree("/pro"));
+  assert.equal(win.document.querySelectorAll("#mm-promotekit").length, 1);
+  assert.equal(result.getByRole("link", { name: "Unrelated Stripe link" }).href, originalLink);
+  assert.equal(win.sessionStorage.getItem("mm_referral_slug_v1"), null);
 });
 
 test("privacy UI respects browser opt-out and permits reviewing the disabled optional choices", () => {
