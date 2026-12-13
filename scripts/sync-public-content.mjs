@@ -65,7 +65,7 @@ ${pageList(PUBLIC_PAGES)}
 
 ## Scientific cycle guide
 
-The [Menstrual cycle phases for partners](${url("/learn/menstrual-cycle-phases-for-partners")}) guide explains two main ovarian phases and six practical MoodMap windows. The Biological Rhythm, The Hormonal Cocktail, Biology in Context and the proposed Progesterone–Closeness Loop explain hormone patterns, measured group medians and research-based relationship context. The guide has 28 individually linked references.
+The [Menstrual cycle phases for partners](${url("/learn/menstrual-cycle-phases-for-partners")}) guide explains two main ovarian phases and six practical MoodMap windows. The Biological Rhythm, The Hormonal Cocktail, Biology in Context and the proposed Progesterone–Closeness Loop explain hormone patterns, measured group medians and research-based relationship context. The guide has 31 individually linked references.
 
 ## Further product context
 
@@ -146,7 +146,7 @@ The website offers optional analytics controls. See the Privacy Policy for websi
 
 ## Scientific cycle guide
 
-- [Menstrual cycle phases for partners](${url("/learn/menstrual-cycle-phases-for-partners")}): the two main ovarian phases, six practical windows, The Biological Rhythm, The Hormonal Cocktail, brain–ovary feedback, measured group hormone profiles and the proposed Progesterone–Closeness Loop. 28 references connect the claims to original publications and specialist literature.
+- [Menstrual cycle phases for partners](${url("/learn/menstrual-cycle-phases-for-partners")}): the two main ovarian phases, six practical windows, The Biological Rhythm, The Hormonal Cocktail, brain–ovary feedback, measured group hormone profiles and the proposed Progesterone–Closeness Loop. 31 references connect the claims to original publications and specialist literature.
 - The hormone charts distinguish schematic profiles from measured group medians, and the proposed feedback loop from a demonstrated experimental link.
 
 ## Maker and editorial responsibility

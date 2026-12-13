@@ -103,7 +103,7 @@ export const PUBLIC_PAGES = Object.freeze([
   { path: "/intelligence", title: "Cycle Intelligence", description: "How modeled biology becomes possible context, and where the model fits." },
   { path: "/pro", title: "Premium", description: "Free daily guidance, optional Premium in the app, and official store links for local prices and terms." },
   { path: "/learn", title: "Guides", description: "Practical cycle and relationship guides for partners." },
-  { path: "/learn/menstrual-cycle-phases-for-partners", title: "Menstrual cycle phases for partners", description: "Two main ovarian phases, six practical cycle windows, measured group hormone profiles, illustrated biological mechanisms and 28 scientific references with relationship context." },
+  { path: "/learn/menstrual-cycle-phases-for-partners", title: "Menstrual cycle phases for partners", description: "Two main ovarian phases, six practical cycle windows, measured group hormone profiles, illustrated biological mechanisms and 31 scientific references with relationship context." },
   { path: "/learn/cycle-aware-relationship-timing", title: "Cycle-aware relationship timing", description: "Using cycle context for support, conversations and intimacy." },
   { path: "/learn/menstrual-cycle-day-by-day-for-partners", title: "A 28-day cycle overview for partners", description: "An illustrative cycle grouped into six windows, not a prediction for each day." },
   { path: "/learn/period-tracking-for-men", title: "Period tracking for men", description: "What to enter, what to notice and how MoodMap turns timing into guidance." },

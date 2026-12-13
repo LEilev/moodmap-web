@@ -21,7 +21,7 @@ test("R6.1 scientific guide has all figures, references, study data and store li
   await expect(details.locator("tbody tr").nth(5)).toContainText("39.2");
   await expectPageGeometry(page);
   await details.locator("summary").click();
-  await expect(main.locator('#scientific-references li')).toHaveCount(28);
+  await expect(main.locator('#scientific-references li')).toHaveCount(31);
   const references = await main.locator('a[href^="#ref-"]').evaluateAll((links) => links.map((a) => a.getAttribute("href")));
   for (const href of new Set(references)) await expect(main.locator(href)).toHaveCount(1);
   await expect(main.locator('a[href*="apps.apple.com"]')).toHaveCount(3);
@@ -50,4 +50,12 @@ test("R6.1 phase navigation, source numbers and current section indicator work",
   await expect(page.getByRole("heading", { name: "Discover the biology behind each day." })).toHaveCount(1);
   await expect(page.locator("#questions details")).toHaveCount(14);
   await expectPageGeometry(page);
+});
+
+test("R6.2 hormone examples link to their own references", async ({ page }) => {
+  await page.goto(path);
+  await dismissPrivacy(page);
+  const examples = page.locator("#hormonal-cocktail p").filter({ hasText: "Cortisol is associated" });
+  await expect(examples.locator('a[href^="#ref-"]')).toHaveCount(4);
+  expect(await examples.locator('a[href^="#ref-"]').evaluateAll(links => links.map(link => link.getAttribute("href")))).toEqual(["#ref-4", "#ref-28", "#ref-5", "#ref-6"]);
 });

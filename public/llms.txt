@@ -49,7 +49,7 @@ No symptom diary is required. Product analytics, purchase handling and support d
 - [Cycle Intelligence](https://moodmap-app.com/intelligence): How modeled biology becomes possible context, and where the model fits.
 - [Premium](https://moodmap-app.com/pro): Free daily guidance, optional Premium in the app, and official store links for local prices and terms.
 - [Guides](https://moodmap-app.com/learn): Practical cycle and relationship guides for partners.
-- [Menstrual cycle phases for partners](https://moodmap-app.com/learn/menstrual-cycle-phases-for-partners): Two main ovarian phases, six practical cycle windows, measured group hormone profiles, illustrated biological mechanisms and 28 scientific references with relationship context.
+- [Menstrual cycle phases for partners](https://moodmap-app.com/learn/menstrual-cycle-phases-for-partners): Two main ovarian phases, six practical cycle windows, measured group hormone profiles, illustrated biological mechanisms and 31 scientific references with relationship context.
 - [Cycle-aware relationship timing](https://moodmap-app.com/learn/cycle-aware-relationship-timing): Using cycle context for support, conversations and intimacy.
 - [A 28-day cycle overview for partners](https://moodmap-app.com/learn/menstrual-cycle-day-by-day-for-partners): An illustrative cycle grouped into six windows, not a prediction for each day.
 - [Period tracking for men](https://moodmap-app.com/learn/period-tracking-for-men): What to enter, what to notice and how MoodMap turns timing into guidance.
@@ -65,7 +65,7 @@ No symptom diary is required. Product analytics, purchase handling and support d
 
 ## Scientific cycle guide
 
-The [Menstrual cycle phases for partners](https://moodmap-app.com/learn/menstrual-cycle-phases-for-partners) guide explains two main ovarian phases and six practical MoodMap windows. The Biological Rhythm, The Hormonal Cocktail, Biology in Context and the proposed Progesterone–Closeness Loop explain hormone patterns, measured group medians and research-based relationship context. The guide has 28 individually linked references.
+The [Menstrual cycle phases for partners](https://moodmap-app.com/learn/menstrual-cycle-phases-for-partners) guide explains two main ovarian phases and six practical MoodMap windows. The Biological Rhythm, The Hormonal Cocktail, Biology in Context and the proposed Progesterone–Closeness Loop explain hormone patterns, measured group medians and research-based relationship context. The guide has 31 individually linked references.
 
 ## Further product context
 

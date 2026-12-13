@@ -22,9 +22,9 @@ test("R6 preserves the indexed route, original headline and public update regist
   }
 });
 
-test("R6 contains 28 unique research references and valid citation ranges", () => {
-  assert.deepEqual(REFERENCES.map(({ number }) => number), Array.from({ length: 28 }, (_, i) => i + 1));
-  assert.equal(new Set(REFERENCES.map(({ url }) => url)).size, 28);
+test("R6.2 contains 31 unique research references and valid citation ranges", () => {
+  assert.deepEqual(REFERENCES.map(({ number }) => number), Array.from({ length: 31 }, (_, i) => i + 1));
+  assert.equal(new Set(REFERENCES.map(({ url }) => url)).size, 31);
   for (const { url, title } of REFERENCES) {
     assert.equal(new URL(url).protocol, "https:");
     assert.ok(title.length > 0);
@@ -36,7 +36,7 @@ test("R6 contains 28 unique research references and valid citation ranges", () =
   for (const range of citeRanges) {
     for (const part of range.split(/,\s*/)) {
       const [first, last = first] = part.split(/[–-]/).map(Number);
-      assert.ok(first >= 1 && last <= 28 && first <= last, `Invalid reference: ${range}`);
+      assert.ok(first >= 1 && last <= REFERENCES.length && first <= last, `Invalid reference: ${range}`);
     }
   }
   assert.doesNotMatch(code, /clevelandclinic\.org|nhs\.uk|acog\.org|SourceTrustBlock/);
@@ -82,11 +82,23 @@ test("R6.1 retains sources and adds phase navigation, a cited FAQ and early prod
     if (!sources) continue;
     for (const range of sources.split(/,\s*/)) {
       const [first, last = first] = range.split(/[–-]/).map(Number);
-      assert.ok(first >= 1 && last <= 28 && first <= last);
+      assert.ok(first >= 1 && last <= REFERENCES.length && first <= last);
     }
   }
   const og = readFileSync(new URL("../public/og/menstrual-cycle-phases-for-partners.jpg", import.meta.url));
   assert.equal(og.readUInt16BE(0), 0xffd8);
   assert.match(code, /\/og\/menstrual-cycle-phases-for-partners\.jpg/);
   assert.match(code, /image: `\$\{PRODUCT.siteUrl\}\$\{GUIDE_OG\}`/);
+});
+
+// R6.2: independent citations immediately follow each hormone example.
+test("The hormonal cocktail cites cortisol, melatonin and ghrelin separately", () => {
+  assert.match(code, /<strong>Cortisol<\/strong>[^<]*<SourceNumbers value=\{"4, 28"\} \/><br \/>/);
+  assert.match(code, /<strong>Melatonin<\/strong>[^<]*<SourceNumbers value=\{"5"\} \/><br \/>/);
+  assert.match(code, /<strong>Ghrelin<\/strong>[^<]*<SourceNumbers value=\{"6"\} \/>/);
+  assert.doesNotMatch(code, /value=\{"4–6, 28"\}/);
+  assert.equal(REFERENCES[28].number, 29);
+  assert.match(REFERENCES[28].url, /23624686/);
+  assert.match(REFERENCES[29].url, /39917827/);
+  assert.match(REFERENCES[30].url, /37538019/);
 });

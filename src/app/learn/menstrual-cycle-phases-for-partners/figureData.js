@@ -22,7 +22,7 @@ export const FIGURES = {
     "alt": "Hormonal environment and everyday circumstances can jointly shape subjective experience and inform a response.",
     "title": "Biology in context",
     "caption": "Conceptual model: hormonal environment and everyday circumstances interact to shape subjective experience, rather than predict an individual feeling.",
-    "sources": null
+    "sources": "7, 10, 13, 28, 30"
   },
   "feedback": {
     "width": 920,
@@ -46,7 +46,7 @@ export const FIGURES = {
     "alt": "Six practical windows and the biological signal associated with each. The estimated ovulation window can cross the phase boundary.",
     "title": "Six MoodMap windows",
     "caption": "Six practical windows, not six distinct ovarian phases. The estimated ovulation window can span the biological boundary, and PMS is a symptom window.",
-    "sources": "1, 2"
+    "sources": "1–3, 29"
   }
 };
 export const COCKTAIL_DATA = [

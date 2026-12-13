@@ -91,7 +91,7 @@ The website offers optional analytics controls. See the Privacy Policy for websi
 
 ## Scientific cycle guide
 
-- [Menstrual cycle phases for partners](https://moodmap-app.com/learn/menstrual-cycle-phases-for-partners): the two main ovarian phases, six practical windows, The Biological Rhythm, The Hormonal Cocktail, brain–ovary feedback, measured group hormone profiles and the proposed Progesterone–Closeness Loop. 28 references connect the claims to original publications and specialist literature.
+- [Menstrual cycle phases for partners](https://moodmap-app.com/learn/menstrual-cycle-phases-for-partners): the two main ovarian phases, six practical windows, The Biological Rhythm, The Hormonal Cocktail, brain–ovary feedback, measured group hormone profiles and the proposed Progesterone–Closeness Loop. 31 references connect the claims to original publications and specialist literature.
 - The hormone charts distinguish schematic profiles from measured group medians, and the proposed feedback loop from a demonstrated experimental link.
 
 ## Maker and editorial responsibility
@@ -111,7 +111,7 @@ MoodMap is developed independently in Norway by Lars Eilev Skiaker. The site pub
 
 ## Guides
 
-- [Menstrual cycle phases for partners](https://moodmap-app.com/learn/menstrual-cycle-phases-for-partners): Two main ovarian phases, six practical cycle windows, measured group hormone profiles, illustrated biological mechanisms and 28 scientific references with relationship context.
+- [Menstrual cycle phases for partners](https://moodmap-app.com/learn/menstrual-cycle-phases-for-partners): Two main ovarian phases, six practical cycle windows, measured group hormone profiles, illustrated biological mechanisms and 31 scientific references with relationship context.
 - [Cycle-aware relationship timing](https://moodmap-app.com/learn/cycle-aware-relationship-timing): Using cycle context for support, conversations and intimacy.
 - [A 28-day cycle overview for partners](https://moodmap-app.com/learn/menstrual-cycle-day-by-day-for-partners): An illustrative cycle grouped into six windows, not a prediction for each day.
 - [Period tracking for men](https://moodmap-app.com/learn/period-tracking-for-men): What to enter, what to notice and how MoodMap turns timing into guidance.

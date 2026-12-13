@@ -16,7 +16,7 @@ export const REFERENCES = [
     "author": "Schmalenberger et al. (2021).",
     "title": "How to study the menstrual cycle: Practical tools and recommendations. Psychoneuroendocrinology.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/33113391/",
-    "note": ""
+    "note": "Methodological review. MoodMap uses the day-after-ovulation boundary described for the luteal phase; detection and phase-coding methods vary."
   },
   {
     "number": 3,
@@ -37,14 +37,14 @@ export const REFERENCES = [
     "author": "Dollins et al. (1994).",
     "title": "Effect of inducing nocturnal serum melatonin concentrations in daytime on sleep, mood, body temperature, and performance. PNAS.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/8127888/",
-    "note": ""
+    "note": "Placebo-controlled experiment in 20 healthy men; melatonin increased reported sleepiness."
   },
   {
     "number": 6,
     "author": "Wren et al. (2001).",
     "title": "Ghrelin enhances appetite and increases food intake in humans. JCEM.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/11739476/",
-    "note": ""
+    "note": "Randomized crossover experiment in nine healthy adults; ghrelin increased reported appetite and food intake."
   },
   {
     "number": 7,
@@ -119,7 +119,7 @@ export const REFERENCES = [
   {
     "number": 17,
     "author": "Schleifenbaum et al. (2024).",
-    "title": "Ovulatory cycle shifts in human motivational prioritisation of sex and food.",
+    "title": "Ovulatory cycle shifts in human motivational prioritisation of sex and food. Hormones and Behavior.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/38636206/",
     "note": ""
   },
@@ -156,7 +156,7 @@ export const REFERENCES = [
     "author": "Klusmann et al. (2023).",
     "title": "Menstrual cycle-related changes in HPA axis reactivity to acute psychosocial and physiological stressors. Neuroscience & Biobehavioral Reviews.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/37149074/",
-    "note": "Systematic review; three studies contributed to the quantitative comparison."
+    "note": "Systematic review of 12 longitudinal studies; three contributed to the quantitative comparison, which found a small effect."
   },
   {
     "number": 23,
@@ -184,7 +184,7 @@ export const REFERENCES = [
     "author": "Schmidt et al. (2017).",
     "title": "Premenstrual Dysphoric Disorder Symptoms Following Ovarian Suppression: Triggered by Change in Ovarian Steroid Levels But Not Continuous Stable Levels. American Journal of Psychiatry.",
     "url": "https://pubmed.ncbi.nlm.nih.gov/28427285/",
-    "note": ""
+    "note": "Symptoms returned after combined hormone add-back in women with PMDD who responded to ovarian suppression; stable exposure did not sustain the initial symptom increase."
   },
   {
     "number": 27,
@@ -196,9 +196,30 @@ export const REFERENCES = [
   {
     "number": 28,
     "author": "Weber et al. (2022).",
-    "title": "Physiological reactions to acute stressors and subjective stress during daily life: A systematic review on ecological momentary assessment studies.",
+    "title": "Physiological reactions to acute stressors and subjective stress during daily life: A systematic review on ecological momentary assessment (EMA) studies. PLOS ONE.",
     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9328558/",
     "note": "Associations between cortisol and subjective stress vary across contexts."
+  },
+  {
+    "number": 29,
+    "author": "Nevatte et al. (2013).",
+    "title": "ISPMD consensus on the management of premenstrual disorders. Archives of Women’s Mental Health.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/23624686/",
+    "note": "Specialist consensus on symptom timing, diagnosis and management."
+  },
+  {
+    "number": 30,
+    "author": "Doornweerd & Gerritsen (2025).",
+    "title": "28 days later: A prospective daily study on psychological well-being across the menstrual cycle and the effects of hormones and oral contraceptives. Psychological Medicine.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/39917827/",
+    "note": "Daily assessments over 28 days in 22 naturally cycling participants and 18 oral contraceptive users; exploratory associations with well-being."
+  },
+  {
+    "number": 31,
+    "author": "Jain et al. (2023).",
+    "title": "Contemporary evaluation of women and girls with abnormal uterine bleeding: FIGO Systems 1 and 2. International Journal of Gynecology & Obstetrics.",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/37538019/",
+    "note": "Specialist review of abnormal uterine bleeding and its evaluation."
   }
 ];
 export const FAQ = [
@@ -216,19 +237,19 @@ export const FAQ = [
   },
   {
     "q": "How do estrogen and progesterone affect the way a woman feels?",
-    "a": "Estradiol, the principal estrogen during the reproductive years, and progesterone influence brain signaling systems involved in reward, motivation, emotional processing and stress regulation. Their effects depend on the hormonal environment, individual sensitivity and everyday circumstances. [7–10, 13]"
+    "a": "Estradiol, the principal estrogen during the reproductive years, and progesterone influence brain signaling systems involved in reward, motivation, emotional processing and stress regulation. [7–10, 13] Their effects depend on the hormonal environment, individual sensitivity and everyday circumstances. [26, 28, 30]"
   },
   {
     "q": "Why can the same situation feel different throughout the menstrual cycle?",
-    "a": "The combination of ovarian hormones changes throughout the cycle and interacts with neural systems involved in processing experiences. Sleep, workload, stress, relationships and past experiences also matter. Changes in hormone exposure are particularly relevant to research on premenstrual symptoms and PMDD. [7, 9, 10, 22, 26, 28]"
+    "a": "The combination of ovarian hormones changes throughout the cycle and interacts with neural systems involved in processing experiences. [3, 7, 10, 13] Sleep, workload, stress, relationships and past experiences also matter. [18, 24, 28, 30] Changes in hormone exposure are particularly relevant to research on premenstrual symptoms and PMDD. [9, 26, 29]"
   },
   {
     "q": "How does the menstrual cycle affect relationships?",
-    "a": "Cycle-related changes in physical symptoms, sexual desire, motivation for social connection and stress responses may influence everyday interactions. These patterns vary between women. MoodMap uses cycle context to offer practical suggestions for communication, affection and support. [11, 16–19, 22]"
+    "a": "Cycle-related changes in physical symptoms, sexual desire, motivation for social connection and stress responses may influence everyday interactions. [11, 16–19, 22, 29] These patterns vary between women. [18, 29, 30] MoodMap uses cycle context to offer practical suggestions for communication, affection and support."
   },
   {
     "q": "Can progesterone influence the desire for emotional closeness?",
-    "a": "Research has linked within-person ovarian hormone variation with motivation for social connection, particularly with close others. Associations with progesterone were positive in some analyses, while inverse associations with estradiol were more consistent. A separate experiment found that interpersonal closeness increased salivary progesterone. The complete self-reinforcing loop remains a hypothesis. [19, 21]"
+    "a": "Research has linked within-person ovarian hormone variation with motivation for social connection, particularly with close others. Associations with progesterone were positive in some analyses, while inverse associations with estradiol were more consistent. [19] A separate experiment found that interpersonal closeness increased salivary progesterone. [21] The complete self-reinforcing loop remains a hypothesis."
   },
   {
     "q": "How is MoodMap different from a traditional period tracker?",
@@ -240,11 +261,11 @@ export const FAQ = [
   },
   {
     "q": "Does sexual desire change throughout the cycle?",
-    "a": "It can. A mid-cycle rise has been reported, but individual patterns vary. Desire, affection, attraction and sexual satisfaction are also shaped by the relationship and the experiences partners share. [16–18]"
+    "a": "It can. A mid-cycle rise has been reported, but individual patterns vary. [16–18] Desire, affection, attraction and sexual satisfaction are also shaped by the relationship and the experiences partners share. [18–20]"
   },
   {
     "q": "Is PMS a separate phase?",
-    "a": "PMS is a syndrome of recurring symptoms, not a third ovarian phase. Its timing and severity vary. MoodMap's estimated premenstrual window is a practical way of presenting that part of the cycle. [2]"
+    "a": "PMS is a syndrome of recurring symptoms, not a third ovarian phase. Its timing and severity vary. [2, 29] MoodMap’s estimated premenstrual window is a practical way of presenting that part of the cycle."
   },
   {
     "q": "Can MoodMap measure her hormones or confirm ovulation?",
@@ -252,7 +273,7 @@ export const FAQ = [
   },
   {
     "q": "What is the difference between PMS and PMDD?",
-    "a": "PMS involves recurring physical or emotional symptoms before a period. PMDD is a more severe premenstrual disorder with specific diagnostic criteria and substantial disruption to daily life. Symptoms that affect work, relationships or wellbeing deserve professional assessment. [2, 9, 26]"
+    "a": "PMS involves recurring physical or emotional symptoms before a period. PMDD is a more severe premenstrual disorder with specific diagnostic criteria and substantial disruption to daily life. Symptoms that affect work, relationships or wellbeing deserve professional assessment. [9, 29]"
   },
   {
     "q": "Should I track my partner’s cycle?",
