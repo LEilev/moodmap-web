@@ -102,3 +102,21 @@ test("The hormonal cocktail cites cortisol, melatonin and ghrelin separately", (
   assert.match(REFERENCES[29].url, /39917827/);
   assert.match(REFERENCES[30].url, /37538019/);
 });
+
+
+// R6.3: preserve the three existing, separately attributed download sections.
+test("Guide 1 explains convenience and retains all three store-link placements", () => {
+  assert.match(code, /The right knowledge\. At the right time\./);
+  assert.match(code, /Less research\. Less guesswork\. More understanding\./);
+  assert.match(code, /No daily research or symptom diary required\./);
+  assert.match(code, /className=\{science\.downloadBenefits\}/);
+  const ctas = [...code.matchAll(/<GuideStoreLinks\b[^>]*\/>/g)].map(match => match[0]);
+  assert.equal(ctas.length, 3);
+  assert.ok(ctas[0].includes('placement="guide-hormonal-cocktail"'));
+  assert.ok(ctas[1].includes('placement="guide-inline"'));
+  assert.ok(!ctas[2].includes('placement=')); // GuideStoreLinks defaults to guide-end.
+  for (const cta of ctas) {
+    assert.ok(cta.includes('path={SLUG}'));
+    assert.ok(cta.includes('Free to download. Optional MoodMap Premium subscription.'));
+  }
+});

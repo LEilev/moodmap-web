@@ -135,3 +135,31 @@
   .sciencePage .cocktailCard dl > div { grid-template-columns: minmax(0, 1fr) auto; }
   .sciencePage .dataTable { font-size: .72rem; }
 }
+
+/* R6.3: benefits inside the existing early download section only. */
+.sciencePage .downloadBenefits {
+  list-style: none;
+  display: grid;
+  gap: .55rem;
+  margin: 1.15rem 0;
+  padding: 1rem 0;
+  border-block: 1px solid var(--guide-line);
+}
+.sciencePage .downloadBenefits li {
+  position: relative;
+  margin: 0;
+  padding-inline-start: 1.6rem;
+  min-width: 0;
+  line-height: 1.6;
+}
+.sciencePage .downloadBenefits li::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: .18rem;
+  top: .34em;
+  width: .38em;
+  height: .7em;
+  border: solid #39765e;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}

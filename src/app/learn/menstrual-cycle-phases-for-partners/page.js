@@ -79,9 +79,18 @@ export default function CyclePhasesForPartnersPage() {
           <CycleFigure name="context" />
           <aside className={science.earlyProduct} aria-label="Explore MoodMap's daily hormone explanations">
             <p className={science.kicker}>Beyond period tracking</p>
-            <h3>Discover the biology behind each day.</h3>
-            <p>MoodMap&apos;s Hormones and Daily Brief connect estimated cycle timing with biology and everyday experience.</p>
-            <GuideStoreLinks path={SLUG} placement="guide-hormonal-cocktail" title="Explore her cycle with MoodMap" subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
+            <h3>The right knowledge. At the right time.</h3>
+            <p>Understanding her cycle is one thing. Keeping track of its changing biology every day is another.</p>
+            <p><strong>We&apos;ve done the research. MoodMap brings it to you.</strong></p>
+            <ul className={science.downloadBenefits}>
+              <li>Automatic cycle estimates based on the dates you enter.</li>
+              <li>Daily hormone explanations.</li>
+              <li>Insights into emotions, motivation and desire.</li>
+              <li>Practical relationship guidance.</li>
+              <li>Optional notifications to help you keep up with the cycle.</li>
+            </ul>
+            <p><strong>Less research. Less guesswork. More understanding.</strong></p>
+            <GuideStoreLinks path={SLUG} placement="guide-hormonal-cocktail" title="Discover something new about her cycle." subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
           </aside>
         </GuideSection>
 
@@ -175,8 +184,10 @@ export default function CyclePhasesForPartnersPage() {
         <GuideSection id="support" title="Beyond Period Tracking">
           <div className={science.productCallout}>
             <h3 className={science.windowHeading}>Don&apos;t just track her cycle. Understand it.</h3>
-          <p>Explore the changing interplay of hormones, neurotransmitters, emotions and behavior throughout the menstrual cycle.</p>
-            <p>MoodMap brings this knowledge into your everyday relationship.</p>
+            <p>Explore the changing interplay of hormones, neurotransmitters, emotions and behavior throughout the menstrual cycle.</p>
+            <p>Now you know how the cycle works. But where is she in her cycle today?</p>
+            <p>Start with a period-start date she chooses to share, review the cycle settings, and update the date when her next period begins. MoodMap brings the relevant biology, timing and practical guidance together on your phone.</p>
+            <p>No daily research or symptom diary required.</p>
             <dl className={science.featureGrid}>
               <div><dt>Hormones</dt><dd>Discover the modeled biological context behind each day.</dd></div>
               <div><dt>Daily Brief</dt><dd>Connect biology with emotions, motivation and everyday experience.</dd></div>
@@ -184,8 +195,8 @@ export default function CyclePhasesForPartnersPage() {
               <div><dt>Command Deck</dt><dd>Turn understanding into practical action through PLAN, READ, BOND and SELF.</dd></div>
               <div><dt>Notifications</dt><dd>Bring optional cycle-related insights and reminders into your day.</dd></div>
             </dl>
-          <p><strong>Understand the biology. Recognize the patterns. Make better decisions.</strong></p>
-            <GuideStoreLinks path={SLUG} placement="guide-inline" title="Explore her cycle with MoodMap" subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
+            <p><strong>Understand the biology. Recognize the patterns. Make better decisions.</strong></p>
+            <GuideStoreLinks path={SLUG} placement="guide-inline" title="Get today's cycle context in MoodMap" subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
           </div>
           <p>Keep exploring: <Link href="/learn/support-partner-during-pms">support your partner during PMS</Link> or read the <Link href="/learn/luteal-phase-relationships">luteal-phase relationship guide</Link>.</p>
         </GuideSection>
@@ -206,7 +217,7 @@ export default function CyclePhasesForPartnersPage() {
           </ol>
           <p className={styles.finePrint}>Published by MoodMap editorial. <Link href="/about#maker">About the maker and editorial responsibility.</Link></p>
         </GuideSection>
-        <GuideStoreLinks path={SLUG} title="Explore her cycle with MoodMap" subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
+        <GuideStoreLinks path={SLUG} title="Bring cycle knowledge into everyday life" subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
         <GuideRelated items={[{ href: "/learn/period-tracking-for-men", label: "Period tracking for men" }, { href: "/learn/menstrual-cycle-day-by-day-for-partners", label: "A 28-day cycle overview" }, { href: "/intelligence", label: "Cycle Intelligence" }, { href: "/learn/fertile-window-explained", label: "Fertile-window context and its limits" }]} />
       </GuideArticle>
     </>

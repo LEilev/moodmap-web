@@ -47,7 +47,7 @@ test("R6.1 phase navigation, source numbers and current section indicator work",
   await expect(page).toHaveURL(/#ref-3$/);
   await expect(reference).toBeInViewport();
   await expect(contents.getByRole("link", { name: /Scientific references/ })).toHaveAttribute("aria-current", "location");
-  await expect(page.getByRole("heading", { name: "Discover the biology behind each day." })).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "The right knowledge. At the right time." })).toHaveCount(1);
   await expect(page.locator("#questions details")).toHaveCount(14);
   await expectPageGeometry(page);
 });
@@ -58,4 +58,20 @@ test("R6.2 hormone examples link to their own references", async ({ page }) => {
   const examples = page.locator("#hormonal-cocktail p").filter({ hasText: "Cortisol is associated" });
   await expect(examples.locator('a[href^="#ref-"]')).toHaveCount(4);
   expect(await examples.locator('a[href^="#ref-"]').evaluateAll(links => links.map(link => link.getAttribute("href")))).toEqual(["#ref-4", "#ref-28", "#ref-5", "#ref-6"]);
+});
+
+
+test("R6.3 explains the value of daily guidance without adding store links", async ({ page }) => {
+  await page.goto(path);
+  await dismissPrivacy(page);
+  const early = page.locator('#hormonal-cocktail aside');
+  await expect(early.getByRole("heading", { name: "The right knowledge. At the right time." })).toBeVisible();
+  await expect(early.locator("ul li")).toHaveCount(5);
+  await expect(early).toContainText("Less research. Less guesswork. More understanding.");
+  await expect(early.locator('[data-mm-placement="guide-hormonal-cocktail"] a')).toHaveCount(2);
+  const product = page.locator('#support');
+  await expect(product).toContainText("No daily research or symptom diary required.");
+  await expect(product.locator('dl > div')).toHaveCount(5);
+  await expect(page.locator('main [data-mm-placement="guide-end"] a')).toHaveCount(2);
+  await expectPageGeometry(page);
 });
