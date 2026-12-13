@@ -140,7 +140,7 @@ export default function CycleFigure({ name }) {
         {cocktail ? <HormoneData /> : <MobileDiagram name={name} />}
         <a className={science.fullFigure} href={src} target="_blank" rel="noopener noreferrer">View full-size illustration <span aria-hidden="true">↗</span></a>
       </>}
-      <figcaption>{figure.caption}{figure.sources && <>{"\u00a0"}<SourceNumbers value={figure.sources} /></>}</figcaption>
+      <figcaption>{figure.caption}{figure.sources && <>{" "}<SourceNumbers value={figure.sources} /></>}</figcaption>
     </figure>
   );
 }

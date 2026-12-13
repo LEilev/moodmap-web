@@ -29,7 +29,9 @@
 .dataTable tbody th { font-weight: 600; color: var(--guide-ink); }
 .dataTable small { display: block; font-size: .9em; color: var(--guide-muted); }
 .hormoneTable th:first-child, .hormoneTable td:first-child { width: 39%; }
-.hormoneTable td { overflow-wrap: break-word; }
+/* Keep both hormone-table columns inside their container, including at large text sizes. */
+.hormoneTable { table-layout: fixed; }
+.hormoneTable th, .hormoneTable td { overflow-wrap: anywhere; }
 .productCallout { border-block: 1px solid var(--guide-line); padding: clamp(1.15rem, 3vw, 2rem); background: #e8ece2; }
 .productCallout h3 { margin-top: 0 !important; font-size: clamp(1.65rem, 3vw, 2.25rem) !important; line-height: 1.16; }
 .references { font-size: .86rem; line-height: 1.75; }
@@ -62,8 +64,9 @@
 .sciencePage :global([data-guide-body]) section > ol,
 .intro { max-width: 76ch; }
 .sciencePage article > header > p:first-of-type + h1 + p { max-width: 72ch; }
-.sciencePage .cite { display: inline; white-space: nowrap; font-size: .78em; line-height: 1; font-weight: 500; vertical-align: .28em; }
-.sciencePage .cite a { display: inline; padding: .12em; text-decoration-thickness: 1px; }
+/* Keep a citation group together when it fits, but allow it to reflow at large text sizes. */
+.sciencePage .cite { display: inline-block; max-width: 100%; white-space: normal; overflow-wrap: anywhere; font-size: .78em; line-height: 1.25; font-weight: 500; vertical-align: .28em; }
+.sciencePage .cite a { display: inline-block; white-space: nowrap; padding: 0 .12em; text-decoration-thickness: 1px; }
 .sciencePage .cite a:focus-visible { outline-offset: 2px; }
 .sciencePage .windowHeading { margin-top: 2.4rem !important; font-size: clamp(1.25rem, 2.1vw, 1.58rem) !important; }
 .sciencePage .subheading { font-size: 1.05em; margin-top: 1.65rem; }
