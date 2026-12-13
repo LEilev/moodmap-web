@@ -43,7 +43,7 @@ export function GuideSection({ id, title, children }) {
   return <section id={id} className={styles.section}><h2>{title}</h2>{children}</section>;
 }
 
-export function GuideStoreLinks({ path, placement = "guide-end", title = "Get your daily read in MoodMap" }) {
+export function GuideStoreLinks({ path, placement = "guide-end", title = "Get your daily read in MoodMap", subscriptionNote = "Free to download. Optional Premium+ subscription." }) {
   return (
     <div className={styles.download} data-mm-placement={placement} data-mm-context={path}>
       <span className={styles.downloadLabel}>A little more understanding. Every day.</span>
@@ -52,7 +52,7 @@ export function GuideStoreLinks({ path, placement = "guide-end", title = "Get yo
         <a href={PRODUCT.appStoreUrl} aria-label="Download MoodMap on the App Store"><FaApple aria-hidden="true" /><span>App Store</span></a>
         <a href={PRODUCT.playStoreUrl} aria-label="Get MoodMap on Google Play"><FaGooglePlay aria-hidden="true" /><span>Google Play</span></a>
       </div>
-      <p className={styles.finePrint}>Free to download. Optional Premium+ subscription.</p>
+      <p className={styles.finePrint}>{subscriptionNote}</p>
     </div>
   );
 }

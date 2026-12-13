@@ -14,9 +14,9 @@ const FEATURED = [
   {
     href: "/learn/menstrual-cycle-phases-for-partners",
     title: "Menstrual cycle phases, explained for partners",
-    description: "The four phases, what may change, and what that can mean for everyday life together.",
+    description: "Two biological phases, six practical windows, and the science behind everyday changes.",
     label: "Start with the basics",
-    minutes: "5 min read",
+    minutes: "10 min read",
   },
   {
     href: "/learn/period-tracking-for-men",
@@ -84,7 +84,7 @@ export default function LearnIndexPage() {
                 <p className={styles.cardDescription}>{description}</p>
                 {index === 0 ? (
                   <div className={styles.phaseRibbon} aria-hidden="true">
-                    {["Menstruation", "Follicular", "Ovulation", "Luteal"].map((phase) => <span key={phase}><i />{phase}</span>)}
+                    {["Menstruation", "Follicular", "Ovulation", "Post-ovulation", "Luteal", "PMS"].map((phase) => <span key={phase}><i />{phase}</span>)}
                   </div>
                 ) : (
                   <div className={styles.practiceLine} aria-hidden="true"><span>One date</span><b>→</b><span>Daily context</span><b>→</b><span>Your response</span></div>

@@ -1,0 +1,66 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { SLUG, TITLE, REFERENCES, FAQ, READING_TIME } from "../src/app/learn/menstrual-cycle-phases-for-partners/guideData.js";
+import { FIGURES, COCKTAIL_DATA } from "../src/app/learn/menstrual-cycle-phases-for-partners/figureData.js";
+import { CONTENT_UPDATES, PUBLIC_PAGES } from "../src/lib/product.js";
+import { syncPublicContent } from "../scripts/sync-public-content.mjs";
+
+const route = new URL("../src/app/learn/menstrual-cycle-phases-for-partners/page.js", import.meta.url);
+const code = readFileSync(route, "utf8");
+
+test("R6 preserves the indexed route, original headline and public update registry", () => {
+  assert.equal(SLUG, "/learn/menstrual-cycle-phases-for-partners");
+  assert.equal(TITLE, "Menstrual cycle phases for partners");
+  assert.match(code, /alternates: \{ canonical: SLUG \}/);
+  assert.match(code, /title: "Menstrual Cycle Phases Guide for Partners"/);
+  assert.equal(CONTENT_UPDATES[SLUG], "2026-12-13");
+  assert.match(PUBLIC_PAGES.find(({ path }) => path === SLUG).description, /six practical cycle windows/);
+  assert.match(READING_TIME, /^\d+ min read$/);
+  for (const anchor of ["phase-overview", "everyday-examples", "cycle-variation", "support", "questions"]) {
+    assert.ok(code.includes(`id="${anchor}"`), `Missing legacy anchor: ${anchor}`);
+  }
+});
+
+test("R6 contains 28 unique research references and valid citation ranges", () => {
+  assert.deepEqual(REFERENCES.map(({ number }) => number), Array.from({ length: 28 }, (_, i) => i + 1));
+  assert.equal(new Set(REFERENCES.map(({ url }) => url)).size, 28);
+  for (const { url, title } of REFERENCES) {
+    assert.equal(new URL(url).protocol, "https:");
+    assert.ok(title.length > 0);
+    assert.match(new URL(url).hostname, /^(www|pubmed|pmc)\.ncbi\.nlm\.nih\.gov$/);
+  }
+  const citeRanges = [...code.matchAll(/<SourceNumbers value=(?:\{"([\d,–\s-]+)"\}|"([\d,–\s-]+)")/g)].map((m) => m[1] || m[2]);
+  for (const { a } of FAQ) citeRanges.push(...[...a.matchAll(/\[([\d,–\s-]+)\]/g)].map((m) => m[1]));
+  assert.ok(citeRanges.length > 20);
+  for (const range of citeRanges) {
+    for (const part of range.split(/,\s*/)) {
+      const [first, last = first] = part.split(/[–-]/).map(Number);
+      assert.ok(first >= 1 && last <= 28 && first <= last, `Invalid reference: ${range}`);
+    }
+  }
+  assert.doesNotMatch(code, /clevelandclinic\.org|nhs\.uk|acog\.org|SourceTrustBlock/);
+  assert.match(code, /faqJsonLd\(FAQ\)/);
+  assert.match(code, /citation: REFERENCES\.map/);
+});
+
+test("All six reviewed figure assets and the seven study bins are present", () => {
+  assert.deepEqual(Object.keys(FIGURES), ["rhythm", "cocktail", "context", "feedback", "closeness", "windows"]);
+  for (const [name, { width, height, caption, alt }] of Object.entries(FIGURES)) {
+    const svg = readFileSync(new URL(`../public/illustrations/cycle-phases/${name}.svg`, import.meta.url), "utf8");
+    assert.ok(svg.includes(`viewBox="0 0 ${width} ${height}"`));
+    assert.ok(caption && alt);
+    assert.equal(code.split(`<CycleFigure name="${name}" />`).length - 1, 1);
+    assert.doesNotMatch(svg, /<script\b|<foreignObject\b|\bonload\s*=/i);
+  }
+  assert.equal(COCKTAIL_DATA.length, 7);
+  assert.deepEqual(COCKTAIL_DATA.map(({ values }) => values.map((v) => Number(v.split(" ")[0]))), [
+    [125, 0.38, 6.41], [172, 0.21, 7.36], [464, 0.188, 8.52], [817, 1.59, 24],
+    [390, 22.6, 9.66], [505, 39.2, 5.36], [396, 18.2, 5],
+  ]);
+  for (const { ranges } of COCKTAIL_DATA) assert.equal(ranges.length, 3);
+});
+
+test("Generated public files are synchronized with the product registry", async () => {
+  assert.deepEqual(await syncPublicContent({ check: true }), []);
+});
