@@ -2,7 +2,7 @@ import { test, expect, dismissPrivacy, expectPageGeometry } from "./fixtures.mjs
 
 const path = "/learn/menstrual-cycle-phases-for-partners";
 
-test("R6 scientific guide has all figures, references, study data and store links", async ({ page }) => {
+test("R6.1 scientific guide has all figures, references, study data and store links", async ({ page }) => {
   await page.goto(path);
   await dismissPrivacy(page);
   const main = page.locator("main");
@@ -24,8 +24,30 @@ test("R6 scientific guide has all figures, references, study data and store link
   await expect(main.locator('#scientific-references li')).toHaveCount(28);
   const references = await main.locator('a[href^="#ref-"]').evaluateAll((links) => links.map((a) => a.getAttribute("href")));
   for (const href of new Set(references)) await expect(main.locator(href)).toHaveCount(1);
-  await expect(main.locator('a[href*="apps.apple.com"]')).toHaveCount(2);
-  await expect(main.locator('a[href*="play.google.com"]')).toHaveCount(2);
+  await expect(main.locator('a[href*="apps.apple.com"]')).toHaveCount(3);
+  await expect(main.locator('a[href*="play.google.com"]')).toHaveCount(3);
   await expect(main).not.toContainText("Premium+");
+  await expectPageGeometry(page);
+});
+
+
+test("R6.1 phase navigation, source numbers and current section indicator work", async ({ page }) => {
+  await page.goto(path);
+  await dismissPrivacy(page);
+  const phaseNav = page.getByRole("navigation", { name: "Jump to a cycle window" });
+  await expect(phaseNav.getByRole("link")).toHaveCount(6);
+  await phaseNav.getByRole("link", { name: /^PMS/ }).click();
+  await expect(page).toHaveURL(/#window-pms$/);
+  await expect(page.locator("#window-pms")).toBeInViewport();
+  const contents = page.getByRole("navigation", { name: "On this page" });
+  await expect(contents.getByRole("link", { name: /The six cycle windows/ })).toHaveAttribute("aria-current", "location");
+  const reference = page.locator("#ref-3");
+  await expect(reference).toContainText("03");
+  await page.locator('figure[data-cycle-figure="cocktail"] figcaption a[href="#ref-3"]').click();
+  await expect(page).toHaveURL(/#ref-3$/);
+  await expect(reference).toBeInViewport();
+  await expect(contents.getByRole("link", { name: /Scientific references/ })).toHaveAttribute("aria-current", "location");
+  await expect(page.getByRole("heading", { name: "Discover the biology behind each day." })).toHaveCount(1);
+  await expect(page.locator("#questions details")).toHaveCount(14);
   await expectPageGeometry(page);
 });

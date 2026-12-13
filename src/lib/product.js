@@ -4,7 +4,7 @@
 export const PRODUCT = Object.freeze({
   brand: "MoodMap",
   name: "MoodMap: Relationship Timing",
-  premiumName: "MoodMap Premium+",
+  premiumName: "MoodMap Premium",
   siteUrl: "https://moodmap-app.com",
   appleAppId: "6746102626",
   bundleId: "com.eilev.moodmapnextgen",
@@ -13,22 +13,25 @@ export const PRODUCT = Object.freeze({
   playStoreUrl: "https://play.google.com/store/apps/details?id=com.eilev.moodmapnextgen",
   supportEmail: "support@moodmap-app.com",
   founder: "Lars Eilev Skiaker",
-  factsReviewedOn: "2026-11-10",
+  factsReviewedOn: "2026-12-13",
   languages: [
     { code: "en", name: "English" },
     { code: "nb", name: "Norwegian Bokmål" },
     { code: "de", name: "German" },
+    { code: "pt-BR", name: "Brazilian Portuguese" },
+    { code: "es-419", name: "Latin American Spanish" },
   ],
+  languageNote: "Language availability can vary by app version and platform; check the current store listing.",
   summary:
-    "MoodMap gives men a quick daily read of what a partner’s cycle may mean for mood, energy and connection, with practical guidance for their own response.",
+    "MoodMap helps men understand their partner’s estimated menstrual cycle through daily hormone explanations, relationship context and practical guidance for support, communication and intimacy.",
   freeSummary:
-    "MoodMap is free to download and includes daily cycle context and free guidance. Premium+ adds the fuller read and more ways to act on it.",
+    "MoodMap is free to download and includes daily cycle context and free guidance. Premium adds the fuller read and more ways to act on it.",
   premiumSummary:
-    "Premium+ expands the Brief and Risk content, opens the complete Command Deck, and adds deeper insights and additional optional alerts.",
+    "Premium expands the Brief and Risk content, opens the complete Command Deck, and adds deeper insights and additional optional alerts.",
   purchaseSummary:
-    "Free to download. Optional Premium+ subscription in the app. Your app store shows local prices and subscription terms before purchase.",
+    "Free to download. Optional Premium subscription in the app. Your app store shows local prices and subscription terms before purchase.",
   purchaseInstructions:
-    "Download MoodMap from the App Store or Google Play, then open the app to view Premium+ options.",
+    "Download MoodMap from the App Store or Google Play, then open the app to view Premium options.",
   settingsSummary:
     "Adjust cycle length, menstruation length and the PMS window in the app. Use the current options in Settings to match the information your partner chooses to share.",
   modelScope:
@@ -60,23 +63,24 @@ export const PREMIUM_FEATURES = Object.freeze([
 ]);
 
 export const PRODUCT_FEATURES = Object.freeze([
-  "Daily cycle context and Brief",
+  "Today’s State with estimated cycle timing, Hormones, Daily Brief and Risk insights",
+  "Detailed hormone explanations across six practical cycle windows",
   "Cycle Calendar",
   "Cycle Intelligence with modeled hormone context",
   "Risk Radar",
   "Command Deck: PLAN, READ, BOND and SELF",
   "WHY explanations",
-  "Optional Daily Brief and Timing Alerts",
+  "Optional daily notifications and Cycle and Risk alerts",
   "Cycle, menstruation and PMS-window preferences",
 ]);
 
 // Only pages whose substantive content changed in this release receive a new
 // date. An unknown original publication date is not invented.
 export const CONTENT_UPDATES = Object.freeze({
-  "/": "2026-11-12",
-  "/about": "2026-11-10",
+  "/": "2026-12-13",
+  "/about": "2026-12-13",
   "/intelligence": "2026-11-10",
-  "/pro": "2026-11-10",
+  "/pro": "2026-12-13",
   "/learn": "2026-12-13",
   "/learn/menstrual-cycle-phases-for-partners": "2026-12-13",
   "/learn/period-tracking-for-men": "2026-11-12",
@@ -97,9 +101,9 @@ export const PUBLIC_PAGES = Object.freeze([
   { path: "/", title: "MoodMap: Relationship Timing", description: "Daily cycle context for support, conversations and intimacy. Download MoodMap for iOS or Android." },
   { path: "/about", title: "About MoodMap", description: "The independent maker, official app identity and product facts." },
   { path: "/intelligence", title: "Cycle Intelligence", description: "How modeled biology becomes possible context, and where the model fits." },
-  { path: "/pro", title: "Premium+", description: "Free daily guidance, optional Premium+ in the app, and official store links for local prices and terms." },
+  { path: "/pro", title: "Premium", description: "Free daily guidance, optional Premium in the app, and official store links for local prices and terms." },
   { path: "/learn", title: "Guides", description: "Practical cycle and relationship guides for partners." },
-  { path: "/learn/menstrual-cycle-phases-for-partners", title: "Menstrual cycle phases for partners", description: "Two main ovarian phases, six practical cycle windows, hormone profiles and research-based relationship context." },
+  { path: "/learn/menstrual-cycle-phases-for-partners", title: "Menstrual cycle phases for partners", description: "Two main ovarian phases, six practical cycle windows, measured group hormone profiles, illustrated biological mechanisms and 28 scientific references with relationship context." },
   { path: "/learn/cycle-aware-relationship-timing", title: "Cycle-aware relationship timing", description: "Using cycle context for support, conversations and intimacy." },
   { path: "/learn/menstrual-cycle-day-by-day-for-partners", title: "A 28-day cycle overview for partners", description: "An illustrative cycle grouped into six windows, not a prediction for each day." },
   { path: "/learn/period-tracking-for-men", title: "Period tracking for men", description: "What to enter, what to notice and how MoodMap turns timing into guidance." },

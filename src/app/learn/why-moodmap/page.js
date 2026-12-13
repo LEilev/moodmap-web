@@ -158,7 +158,7 @@ export default function WhyMoodMapPage() {
             {COMMAND_DECK_LANES.map((lane) => <div key={lane.name} className={styles.lane}><span className={styles.phaseLabel}>{lane.name}</span><h3>{lane.title}</h3><p>{lane.description}</p></div>)}
           </div>
           <p>The calendar gives you an overview. Cycle Intelligence explains the modeled biology and possible effects. Optional alerts can remind you to check the day’s context; use the current settings to choose what suits you.</p>
-          <p>{PRODUCT.premiumSummary} <Link href="/pro">Read about Premium+ and the store options.</Link></p>
+          <p>{PRODUCT.premiumSummary} <Link href="/pro">Read about Premium and the store options.</Link></p>
         </GuideSection>
         <GuideSection id="getting-started" title="Use the context well">
           <ol>

@@ -2,45 +2,51 @@
 export const FIGURES = {
   "rhythm": {
     "width": 920,
-    "height": 528,
+    "height": 476,
     "alt": "Two main ovarian phases, four schematic hormone profiles and five biological events. Not measured concentrations.",
     "title": "The biological rhythm of an illustrative 28-day cycle",
-    "caption": "Illustrative 28-day ovulatory cycle. Curves are independently scaled teaching profiles, not individual hormone measurements. Sources [1–3]."
+    "caption": "Illustrative 28-day ovulatory cycle, with each hormone independently scaled. Menses and PMS windows and ovulation timing vary. Sources",
+    "sources": "1–3"
   },
   "cocktail": {
     "width": 920,
-    "height": 586,
+    "height": 538,
     "alt": "Seven study categories with separate charts and actual median estradiol, progesterone and LH concentrations from Anckaert et al. 2021. Group medians vary across individuals.",
     "title": "Measured hormone medians across seven cycle subphases",
-    "caption": "Measured medians from Anckaert et al. (2021), Table 1 (n = 85 overall). Study bins and assays differ from calendar-based app windows. These are not universal ranges or predictions. Source [3]."
+    "caption": "Anckaert et al. (2021), Table 1 (85 participants overall). Assay-specific group medians; each hormone has its own scale and units. The periovulatory bin is a window, not a single day. Source",
+    "sources": "3"
   },
   "context": {
     "width": 920,
-    "height": 436,
+    "height": 398,
     "alt": "Hormonal environment and everyday circumstances can jointly shape subjective experience and inform a response.",
     "title": "Biology in context",
-    "caption": "A conceptual explanation of how biological context and daily circumstances can interact. No phase-specific emotional outcomes are implied."
+    "caption": "Conceptual model: hormonal environment and everyday circumstances interact to shape subjective experience, rather than predict an individual feeling.",
+    "sources": null
   },
   "feedback": {
     "width": 920,
-    "height": 407,
+    "height": 375,
     "alt": "Negative feedback during most of the cycle and the preovulatory positive-feedback switch leading to LH surge and ovulation.",
     "title": "The brain–ovary feedback system",
-    "caption": "Simplified hypothalamic–pituitary–ovarian feedback. Source [1]."
+    "caption": "Simplified hypothalamic–pituitary–ovarian feedback. Source",
+    "sources": "1"
   },
   "closeness": {
     "width": 920,
-    "height": 478,
+    "height": 445,
     "alt": "Observational hormone–affiliation associations and a randomized social closeness experiment provide separate links. Dashed links are associative or hypothesized, solid link experimental. Full loop untested.",
     "title": "The proposed Progesterone–Closeness Loop",
-    "caption": "Separate evidence for association and experimentally induced closeness. The complete self-reinforcing cycle in romantic partners remains a hypothesis. Sources [19, 21]."
+    "caption": "Dashed arrows represent associations or proposed links; the solid arrow represents experimental evidence. The full self-reinforcing loop in romantic partners remains a hypothesis. Sources",
+    "sources": "19, 21"
   },
   "windows": {
     "width": 920,
     "height": 409,
     "alt": "Six practical windows and the biological signal associated with each. The estimated ovulation window can cross the phase boundary.",
     "title": "Six MoodMap windows",
-    "caption": "Six practical windows; the estimated ovulation window may cross the biological boundary, and PMS is a symptom window."
+    "caption": "Six practical windows, not six distinct ovarian phases. The estimated ovulation window can span the biological boundary, and PMS is a symptom window.",
+    "sources": "1, 2"
   }
 };
 export const COCKTAIL_DATA = [

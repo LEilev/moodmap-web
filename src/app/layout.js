@@ -120,7 +120,7 @@ export default function RootLayout({ children }) {
                   Guides
                 </Link>
                 <Link href="/pro" className={`mm-nav-link ${chrome.navLink}`}>
-                  Premium+
+                  Premium
                 </Link>
                 <Link href="/#download" className={chrome.downloadLink}>
                   Get the app <span aria-hidden="true">↓</span>
@@ -147,7 +147,7 @@ export default function RootLayout({ children }) {
                     <Link className="mm-link" href="/learn">Guides</Link>
                     <Link className="mm-link" href="/intelligence">The model</Link>
                     <Link className="mm-link" href="/support">Support</Link>
-                    <Link className="mm-link" href="/pro">Premium+</Link>
+                    <Link className="mm-link" href="/pro">Premium</Link>
                   </nav>
                   <p className={chrome.contact}>
                     <a className="mm-link" href="mailto:support@moodmap-app.com">

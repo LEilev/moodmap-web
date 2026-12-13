@@ -21,7 +21,7 @@ export function buildPublicContent() {
 - Apple App ID: ${PRODUCT.appleAppId}
 - iOS bundle ID: ${PRODUCT.bundleId}
 - Android package: ${PRODUCT.androidPackage}
-- App languages: ${PRODUCT.languages.map(({ name }) => name).join(", ")}
+- App languages: ${PRODUCT.languages.map(({ name }) => name).join(", ")}. ${PRODUCT.languageNote}
 - App Store: ${PRODUCT.appStoreUrl}
 - Google Play: ${PRODUCT.playStoreUrl}
 - Support: ${PRODUCT.supportEmail}`;
@@ -41,13 +41,13 @@ ${identity}
 
 ## The daily read
 
-Today’s State gives a quick overview from cycle timing. Day Brief adds practical context; Risk Radar highlights possible friction. Calendar and Cycle Intelligence explain estimated cycle position and modeled biological context. The Command Deck has four distinct lanes:
+Today’s State gives a quick overview from estimated cycle timing. Hormones explains the modeled biology behind each day; Daily Brief connects the biology with everyday experience; Risk insights highlight possible friction. Calendar and Cycle Intelligence explain estimated cycle position and modeled hormone patterns. The Command Deck has four distinct lanes:
 
 ${lanes}
 
 ${PRODUCT.settingsSummary}
 
-## Free and Premium+
+## Free and Premium
 
 ${pricing}
 
@@ -62,6 +62,10 @@ ${PRODUCT.privacySummary}
 ## Official pages and guides
 
 ${pageList(PUBLIC_PAGES)}
+
+## Scientific cycle guide
+
+The [Menstrual cycle phases for partners](${url("/learn/menstrual-cycle-phases-for-partners")}) guide explains two main ovarian phases and six practical MoodMap windows. The Biological Rhythm, The Hormonal Cocktail, Biology in Context and the proposed Progesterone–Closeness Loop explain hormone patterns, measured group medians and research-based relationship context. The guide has 28 individually linked references.
 
 ## Further product context
 
@@ -93,15 +97,16 @@ MoodMap at this domain is a relationship-timing app for men. It is not an emotio
 ## Product vocabulary
 
 - Today’s State: the daily overview of cycle day, phase, estimated capacity, risk and direction.
-- Day Brief: Current Picture, Best Approach, What Can Go Well and Set It Up.
+- Hormones: explanations of the modeled hormonal environment and relevant biological mechanisms across the cycle.
+- Daily Brief (also called Day Brief): practical context connecting biology with everyday experience.
 - Risk Radar: possible tripwires, what to notice, likely misinterpretations and practical responses.
 - Command Deck: the PLAN, READ, BOND and SELF guidance lanes.
 - WHY: the reasoning behind a guidance card.
 - Cycle Calendar: dates, estimated cycle phases and timing windows, with context for a selected day.
 - Cycle Intelligence: modeled hormone context, Today’s Shift, Biology and possible effects.
 - Capacity: a practical cycle-based estimate, not a measured personal score or test result.
-- Timing Alerts: optional reminders and heads-ups around daily reads and cycle windows.
-- Premium+: the optional paid expansion of the free daily experience.
+- Notifications (including timing alerts): optional daily insights and Cycle and Risk alerts.
+- Premium: the optional paid expansion of the free daily experience.
 
 ### The four Command Deck lanes
 
@@ -115,7 +120,7 @@ ${list(PRODUCT_FEATURES)}
 
 ${list(FREE_FEATURES)}
 
-### Premium+ expansion
+### Premium expansion
 
 ${list(PREMIUM_FEATURES)}
 
@@ -137,11 +142,16 @@ The hormone graph and capacity percentage describe a model. They are not validat
 
 ${PRODUCT.privacySummary}
 
-The website offers optional analytics controls. See the Privacy Policy for website choices and mobile-app data handling. New Premium+ subscriptions are offered in the app through the App Store or Google Play, with local prices and terms shown before purchase. Manage a store subscription through the store account used to purchase it. Support is available at ${PRODUCT.supportEmail}.
+The website offers optional analytics controls. See the Privacy Policy for website choices and mobile-app data handling. New Premium subscriptions are offered in the app through the App Store or Google Play, with local prices and terms shown before purchase. Manage a store subscription through the store account used to purchase it. Support is available at ${PRODUCT.supportEmail}.
+
+## Scientific cycle guide
+
+- [Menstrual cycle phases for partners](${url("/learn/menstrual-cycle-phases-for-partners")}): the two main ovarian phases, six practical windows, The Biological Rhythm, The Hormonal Cocktail, brain–ovary feedback, measured group hormone profiles and the proposed Progesterone–Closeness Loop. 28 references connect the claims to original publications and specialist literature.
+- The hormone charts distinguish schematic profiles from measured group medians, and the proposed feedback loop from a demonstrated experimental link.
 
 ## Maker and editorial responsibility
 
-MoodMap is developed independently in Norway by ${PRODUCT.founder}. The site publishes educational product and relationship guides. Public health references support the general cycle and symptom background; practical relationship examples are MoodMap’s suggestions. No medical credentials, clinical review or validated individual prediction are claimed.
+MoodMap is developed independently in Norway by ${PRODUCT.founder}. The site publishes educational product and relationship guides. Guides cite sources for cycle and symptom background. The revised cycle-phases guide draws on original studies, specialist medical literature and scientific reviews; practical relationship examples are MoodMap’s suggestions. No medical credentials, clinical review or validated individual prediction are claimed.
 
 ## Public pages
 

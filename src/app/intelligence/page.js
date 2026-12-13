@@ -236,13 +236,13 @@ export default function IntelligencePage() {
 
         <div className="mm-v6-intelligence-cta" data-reveal data-mm-placement="intelligence-end" data-mm-context="/intelligence">
           <div>
-            <span className="mm-section-label">Premium+</span>
+            <span className="mm-section-label">Premium</span>
             <h2>Unlock the complete intelligence layer.</h2>
             <p>
               {PRODUCT.premiumSummary}
             </p>
           </div>
-          <Link href="/pro" className="mm-v2-primary-link">See Premium+ <ArrowRight aria-hidden="true" /></Link>
+          <Link href="/pro" className="mm-v2-primary-link">See Premium <ArrowRight aria-hidden="true" /></Link>
         </div>
       </section>
     </main>

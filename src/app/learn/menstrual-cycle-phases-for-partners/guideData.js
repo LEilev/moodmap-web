@@ -2,7 +2,7 @@
 export const SLUG = "/learn/menstrual-cycle-phases-for-partners";
 export const TITLE = "Menstrual cycle phases for partners";
 export const DESCRIPTION = "Understand the follicular and luteal phases, six cycle windows, changing hormones and what they may mean for your relationship. A research-based guide for partners.";
-export const READING_TIME = "10 min read";
+export const READING_TIME = "11 min read";
 export const REFERENCES = [
   {
     "number": 1,
@@ -203,12 +203,36 @@ export const REFERENCES = [
 ];
 export const FAQ = [
   {
+    "q": "What are the two main phases of the menstrual cycle?",
+    "a": "The follicular phase begins on the first day of menstruation and ends with ovulation (egg release). The luteal phase begins the following day in the day-based classification used here and continues until the next period if pregnancy does not occur. [1, 2]"
+  },
+  {
     "q": "What are the four commonly named stages of the menstrual cycle?",
     "a": "Menstruation, follicular, ovulation and luteal. The two main ovarian phases are follicular and luteal. In the day-based classification used here, ovulation day is the final follicular day. [1, 2]"
   },
   {
     "q": "Why does MoodMap use six cycle windows?",
     "a": "The hormonal environment changes within the two main phases. MoodMap distinguishes menstruation, follicular, ovulation, post-ovulation, luteal and PMS to explain those changes in more detail."
+  },
+  {
+    "q": "How do estrogen and progesterone affect the way a woman feels?",
+    "a": "Estradiol, the principal estrogen during the reproductive years, and progesterone influence brain signaling systems involved in reward, motivation, emotional processing and stress regulation. Their effects depend on the hormonal environment, individual sensitivity and everyday circumstances. [7–10, 13]"
+  },
+  {
+    "q": "Why can the same situation feel different throughout the menstrual cycle?",
+    "a": "The combination of ovarian hormones changes throughout the cycle and interacts with neural systems involved in processing experiences. Sleep, workload, stress, relationships and past experiences also matter. Changes in hormone exposure are particularly relevant to research on premenstrual symptoms and PMDD. [7, 9, 10, 22, 26, 28]"
+  },
+  {
+    "q": "How does the menstrual cycle affect relationships?",
+    "a": "Cycle-related changes in physical symptoms, sexual desire, motivation for social connection and stress responses may influence everyday interactions. These patterns vary between women. MoodMap uses cycle context to offer practical suggestions for communication, affection and support. [11, 16–19, 22]"
+  },
+  {
+    "q": "Can progesterone influence the desire for emotional closeness?",
+    "a": "Research has linked within-person ovarian hormone variation with motivation for social connection, particularly with close others. Associations with progesterone were positive in some analyses, while inverse associations with estradiol were more consistent. A separate experiment found that interpersonal closeness increased salivary progesterone. The complete self-reinforcing loop remains a hypothesis. [19, 21]"
+  },
+  {
+    "q": "How is MoodMap different from a traditional period tracker?",
+    "a": "MoodMap combines estimated cycle timing with Hormones, Daily Brief, Cycle Intelligence and practical Command Deck guidance for partners. It explains biological patterns and offers relationship context rather than only showing dates. Optional notifications bring selected insights into everyday life."
   },
   {
     "q": "Does every woman have a 28-day cycle?",

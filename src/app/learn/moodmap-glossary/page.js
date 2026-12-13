@@ -12,7 +12,7 @@ import {
 
 const SLUG = "/learn/moodmap-glossary";
 const META_DESCRIPTION =
-  "Definitions for MoodMap terms including Today’s State, Day Brief, Cycle Calendar, Risk Radar, Command Deck, WHY, Cycle Intelligence, capacity, Timing Alerts, and Premium+.";
+  "Definitions for MoodMap terms including Today’s State, Day Brief, Cycle Calendar, Risk Radar, Command Deck, WHY, Cycle Intelligence, capacity, Timing Alerts, and Premium.";
 
 export const metadata = {
   title: "MoodMap Glossary: Product Terms and Relationship Timing",
@@ -121,7 +121,7 @@ const TERMS = [
   },
   {
     slug: "premium-plus",
-    name: "Premium+",
+    name: "Premium",
     short: "The complete MoodMap system.",
     definition:
       PRODUCT.premiumSummary,
@@ -181,7 +181,7 @@ export default function MoodMapGlossaryPage() {
           { href: "#day-brief", label: "Day Brief" },
           { href: "#command-deck", label: "Command Deck" },
           { href: "#cycle-intelligence", label: "Cycle Intelligence" },
-          { href: "#premium-plus", label: "Premium+" },
+          { href: "#premium-plus", label: "Premium" },
           { href: "#questions", label: "Common questions" },
         ]}
       >
@@ -209,7 +209,7 @@ export default function MoodMapGlossaryPage() {
         <GuideRelated items={[
           { href: "/intelligence", label: "Explore the modeled cycle context" },
           { href: "/learn/cycle-aware-relationship-timing", label: "Understand cycle-aware relationship timing" },
-          { href: "/pro", label: "See what Premium+ includes" },
+          { href: "/pro", label: "See what Premium includes" },
         ]} />
         <GuideStoreLinks path={SLUG} />
       </GuideArticle>

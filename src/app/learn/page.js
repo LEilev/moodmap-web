@@ -3,6 +3,7 @@ import { ArrowUpRight, BookOpenText } from "lucide-react";
 import { breadcrumbJsonLd, pageMetadata } from "../seo";
 import { PRODUCT } from "../../lib/product";
 import styles from "./Learn.module.css";
+import { READING_TIME as CYCLE_GUIDE_READING_TIME } from "./menstrual-cycle-phases-for-partners/guideData";
 
 export const metadata = pageMetadata({
   title: "Guides for Cycle-Aware Relationship Timing",
@@ -16,7 +17,7 @@ const FEATURED = [
     title: "Menstrual cycle phases, explained for partners",
     description: "Two biological phases, six practical windows, and the science behind everyday changes.",
     label: "Start with the basics",
-    minutes: "10 min read",
+    minutes: CYCLE_GUIDE_READING_TIME,
   },
   {
     href: "/learn/period-tracking-for-men",

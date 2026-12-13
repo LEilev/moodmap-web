@@ -89,7 +89,7 @@ export default function HomePage() {
           <h1 id="home-heading">Understand<br />her cycle.<br /><em>Show up better.</em></h1>
           <p className={styles.lead}>Get a quick daily read of what her cycle may mean for mood, energy and intimacy—with practical guidance for your response.</p>
           <StoreButtons />
-          <p className={styles.availability}>Free to download. Optional Premium+ in the app.</p>
+          <p className={styles.availability}>Free to download. Optional Premium in the app.</p>
         </div>
         <CycleIllustration />
       </section>
@@ -124,7 +124,7 @@ export default function HomePage() {
             <span className={styles.downloadMark} aria-hidden="true"><Heart size={30} strokeWidth={1.4} /></span>
             <p className={styles.downloadTitle}>A little more understanding.<br />Every day.</p>
             <StoreButtons compact />
-            <Link className={styles.premiumLink} href="/pro" data-mm-placement="home-end" data-mm-context="/">Explore Premium+ <ArrowRight size={16} aria-hidden="true" /></Link>
+            <Link className={styles.premiumLink} href="/pro" data-mm-placement="home-end" data-mm-context="/">Explore Premium <ArrowRight size={16} aria-hidden="true" /></Link>
           </div>
         </div>
         <p className={styles.boundary}>Cycle estimates, not a measurement of how she feels. Her words and boundaries come first. Not medical or fertility advice.</p>

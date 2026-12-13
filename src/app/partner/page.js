@@ -42,7 +42,7 @@ export default function PartnerPage() {
               Questions about the referral program? Contact{" "}
               <a className="mm-link" href={`mailto:${PRODUCT.supportEmail}`}>{PRODUCT.supportEmail}</a>.
             </p>
-            <Link href="/pro" className="mm-v2-secondary-link">Explore MoodMap Premium+</Link>
+            <Link href="/pro" className="mm-v2-secondary-link">Explore MoodMap Premium</Link>
           </div>
         </div>
       </section>

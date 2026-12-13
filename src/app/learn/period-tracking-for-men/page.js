@@ -26,7 +26,7 @@ const FAQ = [
   { q: "What is the minimum information I need?", a: "Start with an agreed period-start date and review the cycle settings. Update the date when a new period begins. MoodMap does not require a symptom diary or a record of her feelings." },
   { q: "How do I ask her about it?", a: "Explain what you want it to help you do, such as remember when practical support may be useful. Ask if she would like that and what she is comfortable sharing. Respect her preference if she does not want tracking." },
   { q: "What if her cycle is not 28 days?", a: "Review the cycle length, menstruation length and PMS-window options in the app. A calendar estimate becomes less useful when cycles vary substantially; changing a setting cannot remove that uncertainty." },
-  { q: "What is free and what does Premium+ add?", a: `${PRODUCT.freeSummary} ${PRODUCT.premiumSummary}` },
+  { q: "What is free and what does Premium add?", a: `${PRODUCT.freeSummary} ${PRODUCT.premiumSummary}` },
   { q: "Does cycle tracking tell me when she wants sex?", a: "No. BOND offers ideas for flirting, sex and intimacy, but a cycle estimate cannot tell you whether she is interested. Her response and consent set the pace." },
   { q: "Does she need a linked account or mood diary?", a: "No. You enter agreed cycle context and use the guidance on your phone. A partner mood diary or shared feed is not required." },
   { q: "Can I use MoodMap for contraception or fertility planning?", a: "No. MoodMap estimates cycle context for relationship guidance. It cannot confirm ovulation, measure hormones or support contraception or fertility planning." },
@@ -45,7 +45,7 @@ export default function PeriodTrackingForMenPage() {
         lead="A period tracker for men can give you a little more context for her day. Here is what to enter, what you can learn, and how to turn that information into something useful between you."
         readingTime="5 min read"
         takeaway="Start with a period date your partner chooses to share. MoodMap uses that timing for a quick daily read of possible mood, energy and connection—with practical guidance for your response."
-        contents={[{ href: "#get-started", label: "Get started" }, { href: "#daily-guidance", label: "What you get each day" }, { href: "#free-premium", label: "Free and Premium+" }, { href: "#privacy", label: "Privacy and agreement" }, { href: "#questions", label: "Common questions" }]}>
+        contents={[{ href: "#get-started", label: "Get started" }, { href: "#daily-guidance", label: "What you get each day" }, { href: "#free-premium", label: "Free and Premium" }, { href: "#privacy", label: "Privacy and agreement" }, { href: "#questions", label: "Common questions" }]}>
         <GuideSection id="get-started" title="Start with one date">
           <div className={styles.stepGrid}>
             <article className={styles.step}><span className={styles.stepNumber}>1</span><h3>Agree on what helps</h3><p>Ask whether a cycle reminder would be useful, what she wants to share and what support she actually appreciates.</p></article>
@@ -71,12 +71,12 @@ export default function PeriodTrackingForMenPage() {
           </div>
         </GuideSection>
 
-        <GuideSection id="free-premium" title="Start free. Go deeper with Premium+.">
+        <GuideSection id="free-premium" title="Start free. Go deeper with Premium.">
           <div className={styles.compare}>
             <div><h3>Free</h3><p>{PRODUCT.freeSummary}</p></div>
-            <div><h3>Premium+</h3><p>{PRODUCT.premiumSummary}</p></div>
+            <div><h3>Premium</h3><p>{PRODUCT.premiumSummary}</p></div>
           </div>
-          <p>Your app store shows local prices and subscription terms before purchase. <Link href="/pro">See what Premium+ includes.</Link></p>
+          <p>Your app store shows local prices and subscription terms before purchase. <Link href="/pro">See what Premium includes.</Link></p>
           <p className={styles.finePrint}>Available for iPhone and Android in {PRODUCT.languages.map(({ name }) => name).join(", ")}.</p>
         </GuideSection>
 

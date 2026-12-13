@@ -64,3 +64,29 @@ test("All six reviewed figure assets and the seven study bins are present", () =
 test("Generated public files are synchronized with the product registry", async () => {
   assert.deepEqual(await syncPublicContent({ check: true }), []);
 });
+
+test("R6.1 retains sources and adds phase navigation, a cited FAQ and early product discovery", () => {
+  const figures = readFileSync(new URL("../src/app/learn/menstrual-cycle-phases-for-partners/CycleFigure.js", import.meta.url), "utf8");
+  assert.ok(code.indexOf('<CycleFigure name="windows" />') < code.indexOf('id="window-menstruation"'));
+  for (const id of ["menstruation", "follicular", "ovulation", "post-ovulation", "luteal", "pms"]) {
+    assert.ok(code.includes(`id="window-${id}"`));
+    assert.ok(figures.includes(`id: "${id}"`));
+  }
+  assert.match(figures, /href=\{`#window-\$\{id\}`\}/);
+  assert.match(code, /referenceNumber/);
+  assert.match(code, /placement="guide-hormonal-cocktail"/);
+  assert.equal(FAQ[0].q, "What are the two main phases of the menstrual cycle?");
+  assert.equal(new Set(FAQ.map(({ q }) => q)).size, FAQ.length);
+  assert.equal(FAQ.length, 14);
+  for (const { sources } of Object.values(FIGURES)) {
+    if (!sources) continue;
+    for (const range of sources.split(/,\s*/)) {
+      const [first, last = first] = range.split(/[–-]/).map(Number);
+      assert.ok(first >= 1 && last <= 28 && first <= last);
+    }
+  }
+  const og = readFileSync(new URL("../public/og/menstrual-cycle-phases-for-partners.jpg", import.meta.url));
+  assert.equal(og.readUInt16BE(0), 0xffd8);
+  assert.match(code, /\/og\/menstrual-cycle-phases-for-partners\.jpg/);
+  assert.match(code, /image: `\$\{PRODUCT.siteUrl\}\$\{GUIDE_OG\}`/);
+});

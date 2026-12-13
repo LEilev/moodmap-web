@@ -58,7 +58,7 @@ const IDENTIFIERS = [
   ["Android package", ANDROID_PACKAGE_ID],
   ["Apple App ID", APPLE_APP_ID],
   ["Support", SUPPORT_EMAIL],
-  ["App languages", PRODUCT.languages.map((language) => language.name).join(", ")],
+  ["App languages", `${PRODUCT.languages.map((language) => language.name).join(", ")}. ${PRODUCT.languageNote}`],
 ];
 
 const BOUNDARIES = [

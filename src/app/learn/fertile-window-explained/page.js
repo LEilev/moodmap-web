@@ -119,7 +119,7 @@ export default function FertileWindowExplainedPage() {
         <GuideSection id="using-moodmap" title="Keep the starting information current">
           <p>{PRODUCT.settingsSummary}</p>
           <p>{PRODUCT.modelScope} <Link href="/intelligence#model-fit">Read about the model’s fit and limits.</Link></p>
-          <p>{PRODUCT.freeSummary} <Link href="/pro">See what Premium+ includes.</Link></p>
+          <p>{PRODUCT.freeSummary} <Link href="/pro">See what Premium includes.</Link></p>
         </GuideSection>
         <GuideFAQ items={FAQ} />
         <SourceTrustBlock path={SLUG} />

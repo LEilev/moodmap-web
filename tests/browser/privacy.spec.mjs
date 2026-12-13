@@ -11,7 +11,7 @@ test("essential-only choice keeps analytics off through navigation", async ({ pa
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.locator("#mm-ga4")).toHaveCount(0);
   expect(events(analyticsCalls, "page_view")).toHaveLength(0);
-  await page.locator("footer").getByRole("link", { name: "Premium+", exact: true }).click();
+  await page.locator("footer").getByRole("link", { name: "Premium", exact: true }).click();
   await expect(page).toHaveURL(/\/pro$/);
   await expect(page.locator("#mm-ga4")).toHaveCount(0);
   expect(events(analyticsCalls, "premium_click")).toHaveLength(0);
@@ -45,7 +45,7 @@ test("opt-in sends one sanitized page view and one real store click", async ({ p
   expect(JSON.stringify(analyticsCalls)).not.toMatch(/browser-private|browser-secret|session_id|email=/);
 });
 
-test("Premium+ client navigation records one source click and one destination view", async ({ page, analyticsCalls }) => {
+test("Premium client navigation records one source click and one destination view", async ({ page, analyticsCalls }) => {
   const path = TOP_GUIDES[1];
   await page.goto(`${path}?email=browser-private%40example.invalid&session_id=browser-secret#questions`);
   await page.getByRole("button", { name: "Allow analytics", exact: true }).click();
@@ -53,7 +53,7 @@ test("Premium+ client navigation records one source click and one destination vi
   expect(events(analyticsCalls, "premium_click")).toHaveLength(0);
   await page.evaluate(() => { window.__mmPremiumClientNavigation = true; });
 
-  await page.locator("footer").getByRole("link", { name: "Premium+", exact: true }).click();
+  await page.locator("footer").getByRole("link", { name: "Premium", exact: true }).click();
   await expect(page).toHaveURL(/\/pro$/);
   expect(await page.evaluate(() => window.__mmPremiumClientNavigation)).toBe(true);
   await expect.poll(() => events(analyticsCalls, "premium_click").length).toBe(1);

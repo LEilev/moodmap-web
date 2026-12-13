@@ -116,7 +116,7 @@ export default function SupportPartnerDuringPMSPage() {
           <p>If a non-urgent conversation can wait, agree on a better time. If it needs to happen now, make it clear and manageable. The <Link href="/learn/pms-relationship-timing">PMS timing guide</Link> focuses on starting, pausing and returning to those conversations.</p>
           <p>Symptoms do not excuse harmful behavior or erase your boundaries. If symptoms regularly interfere with daily life, professional support may be useful; a relationship guide cannot assess or treat them.</p>
           <p>{PRODUCT.settingsSummary} MoodMap’s dates remain estimates, so respond to what she tells you even when it differs from the calendar.</p>
-          <p>{PRODUCT.freeSummary} <Link href="/pro">See what Premium+ adds.</Link></p>
+          <p>{PRODUCT.freeSummary} <Link href="/pro">See what Premium adds.</Link></p>
         </GuideSection>
         <GuideFAQ items={FAQ} />
         <SourceTrustBlock path={SLUG} />

@@ -9,7 +9,7 @@ import { lockPageScroll } from "../lib/menu-lifecycle.mjs";
 const LINKS = [
   { href: "/#how-it-works", label: "How it works" },
   { href: "/learn", label: "Guides" },
-  { href: "/pro", label: "Premium+" },
+  { href: "/pro", label: "Premium" },
 ];
 
 const MORE_LINKS = [
