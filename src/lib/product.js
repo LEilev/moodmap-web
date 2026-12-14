@@ -44,6 +44,12 @@ export const PRODUCT = Object.freeze({
     "No symptom diary is required. Product analytics, purchase handling and support data are described in the Privacy Policy; private guidance does not mean that no data is processed.",
 });
 
+// Homepage-specific discovery metadata. Keep the official app name unchanged.
+export const HOME_METADATA = Object.freeze({
+  title: "MoodMap – Menstrual Cycle App for Men",
+  description: "MoodMap is a period tracker for men with daily hormone explanations, menstrual cycle insights and practical guidance for relationships, romance and intimacy.",
+});
+
 export const COMMAND_DECK_LANES = Object.freeze([
   { name: "PLAN", title: "Make the day easier", description: "Practical plans and support matched to the day’s possible energy and load." },
   { name: "READ", title: "HOW TO SURVIVE", description: "Read the situation, avoid a likely misinterpretation and keep a small moment from escalating." },
@@ -79,7 +85,7 @@ export const PRODUCT_FEATURES = Object.freeze([
 // Only pages whose substantive content changed in this release receive a new
 // date. An unknown original publication date is not invented.
 export const CONTENT_UPDATES = Object.freeze({
-  "/": "2026-12-13",
+  "/": "2026-12-14",
   "/about": "2026-12-13",
   "/intelligence": "2026-11-10",
   "/pro": "2026-12-13",
@@ -100,7 +106,7 @@ export const CONTENT_UPDATES = Object.freeze({
 });
 
 export const PUBLIC_PAGES = Object.freeze([
-  { path: "/", title: "MoodMap: Relationship Timing", description: "Daily cycle context for support, conversations and intimacy. Download MoodMap for iOS or Android." },
+  { path: "/", title: PRODUCT.name, description: HOME_METADATA.description },
   { path: "/about", title: "About MoodMap", description: "The independent maker, official app identity and product facts." },
   { path: "/intelligence", title: "Cycle Intelligence", description: "How modeled biology becomes possible context, and where the model fits." },
   { path: "/pro", title: "Premium", description: "Free daily guidance, optional Premium in the app, and official store links for local prices and terms." },
