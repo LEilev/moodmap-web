@@ -516,8 +516,7 @@ body > * {
     transition: none !important;
   }
 
-  .mm-mobile-panel,
-  .mm-v3-phone-frame--showcase {
+  .mm-mobile-panel {
     animation: none !important;
   }
 }
@@ -546,7 +545,6 @@ body > * {
 }
 
 .mm-link:focus-visible,
-.mm-v2-showcase__visual:focus-visible,
 .mm-privacy-panel button:focus-visible,
 .mm-privacy-panel input:focus-visible,
 .mm-handoff-primary:focus-visible,

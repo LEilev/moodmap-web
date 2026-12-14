@@ -47,7 +47,7 @@ export default function AccountConfirmation() {
         <Link href="/" className="mm-handoff-brand">MoodMap</Link>
         <h1>Recover your web purchase</h1>
         <p>
-          Bought Premium+ on the MoodMap website? Request a new activation link
+          Bought Premium on the MoodMap website? Request a new activation link
           using your current billing email address, then open it on your phone.
         </p>
         <form onSubmit={recover} className="mt-6 text-left">

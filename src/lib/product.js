@@ -30,6 +30,8 @@ export const PRODUCT = Object.freeze({
     "Premium expands the Brief and Risk content, opens the complete Command Deck, and adds deeper insights and additional optional alerts.",
   purchaseSummary:
     "Free to download. Optional Premium subscription in the app. Your app store shows local prices and subscription terms before purchase.",
+  webPurchaseSummary:
+    "Where MoodMap offers website checkout, Stripe displays the price and subscription terms before payment. For web billing, cancellation, refund or access questions, contact MoodMap support.",
   purchaseInstructions:
     "Download MoodMap from the App Store or Google Play, then open the app to view Premium options.",
   settingsSummary:
@@ -92,9 +94,9 @@ export const CONTENT_UPDATES = Object.freeze({
   "/learn/support-partner-during-pms": "2026-11-10",
   "/learn/fertile-window-explained": "2026-11-10",
   "/learn/why-moodmap": "2026-11-10",
-  "/support": "2026-11-10",
+  "/support": "2026-12-14",
   "/privacy-policy": "2026-11-22",
-  "/terms": "2026-11-10",
+  "/terms": "2026-12-14",
 });
 
 export const PUBLIC_PAGES = Object.freeze([

@@ -2,6 +2,10 @@
 const nextConfig = {
   async redirects() {
     return [
+      // Product aliases: one canonical destination for each topic.
+      { source: "/premium", destination: "/pro", permanent: true },
+      { source: "/how-moodmap-works", destination: "/learn/why-moodmap", permanent: true },
+      { source: "/learn/how-moodmap-works", destination: "/learn/why-moodmap", permanent: true },
       // ---------------------------------------------------------------------
       // SUPPORT (clean URL: /support)
       // - /support should NOT redirect (serve content)

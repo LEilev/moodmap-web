@@ -148,7 +148,7 @@ export default function MenstrualCycleDayByDayPage() {
         <GuideFAQ items={FAQ} />
         <SourceTrustBlock path={SLUG} />
         <GuideRelated items={[
-          { href: "/learn/menstrual-cycle-phases-for-partners", label: "Understand the four phases" },
+          { href: "/learn/menstrual-cycle-phases-for-partners", label: "Understand the menstrual cycle" },
           { href: "/learn/luteal-phase-relationships", label: "Luteal-phase relationships" },
           { href: "/learn/period-tracking-for-men", label: "Set up cycle context as a partner" },
         ]} />

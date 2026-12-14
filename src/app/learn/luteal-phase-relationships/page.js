@@ -111,7 +111,7 @@ export default function LutealPhaseRelationshipsPage() {
         <GuideSection id="context" title="Start with the day she is having">
           <div className={styles.summary}><p>The useful question is what the cycle context may add to the situation. A phase cannot settle an argument or tell you what she feels.</p></div>
           <p>The luteal phase follows ovulation. Toward the next period, some people experience tiredness, breast tenderness, bloating, irritability or sleep changes; others notice little change. The <a href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome">Office on Women’s Health explains how PMS symptoms vary</a>.</p>
-          <p>If discomfort or poor sleep is part of her day, a small practical burden may matter more than another explanation. If she feels well and wants to connect, follow that response. For the wider sequence, see <Link href="/learn/menstrual-cycle-phases-for-partners">the four phases explained for partners</Link>.</p>
+          <p>If discomfort or poor sleep is part of her day, a small practical burden may matter more than another explanation. If she feels well and wants to connect, follow that response. For the wider sequence, see <Link href="/learn/menstrual-cycle-phases-for-partners">the menstrual cycle explained for partners</Link>.</p>
         </GuideSection>
         <GuideSection id="notice" title="Four things worth noticing">
           <div className={styles.phaseGrid}>

@@ -34,6 +34,8 @@ MoodMap is free to download and includes daily cycle context and free guidance. 
 
 Free to download. Optional Premium subscription in the app. Your app store shows local prices and subscription terms before purchase. Download MoodMap from the App Store or Google Play, then open the app to view Premium options.
 
+Where MoodMap offers website checkout, Stripe displays the price and subscription terms before payment. For web billing, cancellation, refund or access questions, contact MoodMap support.
+
 ## Model and privacy boundaries
 
 MoodMap uses cycle estimates. It does not record a partner’s actual mood, measure hormones, provide medical advice, diagnose conditions, or support contraception or fertility planning. Her words, preferences and boundaries come first.

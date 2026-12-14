@@ -62,7 +62,7 @@ export default function ThanksClient({ state = "invalid", deepLink = "", session
         <Image src="/icon.png" alt="MoodMap" width={60} height={60} className="mx-auto mb-5 rounded-2xl" priority />
         {ready ? <>
           <h1 className="text-3xl font-bold text-center mb-3">Your payment is confirmed</h1>
-          <p className="text-center mb-7 text-white/85">Open the latest version of MoodMap on your phone to activate Premium+. The app will confirm when your access is ready.</p>
+          <p className="text-center mb-7 text-white/85">Open the latest version of MoodMap on your phone to activate Premium. The app will confirm when your access is ready.</p>
           <a href={deepLink} rel="noreferrer" className="flex items-center justify-center gap-2 bg-white text-slate-950 font-semibold py-3 px-5 rounded-full mb-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">
             Open MoodMap <ArrowUpRight size={19} aria-hidden="true" />
           </a>

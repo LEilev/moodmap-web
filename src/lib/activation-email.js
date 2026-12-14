@@ -10,7 +10,7 @@ export async function sendActivationEmail({ email, link, deliveryId, env = proce
     signal: AbortSignal.timeout(10000),
     body: JSON.stringify({
       from: "MoodMap <noreply@moodmap-app.com>", to: email,
-      subject: "Open your MoodMap Premium+ access",
+      subject: "Open your MoodMap Premium access",
       text: `Open this link on your phone to activate your MoodMap web purchase: ${link}\n\nThe link expires in 24 hours. Use the latest version of MoodMap. Need help? support@moodmap-app.com`,
       html: `<p>Hi there,</p><p>Open this link on your phone to activate your MoodMap web purchase.</p><p><a href="${escapeHtml(link)}">Open MoodMap</a></p><p>This link expires in 24 hours. Use the latest version of MoodMap.</p><p>Need help? <a href="mailto:support@moodmap-app.com">support@moodmap-app.com</a></p>`,
     }),

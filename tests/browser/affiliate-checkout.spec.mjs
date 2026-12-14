@@ -29,7 +29,7 @@ test("affiliate entry sanitizes old parameters and waits for an explicit clean-c
   await expect(page).toHaveURL("http://127.0.0.1:4173/buy?type=monthly&via=creator_7");
   expect(response.headers()["cache-control"]).toContain("no-store");
   expect(response.headers()["referrer-policy"]).toBe("no-referrer");
-  await expect(page.getByRole("heading", { name: "Premium+ monthly", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Premium monthly", exact: true })).toBeVisible();
   await dismissPrivacy(page);
   await expect(page.locator("#mm-promotekit")).toHaveCount(0);
   // The previous implementation redirected after a timer. Advance past that

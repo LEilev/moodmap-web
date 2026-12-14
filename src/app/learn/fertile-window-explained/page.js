@@ -124,7 +124,7 @@ export default function FertileWindowExplainedPage() {
         <GuideFAQ items={FAQ} />
         <SourceTrustBlock path={SLUG} />
         <GuideRelated items={[
-          { href: "/learn/menstrual-cycle-phases-for-partners", label: "The four phases explained for partners" },
+          { href: "/learn/menstrual-cycle-phases-for-partners", label: "The menstrual cycle explained for partners" },
           { href: "/learn/menstrual-cycle-day-by-day-for-partners", label: "An illustrative 28-day cycle" },
           { href: "/learn/period-tracking-for-men", label: "Start with agreed cycle information" },
         ]} />

@@ -52,7 +52,7 @@ export default function PeriodTrackingForMenPage() {
             <article className={styles.step}><span className={styles.stepNumber}>2</span><h3>Set the cycle context</h3><p>Enter the agreed period-start date. Review cycle length, menstruation length and the PMS window. Update the date when a new period begins.</p></article>
             <article className={styles.step}><span className={styles.stepNumber}>3</span><h3>Read, then respond</h3><p>Open the daily read. Consider the possible context, then choose a useful move for support, conversation or mutually wanted closeness.</p></article>
           </div>
-          <p>The <a href="https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/" target="_blank" rel="noopener noreferrer">first day of bleeding is cycle day one</a>. Cycle length counts from one period’s first day to the next. If the basics are new to you, start with <Link href="/learn/menstrual-cycle-phases-for-partners">the four phases explained for partners</Link>.</p>
+          <p>The <a href="https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/" target="_blank" rel="noopener noreferrer">first day of bleeding is cycle day one</a>. Cycle length counts from one period’s first day to the next. If the basics are new to you, start with <Link href="/learn/menstrual-cycle-phases-for-partners">the menstrual cycle explained for partners</Link>.</p>
         </GuideSection>
 
         <GuideSection id="daily-guidance" title="A quick read. A useful next move.">

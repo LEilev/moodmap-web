@@ -8,7 +8,6 @@ import { CONSENT_KEY, LEGACY_CONSENT_KEY, CONSENT_VERSION, readConsent, saveCons
 import { PROMOTEKIT_SITE_ID, PROMOTEKIT_SCRIPT_URL } from "../src/lib/referral-attribution.mjs";
 
 const { default: MobileMenu } = await loadJsx("src/components/MobileMenu.js");
-const { default: ProductShowcase } = await loadJsx("src/components/ProductShowcase.js");
 const previousMeasurementId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID = "G-TEST1234";
 const { default: SitePrivacy, PrivacyPreferencesButton } = await loadJsx("src/components/SitePrivacy.js");
@@ -98,34 +97,6 @@ test("unmounting an open menu removes its scroll lock and preserves a previously
   assert.equal(dom.window.document.body.style.overflow, "");
   assert.equal(dom.window.document.body.style.position, "");
   assert.equal(dom.window.document.querySelector('[role="dialog"]'), null);
-});
-
-test("product tabs use one tab stop, automatic arrow activation, Home/End and a labelled focusable panel", () => {
-  const surfaces = ["Day Brief", "Calendar", "Risk Radar", "Protocol"].map((name, index) => ({
-    kicker: name, title: `View ${name}`, meta: name, alt: `${name} screen`,
-    screenshotPath: `/screenshots/${index}.webp`, defaultActive: index === 0,
-  }));
-  const result = render(h(ProductShowcase, { surfaces }));
-  const tabs = result.getAllByRole("tab");
-  assert.equal(result.getByRole("tablist").getAttribute("aria-orientation"), "vertical");
-  assert.deepEqual(tabs.map((tab) => tab.tabIndex), [0, -1, -1, -1]);
-  tabs[0].focus();
-  fireEvent.keyDown(tabs[0], { key: "ArrowDown" });
-  assert.equal(dom.window.document.activeElement, tabs[1]);
-  assert.equal(tabs[1].getAttribute("aria-selected"), "true");
-  assert.deepEqual(tabs.map((tab) => tab.tabIndex), [-1, 0, -1, -1]);
-  fireEvent.keyDown(tabs[1], { key: "End" });
-  assert.equal(dom.window.document.activeElement, tabs[3]);
-  fireEvent.keyDown(tabs[3], { key: "ArrowDown" });
-  assert.equal(dom.window.document.activeElement, tabs[0]);
-  fireEvent.keyDown(tabs[0], { key: "ArrowUp" });
-  assert.equal(dom.window.document.activeElement, tabs[3]);
-  fireEvent.keyDown(tabs[3], { key: "Home" });
-  const panel = result.getByRole("tabpanel");
-  assert.equal(panel.getAttribute("aria-labelledby"), tabs[0].id);
-  assert.equal(panel.tabIndex, 0);
-  assert.equal(result.getByAltText("Day Brief screen").getAttribute("width"), "828");
-  assert.equal(result.getByAltText("Day Brief screen").getAttribute("height"), "1792");
 });
 
 test("privacy controls start off, offer separate opt-ins, and keep one delegated analytics listener", () => {

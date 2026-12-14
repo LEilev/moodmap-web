@@ -7,7 +7,7 @@ import { pageMetadata } from "../seo";
 export const metadata = pageMetadata({
   title: "Support for App and Subscription Help",
   description:
-    "Get help with MoodMap on iOS and Android, including app store subscriptions, privacy, app access, and support contact details.",
+    "Get help with MoodMap on iOS and Android, including app store subscriptions, web purchases, privacy, app access, and support contact details.",
   path: "/support",
 });
 
@@ -121,8 +121,8 @@ export default function SupportPage() {
 
         <section className="mt-8 glass-card p-6 sm:p-7" aria-labelledby="support-billing">
           <h2 id="support-billing" className="text-xl font-semibold">Subscriptions and app access</h2>
-          <p className="mt-3 text-white/75 leading-relaxed">{PRODUCT.purchaseSummary} Manage a subscription through the App Store or Google Play account used to purchase it, including billing and cancellation.</p>
-          <p className="mt-3 text-white/75 leading-relaxed">For a question about an earlier web payment link or receipt, contact <a className="mm-link" href={`mailto:${PRODUCT.supportEmail}`}>{PRODUCT.supportEmail}</a>. Include the details needed to identify the issue.</p>
+          <p className="mt-3 text-white/75 leading-relaxed">{PRODUCT.purchaseSummary} Manage an app-store subscription through the App Store or Google Play account used to purchase it, including billing and cancellation.</p>
+          <p className="mt-3 text-white/75 leading-relaxed">{PRODUCT.webPurchaseSummary} To request a new activation link for an existing web purchase, use <Link href="/account" className="mm-link">Recover a web purchase</Link>. For help, email <a className="mm-link" href={`mailto:${PRODUCT.supportEmail}`}>{PRODUCT.supportEmail}</a>.</p>
           <p className="mt-3 text-white/75 leading-relaxed">For an app problem, tell us your device, app version, what you expected, and what happened. Remove personal cycle information from screenshots before sharing them. For privacy requests, see the <Link href="/privacy-policy" className="mm-link">Privacy Policy</Link>.</p>
         </section>
 

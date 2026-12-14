@@ -123,7 +123,7 @@ export default function SupportPartnerDuringPMSPage() {
         <GuideRelated items={[
           { href: "/learn/pms-relationship-timing", label: "Choose a better moment for a difficult conversation" },
           { href: "/learn/luteal-phase-relationships", label: "Luteal-phase relationship context" },
-          { href: "/learn/menstrual-cycle-phases-for-partners", label: "Understand the four phases" },
+          { href: "/learn/menstrual-cycle-phases-for-partners", label: "Understand the menstrual cycle" },
         ]} />
         <GuideStoreLinks path={SLUG} title="Try a daily support cue in MoodMap" />
       </GuideArticle>

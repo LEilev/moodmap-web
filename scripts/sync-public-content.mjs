@@ -28,7 +28,9 @@ export function buildPublicContent() {
   const lanes = list(COMMAND_DECK_LANES.map((lane) => `${lane.name} — ${lane.title}: ${lane.description}`));
   const pricing = `${PRODUCT.freeSummary} ${PRODUCT.premiumSummary}
 
-${PRODUCT.purchaseSummary} ${PRODUCT.purchaseInstructions}`;
+${PRODUCT.purchaseSummary} ${PRODUCT.purchaseInstructions}
+
+${PRODUCT.webPurchaseSummary}`;
   const short = `# ${PRODUCT.name}
 
 > ${PRODUCT.summary}
@@ -142,7 +144,7 @@ The hormone graph and capacity percentage describe a model. They are not validat
 
 ${PRODUCT.privacySummary}
 
-The website offers optional analytics controls. See the Privacy Policy for website choices and mobile-app data handling. New Premium subscriptions are offered in the app through the App Store or Google Play, with local prices and terms shown before purchase. Manage a store subscription through the store account used to purchase it. Support is available at ${PRODUCT.supportEmail}.
+The website offers optional analytics controls. See the Privacy Policy for website choices and mobile-app data handling. Premium subscriptions are offered in the app through the App Store or Google Play, with local prices and terms shown before purchase. Manage a store subscription through the store account used to purchase it. ${PRODUCT.webPurchaseSummary} Support is available at ${PRODUCT.supportEmail}.
 
 ## Scientific cycle guide
 

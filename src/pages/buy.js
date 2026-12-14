@@ -86,14 +86,14 @@ export default function WebCheckout({ plan }) {
   return (
     <>
       <Head>
-        <title>MoodMap Premium+ checkout</title>
+        <title>MoodMap Premium checkout</title>
         <meta name="robots" content="noindex, nofollow" />
         <meta name="referrer" content="no-referrer" />
       </Head>
       <main className="mm-handoff-main">
         <section className="mm-handoff-card" aria-labelledby="checkout-title">
           <Link className="mm-handoff-brand" href="/">MoodMap</Link>
-          <h1 id="checkout-title">Premium+ {plan === "yearly" ? "yearly" : "monthly"}</h1>
+          <h1 id="checkout-title">Premium {plan === "yearly" ? "yearly" : "monthly"}</h1>
           <p>Continue to Stripe to review the current price and subscription terms before you pay.</p>
           <p className="mm-handoff-help">
             {referralEnabled
@@ -111,7 +111,7 @@ export default function WebCheckout({ plan }) {
           {busy && <p className="mm-handoff-help"><a className="mm-link" href={cleanHref} rel="noreferrer"
             onClick={continueWithoutReferral}>Continue without a referral</a></p>}
           <noscript><p>The button works without JavaScript. Optional referral tracking stays off.</p></noscript>
-          <Link className="mm-handoff-back" href="/pro">Explore MoodMap Premium+</Link>
+          <Link className="mm-handoff-back" href="/pro">Explore MoodMap Premium</Link>
         </section>
       </main>
     </>

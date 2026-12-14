@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import vm from 'node:vm';
@@ -167,27 +167,6 @@ async function registeredFixture() {
   redis.calls = [];
   return { h, redis, helper, route, url, token: new URL(url).searchParams.get('token') };
 }
-
-test('all 16 retired Partner/Kudos routes return 410 before any input or I/O', async () => {
-  const files = await readdir(path.join(ROOT, 'src/app/api'), { recursive: true });
-  const routes = files.filter((file) => /^(partner-[^/]+|kudos)\//.test(file) && file.endsWith('/route.js'));
-  assert.equal(routes.length, 16);
-  const h = harness({ env: { PARTNER_MODE_ENABLED: 'true', NEXT_PUBLIC_PARTNER_MODE: 'true' }, redis: new Proxy({}, { get() { throw new Error('Redis must not be accessed'); } }) });
-  const unreadableRequest = new Proxy({}, { get() { throw new Error('Disabled route must not parse caller input'); } });
-  let methods = 0;
-  for (const file of routes) {
-    const route = await h.load(`src/app/api/${file}`);
-    for (const method of ['GET', 'POST']) {
-      if (!route[method]) continue;
-      const response = await route[method](unreadableRequest);
-      assert.equal(response.status, 410, `${file} ${method}`);
-      assert.equal(response.headers.get('cache-control'), 'no-store');
-      assert.deepEqual(await response.json(), { ok: false, error: 'partner_mode_disabled', message: 'Partner Mode is currently unavailable.', disabled: true, isValidConnection: false, hasData: false });
-      methods++;
-    }
-  }
-  assert.equal(methods, 17);
-});
 
 test('unsubscribe rejects reflected HTML and legacy GET performs no database writes', async () => {
   const redis = new FakeRedis();

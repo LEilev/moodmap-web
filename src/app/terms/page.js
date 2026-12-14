@@ -194,10 +194,10 @@ export default function TermsPage() {
             </IconRing>
             <h2 className="text-xl sm:text-2xl font-semibold">5. Subscriptions, Billing & Refunds</h2>
             <p className="mt-2 text-sm leading-relaxed">
-              {PRODUCT.purchaseSummary} New Premium subscriptions are purchased through the Apple App Store or Google Play. Billing, renewals, cancellations, and refund requests are handled through the store used for the purchase, subject to its policies and applicable law.
+              {PRODUCT.purchaseSummary} For subscriptions purchased through the Apple App Store or Google Play, billing, renewals, cancellations, and refund requests are handled through the store used for the purchase, subject to its policies and applicable law.
             </p>
             <p className="mt-3 text-sm leading-relaxed text-blue-100">
-              Manage or cancel a subscription from the subscription settings of the store account used to purchase it. Deleting the app does not automatically cancel a subscription. For questions about an earlier web payment link or receipt, <Link href="/support" className="mm-link">contact support</Link>.
+              Manage or cancel a store subscription from the subscription settings of the store account used to purchase it. Deleting the app does not automatically cancel a subscription. {PRODUCT.webPurchaseSummary} <Link href="/support" className="mm-link">Get subscription support</Link>.
             </p>
           </GlassCard>
 

@@ -25,7 +25,7 @@ export async function GET(req) {
     return new Response('Forbidden', { status: 403, headers: HEADERS });
   }
 
-  // The Stripe affiliate offer is retired. There is deliberately no Redis,
+  // Automated outreach is retired. There is deliberately no Redis,
   // template, provider, queue or feature-flag path that can resume sending.
   // Keep old unsubscribe/webhook routes operational for already-sent mail.
   return Response.json(
