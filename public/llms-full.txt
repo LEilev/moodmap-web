@@ -116,7 +116,7 @@ MoodMap is developed independently in Norway by Lars Eilev Skiaker. The site pub
 - [Menstrual cycle phases for partners](https://moodmap-app.com/learn/menstrual-cycle-phases-for-partners): Two main ovarian phases, six practical cycle windows, measured group hormone profiles, illustrated biological mechanisms and 31 scientific references with relationship context.
 - [Cycle-aware relationship timing](https://moodmap-app.com/learn/cycle-aware-relationship-timing): Using cycle context for support, conversations and intimacy.
 - [A 28-day cycle overview for partners](https://moodmap-app.com/learn/menstrual-cycle-day-by-day-for-partners): An illustrative cycle grouped into six windows, not a prediction for each day.
-- [Period tracking for men](https://moodmap-app.com/learn/period-tracking-for-men): What to enter, what to notice and how MoodMap turns timing into guidance.
+- [Period Tracker for Men](https://moodmap-app.com/learn/period-tracking-for-men): A menstrual cycle tracker for boyfriends and husbands: setup, estimated cycle phases, an educational cycle-day example, how to choose a tracker, free and Premium guidance, and six scientific references.
 - [Luteal phase relationships](https://moodmap-app.com/learn/luteal-phase-relationships): Load, communication and connection after ovulation.
 - [PMS relationship timing](https://moodmap-app.com/learn/pms-relationship-timing): Timing conversations and reducing unnecessary pressure before a period.
 - [Support your partner during PMS](https://moodmap-app.com/learn/support-partner-during-pms): Concrete support and communication ideas.

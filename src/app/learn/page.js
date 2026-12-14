@@ -4,6 +4,7 @@ import { breadcrumbJsonLd, pageMetadata } from "../seo";
 import { PRODUCT } from "../../lib/product";
 import styles from "./Learn.module.css";
 import { READING_TIME as CYCLE_GUIDE_READING_TIME } from "./menstrual-cycle-phases-for-partners/guideData";
+import { TITLE as TRACKER_GUIDE_TITLE, READING_TIME as TRACKER_GUIDE_READING_TIME } from "./period-tracking-for-men/guideData";
 
 export const metadata = pageMetadata({
   title: "Guides for Cycle-Aware Relationship Timing",
@@ -21,10 +22,10 @@ const FEATURED = [
   },
   {
     href: "/learn/period-tracking-for-men",
-    title: "Period tracking for men",
-    description: "What to enter, what to notice, and how to turn a little cycle context into a useful response.",
+    title: TRACKER_GUIDE_TITLE,
+    description: "How to track your partner’s cycle, estimate her current phase and choose a tracker for men.",
     label: "Put it into practice",
-    minutes: "5 min read",
+    minutes: TRACKER_GUIDE_READING_TIME,
   },
 ];
 
