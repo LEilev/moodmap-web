@@ -599,6 +599,33 @@ body > * {
 .mm-privacy-actions button:hover:not(:disabled) { background: #e8eddf; border-color: #738476; }
 .mm-privacy-actions button:disabled { cursor: default; opacity: .55; }
 
+/* Keep the initial, non-modal notice compact on phones. Detailed preferences
+   retain their full explanation and independently selectable controls. */
+@media (max-width: 639px) {
+  .mm-privacy-panel[data-expanded="false"] { padding: 12px; }
+  .mm-privacy-panel[data-expanded="false"] > p { font-size: 13px; }
+  .mm-privacy-panel[data-expanded="false"] .mm-privacy-actions button {
+    flex: 1 1 0;
+    padding: 7px 4px;
+    font-size: 13px;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 360px) and (max-height: 640px) {
+  .mm-privacy-panel[data-expanded="false"] h2 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .mm-privacy-panel[data-expanded="false"] > p { margin-top: 0; }
+}
+
 @media (forced-colors: active) {
   .mm-privacy-panel { border-color: CanvasText; background: Canvas; color: CanvasText; box-shadow: none; }
   .mm-privacy-panel :is(p, small, .mm-privacy-note) { color: CanvasText; }

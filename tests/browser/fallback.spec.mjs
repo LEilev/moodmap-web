@@ -35,7 +35,7 @@ test("reduced motion keeps homepage content and animated subpages readable", asy
   }
   await expect(page.locator("#product").getByRole("heading").first()).toBeVisible();
   await expect(page.locator("#how-it-works").getByRole("heading").first()).toBeVisible();
-  await expect(page.locator("#download").getByRole("link", { name: "Download MoodMap for iPhone on the App Store", exact: true })).toBeVisible();
+  await expect(page.locator("#download").getByRole("link", { name: /App Store\s*Download for iPhone/ })).toBeVisible();
 
   // The homepage is static; Premium+ still uses scroll reveals.
   await page.goto("/pro");

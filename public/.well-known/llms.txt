@@ -46,7 +46,7 @@ No symptom diary is required. Product analytics, purchase handling and support d
 
 ## Official pages and guides
 
-- [MoodMap: Relationship Timing](https://moodmap-app.com/): MoodMap is a period tracker for men with daily hormone explanations, menstrual cycle insights and practical guidance for relationships, romance and intimacy.
+- [MoodMap: Relationship Timing](https://moodmap-app.com/): MoodMap is a period tracker for men that turns estimated cycle timing into daily guidance for support, communication and intimacy. Free to download.
 - [About MoodMap](https://moodmap-app.com/about): The independent maker, official app identity and product facts.
 - [Cycle Intelligence](https://moodmap-app.com/intelligence): How modeled biology becomes possible context, and where the model fits.
 - [Premium](https://moodmap-app.com/pro): Free daily guidance, optional Premium in the app, and official store links for local prices and terms.

@@ -2,8 +2,10 @@
 .page { --tracker-sage: #39765e; --tracker-paper: #f9f7ef; }
 .page :global([data-guide-body]) { font-size: clamp(1.0625rem, 1.25vw, 1.125rem); line-height: 1.78; min-width: 0; overflow-wrap: anywhere; }
 .page :global([data-guide-progress]) { min-width: 0; }
-.page :global([data-guide-progress]) a { overflow-wrap: anywhere; min-width: 0; }
-.page :global([data-guide-progress]) a[aria-current="location"] { color: #244b38; font-weight: 700; border-left: 2px solid var(--tracker-sage); padding-left: .5rem; background: #e8ece2; }
+/* Reserve active-link metrics so highlighting cannot reflow the mobile TOC
+   and shift the article during an anchor jump. */
+.page :global([data-guide-progress]) a { overflow-wrap: anywhere; min-width: 0; font-weight: 600; border-left: 2px solid transparent; padding-left: .5rem; }
+.page :global([data-guide-progress]) a[aria-current="location"] { color: #244b38; border-left-color: var(--tracker-sage); background: #e8ece2; }
 @media (min-width: 58.0625rem) { .page :global([data-guide-progress]) { max-height: calc(100vh - 8rem); overflow-y: auto; padding-inline-end: .3rem; } }
 .intro { margin-bottom: 2.5rem; }
 .page .kicker { color: #39705b; font-size: .72rem; line-height: 1.45; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 .5rem; }

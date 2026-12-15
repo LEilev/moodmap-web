@@ -41,8 +41,8 @@ test("keyboard navigation reaches homepage sections and download controls", asyn
   await expect(page.locator("#main-content")).toBeFocused();
 
   const downloads = page.locator("#download");
-  const iphone = downloads.getByRole("link", { name: "Download MoodMap for iPhone on the App Store", exact: true });
-  const android = downloads.getByRole("link", { name: "Get MoodMap on Google Play", exact: true });
+  const iphone = downloads.getByRole("link", { name: /App Store\s*Download for iPhone/ });
+  const android = downloads.getByRole("link", { name: /Google Play\s*Get on Google Play/ });
   const navigation = page.getByRole("navigation", { name: "Primary navigation" });
   const destinations = [
     ["How it works", "#how-it-works", page.locator("#how-it-works").getByRole("heading").first()],

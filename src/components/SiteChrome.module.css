@@ -221,23 +221,6 @@
 
 .menuShell :global(.mm-mobile-nav-link:hover) { color: #16242a; background: #e9e9dd; }
 
-.menuShell :global(.mm-mobile-secondary) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 24px;
-  padding: 0 28px 24px;
-  color: #52635c;
-  font-size: 15px;
-}
-
-.menuShell :global(.mm-mobile-secondary) a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-.menuShell :global(.mm-mobile-secondary) a:hover { text-decoration: underline; text-underline-offset: 5px; }
-
 .menuShell :global(.mm-mobile-panel__cta) {
   margin: 0 28px;
   padding-top: 24px;

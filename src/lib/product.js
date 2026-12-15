@@ -47,7 +47,7 @@ export const PRODUCT = Object.freeze({
 // Homepage-specific discovery metadata. Keep the official app name unchanged.
 export const HOME_METADATA = Object.freeze({
   title: "MoodMap – Menstrual Cycle App for Men",
-  description: "MoodMap is a period tracker for men with daily hormone explanations, menstrual cycle insights and practical guidance for relationships, romance and intimacy.",
+  description: "MoodMap is a period tracker for men that turns estimated cycle timing into daily guidance for support, communication and intimacy. Free to download.",
 });
 
 export const COMMAND_DECK_LANES = Object.freeze([
@@ -85,7 +85,7 @@ export const PRODUCT_FEATURES = Object.freeze([
 // Only pages whose substantive content changed in this release receive a new
 // date. An unknown original publication date is not invented.
 export const CONTENT_UPDATES = Object.freeze({
-  "/": "2026-12-14",
+  "/": "2026-12-15",
   "/about": "2026-12-13",
   "/intelligence": "2026-11-10",
   "/pro": "2026-12-13",

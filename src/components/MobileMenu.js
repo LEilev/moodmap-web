@@ -12,11 +12,6 @@ const LINKS = [
   { href: "/pro", label: "Premium" },
 ];
 
-const MORE_LINKS = [
-  { href: "/about", label: "About" },
-  { href: "/support", label: "Support" },
-];
-
 const BRAND_MARK_SRC = "/brand/moodmap-mark.png";
 
 export default function MobileMenu({ brandMarkProps, className = "" } = {}) {
@@ -158,14 +153,6 @@ export default function MobileMenu({ brandMarkProps, className = "" } = {}) {
                   className="mm-mobile-nav-link"
                   onClick={() => setOpen(false)}
                 >
-                  {link.label}
-                </Link>
-              ))}
-            </nav>
-
-            <nav className="mm-mobile-secondary" aria-label="More MoodMap links">
-              {MORE_LINKS.map((link) => (
-                <Link key={link.href} href={link.href} onClick={() => setOpen(false)}>
                   {link.label}
                 </Link>
               ))}

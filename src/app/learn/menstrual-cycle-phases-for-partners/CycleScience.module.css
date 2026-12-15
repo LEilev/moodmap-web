@@ -50,10 +50,13 @@
   .signal, .response { padding: .7rem .8rem; }
 }
 
-/* R6.1: route-scoped visual and accessibility improvements. */
+/* Keep link metrics constant as the active section changes. On phones the
+   contents are above the article, so rewrapping a link moves every anchor. */
+.sciencePage :global([data-guide-progress]) a {
+  font-weight: 600; border-left: 2px solid transparent; padding-left: .55rem;
+}
 .sciencePage :global([data-guide-progress]) a[aria-current="location"] {
-  color: #244b38; font-weight: 700; border-left: 2px solid #39765e;
-  padding-left: .55rem; background: #e8ece2;
+  color: #244b38; border-left-color: #39765e; background: #e8ece2;
 }
 .sciencePage :global([data-guide-progress]) a[aria-current="location"] > span { color: #39765e; }
 /* Use the existing shared guide module selectors via explicit classes on the wrapper. */

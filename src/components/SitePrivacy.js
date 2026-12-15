@@ -161,10 +161,13 @@ export default function SitePrivacy({ path }) {
   const browserOptOut = browserRequestsPrivacy(window);
 
   return (
-    <section className="mm-privacy-panel" aria-labelledby="privacy-choice-heading">
+    <section className="mm-privacy-panel" data-expanded={expanded ? "true" : "false"} aria-labelledby="privacy-choice-heading">
       <h2 ref={heading} tabIndex={-1} id="privacy-choice-heading">Your privacy choices</h2>
       <p>
-        Optional analytics help improve MoodMap. Optional referral tracking helps credit the partner who shared a link. Both stay off until you choose. <a className="mm-link" href="/privacy-policy#website">Privacy policy</a>
+        {expanded
+          ? "Optional analytics help improve MoodMap. Optional referral tracking helps credit the partner who shared a link. Both stay off until you choose. "
+          : "Optional analytics and referral tracking stay off until you choose. "}
+        <a className="mm-link" href="/privacy-policy#website">Privacy policy</a>
       </p>
       {browserOptOut && <p className="mm-privacy-note">Your browser’s privacy signal keeps optional tracking off.</p>}
       {expanded && (
