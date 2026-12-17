@@ -106,7 +106,7 @@ MoodMap is developed independently in Norway by Lars Eilev Skiaker. The site pub
 - [About MoodMap](https://moodmap-app.com/about): The independent maker, official app identity and product facts.
 - [Cycle Intelligence](https://moodmap-app.com/intelligence): How modeled biology becomes possible context, and where the model fits.
 - [Premium](https://moodmap-app.com/pro): Free daily guidance, optional Premium in the app, and official store links for local prices and terms.
-- [Guides](https://moodmap-app.com/learn): Practical cycle and relationship guides for partners.
+- [Guides](https://moodmap-app.com/learn): Menstrual cycle guides for partners covering cycle phases, period tracking for men, PMS support, relationship timing and how MoodMap works.
 - [Support](https://moodmap-app.com/support): App, subscription and privacy support.
 - [Privacy Policy](https://moodmap-app.com/privacy-policy): Data processing and privacy choices.
 - [Terms](https://moodmap-app.com/terms): App, subscription and website terms.
