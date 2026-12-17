@@ -113,10 +113,10 @@ MoodMap is developed independently in Norway by Lars Eilev Skiaker. The site pub
 
 ## Guides
 
-- [Menstrual cycle phases for partners](https://moodmap-app.com/learn/menstrual-cycle-phases-for-partners): Two main ovarian phases, six practical cycle windows, measured group hormone profiles, illustrated biological mechanisms and 31 scientific references with relationship context.
+- [Menstrual cycle phases for partners](https://moodmap-app.com/learn/menstrual-cycle-phases-for-partners): Two main ovarian phases, four commonly named stages and six practical cycle windows. Explore partner advice, illustrated hormone profiles and 31 scientific references.
 - [Cycle-aware relationship timing](https://moodmap-app.com/learn/cycle-aware-relationship-timing): Using cycle context for support, conversations and intimacy.
 - [A 28-day cycle overview for partners](https://moodmap-app.com/learn/menstrual-cycle-day-by-day-for-partners): An illustrative cycle grouped into six windows, not a prediction for each day.
-- [Period Tracker for Men](https://moodmap-app.com/learn/period-tracking-for-men): A menstrual cycle tracker for boyfriends and husbands: setup, estimated cycle phases, an educational cycle-day example, how to choose a tracker, free and Premium guidance, and six scientific references.
+- [Period Tracker for Men](https://moodmap-app.com/learn/period-tracking-for-men): Use MoodMap on your phone without a linked partner account. See daily examples, setup and seven scientific references. Free includes today’s Hormones and one Move. Premium adds the full Brief and Risk, all Moves, past and upcoming daily guidance and optional Cycle and Risk alerts.
 - [Luteal phase relationships](https://moodmap-app.com/learn/luteal-phase-relationships): Load, communication and connection after ovulation.
 - [PMS relationship timing](https://moodmap-app.com/learn/pms-relationship-timing): Timing conversations and reducing unnecessary pressure before a period.
 - [Support your partner during PMS](https://moodmap-app.com/learn/support-partner-during-pms): Concrete support and communication ideas.

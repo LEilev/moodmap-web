@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { SLUG, TITLE, SEO_TITLE, DESCRIPTION, READING_TIME, FAQ, REFERENCES, WINDOWS, SELECTION_CRITERIA, COMPARISON, cycleDayFromElapsed } from "../src/app/learn/period-tracking-for-men/guideData.js";
+import { SLUG, TITLE, SEO_TITLE, DESCRIPTION, READING_TIME, FAQ, REFERENCES, FREE_FEATURES, PREMIUM_FEATURES, COMPARISON } from "../src/app/learn/period-tracking-for-men/guideData.js";
 import { CONTENT_UPDATES, PUBLIC_PAGES, PRODUCT } from "../src/lib/product.js";
 import { syncPublicContent } from "../scripts/sync-public-content.mjs";
 
@@ -10,7 +10,7 @@ const directory = "src/app/learn/period-tracking-for-men";
 const code = read(`${directory}/page.js`);
 const example = read(`${directory}/CycleDayExample.js`);
 
-test("Guide 2 R3 preserves the canonical URL and targets the actual product query", () => {
+test("Guide 2 R4 preserves the canonical URL and targets the actual product query", () => {
   assert.equal(SLUG, "/learn/period-tracking-for-men");
   assert.equal(TITLE, "Period Tracker for Men");
   assert.ok(SEO_TITLE.startsWith(TITLE));
@@ -20,7 +20,7 @@ test("Guide 2 R3 preserves the canonical URL and targets the actual product quer
   assert.match(code, /alternates: \{ canonical: SLUG \}/);
   assert.match(code, /<GuideArticle path=\{SLUG\} title=\{TITLE\}/);
   assert.match(READING_TIME, /^\d+ min read$/);
-  assert.equal(CONTENT_UPDATES[SLUG], "2026-12-14");
+  assert.equal(CONTENT_UPDATES[SLUG], "2026-12-17");
 });
 
 test("Search-intent sections and legacy deep links all have unique targets", () => {
@@ -34,15 +34,20 @@ test("Search-intent sections and legacy deep links all have unique targets", () 
   const ids = [...code.matchAll(/\bid="([\w-]+)"/g)].map((match) => match[1]);
   assert.equal(new Set(ids).size, ids.length);
   for (const [, anchor] of code.matchAll(/href: "#([\w-]+)"/g)) assert.ok(ids.includes(anchor), anchor);
-  for (const anchor of ["get-started", "daily-guidance", "calendar-guidance", "free-premium", "privacy", "model-fit", "questions"]) assert.ok(ids.includes(anchor), anchor);
+  for (const anchor of ["why-track", "get-started", "daily-guidance", "calendar-guidance", "free-premium", "examples", "save-time", "comparison", "choose-tracker", "for-partners", "privacy", "model-fit", "questions", "scientific-references", "beyond-period-tracking"]) assert.ok(ids.includes(anchor), anchor);
+  for (const [, href] of code.matchAll(/href[=:]\s*"(\/[^"]*)"/g)) {
+    assert.ok(PUBLIC_PAGES.some(({ path }) => path === href.split("#")[0]), href);
+  }
 });
 
-test("The six research sources are distinct, cited and available as article metadata", () => {
-  assert.deepEqual(REFERENCES.map(({ number }) => number), [1, 2, 3, 4, 5, 6]);
-  assert.equal(new Set(REFERENCES.map(({ url }) => url)).size, 6);
+test("All seven research sources are distinct, cited and available as article metadata", () => {
+  assert.deepEqual(REFERENCES.map(({ number }) => number), [1, 2, 3, 4, 5, 6, 7]);
+  assert.equal(new Set(REFERENCES.map(({ url }) => url)).size, 7);
+  assert.match(REFERENCES[6].author, /Tucker/);
+  assert.equal(REFERENCES[6].url, "https://pubmed.ncbi.nlm.nih.gov/39008822/");
   for (const { url } of REFERENCES) assert.match(url, /^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/\d+\/$/);
   const used = [...code.matchAll(/<SourceNumbers numbers=\{\[([\d,\s]+)\]\}/g)].flatMap((match) => match[1].split(",").map(Number));
-  assert.deepEqual([...new Set(used)].sort((a,b) => a-b), [1,2,3,4,5,6]);
+  assert.deepEqual([...new Set(used)].sort((a,b) => a-b), REFERENCES.map(({ number }) => number));
   assert.match(code, /citation: REFERENCES\.map/);
   assert.match(code, /id=\{`ref-\$\{number\}`\}/);
   assert.doesNotMatch(code, /SourceTrustBlock|nhs\.uk|womenshealth\.gov/);
@@ -51,18 +56,19 @@ test("The six research sources are distinct, cited and available as article meta
   assert.match(code, /≈13%/);
 });
 
-test("The educational cycle-day example is simple arithmetic, not a fertility model", () => {
-  for (let elapsed = 0; elapsed < 28; elapsed += 1) assert.equal(cycleDayFromElapsed(elapsed), elapsed + 1);
-  assert.equal(cycleDayFromElapsed(40), 41); // Not modulo 28: do not imply a new period.
-  for (const invalid of [-1, 2.5, NaN, Infinity, "7", null]) assert.throws(() => cycleDayFromElapsed(invalid), RangeError);
-  assert.match(example, /type="range" min="0" max="27" step="1"/);
-  assert.match(example, /aria-valuetext/);
-  assert.match(example, /does not confirm ovulation or biological phase/);
-  assert.doesNotMatch(example, /\b(?:fetch|localStorage|sessionStorage|XMLHttpRequest|gtag)\s*[.(]/);
+test("Three static example days require neither personal data nor a client script", () => {
+  assert.match(code, /<CycleDayExample\s*\/>/);
+  assert.match(example, /<input type="radio" name="guide-example"/);
+  assert.match(example, /aria-describedby=/);
+  assert.match(example, /Premium tip/);
+  assert.doesNotMatch(example, /["']use client["']|<form\b|<input(?!\s+type="radio")|<textarea\b|\bon(?:Change|Click|Input)=/);
+  assert.doesNotMatch(example, /\b(?:fetch|localStorage|sessionStorage|XMLHttpRequest|gtag|dataLayer|sendBeacon|indexedDB|document\.cookie)\b/);
+  assert.match(code, /day eight/i);
+  assert.match(code, /does not measure individual hormone concentrations, confirm ovulation/);
 });
 
 test("FAQ content matches the JSON-LD input and covers the documented searches", () => {
-  assert.equal(FAQ.length, 11);
+  assert.equal(FAQ.length, 12);
   assert.equal(new Set(FAQ.map(({ q }) => q)).size, FAQ.length);
   for (const item of FAQ) {
     assert.ok(item.a.length > 30);
@@ -79,9 +85,11 @@ test("FAQ content matches the JSON-LD input and covers the documented searches",
   assert.match(code, /mobileApplicationJsonLd\(SLUG\)/);
   assert.ok(FAQ.some(({ q }) => q.includes("mood chart for men")));
   assert.ok(FAQ.some(({ q }) => q.includes("irregular cycles")));
-  assert.equal(WINDOWS.length, 6);
-  assert.equal(SELECTION_CRITERIA.length, 8);
-  assert.equal(COMPARISON.length, 5);
+  const freeAnswer = FAQ.find(({ q }) => q.includes("for free?"))?.a;
+  assert.match(freeAnswer, /hormone explanation.*one practical Move.*daily notification/i);
+  assert.match(freeAnswer, /Premium.*all Moves.*Cycle and Risk alerts/i);
+  assert.equal(COMPARISON.length, 6);
+  assert.match(code, /COMPARISON\.map/);
 });
 
 test("Three attributed store-link sections and confirmed subscription facts are preserved", () => {
@@ -93,6 +101,8 @@ test("Three attributed store-link sections and confirmed subscription facts are 
   for (const cta of ctas) assert.ok(cta.includes("path={SLUG}"));
   assert.match(code, /FREE_FEATURES\.map/);
   assert.match(code, /PREMIUM_FEATURES\.map/);
+  for (const pattern of [/Hormones/i, /one complete Move/i, /daily notification/i]) assert.match(FREE_FEATURES.join(" "), pattern);
+  for (const pattern of [/Brief and Risk/i, /PLAN, READ, BOND and SELF/, /past and upcoming days/, /Cycle and Risk alerts/]) assert.match(PREMIUM_FEATURES.join(" "), pattern);
   assert.match(PRODUCT.appStoreUrl, /id6746102626$/);
   assert.match(PRODUCT.playStoreUrl, /id=com\.eilev\.moodmapnextgen$/);
 });
@@ -100,7 +110,7 @@ test("Three attributed store-link sections and confirmed subscription facts are 
 test("Public product mirrors and the guides index agree with the revised page", async () => {
   assert.equal(PUBLIC_PAGES.length, 18);
   assert.equal(PUBLIC_PAGES.find(({ path }) => path === SLUG).title, TITLE);
-  assert.equal(CONTENT_UPDATES["/learn/menstrual-cycle-phases-for-partners"], "2026-12-13");
+  assert.equal(CONTENT_UPDATES["/learn/menstrual-cycle-phases-for-partners"], "2026-12-17");
   assert.match(read("src/app/learn/page.js"), /title: TRACKER_GUIDE_TITLE/);
   assert.match(read("src/app/learn/page.js"), /minutes: TRACKER_GUIDE_READING_TIME/);
   for (const file of ["public/llms.txt", "public/llms-full.txt", "public/.well-known/llms.txt"]) {

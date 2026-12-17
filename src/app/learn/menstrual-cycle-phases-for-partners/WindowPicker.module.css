@@ -1,0 +1,86 @@
+.picker {
+  container-type: inline-size; width: min(100%, 31rem); justify-self: center;
+  display: grid; gap: 1rem; margin: 0;
+  --wash: var(--period);
+}
+.picker:has([value="follicular"]:checked) { --wash: var(--follicular); }
+.picker:has([value="ovulation"]:checked) { --wash: var(--ovulation); }
+.picker:has([value="post-ovulation"]:checked) { --wash: var(--post); }
+.picker:has([value="luteal"]:checked) { --wash: var(--luteal); }
+.picker:has([value="pms"]:checked) { --wash: var(--pms); }
+.orbit {
+  position: relative; min-width: 0; width: 100%; aspect-ratio: 1.19;
+  padding: 0; border: 0; margin: 0;
+}
+.orbit::before {
+  content: ""; position: absolute; inset: 5% 0; margin: auto; height: 90%; aspect-ratio: 1; border-radius: 50%;
+  background: conic-gradient(from -30deg, #dc7159 0deg 59deg, transparent 59deg 61deg, #90a18b 61deg 119deg,
+    transparent 119deg 121deg, #e6aa45 121deg 179deg, transparent 179deg 181deg, #7ba5af 181deg 239deg,
+    transparent 239deg 241deg, #b09ab7 241deg 299deg, transparent 299deg 301deg, #cd8586 301deg 359deg, transparent 359deg);
+  mask: radial-gradient(closest-side, transparent calc(100% - 4px), black calc(100% - 3px));
+}
+.center {
+  position: absolute; inset: 0; margin: auto; height: 78%; aspect-ratio: 1;
+  display: grid; place-items: center;
+  border-radius: 50%; background-color: var(--wash);
+  background-image: radial-gradient(#16242a12 .7px, transparent .9px); background-size: 6px 6px;
+}
+.center img { width: 87%; height: auto; }
+.window {
+  position: absolute; display: flex; align-items: center; justify-content: center; gap: .38rem;
+  border: 1px solid var(--tone); border-radius: 100px; min-height: 44px; padding: .48rem .9rem;
+  width: max-content; white-space: nowrap;
+  translate: -50% -50%; background: var(--paper); box-shadow: 0 0 0 4px var(--paper);
+  font-size: .88rem; font-weight: 680; line-height: 1.15; color: var(--tone);
+}
+.window input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.window svg { flex-shrink: 0; }
+.window:nth-of-type(1) { --tone: #b63d26; left: 50%; top: 5%; }
+.window:nth-of-type(2) { --tone: #416446; left: 84%; top: 27%; }
+.window:nth-of-type(3) { --tone: #8b4c06; left: 84%; top: 73%; }
+.window:nth-of-type(4) { --tone: #35626d; left: 50%; top: 95%; }
+.window:nth-of-type(5) { --tone: #735882; left: 16%; top: 73%; }
+.window:nth-of-type(6) { --tone: #994454; left: 16%; top: 27%; }
+.window:has(:checked) { color: white; background: var(--tone); }
+.window:has(:focus-visible) { outline: 3px solid var(--guide-ink); outline-offset: 3px; }
+.ideas {
+  width: min(100%, 25rem); margin: .2rem auto 0; padding: 1rem 1.25rem .45rem;
+  display: grid; background: var(--ivory); border-radius: 1.15rem;
+  box-shadow: 0 12px 34px #36201613, 0 2px 5px #37270f0a;
+  font-size: 1rem; font-weight: 520; line-height: 1.45;
+}
+.ideas div { grid-area: 1/1; visibility: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+.ideas a {
+  display: flex; align-items: center; min-height: 44px; gap: .35rem; width: fit-content;
+  font-size: .88rem; font-weight: 720; color: var(--guide-accent);
+}
+.ideas a:hover { text-decoration: underline; text-underline-offset: .22em; }
+.picker:has([value="menstruation"]:checked) .ideas div:nth-child(1),
+.picker:has([value="follicular"]:checked) .ideas div:nth-child(2),
+.picker:has([value="ovulation"]:checked) .ideas div:nth-child(3),
+.picker:has([value="post-ovulation"]:checked) .ideas div:nth-child(4),
+.picker:has([value="luteal"]:checked) .ideas div:nth-child(5),
+.picker:has([value="pms"]:checked) .ideas div:nth-child(6) { visibility: visible; }
+@media (prefers-reduced-motion: no-preference) {
+  .center { transition: background-color .3s ease; }
+  .window { transition: scale .18s ease; }
+  .window:hover { scale: 1.05; }
+}
+@container (max-width: 26rem) {
+  .window { padding-inline: .54rem; font-size: .8rem; gap: .25rem; }
+  .window svg { width: 15px; }
+  .center img { width: 80%; }
+  .ideas { font-size: .95rem; }
+}
+@container (max-width: 19rem) {
+  .orbit { aspect-ratio: auto; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .45rem; }
+  .orbit::before { display: none; }
+  .orbit .center { position: relative; width: 55%; height: auto; grid-column: 1/-1; margin-bottom: .35rem; }
+  .orbit .window { position: relative; inset: auto; width: auto; white-space: normal; translate: none; box-shadow: none; padding-inline: .3rem; }
+  .window svg { display: none; }
+}
+@supports not selector(:has(*)) {
+  .window { display: none; }
+  .ideas div:first-child { visibility: visible; }
+}
+@media (forced-colors: active) { .window:has(:checked) { border: 4px double Highlight; } }

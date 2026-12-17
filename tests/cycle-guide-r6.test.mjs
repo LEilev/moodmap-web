@@ -14,7 +14,7 @@ test("R6 preserves the indexed route, original headline and public update regist
   assert.equal(TITLE, "Menstrual cycle phases for partners");
   assert.match(code, /alternates: \{ canonical: SLUG \}/);
   assert.match(code, /title: "Menstrual Cycle Phases Guide for Partners"/);
-  assert.equal(CONTENT_UPDATES[SLUG], "2026-12-13");
+  assert.equal(CONTENT_UPDATES[SLUG], "2026-12-17");
   assert.match(PUBLIC_PAGES.find(({ path }) => path === SLUG).description, /six practical cycle windows/);
   assert.match(READING_TIME, /^\d+ min read$/);
   for (const anchor of ["phase-overview", "everyday-examples", "cycle-variation", "support", "questions"]) {
@@ -74,7 +74,7 @@ test("R6.1 retains sources and adds phase navigation, a cited FAQ and early prod
   }
   assert.match(figures, /href=\{`#window-\$\{id\}`\}/);
   assert.match(code, /referenceNumber/);
-  assert.match(code, /placement="guide-hormonal-cocktail"/);
+  assert.match(code, /placement="guide-window-overview"/);
   assert.equal(FAQ[0].q, "What are the two main phases of the menstrual cycle?");
   assert.equal(new Set(FAQ.map(({ q }) => q)).size, FAQ.length);
   assert.equal(FAQ.length, 14);
@@ -104,17 +104,17 @@ test("The hormonal cocktail cites cortisol, melatonin and ghrelin separately", (
 });
 
 
-// R6.3: preserve the three existing, separately attributed download sections.
-test("Guide 1 explains convenience and retains all three store-link placements", () => {
-  assert.match(code, /The right knowledge\. At the right time\./);
-  assert.match(code, /Less research\. Less guesswork\. More understanding\./);
-  assert.match(code, /No daily research or symptom diary required\./);
-  assert.match(code, /className=\{science\.downloadBenefits\}/);
+test("Guide 1 puts practical windows before deep science and retains all three store-link placements", () => {
+  assert.ok(code.indexOf('id="everyday-examples"') < code.indexOf('id="hormonal-cocktail"'));
+  assert.match(code, /<WindowPicker \/>/);
+  assert.match(code, /Where is she in her cycle today/);
+  assert.match(code, /period-tracking-for-men#get-started/);
+  assert.match(code, /period-tracking-for-men#free-premium/);
   const ctas = [...code.matchAll(/<GuideStoreLinks\b[^>]*\/>/g)].map(match => match[0]);
   assert.equal(ctas.length, 3);
-  assert.ok(ctas[0].includes('placement="guide-hormonal-cocktail"'));
+  assert.ok(ctas[0].includes('placement="guide-window-overview"'));
   assert.ok(ctas[1].includes('placement="guide-inline"'));
-  assert.ok(!ctas[2].includes('placement=')); // GuideStoreLinks defaults to guide-end.
+  assert.ok(!ctas[2].includes('placement='));
   for (const cta of ctas) {
     assert.ok(cta.includes('path={SLUG}'));
     assert.ok(cta.includes('Free to download. Optional MoodMap Premium subscription.'));

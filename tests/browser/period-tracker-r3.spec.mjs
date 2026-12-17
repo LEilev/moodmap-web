@@ -1,23 +1,48 @@
-import { test, expect, dismissPrivacy, expectPageGeometry } from "./fixtures.mjs";
+import { test, expect, dismissPrivacy, expectPageGeometry, events } from "./fixtures.mjs";
 
 const path = "/learn/period-tracking-for-men";
+const intro = '[data-mm-placement="guide-intro"]';
+const apple = "https://apps.apple.com/app/id6746102626";
+const android = "https://play.google.com/store/apps/details?id=com.eilev.moodmapnextgen";
 
-test("Guide 2 R3 renders the query-focused article and its matching structured data", async ({ page }) => {
+async function expectIntroLinks(page) {
+  await page.evaluate(() => document.fonts.ready);
+  const links = page.locator(intro).getByRole("link");
+  await expect(links).toHaveCount(2);
+  for (const link of await links.all()) {
+    await expect(link).toBeVisible();
+    await expect(link).toBeInViewport({ ratio: 0.99 });
+  }
+}
+
+test("Guide 2 R4 renders the query-focused article and its matching structured data", async ({ page }) => {
   await page.goto(path);
   await dismissPrivacy(page);
   const main = page.locator("main");
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Period Tracker for Men");
   await expect(page).toHaveTitle(/Period Tracker for Men.*Boyfriends & Husbands.*MoodMap/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://moodmap-app.com${path}`);
-  await expect(main.locator("figure[data-tracker-figure]")).toHaveCount(3);
-  await expect(main.locator("#scientific-references li")).toHaveCount(6);
-  await expect(main.locator("#questions details")).toHaveCount(11);
+  await expect(main.locator("header time")).toHaveAttribute("datetime", "2026-12-17");
+  await expectIntroLinks(page);
+  await expect(main.locator("#get-started ol li")).toHaveCount(3);
+  await expect(main.locator("#choose-tracker tbody tr")).toHaveCount(6);
+  await expect(main.locator("#free-premium ul").first()).toContainText("Hormones");
+  await expect(main.locator("#free-premium ul").last()).toContainText("Cycle and Risk alerts");
+  await expect(main.locator("#examples h2")).toContainText("Day 8");
+  await expect(main.locator("#examples strong")).toHaveText(["Hormones", "Daily Brief", "Your Move"]);
+  await expect(main.locator('#examples a[href="#ref-7"]')).toHaveCount(1);
+  await expect(main.locator('#sample-chocolate a[href="#ref-7"]')).toHaveCount(1);
+  await expect(main.locator("#ref-7")).toContainText("Tucker");
+  const references = main.locator("#scientific-references li a");
+  await expect(references).toHaveCount(7);
+  await expect(main.locator("#questions details")).toHaveCount(12);
   const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll((elements) => elements.map((element) => JSON.parse(element.textContent)));
-  const article = schemas.find((schema) => schema["@type"] === "Article" && schema.url.endsWith("/period-tracking-for-men"));
+  const article = schemas.find((schema) => schema["@type"] === "Article" && schema.url.endsWith(path));
   expect(article.headline).toBe("Period Tracker for Men");
-  expect(article.citation).toHaveLength(6);
+  expect(article.dateModified).toBe("2026-12-17");
+  expect(article.citation.map((ref) => ref.url)).toEqual(await references.evaluateAll((links) => links.map((link) => link.href)));
   const faq = schemas.find((schema) => schema["@type"] === "FAQPage");
-  expect(faq.mainEntity).toHaveLength(11);
+  expect(faq.mainEntity).toHaveLength(12);
   for (const [index, question] of faq.mainEntity.entries()) {
     const details = main.locator("#questions details").nth(index);
     await expect(details.locator("summary")).toHaveText(question.name);
@@ -25,33 +50,76 @@ test("Guide 2 R3 renders the query-focused article and its matching structured d
   }
   for (const placement of ["guide-intro", "guide-inline", "guide-end"]) {
     const cta = main.locator(`[data-mm-placement="${placement}"]`);
-    await expect(cta.locator('a[href*="apps.apple.com"]')).toHaveCount(1);
-    await expect(cta.locator('a[href*="play.google.com"]')).toHaveCount(1);
+    await expect(cta).toHaveAttribute("data-mm-context", path);
+    expect(await cta.locator("a").evaluateAll((links) => links.map((link) => link.href))).toEqual([apple, android]);
   }
+  const ids = await main.locator("[id]").evaluateAll((nodes) => nodes.map((node) => node.id));
+  expect(new Set(ids).size).toBe(ids.length);
+  const targets = await main.locator('a[href^="#"]').evaluateAll((links) => links.map((link) => link.hash.slice(1)));
+  expect(targets.filter((target) => !ids.includes(target))).toEqual([]);
   await expectPageGeometry(page);
 });
 
-test("Guide 2 cycle-day example supports keyboard changes and enlarged mobile text", async ({ page }) => {
+test("Preview switches by keyboard without sharing or saving the selection", async ({ page, analyticsCalls }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(path);
-  await dismissPrivacy(page);
-  const figure = page.locator('[data-tracker-figure="cycle-day"]');
-  const slider = figure.getByRole("slider", { name: "Days since her period started" });
-  const output = figure.locator("output");
-  await expect(output).toHaveText("Day 8");
-  await slider.focus();
-  await slider.fill("0");
-  await expect(output).toHaveText("Day 1");
-  await slider.press("ArrowRight");
-  await expect(output).toHaveText("Day 2");
-  await slider.fill("27");
-  await expect(output).toHaveText("Day 28");
-  await expect(figure.locator('[data-selected="true"]')).toHaveText("28");
-  await expect(slider).toHaveAttribute("aria-valuetext", "27 elapsed days, cycle day 28");
+  await page.getByRole("button", { name: "Allow analytics", exact: true }).click();
+  await expect.poll(() => events(analyticsCalls, "page_view").length).toBe(1);
+  await expectIntroLinks(page);
+  const preview = page.getByRole("group", { name: "Explore three example days in MoodMap" });
+  const controls = preview.getByRole("radio");
+  await expect(controls).toHaveCount(3);
+  await expect(preview.locator("input:not([type=radio]), textarea, form")).toHaveCount(0);
+  const snapshot = () => page.evaluate(() => ({
+    url: location.href, local: { ...localStorage }, session: { ...sessionStorage }, cookies: document.cookie,
+    events: window.dataLayer.filter((item) => item[0] === "event").map((item) => item[1]),
+  }));
+  const before = await snapshot();
+  const requests = [];
+  page.on("request", (request) => {
+    if (request.method() !== "GET" || /guide-example|sample-|chocolate|warmth|day%208/i.test(request.url())) requests.push(request.url());
+  });
+  const visible = preview.locator("[data-preview]:visible");
+  await expect(controls.first()).toBeChecked();
+  await expect(visible).toContainText("Premium tip");
+  await expect(visible).toContainText(/replace it before she gets home/i);
+  await controls.first().focus();
+  await controls.first().press("ArrowRight");
+  await expect(controls.nth(1)).toBeChecked();
+  await expect(visible).toContainText(/heating pad/i);
+  await controls.nth(1).press("ArrowRight");
+  await expect(controls.last()).toBeChecked();
+  await expect(visible).toContainText(/table for two/i);
+  await expect(visible).not.toContainText("Premium tip");
+  await expect(controls.last()).toHaveAccessibleName(/Day 8.*Follicular/);
+  await expect(controls.last()).toHaveAttribute("aria-describedby", await visible.getAttribute("id"));
+  expect(await snapshot()).toEqual(before);
+  expect(requests).toEqual([]);
+
   await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
   for (const detail of await page.locator("#questions details").all()) await detail.locator("summary").click();
   await expectPageGeometry(page);
-  const sliderBounds = await slider.boundingBox();
-  expect(sliderBounds.x).toBeGreaterThanOrEqual(0);
-  expect(sliderBounds.x + sliderBounds.width).toBeLessThanOrEqual(391);
+  for (const radio of await controls.all()) {
+    const bounds = await radio.boundingBox();
+    expect(bounds.x).toBeGreaterThanOrEqual(0);
+    expect(bounds.x + bounds.width).toBeLessThanOrEqual(391);
+  }
+});
+
+test.describe("Guide 2 without JavaScript", () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  test("all three examples, FAQ and direct store links work without a client script", async ({ page }) => {
+    await page.goto(path);
+    await expectIntroLinks(page);
+    const sample = page.locator("main fieldset");
+    for (const [label, art] of [[/Day 1/, "warmth"], [/Day 8/, "date"], [/PMS/, "chocolate"]]) {
+      await sample.getByRole("radio", { name: label }).check();
+      await expect(sample.locator("[data-preview]:visible")).toHaveAttribute("data-preview", art);
+    }
+    const answer = page.locator("#questions details").filter({ hasText: "What do I get with MoodMap for free?" });
+    await answer.locator("summary").click();
+    await expect(answer.locator("p")).toBeVisible();
+    await expect(answer.locator("p")).toContainText("one practical Move");
+    await expectPageGeometry(page);
+  });
 });

@@ -47,7 +47,7 @@ test("R6.1 phase navigation, source numbers and current section indicator work",
   await expect(page).toHaveURL(/#ref-3$/);
   await expect(reference).toBeInViewport();
   await expect(contents.getByRole("link", { name: /Scientific references/ })).toHaveAttribute("aria-current", "location");
-  await expect(page.getByRole("heading", { name: "The right knowledge. At the right time." })).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "Where is she in her cycle today?" })).toHaveCount(1);
   await expect(page.locator("#questions details")).toHaveCount(14);
   await expectPageGeometry(page);
 });
@@ -61,17 +61,84 @@ test("R6.2 hormone examples link to their own references", async ({ page }) => {
 });
 
 
-test("R6.3 explains the value of daily guidance without adding store links", async ({ page }) => {
+test("Guide 1 introduces all three ways of counting and links to setup", async ({ page }) => {
   await page.goto(path);
   await dismissPrivacy(page);
-  const early = page.locator('#hormonal-cocktail aside');
-  await expect(early.getByRole("heading", { name: "The right knowledge. At the right time." })).toBeVisible();
-  await expect(early.locator("ul li")).toHaveCount(5);
-  await expect(early).toContainText("Less research. Less guesswork. More understanding.");
-  await expect(early.locator('[data-mm-placement="guide-hormonal-cocktail"] a')).toHaveCount(2);
-  const product = page.locator('#support');
-  await expect(product).toContainText("No daily research or symptom diary required.");
-  await expect(product.locator('dl > div')).toHaveCount(5);
+  const overview = page.locator("#phase-overview");
+  await expect(overview.locator("dl dt span")).toHaveText(["2", "4", "6"]);
+  const early = overview.locator("aside");
+  await expect(early.getByRole("heading", { name: "Where is she in her cycle today?" })).toBeVisible();
+  await expect(early.locator('[data-mm-placement="guide-window-overview"] a')).toHaveCount(2);
+  await expect(early.locator("a[href$='#get-started']")).toHaveAttribute("href", "/learn/period-tracking-for-men#get-started");
+  await expect(page.locator('#support [data-mm-placement="guide-inline"] a')).toHaveCount(2);
   await expect(page.locator('main [data-mm-placement="guide-end"] a')).toHaveCount(2);
   await expectPageGeometry(page);
+});
+
+test.describe("Cycle windows without scripts", () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+  test("Every choice shows one matching example and reaches the right heading", async ({ page }) => {
+    await page.goto(path);
+    const picker = page.locator("main header figure");
+    const controls = picker.getByRole("radio");
+    await expect(controls).toHaveCount(6);
+    const tip = picker.locator("figcaption > div:visible");
+    await expect(tip).toContainText("heating pad");
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    const colors = new Set();
+    for (const input of await controls.all()) {
+      await input.check();
+      const value = await input.getAttribute("value");
+      await expect(tip).toHaveCount(1);
+      await expect(tip).toHaveAttribute("id", "idea-" + value);
+      const id = "#window-" + value;
+      await expect(tip.locator("a")).toHaveAttribute("href", id);
+      await expect(page.locator(id)).toHaveCount(1);
+      colors.add(await picker.locator("fieldset > div").evaluate(el => getComputedStyle(el).backgroundColor));
+    }
+    expect(colors.size).toBe(6);
+    await tip.locator("a").click();
+    await expect(page.locator("#window-pms")).toBeInViewport();
+    const profiles = page.locator('figure[data-cycle-figure="cocktail"] details');
+    await expect(profiles.locator("dl").first()).toBeHidden();
+    await profiles.locator("summary").click();
+    await expect(profiles.locator("dl:visible")).toHaveCount(7);
+    await expectPageGeometry(page);
+  });
+});
+
+test.describe("Cycle window controls", () => {
+  test.use({ hasTouch: true, viewport: { width: 390, height: 844 } });
+
+  test("All six windows fit their labels and respond to touch and arrow keys", async ({ page }) => {
+    await page.goto(path);
+    await dismissPrivacy(page);
+    await page.evaluate(() => document.fonts.ready);
+    const picker = page.locator("main header figure");
+    const controls = picker.getByRole("radio");
+    const tip = picker.locator("figcaption > div:visible");
+    for (const width of [320, 360, 390, 768, 1440]) {
+      await page.setViewportSize({ width, height: 844 });
+      for (const label of await picker.locator("label").all()) {
+        const box = await label.boundingBox();
+        expect(box.x).toBeGreaterThanOrEqual(0);
+        expect(box.x + box.width).toBeLessThanOrEqual(width);
+        expect(box.height).toBeLessThanOrEqual(46);
+        expect(box.height).toBeGreaterThanOrEqual(44);
+      }
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const input of await controls.all()) {
+      await input.tap();
+      await expect(input).toBeChecked();
+      await expect(tip).toHaveAttribute("id", "idea-" + await input.getAttribute("value"));
+    }
+    await controls.last().focus();
+    for (const input of await controls.all()) {
+      await page.keyboard.press("ArrowRight");
+      await expect(input).toBeChecked();
+      await expect(tip).toHaveAttribute("id", "idea-" + await input.getAttribute("value"));
+    }
+    await expectPageGeometry(page);
+  });
 });

@@ -1,7 +1,7 @@
 // Article-specific public metadata, FAQ and bibliography for the approved R6.
 export const SLUG = "/learn/menstrual-cycle-phases-for-partners";
 export const TITLE = "Menstrual cycle phases for partners";
-export const DESCRIPTION = "Understand the follicular and luteal phases, six cycle windows, changing hormones and what they may mean for your relationship. A research-based guide for partners.";
+export const DESCRIPTION = "Explore menstrual cycle phases for partners. See how two ovarian phases relate to four familiar stages and six MoodMap windows, with practical tips and 31 sources.";
 export const READING_TIME = "11 min read";
 export const REFERENCES = [
   {

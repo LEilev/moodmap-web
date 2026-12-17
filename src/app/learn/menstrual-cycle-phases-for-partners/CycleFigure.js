@@ -10,7 +10,7 @@ const WINDOWS = [
   { id: "ovulation", title: "Ovulation", signal: "LH surge · Egg release", tone: "amber" },
   { id: "post-ovulation", title: "Post-Ovulation", signal: "Estradiol falls from peak · Progesterone rises", tone: "blue" },
   { id: "luteal", title: "Luteal", signal: "High progesterone · Secondary estradiol rise", tone: "violet" },
-  { id: "pms", title: "PMS", signal: "Hormonal decline · Possible symptoms", tone: "rose" },
+  { id: "pms", title: "PMS", signal: "Hormonal decline · Possible symptoms", tone: "pms" },
 ];
 
 function WindowNavigation() {
@@ -34,25 +34,25 @@ function WindowNavigation() {
 function HormoneData() {
   return (
     <>
-      <div className={science.cocktailCards} aria-label="Measured subphase medians">
-        <div className={science.mobileFigureTitle}>
-          <p className={science.kicker}>The hormonal cocktail · Measured serum medians</p>
-          <h4 className={science.figureHeading}>Same hormones. Seven different profiles.</h4>
-        </div>
-        {COCKTAIL_DATA.map(({ phase, description, n, values }) => (
-          <div className={science.cocktailCard} key={phase}>
-            <strong>{phase}</strong>
-            <span className={science.cardNote}>{description}</span>
-            <dl>{HORMONES.map((name, index) => (
-              <div key={name}><dt>{name}</dt><dd>{values[index]}</dd></div>
-            ))}</dl>
-            <span className={science.cardNote}>{n}</span>
-          </div>
-        ))}
-      </div>
       <details className={science.dataDetails}>
-        <summary>Show study data and 5th–95th percentiles</summary>
-        <div className={science.dataScroll} role="region" aria-label="Hormone study data table" tabIndex={0}>
+        <summary>Explore seven hormone profiles and study ranges</summary>
+        <div className={science.cocktailCards} aria-label="Measured subphase medians">
+          <div className={science.mobileFigureTitle}>
+            <p className={science.kicker}>The hormonal cocktail · Measured serum medians</p>
+            <h4 className={science.figureHeading}>Same hormones. Seven different profiles.</h4>
+          </div>
+          {COCKTAIL_DATA.map(({ phase, description, n, values }) => (
+            <div className={science.cocktailCard} key={phase}>
+              <strong>{phase}</strong>
+              <span className={science.cardNote}>{description}</span>
+              <dl>{HORMONES.map((name, index) => (
+                <div key={name}><dt>{name}</dt><dd>{values[index]}</dd></div>
+              ))}</dl>
+              <span className={science.cardNote}>{n}</span>
+            </div>
+          ))}
+        </div>
+        <div className={science.dataScroll} role="region" aria-label="Measured hormone medians and 5th–95th percentiles" tabIndex={0}>
           <table className={science.dataTable}>
             <thead><tr><th scope="col">Study bin</th><th scope="col">Estradiol (pmol/L)</th><th scope="col">Progesterone (nmol/L)</th><th scope="col">LH (IU/L)</th></tr></thead>
             <tbody>

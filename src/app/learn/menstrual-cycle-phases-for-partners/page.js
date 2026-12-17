@@ -1,4 +1,7 @@
 import Link from "next/link";
+import { ArrowDown } from "lucide-react";
+import GuideOpening, { featureClass } from "../GuideOpening";
+import WindowPicker from "./WindowPicker";
 import GuideArticle, { GuideRelated, GuideSection, GuideStoreLinks, guideStyles as styles } from "../../../components/GuideArticle";
 import { PRODUCT } from "../../../lib/product";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from "../../seo";
@@ -24,12 +27,13 @@ function CitedAnswer({ value }) {
 }
 
 const contents = [
-  { href: "#phase-overview", label: "The biological rhythm" },
-  { href: "#hormonal-cocktail", label: "The hormonal cocktail" },
-  { href: "#hormonal-signals", label: "The four main hormones" },
+  { href: "#phase-overview", label: "Two, four or six?" },
   { href: "#everyday-examples", label: "The six cycle windows" },
   { href: "#cycle-variation", label: "When timing varies" },
-  { href: "#support", label: "Beyond period tracking" },
+  { href: "#biological-rhythm", label: "The biological rhythm" },
+  { href: "#hormonal-cocktail", label: "The hormonal cocktail" },
+  { href: "#hormonal-signals", label: "The four main hormones" },
+  { href: "#support", label: "Daily guidance" },
   { href: "#questions", label: "Common questions" },
   { href: "#scientific-references", label: "Scientific references" },
 ];
@@ -43,90 +47,35 @@ export default function CyclePhasesForPartnersPage() {
   return (
     <>
       {schemas.map((schema, index) => <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />)}
-      <GuideArticle path={SLUG} title={TITLE}
-        lead={<>The menstrual cycle consists of two main ovarian phases: the <strong>follicular phase</strong> and the <strong>luteal phase</strong>. The follicular phase begins on the first day of menstruation and culminates in ovulation (egg release). In this day-based classification, the luteal phase begins the following day and continues until the next period if pregnancy does not occur.{" "}<SourceNumbers value={"1, 2"} /></>}
-        readingTime={READING_TIME}
-        takeaway="Two main ovarian phases, six practical windows. Hormonal changes help explain how the same everyday experience can feel different across the cycle."
-        contents={contents} enhancedContents pageClassName={science.sciencePage}>
-        <div className={science.intro}>
-          <p>Within these two phases are distinct stages, events and symptom windows, including menstruation, ovulation, post-ovulation and PMS.</p>
-          <p>The hormonal environment changes substantially. Early follicular is not the same as late follicular. Early luteal is not the same as late luteal. And the days before a period can feel very different from the rest of the luteal phase.</p>
-          <p>That is why MoodMap uses a more detailed cycle model, exploring the changing interplay of <strong>hormones, neurotransmitters, emotions and behavior</strong> throughout the menstrual cycle.</p>
-        </div>
-        <GuideSection id="phase-overview" title={"The Biological Rhythm"}>
-          <p><strong>Build. Release. Prepare. Maintain. Reset.</strong></p>
-          <p>During the follicular phase, the ovaries develop follicles, one typically becomes dominant, and rising estradiol helps rebuild the uterine lining. Sustained high estradiol leads to a surge in luteinizing hormone (LH), setting egg release in motion.{" "}<SourceNumbers value={"1, 3"} /></p>
-          <p>During the luteal phase, the remaining follicular cells form the corpus luteum, a temporary gland that produces progesterone and estradiol. The uterine lining becomes receptive to implantation. If pregnancy is not established, the corpus luteum regresses, ovarian hormone levels decline and menstruation begins again.{" "}<SourceNumbers value={"1, 3"} /></p>
-          <CycleFigure name="rhythm" />
-        </GuideSection>
-
-        <GuideSection id="hormonal-cocktail" title={"The Hormonal Cocktail"}>
-          <p>Most of us are familiar with how hormones influence the way we feel.</p>
-          <p><strong>Cortisol</strong> is associated with the feeling of stress and the body’s stress response.{" "}<SourceNumbers value={"4, 28"} /><br />
-            <strong>Melatonin</strong> promotes the feeling of sleepiness.{" "}<SourceNumbers value={"5"} /><br />
-            <strong>Ghrelin</strong> stimulates the feeling of hunger.{" "}<SourceNumbers value={"6"} /></p>
-          <p>Estradiol and progesterone are no exception.</p>
-          <p>Although primarily known for their roles in reproduction, these hormones also influence signaling systems involving dopamine and serotonin{" "}<SourceNumbers value={"7, 10, 13"} />, as well as glutamate{" "}<SourceNumbers value={"8"} /> and GABA{" "}<SourceNumbers value={"9"} /> — chemical messengers involved in motivation, reward, emotional well-being, learning, memory and stress regulation.</p>
-          <p><strong>Hormones have effects of their own, but they also work in combination. Together, they can influence the way we feel and respond in ways that depend on their particular combination.</strong>{" "}<SourceNumbers value={"10, 13, 30"} /></p>
-          <p>Rising estradiol in the presence of low progesterone creates a different biological environment from the one that develops in mid-luteal, when both hormones are elevated. The picture changes again when their levels decline before menstruation.{" "}<SourceNumbers value={"2, 3"} /></p>
-          <p>Her quality of sleep, workload, relationships, previous experiences and the demands of everyday life also shape her psychological state. Hormonal changes can influence how the brain processes and responds to these experiences.{" "}<SourceNumbers value={"7, 13, 28, 30"} /></p>
-          <p>A conversation, a romantic gesture, an unexpected change of plans or a stressful situation may therefore be experienced differently at different points in her cycle.{" "}<SourceNumbers value={"18, 22, 26, 30"} /></p>
-          <p><strong>The stimulus may be the same. The biological response can be different. And your response should reflect that.</strong></p>
-          <p>Understanding this changing hormonal environment is at the heart of MoodMap.</p>
-          <h3 className={science.windowHeading}>Same hormones. Different combinations.</h3>
-          <p>The following profiles illustrate how the hormonal environment evolves. Notice the steep estradiol rise before egg release, the progesterone rise afterward, and the different balance of both hormones in the middle of the luteal phase.{" "}<SourceNumbers value={"2, 3"} /></p>
-          <CycleFigure name="cocktail" />
-          <CycleFigure name="context" />
-          <aside className={science.earlyProduct} aria-label="Explore MoodMap's daily hormone explanations">
-            <p className={science.kicker}>Beyond period tracking</p>
-            <h3>The right knowledge. At the right time.</h3>
-            <p>Understanding her cycle is one thing. Keeping track of its changing biology every day is another.</p>
-            <p><strong>We&apos;ve done the research. MoodMap brings it to you.</strong></p>
-            <ul className={science.downloadBenefits}>
-              <li>Automatic cycle estimates based on the dates you enter.</li>
-              <li>Daily hormone explanations.</li>
-              <li>Insights into emotions, motivation and desire.</li>
-              <li>Practical relationship guidance.</li>
-              <li>Optional notifications to help you keep up with the cycle.</li>
-            </ul>
-            <p><strong>Less research. Less guesswork. More understanding.</strong></p>
-            <GuideStoreLinks path={SLUG} placement="guide-hormonal-cocktail" title="Discover something new about her cycle." subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
+      <GuideArticle path={SLUG} title={TITLE} contents={contents} enhancedContents pageClassName={`${featureClass} ${science.sciencePage}`}
+        opening={
+          <GuideOpening path={SLUG} readingTime={READING_TIME} label="The science of her cycle"
+            heading={<>Menstrual cycle phases{" "}<em>for partners</em></>}
+            lead={<>When her period starts, she may feel <strong>emotionally better and physically worse.</strong> Pick a window for one way to help.</>}
+            actions={<a href="#phase-overview">Two phases, four stages, six windows <ArrowDown size={18} aria-hidden="true" /></a>}>
+            <WindowPicker />
+          </GuideOpening>
+        }>
+        <GuideSection id="phase-overview" title="How many phases does the menstrual cycle have?">
+          <p>The ovarian cycle has two main phases, follicular and luteal. You may also know the four familiar stages. MoodMap uses six windows to show how things can change within a phase.</p>
+          <dl className={science.counts}>
+            <div><dt><span>2</span> Ovarian phases</dt>
+              <dd>The <strong>follicular phase</strong> begins on the first day of menstruation and ends with ovulation. In the day-based model used here, the <strong>luteal phase</strong> starts the following day and lasts until the next period if pregnancy does not occur. <SourceNumbers value="1, 2" /></dd></div>
+            <div><dt><span>4</span> Familiar stages</dt>
+              <dd>Menstruation, follicular, ovulation and luteal. The labels describe different aspects of the same cycle. Menstruation overlaps with the start of the follicular phase. Ovulation is the release of an egg. <SourceNumbers value="1, 2" /></dd></div>
+            <div><dt><span>6</span> MoodMap windows</dt>
+              <dd>We give the days <strong>just after ovulation</strong> and the <strong>PMS window</strong> their own space. The beginning and end of the luteal phase can feel very different. <SourceNumbers value="2, 3, 29" /></dd></div>
+          </dl>
+          <aside className={science.earlyProduct} aria-label="Cycle tracking for partners">
+            <h3>Where is she in her cycle today?</h3>
+            <p>Start with a period date she shares and her usual cycle length. MoodMap estimates the day and gives you a hormone explanation and one practical Move for free.</p>
+            <Link href="/learn/period-tracking-for-men#get-started">See the three setup steps →</Link>
+            <GuideStoreLinks path={SLUG} compact placement="guide-window-overview" subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
           </aside>
         </GuideSection>
 
-        <GuideSection id="hormonal-signals" title={"Meet the Four Main Hormones"}>
-          <div className={science.tableWrap}><table className={science.hormoneTable}>
-<thead>
-<tr>
-<th scope="col">Hormone</th>
-<th scope="col">Biological role</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><strong>FSH</strong> — Follicle-stimulating hormone</td>
-<td>Supports ovarian follicle development.{" "}<SourceNumbers value={"1"} /></td>
-</tr>
-<tr>
-<td><strong>Estradiol</strong> (E2) — the principal estrogen during the reproductive years</td>
-<td>Supports endometrial growth and influences signaling in the brain.{" "}<SourceNumbers value={"1, 7"} /></td>
-</tr>
-<tr>
-<td><strong>LH</strong> — Luteinizing hormone</td>
-<td>Its surge initiates the processes leading to egg release.{" "}<SourceNumbers value={"1"} /></td>
-</tr>
-<tr>
-<td><strong>Progesterone</strong> (P4)</td>
-<td>Prepares the uterine lining for implantation.{" "}<SourceNumbers value={"1"} /> Contributes to higher post-ovulatory temperature{" "}<SourceNumbers value={"23"} /> and is a precursor of allopregnanolone.{" "}<SourceNumbers value={"9"} /></td>
-</tr>
-</tbody>
-</table></div>
-          <p>The brain, pituitary gland and ovaries communicate through feedback loops. Most of the time ovarian hormones restrain hormone release from the brain–pituitary system. Sustained high estradiol before ovulation temporarily changes that feedback, helping trigger the LH surge.{" "}<SourceNumbers value={"1"} /></p>
-          <CycleFigure name="feedback" />
-        </GuideSection>
-
         <GuideSection id="everyday-examples" title={"The Six Cycle Windows Explained"}>
-          <p>MoodMap uses six practical windows to explore the cycle in greater detail. The app&apos;s estimated ovulation window may span the biological phase boundary, while its PMS window marks the days before menstruation when symptoms may occur.</p>
+          <p>Pick a window to see what may be changing and how you can help. Use these examples as a starting point. What she tells you matters more than the calendar.</p>
           <CycleFigure name="windows" />
           <h3 id="window-menstruation" className={science.windowHeading}>1. Menstruation — Low Hormones. Active Chemistry.</h3>
           <p className={science.signal}><strong>Biological signal: Low estradiol and progesterone; bleeding begins.</strong>{" "}<SourceNumbers value={"1–3"} /></p>
@@ -181,24 +130,70 @@ export default function CyclePhasesForPartnersPage() {
           <p>{PRODUCT.settingsSummary}</p>
           <p><Link href="/intelligence#model-fit">See how MoodMap estimates cycle timing and where its model fits.</Link></p>
         </GuideSection>
-        <GuideSection id="support" title="Beyond Period Tracking">
-          <div className={science.productCallout}>
-            <h3 className={science.windowHeading}>Don&apos;t just track her cycle. Understand it.</h3>
-            <p>Explore the changing interplay of hormones, neurotransmitters, emotions and behavior throughout the menstrual cycle.</p>
-            <p>Now you know how the cycle works. But where is she in her cycle today?</p>
-            <p>Start with a period-start date she chooses to share, review the cycle settings, and update the date when her next period begins. MoodMap brings the relevant biology, timing and practical guidance together on your phone.</p>
-            <p>No daily research or symptom diary required.</p>
-            <dl className={science.featureGrid}>
-              <div><dt>Hormones</dt><dd>Discover the modeled biological context behind each day.</dd></div>
-              <div><dt>Daily Brief</dt><dd>Connect biology with emotions, motivation and everyday experience.</dd></div>
-              <div><dt>Cycle Intelligence</dt><dd>Explore the changing hormonal rhythm and its biological transitions.</dd></div>
-              <div><dt>Command Deck</dt><dd>Turn understanding into practical action through PLAN, READ, BOND and SELF.</dd></div>
-              <div><dt>Notifications</dt><dd>Bring optional cycle-related insights and reminders into your day.</dd></div>
-            </dl>
-            <p><strong>Understand the biology. Recognize the patterns. Make better decisions.</strong></p>
-            <GuideStoreLinks path={SLUG} placement="guide-inline" title="Get today's cycle context in MoodMap" subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
-          </div>
-          <p>Keep exploring: <Link href="/learn/support-partner-during-pms">support your partner during PMS</Link> or read the <Link href="/learn/luteal-phase-relationships">luteal-phase relationship guide</Link>.</p>
+
+        <GuideSection id="biological-rhythm" title={"The Biological Rhythm"}>
+          <p><strong>Build. Release. Prepare. Maintain. Reset.</strong></p>
+          <p>During the follicular phase, the ovaries develop follicles, one typically becomes dominant, and rising estradiol helps rebuild the uterine lining. Sustained high estradiol leads to a surge in luteinizing hormone (LH), setting egg release in motion.{" "}<SourceNumbers value={"1, 3"} /></p>
+          <p>During the luteal phase, the remaining follicular cells form the corpus luteum, a temporary gland that produces progesterone and estradiol. The uterine lining becomes receptive to implantation. If pregnancy is not established, the corpus luteum regresses, ovarian hormone levels decline and menstruation begins again.{" "}<SourceNumbers value={"1, 3"} /></p>
+          <CycleFigure name="rhythm" />
+        </GuideSection>
+
+        <GuideSection id="hormonal-cocktail" title={"The Hormonal Cocktail"}>
+          <p>Most of us are familiar with how hormones influence the way we feel.</p>
+          <p><strong>Cortisol</strong> is associated with the feeling of stress and the body’s stress response.{" "}<SourceNumbers value={"4, 28"} /><br />
+            <strong>Melatonin</strong> promotes the feeling of sleepiness.{" "}<SourceNumbers value={"5"} /><br />
+            <strong>Ghrelin</strong> stimulates the feeling of hunger.{" "}<SourceNumbers value={"6"} /></p>
+          <p>Estradiol and progesterone are no exception.</p>
+          <p>Although primarily known for their roles in reproduction, these hormones also influence signaling systems involving dopamine and serotonin{" "}<SourceNumbers value={"7, 10, 13"} />, as well as glutamate{" "}<SourceNumbers value={"8"} /> and GABA{" "}<SourceNumbers value={"9"} /> — chemical messengers involved in motivation, reward, emotional well-being, learning, memory and stress regulation.</p>
+          <p><strong>Hormones have effects of their own, but they also work in combination. Together, they can influence the way we feel and respond in ways that depend on their particular combination.</strong>{" "}<SourceNumbers value={"10, 13, 30"} /></p>
+          <p>Rising estradiol in the presence of low progesterone creates a different biological environment from the one that develops in mid-luteal, when both hormones are elevated. The picture changes again when their levels decline before menstruation.{" "}<SourceNumbers value={"2, 3"} /></p>
+          <p>Her quality of sleep, workload, relationships, previous experiences and the demands of everyday life also shape her psychological state. Hormonal changes can influence how the brain processes and responds to these experiences.{" "}<SourceNumbers value={"7, 13, 28, 30"} /></p>
+          <p>A conversation, a romantic gesture, an unexpected change of plans or a stressful situation may therefore be experienced differently at different points in her cycle.{" "}<SourceNumbers value={"18, 22, 26, 30"} /></p>
+          <p><strong>The same invitation can feel exciting one day and exhausting another. Pay attention to her answer.</strong></p>
+          <p>Understanding this changing hormonal environment is at the heart of MoodMap.</p>
+          <h3 className={science.windowHeading}>Same hormones. Different combinations.</h3>
+          <p>The following profiles illustrate how the hormonal environment evolves. Notice the steep estradiol rise before egg release, the progesterone rise afterward, and the different balance of both hormones in the middle of the luteal phase.{" "}<SourceNumbers value={"2, 3"} /></p>
+          <CycleFigure name="cocktail" />
+          <CycleFigure name="context" />
+        </GuideSection>
+
+        <GuideSection id="hormonal-signals" title={"Meet the Four Main Hormones"}>
+          <div className={science.tableWrap}><table className={science.hormoneTable}>
+<thead>
+<tr>
+<th scope="col">Hormone</th>
+<th scope="col">Biological role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>FSH</strong> — Follicle-stimulating hormone</td>
+<td>Supports ovarian follicle development.{" "}<SourceNumbers value={"1"} /></td>
+</tr>
+<tr>
+<td><strong>Estradiol</strong> (E2) — the principal estrogen during the reproductive years</td>
+<td>Supports endometrial growth and influences signaling in the brain.{" "}<SourceNumbers value={"1, 7"} /></td>
+</tr>
+<tr>
+<td><strong>LH</strong> — Luteinizing hormone</td>
+<td>Its surge initiates the processes leading to egg release.{" "}<SourceNumbers value={"1"} /></td>
+</tr>
+<tr>
+<td><strong>Progesterone</strong> (P4)</td>
+<td>Prepares the uterine lining for implantation.{" "}<SourceNumbers value={"1"} /> Contributes to higher post-ovulatory temperature{" "}<SourceNumbers value={"23"} /> and is a precursor of allopregnanolone.{" "}<SourceNumbers value={"9"} /></td>
+</tr>
+</tbody>
+</table></div>
+          <p>The brain, pituitary gland and ovaries communicate through feedback loops. Most of the time ovarian hormones restrain hormone release from the brain–pituitary system. Sustained high estradiol before ovulation temporarily changes that feedback, helping trigger the LH surge.{" "}<SourceNumbers value={"1"} /></p>
+          <CycleFigure name="feedback" />
+        </GuideSection>
+
+        <GuideSection id="support" title="How can I put this into practice?">
+          <p>Say she’s unusually quiet after work. Her cycle is one piece of context. She might also have slept badly or had a rough meeting. Try asking, “Want to talk about it over dinner, or shall we just eat?”</p>
+          <p>In MoodMap, <strong>Hormones</strong> explains the estimated biology of the day. The <strong>Daily Brief</strong> brings it into everyday life, and <strong>Risk Radar</strong> points out easy misunderstandings. The <strong>Command Deck</strong> gives you practical ways to respond.</p>
+          <p>Turn on an optional daily notification to get a reminder on your phone. <Link href="/learn/period-tracking-for-men#free-premium">Compare Free and Premium</Link>.</p>
+          <GuideStoreLinks path={SLUG} placement="guide-inline" title="Bring today’s guidance with you." subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
+          <p>Read more about <Link href="/learn/support-partner-during-pms">support during PMS</Link> or <Link href="/learn/luteal-phase-relationships">relationships in the luteal phase</Link>.</p>
         </GuideSection>
         <GuideSection id="questions" title="Frequently Asked Questions">
           <div className={styles.faq}>
@@ -217,7 +212,7 @@ export default function CyclePhasesForPartnersPage() {
           </ol>
           <p className={styles.finePrint}>Published by MoodMap editorial. <Link href="/about#maker">About the maker and editorial responsibility.</Link></p>
         </GuideSection>
-        <GuideStoreLinks path={SLUG} title="Bring cycle knowledge into everyday life" subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
+        <GuideStoreLinks path={SLUG} title="See what today might bring." subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
         <GuideRelated items={[{ href: "/learn/period-tracking-for-men", label: "Period tracking for men" }, { href: "/learn/menstrual-cycle-day-by-day-for-partners", label: "A 28-day cycle overview" }, { href: "/intelligence", label: "Cycle Intelligence" }, { href: "/learn/fertile-window-explained", label: "Fertile-window context and its limits" }]} />
       </GuideArticle>
     </>
