@@ -1,13 +1,13 @@
 import { test, expect, dismissPrivacy, expectPageGeometry, events } from "./fixtures.mjs";
 import { HOME_METADATA } from "../../src/lib/product.js";
 
-// Keep this filename so R3.1 replaces the earlier browser checks.
+// Keep this filename so R3.3 replaces the earlier browser checks.
 const heroPlacement = '[data-mm-placement="home-hero"].mm-store-row';
 const endPlacement = '[data-mm-placement="home-end"].mm-store-row';
 const appleDestination = "https://apps.apple.com/app/id6746102626";
 const androidDestination = "https://play.google.com/store/apps/details?id=com.eilev.moodmapnextgen";
 
-test("Homepage R3.1 keeps an interactive cycle, accurate metadata and both download paths", async ({ page }) => {
+test("Homepage R3.3 keeps an interactive cycle, accurate metadata and both download paths", async ({ page }) => {
   await page.goto("/");
   await dismissPrivacy(page);
   const main = page.getByRole("main");
@@ -108,6 +108,11 @@ test("Phone download controls remain above privacy choices and work with keyboar
   await phases.first().press("ArrowRight");
   await expect(phases.nth(1)).toBeChecked();
   await phases.nth(1).press("Tab");
+  const pause = page.getByRole("checkbox", { name: "Pause ring animation" });
+  await expect(pause).toBeFocused();
+  await pause.press("Space");
+  await expect(pause).toBeChecked();
+  await pause.press("Tab");
   await expect(page.getByRole("link", { name: "Full setup guide", exact: true })).toBeFocused();
   await expectPageGeometry(page);
 });
@@ -133,4 +138,37 @@ test("Cycle examples and answers work without JavaScript", async ({ browser }) =
   } finally {
     await page.close();
   }
+});
+
+test("Phase colors, continuous motion, pause and reduced motion stay independent", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await dismissPrivacy(page);
+  const ring = page.locator("figure fieldset");
+  const motion = ring.getByRole("checkbox", { name: "Pause ring animation" });
+  const controls = ring.getByRole("radio");
+  const center = ring.locator("img").locator("..");
+  const readMotion = () => ring.evaluate((el) => {
+    const style = getComputedStyle(el, "::before");
+    return [style.animationDuration, style.animationIterationCount, style.animationPlayState];
+  });
+  await expect(page.locator("h1 em")).toHaveCSS("color", "rgb(188, 70, 46)");
+  const running = await readMotion();
+  expect(running[0]).toBe("1.4s, 15s");
+  expect(running[1]).toBe("1, infinite");
+  await motion.check();
+  expect((await readMotion())[2]).toMatch(/^paused(, paused)?$/);
+  const colors = ["243, 223, 213", "199, 229, 206", "248, 228, 174", "229, 217, 237"];
+  for (const [index, color] of colors.entries()) {
+    await controls.nth(index).click();
+    await expect(center).toHaveCSS("background-color", "rgb(" + color + ")");
+    await expect(motion).toBeChecked();
+  }
+  await motion.uncheck();
+  expect(await readMotion()).toEqual(running);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(motion).toBeHidden();
+  expect(await ring.evaluate((el) => getComputedStyle(el, "::before").animationName)).toBe("none");
+  await controls.nth(1).check();
+  await expect(center).toHaveCSS("background-color", "rgb(199, 229, 206)");
 });

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import localFont from "next/font/local";
-import { ArrowRight, Droplet, Sprout, Sun, Moon, Plus, Heart } from "lucide-react";
+import { ArrowRight, Droplet, Sprout, Sun, Moon, Plus, Heart, Pause, Play } from "lucide-react";
 import StoreButtons from "../components/StoreButtons";
 import { HOME_METADATA, PRODUCT } from "../lib/product";
 import { mobileApplicationJsonLd } from "./seo";
@@ -66,6 +66,11 @@ function CyclePreview() {
             <Icon size={23} strokeWidth={1.85} aria-hidden="true" />
           </label>
         ))}
+        <label className={styles.motion}>
+          <input type="checkbox" aria-label="Pause ring animation" />
+          <Pause aria-hidden="true" size={14} fill="currentColor" />
+          <Play aria-hidden="true" size={14} fill="currentColor" />
+        </label>
       </fieldset>
       <figcaption className={styles.note}>
         {EXAMPLES.map(({ phase, day, tip }) => (

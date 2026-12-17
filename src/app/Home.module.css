@@ -110,9 +110,9 @@
   border: none;
   --wash: #f3dfd5;
 }
-.orbit:has(.phase:nth-of-type(2) :checked) { --wash: #e1e9dc; }
-.orbit:has(.phase:nth-of-type(3) :checked) { --wash: #f6e7c3; }
-.orbit:has(.phase:nth-of-type(4) :checked) { --wash: #e8e1eb; }
+.orbit:has(.phase:nth-of-type(2) :checked) { --wash: #c7e5ce; }
+.orbit:has(.phase:nth-of-type(3) :checked) { --wash: #f8e4ae; }
+.orbit:has(.phase:nth-of-type(4) :checked) { --wash: #e5d9ed; }
 .center {
   position: absolute;
   inset: 6%;
@@ -151,6 +151,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
+  pointer-events: none;
   background: conic-gradient(#90a18b 0deg 89deg, transparent 89deg 91deg, #e6aa45 91deg 179deg, transparent 179deg 181deg, #b09ab7 181deg 269deg, transparent 269deg 271deg, #dc7159 271deg 359deg, transparent 359deg);
   mask: radial-gradient(closest-side, transparent calc(100% - 4px), black calc(100% - 3px));
 }
@@ -172,7 +173,30 @@
 .phase:nth-of-type(2) { top: 14.65%; left: 85.35%; --tone: #4a684d; --tint: #90a18b; }
 .phase:nth-of-type(3) { top: 85.35%; left: 85.35%; --tone: #935105; --tint: #e6aa45; }
 .phase:nth-of-type(4) { top: 85.35%; left: 14.65%; --tone: #735882; --tint: #b09ab7; }
-.phase input {
+.motion {
+  position: absolute;
+  top: 0;
+  left: 0;
+  translate: -50% -50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--muted);
+}
+.motion svg {
+  grid-area: 1/1;
+  pointer-events: none;
+  width: 28px;
+  height: 28px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+}
+.motion:hover svg { background: #fffdf7; }
+.motion:has(:focus-visible) svg { outline: 2px solid var(--ink); outline-offset: 3px; }
+.motion input:checked + svg, .motion input:not(:checked) ~ svg:last-child { display: none; }
+.phase input, .motion input {
   position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
 }
 .phase svg { pointer-events: none; }
@@ -291,17 +315,27 @@
   .hero :global(.mm-store-row) { margin-top: 14px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .orbit::before { animation: settle 1.4s cubic-bezier(.2,.75,.25,1); }
+  .orbit::before {
+    animation: settle 1.4s cubic-bezier(.2,.75,.25,1), drift 15s 1.4s linear infinite;
+  }
+  .orbit:has(.motion input:checked)::before { animation-play-state: paused; }
   .phase:has(:checked) svg { animation: pop .42s ease; }
 }
 @keyframes settle { from { transform: rotate(-36deg); } }
+@keyframes drift {
+  0%   { transform: rotate(0); animation-timing-function: cubic-bezier(.33,.52,.63,1); }
+  25%  { transform: rotate(12deg); animation-timing-function: ease-in-out; }
+  75%  { transform: rotate(-12deg); animation-timing-function: cubic-bezier(.37,0,.67,.48); }
+  100% { transform: rotate(0); }
+}
 @keyframes pop { 50% { transform: scale(1.22); } }
 @supports not selector(:has(*)) {
-  .phase, .hint { display: none; }
-  .orbit::before { background: none; border: 2px solid var(--accent); }
+  .phase, .hint, .motion { display: none; }
+  .orbit::before { animation: none; background: none; border: 2px solid var(--accent); }
   .note > :first-child { visibility: visible; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .motion { display: none; }
   .page :global(.store-btn), .phase { transition: none !important; }
 }
 @media (forced-colors: active) {
