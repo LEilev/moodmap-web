@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { HOME_METADATA, PRODUCT, PUBLIC_PAGES, CONTENT_UPDATES } from "../src/lib/product.js";
 import { syncPublicContent } from "../scripts/sync-public-content.mjs";
 
-// Keep this filename so installing R2 replaces the old R1 acceptance tests.
+// Keep this filename so R3.1 replaces the earlier acceptance tests.
 const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
 const home = read("src/app/page.js");
 
@@ -20,14 +20,18 @@ test("Homepage discovery metadata preserves the official app identity and store 
   assert.equal(PUBLIC_PAGES.find(({ path }) => path === "/").description, HOME_METADATA.description);
 });
 
-test("Homepage keeps a small content budget and one clearly labelled daily example", () => {
+test("Homepage keeps a small content budget and one interactive example cycle", () => {
   const sectionCount = (home.match(/<section\b/g) ?? []).length;
   assert.ok(sectionCount >= 1 && sectionCount <= 6, "Found " + sectionCount + " main sections");
   assert.equal((home.match(/<h1\b/g) ?? []).length, 1);
   assert.equal((home.match(/<figure\b/g) ?? []).length, 1);
   assert.equal((home.match(/data-home-preview="illustrative"/g) ?? []).length, 1);
-  assert.match(home, /not an app screenshot or a prediction/i);
-  assert.doesNotMatch(home, /<details\b|FAQPage|<svg\b|<iframe\b|<video\b/);
+  assert.match(home, /Example guidance for a 28-day cycle/);
+  assert.match(home, /name="cycle-example"/);
+  assert.equal((home.match(/phase: "/g) ?? []).length, 4);
+  assert.match(home, /Period tracker for men/);
+  assert.match(home, /one practical way to support her each day/);
+  assert.doesNotMatch(home, /FAQPage|<iframe\b|<video\b|use client/);
 });
 
 test("Homepage's long-form links resolve to published pages and real section anchors", () => {
@@ -47,14 +51,24 @@ test("Homepage's long-form links resolve to published pages and real section anc
   }
 });
 
+test("Homepage distinguishes setup, daily guidance and optional Premium alerts", () => {
+  const setup = home.match(/<section id="how-it-works"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.match(setup, /first day of her last period/i);
+  assert.match(setup, /usual cycle length if you know it/i);
+  assert.match(setup, /Daily Brief/);
+  assert.match(setup, /estimated phase/);
+  assert.match(setup, /Pick a time for your daily notification/);
+  assert.match(setup, /Premium adds alerts for her expected PMS and ovulation windows/);
+});
+
 test("Homepage keeps clear model limits and optional Premium without unsupported promises", () => {
-  assert.match(home, /estimated cycle timing/i);
-  assert.match(home, /not a measurement of her hormones, mood or desire/i);
-  assert.match(home, /her words and boundaries come first/i);
-  assert.match(home, /editorial application, not medical advice/i);
+  assert.match(home, /estimated phase/i);
+  assert.match(home, /can’t measure her hormones or tell you how she feels/i);
+  assert.match(home, /her own words come first/i);
+  assert.match(home, /medical decisions, contraception or fertility planning/i);
   assert.match(home, /Optional Premium/);
-  assert.match(home, /Daily cycle context and practical guidance/);
-  assert.match(home, /Fuller daily guidance and risk insights/);
+  assert.match(home, /Daily cycle guidance and a practical tip are free/);
+  assert.match(home, /full Command Deck and extra alerts/);
   assert.match(home, /local prices and subscription terms before purchase/);
   assert.doesNotMatch(home, /aggregateRating|reviewCount|clinically proven|AI-powered|free trial|[$€£]\s*\d|\b\d+%\s*capacity/i);
 });

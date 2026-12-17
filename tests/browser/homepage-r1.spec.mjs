@@ -1,28 +1,40 @@
 import { test, expect, dismissPrivacy, expectPageGeometry, events } from "./fixtures.mjs";
 import { HOME_METADATA } from "../../src/lib/product.js";
 
-// Keep this filename so installing R2 replaces the old R1 browser checks.
+// Keep this filename so R3.1 replaces the earlier browser checks.
 const heroPlacement = '[data-mm-placement="home-hero"].mm-store-row';
 const endPlacement = '[data-mm-placement="home-end"].mm-store-row';
 const appleDestination = "https://apps.apple.com/app/id6746102626";
 const androidDestination = "https://play.google.com/store/apps/details?id=com.eilev.moodmapnextgen";
 
-test("Homepage R2 keeps a compact daily example, accurate metadata and both download paths", async ({ page }) => {
+test("Homepage R3.1 keeps an interactive cycle, accurate metadata and both download paths", async ({ page }) => {
   await page.goto("/");
   await dismissPrivacy(page);
   const main = page.getByRole("main");
   await expect(main.getByRole("heading", { level: 1 })).toHaveCount(1);
   await expect(main.getByRole("heading", { level: 1 })).toContainText(/Understand\s*her cycle\.\s*Show up better\./);
   expect(await main.locator("section").count()).toBeLessThanOrEqual(6);
-  await expect(main.locator("details")).toHaveCount(0);
+  await expect(main.locator("details")).toHaveCount(4);
+  await expect(main.locator("details[open]")).toHaveCount(0);
   await expect(main.locator("#how-it-works ol > li")).toHaveCount(3);
   const example = main.locator('[data-home-preview="illustrative"]');
   await expect(example).toHaveCount(1);
-  await expect(example).toContainText(/illustrative example, not an app screenshot or a prediction/i);
-  await expect(example.locator("svg")).toHaveCount(0);
-  for (const lane of ["PLAN", "READ", "BOND", "SELF"]) {
-    await expect(main.getByText(lane, { exact: true })).toHaveCount(1);
+  await expect(example).toHaveAccessibleName("Example guidance for a 28-day cycle");
+  const artwork = example.getByRole("img", { name: /Two smiling ovals hugging/ });
+  await expect(artwork).toBeVisible();
+  await expect.poll(() => artwork.evaluate((img) => img.naturalWidth)).toBeGreaterThan(0);
+  await expect(example.getByText("A little closer")).toBeVisible();
+  const choices = example.getByRole("radio");
+  await expect(choices).toHaveCount(4);
+  await expect(choices.first()).toBeChecked();
+  for (const [index, text] of ["heating pad", "Plan that date", "Hold her gaze", "dishes"].entries()) {
+    await choices.nth(index).check();
+    await expect(example.locator("figcaption > div:visible")).toHaveCount(1);
+    await expect(example.locator("figcaption > div:visible")).toContainText(text);
   }
+  await main.locator("#premium summary").click();
+  await expect(main.locator("#premium a")).toHaveAttribute("href", "/pro");
+  await main.locator("#premium summary").click();
 
   await expect(page).toHaveTitle(HOME_METADATA.title);
   const canonical = await page.locator('link[rel="canonical"]').getAttribute("href");
@@ -37,6 +49,9 @@ test("Homepage R2 keeps a compact daily example, accurate metadata and both down
     await expect(row.getByRole("link", { name: /Google Play\s*Get on Google Play/ })).toHaveAttribute("href", androidDestination);
   }
   const schema = await page.locator('script[type="application/ld+json"]').evaluateAll((nodes) => nodes.map((node) => JSON.parse(node.textContent)).find((item) => item["@type"] === "MobileApplication"));
+  expect(schema.image).toBe("https://moodmap-app.com/home/little-closer.jpg");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", schema.image);
+  await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", schema.image);
   expect(schema.name).toBe("MoodMap: Relationship Timing");
   expect(schema.operatingSystem).toBe("iOS, Android");
   expect(schema).not.toHaveProperty("aggregateRating");
@@ -49,7 +64,7 @@ test("Phone download controls remain above privacy choices and work with keyboar
   const privacyHeading = page.getByRole("heading", { name: "Your privacy choices", exact: true });
   await expect(privacyHeading).toBeVisible();
   const storeControls = page.locator(heroPlacement).getByRole("link");
-  const definition = page.getByRole("main").locator("p").filter({ hasText: /^MoodMap is a period tracker for men/ });
+  const definition = page.getByRole("main").locator("p").filter({ hasText: /^MoodMap helps you track/ });
   for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
     for (const element of [definition, ...await storeControls.all()]) {
@@ -88,6 +103,11 @@ test("Phone download controls remain above privacy choices and work with keyboar
   });
   expect(outline, "keyboard focus should have a visible outline").toBe(true);
   await android.press("Tab");
+  const phases = page.getByRole("radio");
+  await expect(phases.first()).toBeFocused();
+  await phases.first().press("ArrowRight");
+  await expect(phases.nth(1)).toBeChecked();
+  await phases.nth(1).press("Tab");
   await expect(page.getByRole("link", { name: "Full setup guide", exact: true })).toBeFocused();
   await expectPageGeometry(page);
 });
@@ -99,4 +119,18 @@ test("Homepage final store click preserves consented placement and platform attr
   await page.locator(endPlacement).locator('a[href*="play.google.com"]').click();
   await expect.poll(() => events(analyticsCalls, "store_click").length).toBe(1);
   expect(events(analyticsCalls, "store_click")[0][2]).toMatchObject({ platform: "android", placement: "home-end", content_path: "/", page_path: "/" });
+});
+
+test("Cycle examples and answers work without JavaScript", async ({ browser }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 360, height: 740 } });
+  try {
+    await page.goto("http://127.0.0.1:4173/");
+    await page.getByRole("radio").last().check();
+    await expect(page.locator("figcaption > div:visible")).toContainText("dishes");
+    await page.locator("#command-deck summary").click();
+    await expect(page.locator("#command-deck a")).toBeVisible();
+    await expectPageGeometry(page);
+  } finally {
+    await page.close();
+  }
 });
