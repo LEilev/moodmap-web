@@ -20,6 +20,9 @@ export const PRODUCT = Object.freeze({
     { code: "de", name: "German" },
     { code: "pt-BR", name: "Brazilian Portuguese" },
     { code: "es-419", name: "Latin American Spanish" },
+    { code: "fr", name: "French" },
+    { code: "it", name: "Italian" },
+    { code: "pl", name: "Polish" },
   ],
   languageNote: "Language availability can vary by app version and platform; check the current store listing.",
   summary:
@@ -57,17 +60,54 @@ export const COMMAND_DECK_LANES = Object.freeze([
   { name: "SELF", title: "Manage your own response", description: "Your tone, impulses, confidence, boundaries and reactions are the part you can work on directly." },
 ]);
 
+// Share /pro’s access rows with the public text export. Counts here are
+// product limits, never the number of Moves in a particular example day.
+export const PLAN_COMPARISON = Object.freeze([
+  {
+    name: "Command Deck",
+    free: "One Move today, including its WHY",
+    premium: "Every Move and WHY across PLAN, READ, BOND and SELF",
+  },
+  {
+    name: "Brief and Risk",
+    free: "The opening of today’s Brief and Risk Assessment",
+    premium: "The full Brief and Risk Assessment",
+  },
+  {
+    name: "Other days",
+    free: "Browse dates and estimated phases",
+    premium: "Read the full guidance for past and upcoming days",
+  },
+  {
+    name: "Science",
+    free: "Search, source links, 18 core answers and a daily selection when available",
+    premium: "All 94 answers, with findings and limits of the evidence",
+  },
+  {
+    name: "Daily notifications",
+    free: "A daily insight, every day or on selected days",
+    premium: "The same insight plus a practical tip",
+  },
+  {
+    name: "Cycle and Risk alerts",
+    free: "Daily notifications and personal reminders only",
+    premium: "Optional cycle alerts and up to two Risk alerts per cycle",
+  },
+  {
+    name: "Calendar notes",
+    free: "Up to 3 saved notes and one-time reminders",
+    premium: "Unlimited notes and reminders that can repeat next cycle or every cycle",
+  },
+]);
+
 export const FREE_FEATURES = Object.freeze([
-  "Daily cycle and phase context",
-  "Free daily guidance",
-  "A practical starting point for your response",
+  "Cycle tracking, the calendar, the hormone chart and today’s full Hormones explanation",
+  ...PLAN_COMPARISON.map(row => row.name + " — " + row.free),
 ]);
 
 export const PREMIUM_FEATURES = Object.freeze([
-  "Fuller Brief and Risk content",
-  "Complete PLAN, READ, BOND and SELF Command Deck",
-  "Deeper WHY explanations and cycle insights",
-  "Additional optional timing alerts",
+  "Everything included in Free",
+  ...PLAN_COMPARISON.map(row => row.name + " — " + row.premium),
 ]);
 
 export const PRODUCT_FEATURES = Object.freeze([
@@ -88,7 +128,7 @@ export const CONTENT_UPDATES = Object.freeze({
   "/": "2026-12-15",
   "/about": "2026-12-13",
   "/intelligence": "2026-11-10",
-  "/pro": "2026-12-13",
+  "/pro": "2026-12-18",
   "/learn": "2026-12-18",
   "/learn/menstrual-cycle-phases-for-partners": "2026-12-17",
   "/learn/period-tracking-for-men": "2026-12-17",
@@ -109,7 +149,7 @@ export const PUBLIC_PAGES = Object.freeze([
   { path: "/", title: PRODUCT.name, description: HOME_METADATA.description },
   { path: "/about", title: "About MoodMap", description: "The independent maker, official app identity and product facts." },
   { path: "/intelligence", title: "Cycle Intelligence", description: "How modeled biology becomes possible context, and where the model fits." },
-  { path: "/pro", title: "Premium", description: "Free daily guidance, optional Premium in the app, and official store links for local prices and terms." },
+  { path: "/pro", title: "Premium", description: "Compare MoodMap Free and Premium for daily Moves, Brief and Risk, Science, alerts and calendar reminders. Try the same Day 1 notification on both plans." },
   { path: "/learn", title: "Guides", description: "Menstrual cycle guides for partners covering cycle phases, period tracking for men, PMS support, relationship timing and how MoodMap works." },
   { path: "/learn/menstrual-cycle-phases-for-partners", title: "Menstrual cycle phases for partners", description: "Two main ovarian phases, four commonly named stages and six practical cycle windows. Explore partner advice, illustrated hormone profiles and 31 scientific references." },
   { path: "/learn/cycle-aware-relationship-timing", title: "Cycle-aware relationship timing", description: "Using cycle context for support, conversations and intimacy." },

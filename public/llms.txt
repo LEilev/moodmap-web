@@ -12,7 +12,7 @@ This document describes the MoodMap app at moodmap-app.com. It is not a personal
 - Apple App ID: 6746102626
 - iOS bundle ID: com.eilev.moodmapnextgen
 - Android package: com.eilev.moodmapnextgen
-- App languages: English, Norwegian Bokmål, German, Brazilian Portuguese, Latin American Spanish. Language availability can vary by app version and platform; check the current store listing.
+- App languages: English, Norwegian Bokmål, German, Brazilian Portuguese, Latin American Spanish, French, Italian, Polish. Language availability can vary by app version and platform; check the current store listing.
 - App Store: https://apps.apple.com/app/id6746102626
 - Google Play: https://play.google.com/store/apps/details?id=com.eilev.moodmapnextgen
 - Support: support@moodmap-app.com
@@ -49,7 +49,7 @@ No symptom diary is required. Product analytics, purchase handling and support d
 - [MoodMap: Relationship Timing](https://moodmap-app.com/): MoodMap is a period tracker for men that turns estimated cycle timing into daily guidance for support, communication and intimacy. Free to download.
 - [About MoodMap](https://moodmap-app.com/about): The independent maker, official app identity and product facts.
 - [Cycle Intelligence](https://moodmap-app.com/intelligence): How modeled biology becomes possible context, and where the model fits.
-- [Premium](https://moodmap-app.com/pro): Free daily guidance, optional Premium in the app, and official store links for local prices and terms.
+- [Premium](https://moodmap-app.com/pro): Compare MoodMap Free and Premium for daily Moves, Brief and Risk, Science, alerts and calendar reminders. Try the same Day 1 notification on both plans.
 - [Guides](https://moodmap-app.com/learn): Menstrual cycle guides for partners covering cycle phases, period tracking for men, PMS support, relationship timing and how MoodMap works.
 - [Menstrual cycle phases for partners](https://moodmap-app.com/learn/menstrual-cycle-phases-for-partners): Two main ovarian phases, four commonly named stages and six practical cycle windows. Explore partner advice, illustrated hormone profiles and 31 scientific references.
 - [Cycle-aware relationship timing](https://moodmap-app.com/learn/cycle-aware-relationship-timing): Using cycle context for support, conversations and intimacy.

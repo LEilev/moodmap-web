@@ -14,7 +14,7 @@ The intended experience is quick: open the app, get the day’s possible mood, e
 - Apple App ID: 6746102626
 - iOS bundle ID: com.eilev.moodmapnextgen
 - Android package: com.eilev.moodmapnextgen
-- App languages: English, Norwegian Bokmål, German, Brazilian Portuguese, Latin American Spanish. Language availability can vary by app version and platform; check the current store listing.
+- App languages: English, Norwegian Bokmål, German, Brazilian Portuguese, Latin American Spanish, French, Italian, Polish. Language availability can vary by app version and platform; check the current store listing.
 - App Store: https://apps.apple.com/app/id6746102626
 - Google Play: https://play.google.com/store/apps/details?id=com.eilev.moodmapnextgen
 - Support: support@moodmap-app.com
@@ -56,16 +56,25 @@ MoodMap at this domain is a relationship-timing app for men. It is not an emotio
 
 ### Free baseline
 
-- Daily cycle and phase context
-- Free daily guidance
-- A practical starting point for your response
+- Cycle tracking, the calendar, the hormone chart and today’s full Hormones explanation
+- Command Deck — One Move today, including its WHY
+- Brief and Risk — The opening of today’s Brief and Risk Assessment
+- Other days — Browse dates and estimated phases
+- Science — Search, source links, 18 core answers and a daily selection when available
+- Daily notifications — A daily insight, every day or on selected days
+- Cycle and Risk alerts — Daily notifications and personal reminders only
+- Calendar notes — Up to 3 saved notes and one-time reminders
 
 ### Premium expansion
 
-- Fuller Brief and Risk content
-- Complete PLAN, READ, BOND and SELF Command Deck
-- Deeper WHY explanations and cycle insights
-- Additional optional timing alerts
+- Everything included in Free
+- Command Deck — Every Move and WHY across PLAN, READ, BOND and SELF
+- Brief and Risk — The full Brief and Risk Assessment
+- Other days — Read the full guidance for past and upcoming days
+- Science — All 94 answers, with findings and limits of the evidence
+- Daily notifications — The same insight plus a practical tip
+- Cycle and Risk alerts — Optional cycle alerts and up to two Risk alerts per cycle
+- Calendar notes — Unlimited notes and reminders that can repeat next cycle or every cycle
 
 MoodMap is free to download and includes daily cycle context and free guidance. Premium adds the fuller read and more ways to act on it. Premium expands the Brief and Risk content, opens the complete Command Deck, and adds deeper insights and additional optional alerts.
 
@@ -105,7 +114,7 @@ MoodMap is developed independently in Norway by Lars Eilev Skiaker. The site pub
 - [MoodMap: Relationship Timing](https://moodmap-app.com/): MoodMap is a period tracker for men that turns estimated cycle timing into daily guidance for support, communication and intimacy. Free to download.
 - [About MoodMap](https://moodmap-app.com/about): The independent maker, official app identity and product facts.
 - [Cycle Intelligence](https://moodmap-app.com/intelligence): How modeled biology becomes possible context, and where the model fits.
-- [Premium](https://moodmap-app.com/pro): Free daily guidance, optional Premium in the app, and official store links for local prices and terms.
+- [Premium](https://moodmap-app.com/pro): Compare MoodMap Free and Premium for daily Moves, Brief and Risk, Science, alerts and calendar reminders. Try the same Day 1 notification on both plans.
 - [Guides](https://moodmap-app.com/learn): Menstrual cycle guides for partners covering cycle phases, period tracking for men, PMS support, relationship timing and how MoodMap works.
 - [Support](https://moodmap-app.com/support): App, subscription and privacy support.
 - [Privacy Policy](https://moodmap-app.com/privacy-policy): Data processing and privacy choices.
