@@ -51,7 +51,7 @@ export default function CyclePhasesForPartnersPage() {
         opening={
           <GuideOpening path={SLUG} readingTime={READING_TIME} label="The science of her cycle"
             heading={<>Menstrual cycle phases{" "}<em>for partners</em></>}
-            lead={<>When her period starts, she may feel <strong>emotionally better and physically worse.</strong> Pick a window for one way to help.</>}
+            lead={<><strong>What changes across her cycle?</strong> Choose a window to explore the science and find one way to help.</>}
             actions={<a href="#phase-overview">Two phases, four stages, six windows <ArrowDown size={18} aria-hidden="true" /></a>}>
             <WindowPicker />
           </GuideOpening>

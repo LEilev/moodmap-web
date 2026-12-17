@@ -1,4 +1,5 @@
 /* Cycle science figures and reading notes. */
+.sciencePage > article { --pms: #f3b8bf; }
 .cite { font-size: .75em; line-height: 0; vertical-align: super; font-variant-numeric: tabular-nums; }
 .cite a { padding-inline: .07em; }
 .windowHeading { margin-top: 2rem !important; font-size: clamp(1.2rem, 2vw, 1.48rem) !important; }

@@ -16,7 +16,7 @@
   content: ""; position: absolute; inset: 5% 0; margin: auto; height: 90%; aspect-ratio: 1; border-radius: 50%;
   background: conic-gradient(from -30deg, #dc7159 0deg 59deg, transparent 59deg 61deg, #90a18b 61deg 119deg,
     transparent 119deg 121deg, #e6aa45 121deg 179deg, transparent 179deg 181deg, #7ba5af 181deg 239deg,
-    transparent 239deg 241deg, #b09ab7 241deg 299deg, transparent 299deg 301deg, #cd8586 301deg 359deg, transparent 359deg);
+    transparent 239deg 241deg, #b09ab7 241deg 299deg, transparent 299deg 301deg, #a4122a 301deg 359deg, transparent 359deg);
   mask: radial-gradient(closest-side, transparent calc(100% - 4px), black calc(100% - 3px));
 }
 .center {
@@ -26,6 +26,22 @@
   background-image: radial-gradient(#16242a12 .7px, transparent .9px); background-size: 6px 6px;
 }
 .center img { width: 87%; height: auto; }
+.orbit:has([value="pms"]:checked) .center {
+  background-image: radial-gradient(#6f001614 .7px, transparent .9px),
+    radial-gradient(circle at 50% 55%, #ffebe3 0%, #f7bdc0 47%, #e17e87 100%);
+  background-size: 6px 6px, 100% 100%;
+}
+.gesture {
+  position: absolute; display: none; width: 10.8%; aspect-ratio: 1;
+  left: 26%; top: 14.6%; transform: rotate(-13deg); pointer-events: none;
+}
+.gesture svg { width: 100%; height: 100%; }
+.orbit:has([value="menstruation"]:checked) .gesture[data-window="menstruation"],
+.orbit:has([value="follicular"]:checked) .gesture[data-window="follicular"],
+.orbit:has([value="ovulation"]:checked) .gesture[data-window="ovulation"],
+.orbit:has([value="post-ovulation"]:checked) .gesture[data-window="post-ovulation"],
+.orbit:has([value="luteal"]:checked) .gesture[data-window="luteal"],
+.orbit:has([value="pms"]:checked) .gesture[data-window="pms"] { display: block; }
 .window {
   position: absolute; display: flex; align-items: center; justify-content: center; gap: .38rem;
   border: 1px solid var(--tone); border-radius: 100px; min-height: 44px; padding: .48rem .9rem;
@@ -40,7 +56,7 @@
 .window:nth-of-type(3) { --tone: #8b4c06; left: 84%; top: 73%; }
 .window:nth-of-type(4) { --tone: #35626d; left: 50%; top: 95%; }
 .window:nth-of-type(5) { --tone: #735882; left: 16%; top: 73%; }
-.window:nth-of-type(6) { --tone: #994454; left: 16%; top: 27%; }
+.window:nth-of-type(6) { --tone: #920d24; left: 16%; top: 27%; }
 .window:has(:checked) { color: white; background: var(--tone); }
 .window:has(:focus-visible) { outline: 3px solid var(--guide-ink); outline-offset: 3px; }
 .ideas {
@@ -54,6 +70,7 @@
   display: flex; align-items: center; min-height: 44px; gap: .35rem; width: fit-content;
   font-size: .88rem; font-weight: 720; color: var(--guide-accent);
 }
+.picker:has([value="pms"]:checked) .ideas a { color: #930f24; }
 .ideas a:hover { text-decoration: underline; text-underline-offset: .22em; }
 .picker:has([value="menstruation"]:checked) .ideas div:nth-child(1),
 .picker:has([value="follicular"]:checked) .ideas div:nth-child(2),
@@ -70,6 +87,7 @@
   .window { padding-inline: .54rem; font-size: .8rem; gap: .25rem; }
   .window svg { width: 15px; }
   .center img { width: 80%; }
+  .gesture { width: 11.9%; top: 14.5%; }
   .ideas { font-size: .95rem; }
 }
 @container (max-width: 19rem) {
