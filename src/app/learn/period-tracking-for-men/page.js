@@ -101,8 +101,8 @@ export default function PeriodTrackingForMenPage() {
             <p><strong>Daily Brief</strong>She’s mentioned that little Italian place twice. If she sounds excited about going, take the hint.</p>
             <p><strong>Your Move</strong>“I found us a table for Friday at seven. Want to try it?”</p>
           </div>
-          <p>The calendar gives you a reason to pay attention. Her enthusiasm tells you whether the idea fits.</p>
-          <p className={tracker.note}>The day and notification examples illustrate how MoodMap works. Actual wording and timing vary. The chocolate example draws on a review of average food intake across cycle phases. Individual appetite varies. <SourceNumbers numbers={[7]} /></p>
+          <p>She told you where she wanted to go. You remembered and made the plan.</p>
+          <p className={tracker.note}>The chocolate example at the top of this guide draws on a review comparing average food intake across cycle phases. <SourceNumbers numbers={[7]} /></p>
         </GuideSection>
 
         <GuideSection id="daily-guidance" title="What Does MoodMap Tell You Each Day?">
@@ -116,10 +116,10 @@ export default function PeriodTrackingForMenPage() {
 
         <GuideSection id="why-track" title="Why Should Men Track Their Partner’s Menstrual Cycle?">
           <p>Think about the difference between buying her usual period supplies on your way home and making a second trip after she’s run out. A little notice can save both of you a lot of trouble.</p>
-          <p>Her cycle can also give you clues about what to ask her.</p>
+          <p><strong>Discover what her cycle can reveal.</strong></p>
           <ul>
             <li><strong>Menstruation.</strong> Nausea and fatigue can accompany cramps. If she’s feeling sick, check what she can stomach before you sort out dinner. <SourceNumbers numbers={[1]} /></li>
-            <li><strong>Ovulation.</strong> Desire can increase around mid-cycle. If she’s flirting, give her your full attention. A date alone can’t tell you what she wants. <SourceNumbers numbers={[2]} /></li>
+            <li><strong>Ovulation.</strong> Desire can increase around mid-cycle. If she’s flirting, put your phone down, hold her gaze and flirt back. <SourceNumbers numbers={[2]} /></li>
             <li><strong>Luteal phase.</strong> Some women feel a stronger pull toward people they’re close to. A quiet evening together might be exactly what she had in mind. <SourceNumbers numbers={[3]} /></li>
           </ul>
         </GuideSection>
@@ -127,11 +127,11 @@ export default function PeriodTrackingForMenPage() {
         <GuideSection id="calendar-guidance" title="How Do I Know Which Phase of Her Menstrual Cycle She's In?">
           <p>Start with her period date and usual cycle length. MoodMap estimates the current day and groups its guidance into six windows. Explore <Link href="/learn/menstrual-cycle-phases-for-partners#everyday-examples">all six windows and what they mean for partners</Link>.</p>
           <p>Why use her own cycle length? Across 612,613 ovulatory cycles recorded by app users, the average length was 29.3 days. Only about one in eight cycles (≈13%) lasted exactly 28 days. <SourceNumbers numbers={[5]} /></p>
-          <p>Ovulation timing can vary even when two cycles have the same length. Dates alone can’t confirm when it happened. <SourceNumbers numbers={[6]} /> See <Link href="/learn/menstrual-cycle-phases-for-partners#cycle-variation">a 28-day cycle at a glance</Link>.</p>
+          <p>Ovulation can fall on different days even in two cycles of the same length. <SourceNumbers numbers={[6]} /> See how MoodMap estimates when ovulation may occur in <Link href="/learn/menstrual-cycle-phases-for-partners#cycle-variation">a 28-day cycle</Link>.</p>
         </GuideSection>
 
         <GuideSection id="choose-tracker" title="What Makes a Good Period Tracker for Men?">
-          <p id="comparison" className={tracker.anchor}>If you just want a reminder, your phone’s calendar may be enough. For daily advice or a shared calendar, <Link href="/learn/best-period-tracking-apps-for-men">compare period trackers for men</Link>.</p>
+          <p id="comparison" className={tracker.anchor}>Look at what comes with the reminder. MoodMap can flag an upcoming PMS window, explain what might change and give you a practical way to help. <Link href="/learn/best-period-tracking-apps-for-men">Compare period trackers for men</Link>.</p>
           <p>Already using Flo? See <Link href="/learn/moodmap-vs-flo-for-partners">MoodMap vs Flo for Partners</Link> to decide who updates the dates and what you each see.</p>
         </GuideSection>
 
@@ -139,11 +139,10 @@ export default function PeriodTrackingForMenPage() {
           <p>Yes. Start with what you wish he understood. For example, “When my cramps start, I’d love it if you handled dinner.” If you choose to share dates, he can use MoodMap on his phone and you can keep using whichever app you prefer.</p>
         </GuideSection>
 
-        <GuideSection id="privacy" title="Privacy, Cycle Estimates and Individual Differences">
+        <GuideSection id="privacy" title="Privacy and Cycle Estimates">
           <p>Agree on what she wants to share and who can see reminders on your lock screen. See <Link href="/learn/track-period-without-sharing-an-app">how to track on your own phone without sharing an app</Link>.</p>
           <div id="model-fit" className={tracker.anchor}>
-            <p>The natural-cycle model may be unsuitable during pregnancy, postpartum changes, highly irregular cycles or when hormonal contraception suppresses ovulation.</p>
-            <p>MoodMap does not measure individual hormone concentrations, confirm ovulation or provide contraception, fertility planning or medical diagnosis.</p>
+            <p>MoodMap shows typical hormone patterns for her estimated cycle day. The model follows a natural menstrual cycle and uses the dates she shares to time your daily guidance.</p>
           </div>
           <p>Read <Link href="/intelligence#model-fit">how MoodMap estimates her cycle</Link> and <Link href="/privacy-policy">MoodMap’s Privacy Policy</Link>.</p>
         </GuideSection>
@@ -153,7 +152,7 @@ export default function PeriodTrackingForMenPage() {
         </GuideSection>
 
         <GuideSection id="scientific-references" title="Scientific References">
-          <p>The scientific publications inform the biological explanations. The practical relationship examples represent MoodMap&apos;s editorial applications.</p>
+          <p>These studies explain the biology behind the guide. MoodMap turns those findings into practical suggestions for partners.</p>
           <ol className={tracker.references}>{REFERENCES.map(({ number, author, title, url }) => <li key={number} id={`ref-${number}`}><span className={tracker.referenceNumber}>{String(number).padStart(2, "0")}</span><div><strong>{author}</strong> <a href={url} target="_blank" rel="noopener noreferrer">{title}</a></div></li>)}</ol>
         </GuideSection>
 

@@ -121,7 +121,7 @@ export default function HomePage() {
         </div>
         <ol className={styles.steps}>
           <li><h3>Set up her cycle</h3><p>Enter the first day of her last period. Add her usual cycle length if you know it.</p></li>
-          <li><h3>Get your Daily Brief</h3><p>See her estimated phase, what to watch for and one way to support her today.</p></li>
+          <li><h3>Get your Daily Brief</h3><p>See her estimated phase. Understand how she may be feeling and why.</p></li>
           <li><h3>Choose your alerts</h3><p>Pick a time for your daily notification. Premium adds alerts for her expected PMS and ovulation windows.</p></li>
         </ol>
       </section>
@@ -134,10 +134,10 @@ export default function HomePage() {
           </div>
           <div>
             <Answer question="What do I get each day?" id="command-deck">
-              A brief look at what may be changing in her cycle and a practical suggestion. The <Link href="/pro#moves">Command Deck</Link> gives you options for planning a date, reading a moment, getting closer or managing your own reactions.
+              A daily insight and one practical Move, with the reason behind it. If she’s exhausted but still wants to go out, try “I’ll drive. We can head home whenever you’re ready.” <Link href="/pro#moves">Explore the Command Deck</Link>
             </Answer>
-            <Answer question="How accurate is it?">
-              MoodMap estimates <Link href="/learn/menstrual-cycle-phases-for-partners">menstrual cycle phases</Link> from dates. Irregular cycles or hormonal contraception can make those estimates less useful. The app can’t measure her hormones or tell you how she feels. Her own words come first. <Link href="/intelligence#model-fit">How the model works</Link>
+            <Answer question="What can her cycle tell me?">
+              Her mood can lift just as the cramps kick in. MoodMap draws on research into <Link href="/learn/menstrual-cycle-phases-for-partners">menstrual cycle phases</Link> to explain how her mood, energy and desire can change. You’ll know what to look for and how to respond. <Link href="/intelligence#model-fit">How the model works</Link>
             </Answer>
             <Answer question="Does she need an account?">
               No. MoodMap works on your phone alone. She doesn’t need to connect an account or log symptoms. <Link href="/privacy-policy">Privacy policy</Link>
@@ -147,7 +147,6 @@ export default function HomePage() {
             </Answer>
           </div>
         </div>
-        <p className={`${styles.container} ${styles.scope}`}>For relationship guidance only. Don’t use MoodMap for medical decisions, contraception or fertility planning.</p>
       </section>
     </main>
   );

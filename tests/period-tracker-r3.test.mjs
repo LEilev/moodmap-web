@@ -64,7 +64,8 @@ test("Three static example days require neither personal data nor a client scrip
   assert.doesNotMatch(example, /["']use client["']|<form\b|<input(?!\s+type="radio")|<textarea\b|\bon(?:Change|Click|Input)=/);
   assert.doesNotMatch(example, /\b(?:fetch|localStorage|sessionStorage|XMLHttpRequest|gtag|dataLayer|sendBeacon|indexedDB|document\.cookie)\b/);
   assert.match(code, /day eight/i);
-  assert.match(code, /does not measure individual hormone concentrations, confirm ovulation/);
+  assert.match(code, /MoodMap shows typical hormone patterns for her estimated cycle day/);
+  assert.match(code, /estimates when ovulation may occur/);
 });
 
 test("FAQ content matches the JSON-LD input and covers the documented searches", () => {

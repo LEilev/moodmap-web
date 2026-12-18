@@ -268,8 +268,8 @@ export const FAQ = [
     "a": "PMS is a syndrome of recurring symptoms, not a third ovarian phase. Its timing and severity vary. [2, 29] MoodMap’s estimated premenstrual window is a practical way of presenting that part of the cycle."
   },
   {
-    "q": "Can MoodMap measure her hormones or confirm ovulation?",
-    "a": "No. MoodMap provides timing-based estimates and illustrative hormone profiles, not measurements of individual hormone levels or confirmed ovulation. It is designed around naturally occurring menstrual cycles. Hormonal contraception that suppresses ovulation, pregnancy, postpartum changes or irregular cycles can make the model a poor fit. Use information she chooses to share and respond to her actual experience. MoodMap is not a diagnostic or contraceptive tool."
+    "q": "How does MoodMap explain her hormones day by day?",
+    "a": "MoodMap uses her period start date and usual cycle length to estimate her cycle day. The chart shows how hormones typically rise and fall across a natural cycle. [1–3] Each day, MoodMap connects those patterns to changes she may notice in her mood or energy and gives you one practical way to help."
   },
   {
     "q": "What is the difference between PMS and PMDD?",
@@ -277,6 +277,6 @@ export const FAQ = [
   },
   {
     "q": "Should I track my partner’s cycle?",
-    "a": "Talk about whether it would be helpful to both of you and use the information she chooses to share. Cycle context can support understanding alongside communication."
+    "a": "Ask her if she’d like you to keep track and what would help most. If she wants a heads-up before her period, use the dates she shares to set a reminder on your phone."
   }
 ];

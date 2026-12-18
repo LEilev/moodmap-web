@@ -25,7 +25,7 @@ export const PRODUCT = Object.freeze({
   ],
   languageNote: "Language availability can vary by app version and platform; check the current store listing.",
   summary:
-    "MoodMap helps men understand their partner’s estimated menstrual cycle through daily hormone explanations, relationship context and practical guidance for support, communication and intimacy.",
+    "MoodMap is a period tracker for men. It explains how hormonal changes can affect a partner’s mood, energy and desire, then suggests one practical way to support her each day.",
   freeSummary:
     "Free includes today’s Hormones explanation, one practical Move and its WHY, a calendar and optional daily notifications.",
   premiumSummary:
@@ -37,19 +37,19 @@ export const PRODUCT = Object.freeze({
   purchaseInstructions:
     "Download MoodMap from the App Store or Google Play, then open the app to view Premium options.",
   settingsSummary:
-    "Adjust cycle length, menstruation length and the PMS window in the app. Use the current options in Settings to match the information your partner chooses to share.",
+    "In Settings, adjust cycle length, period length and the PMS window to match the pattern your partner shares with you.",
   modelScope:
-    "The model uses timing in a natural menstrual cycle. Hormonal contraception that suppresses ovulation, pregnancy, postpartum changes and irregular cycles can make that model a poor fit. Cycle dates cannot confirm ovulation or measure individual hormones.",
-  boundaries:
-    "MoodMap uses cycle estimates. It does not record a partner’s actual mood, measure hormones, provide medical advice, diagnose conditions, or support contraception or fertility planning. Her words, preferences and boundaries come first.",
+    "MoodMap uses her period start date and usual cycle length to estimate her cycle day. It matches that day to typical hormone patterns in a natural menstrual cycle and explains how they can affect mood, energy and desire.",
+  dailyGuidance:
+    "The Daily Brief explains what she might be experiencing. The Risk Assessment flags a moment you could misread. The Command Deck gives you a Move to try and explains why it can help.",
   privacySummary:
-    "No symptom diary is required. Product analytics, purchase handling and support data are described in the Privacy Policy; private guidance does not mean that no data is processed.",
+    "You can use MoodMap on your own phone without a shared account or symptom diary. The Privacy Policy explains how MoodMap handles cycle data, analytics, purchases and support requests.",
 });
 
 // Homepage-specific discovery metadata. Keep the official app name unchanged.
 export const HOME_METADATA = Object.freeze({
   title: "MoodMap – Menstrual Cycle App for Men",
-  description: "MoodMap is a period tracker for men that turns estimated cycle timing into daily guidance for support, communication and intimacy. Free to download.",
+  description: "MoodMap is a period tracker for men. Use estimated cycle timing to understand changes in her mood and energy and get one practical tip each day.",
 });
 
 export const COMMAND_DECK_LANES = Object.freeze([
@@ -80,7 +80,7 @@ export const PLAN_COMPARISON = Object.freeze([
   {
     name: "Science",
     free: "Search, source links, 18 core answers and a daily selection when available",
-    premium: "All 94 answers, with findings and limits of the evidence",
+    premium: "All 94 answers, with research findings and source links",
   },
   {
     name: "Daily notifications",
@@ -123,7 +123,7 @@ export const PRODUCT_FEATURES = Object.freeze([
 // Only pages whose substantive content changed in this release receive a new
 // date. An unknown original publication date is not invented.
 export const CONTENT_UPDATES = Object.freeze({
-  "/": "2026-12-15",
+  "/": "2026-12-18",
   "/about": "2026-12-18",
   "/intelligence": "2026-12-18",
   "/pro": "2026-12-18",
@@ -138,14 +138,14 @@ export const CONTENT_UPDATES = Object.freeze({
   "/learn/track-period-without-sharing-an-app": "2026-12-18",
   "/learn/fertile-window-explained": "2026-12-18",
   "/support": "2026-12-18",
-  "/privacy-policy": "2026-11-22",
-  "/terms": "2026-12-14",
+  "/privacy-policy": "2026-12-18",
+  "/terms": "2026-12-18",
 });
 
 export const PUBLIC_PAGES = Object.freeze([
   { path: "/", title: PRODUCT.name, description: HOME_METADATA.description },
   { path: "/about", title: "About MoodMap", description: "Why MoodMap exists, how it works and how we write our guides." },
-  { path: "/intelligence", title: "How MoodMap estimates her cycle", description: "How dates shape cycle estimates, the hormone chart and Capacity, and when the model may be a poor fit." },
+  { path: "/intelligence", title: "How MoodMap estimates her cycle", description: "See how her period date and cycle length shape the calendar, read the hormone chart and use the Capacity score to plan your evening." },
   { path: "/pro", title: "Premium", description: "Compare Free and Premium notifications for her period, ovulation and PMS. Explore four example Moves and compare Brief, Risk, Science, alerts and calendar reminders." },
   { path: "/learn", title: "Guides", description: "Six guides for partners on cycle phases, tracking, PMS, intimacy and choosing an app." },
   { path: "/learn/menstrual-cycle-phases-for-partners", title: "Menstrual cycle phases for partners", description: "Two main ovarian phases, four commonly named stages and six practical cycle windows. Explore partner advice, illustrated hormone profiles and 31 scientific references." },
@@ -156,7 +156,7 @@ export const PUBLIC_PAGES = Object.freeze([
   { path: "/learn/moodmap-vs-flo-for-partners", title: "MoodMap vs Flo for Partners", description: "Compare independent date entry with a linked cycle calendar, including free and paid features." },
   { path: "/learn/best-period-tracking-apps-for-men", title: "Best Period Tracking Apps for Men", description: "A comparison of MoodMap, Flo for Partners, Clue Connect and simple reminders by the MoodMap team." },
   { path: "/learn/track-period-without-sharing-an-app", title: "Can You Track Her Period Without Sharing an App?", description: "Agree on what to share, keep estimates current and review lock screen privacy." },
-  { path: "/learn/fertile-window-explained", title: "The Fertile Window Explained for Partners", description: "Ovulation context and the limits of calendar estimates." },
+  { path: "/learn/fertile-window-explained", title: "The Fertile Window Explained for Partners", description: "How ovulation timing shapes the fertile window and what the dates on the calendar mean." },
   { path: "/support", title: "Support", description: "Contact support and get help with Premium, billing, notifications and privacy." },
   { path: "/privacy-policy", title: "Privacy Policy", description: "Data processing and privacy choices." },
   { path: "/terms", title: "Terms", description: "App, subscription and website terms." },

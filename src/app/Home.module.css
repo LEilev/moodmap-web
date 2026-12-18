@@ -252,7 +252,7 @@
   border-radius: 50%;
 }
 .steps p, .answer p { margin-top: 12px; color: var(--muted); line-height: 1.6; font-size: 1.0625rem; text-wrap: pretty; }
-.more { background: #eceae0; padding-block: clamp(48px, 6vw, 82px) 34px; }
+.more { background: #eceae0; padding-block: clamp(48px, 6vw, 82px); }
 .split { display: grid; grid-template-columns: 1fr 1.12fr; gap: 7%; }
 .answer { border-bottom: 1px solid #cdcec3; }
 .answer summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 1.15rem; font-weight: 600; letter-spacing: -.025em; padding-block: 18px; }
@@ -261,7 +261,6 @@
 .answer[open] summary svg { transform: rotate(45deg); }
 .answer p { margin: 0 0 22px; }
 .answer a { text-decoration: underline; text-underline-offset: 3px; }
-.scope { margin-top: 60px; color: var(--muted); font-size: .8rem; line-height: 1.6; }
 
 @media (max-width: 1000px) {
   .hero { gap: 3%; }
@@ -294,8 +293,7 @@
   .steps, .split { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   .steps { margin-top: 28px; }
   .steps p { margin: 6px 0 0 44px; font-size: 1rem; }
-  .split > :first-child, .scope { text-align: center; }
-  .scope { margin-top: 32px; }
+  .split > :first-child { text-align: center; }
   .answer summary { font-size: 1.05rem; }
   .titleRow a { font-size: .85rem; }
 }

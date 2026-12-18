@@ -39,7 +39,7 @@ const guide = {
       body: (
         <>
           <p>Think about the difference between seeing one person you love and making small talk with twenty. One can sound wonderful on the same evening the other sounds exhausting.</p>
-          <p>In a 2025 study, women reported a stronger desire to spend time with people close to them during the luteal phase. That included friends and family. The finding is about <Link href="/learn/hormones-attraction-and-intimacy#closeness">feeling close to someone</Link>, which can mean many things. <a href="#source-3">[3]</a></p>
+          <p>In a 2025 study, women reported a stronger desire for company during the luteal phase, especially with people close to them. <a href="#source-3">[3]</a> In a relationship, <Link href="/learn/hormones-attraction-and-intimacy#closeness">feeling close</Link> can be as simple as sitting together on the porch after dinner.</p>
           <p>Listen for the part of the plan she still wants. “Could we skip the party?” leaves a whole evening open. “I’d love an hour to myself” tells you exactly where to start.</p>
         </>
       ),
@@ -59,8 +59,8 @@ const guide = {
   ],
   faq: [
     {
-      q: "Should I change plans just because the app says she’s in the luteal phase?",
-      a: "Keep plans you’re both looking forward to. If she’s mentioned feeling worn out, ask which part of the evening she’d most like to keep.",
+      q: "How can I use MoodMap to plan a date during the luteal phase?",
+      a: "Use MoodMap’s calendar to plan ahead. If she’s mentioned feeling worn out by the end of the day, book an early table at her favorite place. You get the evening together and she can still be in bed by ten.",
     },
     {
       q: "What if she wants to talk about something serious before her period?",
@@ -75,7 +75,7 @@ const guide = {
   related: [
     { href: "/learn/support-partner-during-pms#what-to-avoid", label: "Difficult conversations during PMS" },
     { href: "/learn/hormones-attraction-and-intimacy", label: "Hormones, attraction and intimacy" },
-    { href: "/intelligence#model-fit", label: "When cycle estimates are less useful" },
+    { href: "/intelligence#hormones-and-capacity", label: "How to read the hormone chart and Capacity score" },
   ],
 };
 

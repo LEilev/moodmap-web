@@ -70,7 +70,7 @@ const guide = {
       body: (
         <>
           <p>Ask on an easy day. “When we left early on Saturday, did that help? Would you want to do that again?” One answer about a real evening gives you something specific to remember.</p>
-          <p>If she wants to share her dates, <Link href="/learn/period-tracking-for-men">MoodMap can estimate her PMS window</Link>. Use the heads-up to leave some flexibility in your plans. She may be the one who wants to stay until midnight this time.</p>
+          <p>With the dates she shares, <Link href="/learn/period-tracking-for-men">MoodMap estimates her PMS window</Link>. If a quiet ride home helped last time, offer to drive before anyone starts arranging carpools.</p>
         </>
       ),
     },
@@ -82,7 +82,7 @@ const guide = {
     },
     {
       q: "What if she says she’s fine?",
-      a: "Take her word for it. Keep the plans you made together. There’s no need to run through a list of symptoms.",
+      a: "Enjoy the plans you made together. If she changes her mind later, make it easy to switch gears.",
     },
     {
       q: "When should she get help for PMS?",

@@ -147,8 +147,8 @@ const guide = {
       title: "Can she keep Flo while I use MoodMap?",
       body: (
         <>
-          <p><strong>Yes.</strong> Say her period starts three days early. With Flo for Partners, you follow the calendar she updates. With MoodMap, you <Link href="/learn/period-tracking-for-men#update-a-date">change the date yourself</Link> if she shares it. Until then, your estimate still uses the old date.</p>
-          <p>That’s the trade-off for <Link href="/learn/track-period-without-sharing-an-app">keeping your apps separate</Link>. Her tracker stays hers. Remembering what helped last time can be your job.</p>
+          <p><strong>Yes.</strong> Say her period starts three days early. With Flo for Partners, you follow the calendar she updates. With MoodMap, you <Link href="/learn/period-tracking-for-men#update-a-date">enter the new date she shares</Link> and the calendar updates your estimates.</p>
+          <p><Link href="/learn/track-period-without-sharing-an-app">Keep your apps separate</Link> and put your own calendar to work. If heat patches helped last time, save a reminder to restock them before her next period.</p>
         </>
       ),
     },
@@ -159,7 +159,7 @@ const guide = {
       body: (
         <>
           <p>Flo keeps her personal notes and individual symptom entries private from her partner. She can stop sharing at any time. <a href="#source-10">[10]</a> <a href="#source-11">[11]</a></p>
-          <p>MoodMap has no connection to her tracker. Agree on what she’s comfortable sharing and remove the dates you saved if she changes her mind.</p>
+          <p>MoodMap works independently on your phone. She keeps her tracker private and chooses which dates to share. If she changes her mind, remove the dates you saved.</p>
         </>
       ),
     },

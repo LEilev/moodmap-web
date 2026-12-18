@@ -78,15 +78,20 @@ export default function ModelPage() {
 
           <GuideSection id="hormones-and-capacity" title="How do I read the chart?">
             <p><strong>Follow one hormone at a time.</strong> The chart shows typical patterns for estradiol, progesterone, testosterone, LH and FSH. Each line uses its own scale. A reading of 50% for estradiol means half its modeled peak for that cycle.</p>
-            <p><strong>Capacity</strong> combines modeled hormone changes and expected bleeding days into a score. A lower score is a cue to check in. It can’t tell you how much energy she has left.</p>
-            <p>Say she’s exhausted but still wants to see friends. “I’ll drive tonight. We can head home whenever you’re ready.”</p>
+            <p><strong>Capacity</strong> is MoodMap’s planning score. It combines modeled hormone changes with expected bleeding days. A lower score is a good cue to make plans easier to enjoy.</p>
+            <p>Say she’s keen to see friends but tired after work. Book the table close to home and offer to drive.</p>
             <p><Link href="/learn/menstrual-cycle-phases-for-partners#everyday-examples">Explore the six cycle windows</Link></p>
           </GuideSection>
 
-          <GuideSection id="model-fit" title="When might the estimates be off?">
+          <GuideSection id="model-fit" title="How does MoodMap choose today’s advice?">
             <p>{PRODUCT.modelScope}</p>
-            <p>MoodMap can help you understand how she might feel. She can tell you how she actually feels. Use the app for everyday support. Don’t rely on it for medical decisions, contraception or fertility planning.</p>
-            <p>For more on cycle timing, see the <a href="https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/">NHS guide to the menstrual cycle</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/29749274/">Johnson and colleagues’ study of calendar estimates</a>. MoodMap developed the Capacity score separately. It has no clinical validation.</p>
+            <p>{PRODUCT.dailyGuidance}</p>
+            <p><strong>Take the days before her period.</strong> If she’s had a rough night and the noise at dinner is getting to her, turn off the TV. It’s easier to hear each other when there’s one less voice in the room.</p>
+          </GuideSection>
+
+          <GuideSection id="research" title="Why look at the cycle when mood changes?">
+            <p>In a <a href="https://pubmed.ncbi.nlm.nih.gov/33526880/">study of 3.3 million women across 109 countries</a>, researchers compared changes across the day, the week, the seasons and the menstrual cycle. Mood varied most across the menstrual cycle.</p>
+            <p>See how that can play out at home in our <Link href="/learn/menstrual-cycle-phases-for-partners#everyday-examples">guide to the six cycle windows</Link>. For the biology behind the calendar, explore the <a href="https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/">NHS guide to the menstrual cycle</a> and <a href="https://pubmed.ncbi.nlm.nih.gov/29749274/">research on ovulation timing</a>.</p>
           </GuideSection>
         </div>
       </article>

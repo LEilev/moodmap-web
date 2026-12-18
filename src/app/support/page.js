@@ -24,7 +24,7 @@ const schemas = [
 ];
 
 const appTerms = [
-  ["Hormones and Capacity", "Hormones explains the estimated changes for that day. Capacity combines the modeled hormone patterns and expected bleeding days into a score. Only she can tell you how much energy she has."],
+  ["Hormones and Capacity", "Understand how hormonal changes can affect her energy. The Hormones section explains the typical pattern for that day. Capacity combines that pattern with expected bleeding days into a score you can use when making plans."],
   ["Daily Brief and Risk Assessment", "The Brief describes how the day might feel for her. The Risk Assessment points out something you could misread, like taking a quiet evening personally."],
   ["Move and WHY", "A Move suggests something you can do, like getting her heating pad ready. Its WHY explains how that could help."],
   ["Command Deck", "Find Moves by category. PLAN covers practical help, READ helps you understand the moment, BOND focuses on closeness and intimacy, and SELF helps you manage your response."],

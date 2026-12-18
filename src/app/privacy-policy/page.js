@@ -352,10 +352,9 @@ export default function PrivacyPolicyPage() {
             <h2 className="text-xl sm:text-2xl font-semibold">6. No Medical Records or Diagnostic Data</h2>
             <p className="mt-2 text-sm leading-relaxed">
               MoodMap does not ask for symptom diaries, diagnoses, medical records,
-              fertility treatment data, or hormone test results. The app uses basic
-              cycle timing context to provide relationship-timing guidance. MoodMap
-              is not intended for medical, diagnostic, contraception, fertility
-              planning, or treatment purposes.
+              fertility treatment data, or hormone test results. MoodMap uses
+              period dates and cycle settings to time daily relationship guidance.
+              See <Link href="/terms#section3" className="underline">Health Information</Link> in our Terms.
             </p>
           </GlassCard>
 

@@ -62,11 +62,12 @@ test("Homepage distinguishes setup, daily guidance and optional Premium alerts",
   assert.match(setup, /Premium adds alerts for her expected PMS and ovulation windows/);
 });
 
-test("Homepage keeps clear model limits and optional Premium without unsupported promises", () => {
+test("Homepage connects cycle estimates to everyday action and explains optional Premium", () => {
   assert.match(home, /estimated phase/i);
-  assert.match(home, /can’t measure her hormones or tell you how she feels/i);
-  assert.match(home, /her own words come first/i);
-  assert.match(home, /medical decisions, contraception or fertility planning/i);
+  assert.match(home, /how she may be feeling and why/i);
+  assert.match(home, /mood, energy and desire/i);
+  assert.match(home, /what to look for and how to respond/i);
+  assert.match(home, /href="\/intelligence#model-fit"/);
   assert.match(home, /Optional Premium/);
   assert.match(home, /Daily cycle guidance and a practical tip are free/);
   assert.match(home, /full Command Deck and extra alerts/);

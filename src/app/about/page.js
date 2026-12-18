@@ -37,8 +37,8 @@ export default function AboutPage() {
           </Topic>
           <div id="maker">
             <Topic id="editorial" icon={BookOpen} title="How we write our guides">
-              <p>MoodMap’s guides link to published studies and public health resources. We explain what the researchers measured, what they found and where the evidence ends.</p>
-              <p>The everyday examples are our own. A study can describe a pattern across many people. Only your partner can tell you what helps her today.</p>
+              <p>We start with questions that come up in real life. Why might she want more closeness on a day when she has less energy?</p>
+              <p>Our guides explain the science in plain English and link to the studies. Then we bring it home. If she’s too tired for a dinner date but still wants time together, set the table for two in your kitchen.</p>
               <Link className={ui.next} href="/learn/menstrual-cycle-phases-for-partners#scientific-references">Explore the research <ArrowRight size={18} aria-hidden="true" /></Link>
             </Topic>
           </div>

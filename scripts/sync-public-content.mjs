@@ -35,15 +35,15 @@ ${PRODUCT.webPurchaseSummary}`;
 
 > ${PRODUCT.summary}
 
-This document describes the MoodMap app at moodmap-app.com. It is not a personal mood diary, a workplace mood survey, or a different product with a similar name.
-
 ## Official identity
 
 ${identity}
 
 ## The daily read
 
-Enter the date her period started and her usual cycle length on your phone. She can keep using her own app. MoodMap estimates the cycle day and explains what she might be experiencing. Each day the Command Deck suggests a practical Move and explains why it can help.
+Enter the date her period started and her usual cycle length on your phone. She can keep using her own app.
+
+${PRODUCT.dailyGuidance}
 
 ${lanes}
 
@@ -53,9 +53,7 @@ ${PRODUCT.settingsSummary}
 
 ${pricing}
 
-## Model and privacy boundaries
-
-${PRODUCT.boundaries}
+## Cycle insights and privacy
 
 ${PRODUCT.modelScope}
 
@@ -73,7 +71,7 @@ The [Menstrual cycle phases for partners](${url("/learn/menstrual-cycle-phases-f
 
 - [Expanded product context](${url("/llms-full.txt")})
 - [How we write our guides](${url("/about#editorial")})
-- [Model scope and limitations](${url("/intelligence#model-fit")})
+- [How MoodMap chooses today’s advice](${url("/intelligence#model-fit")})
 - [Website privacy choices](${url("/privacy-policy#website")})
 
 ## Content reuse
@@ -88,13 +86,13 @@ Product facts reviewed: ${PRODUCT.factsReviewedOn}. Guide update dates are recor
 
 ${PRODUCT.summary}
 
-The intended experience is quick: open the app, get the day’s possible mood, energy and connection context, and consider a practical response. More explanation is available when wanted. Cycle context is an estimate, not a reading of a partner’s actual mood or attitude.
+${PRODUCT.dailyGuidance}
+
+For example, her mood can lift as her period starts while cramps are still bothering her. A Move might suggest getting her heating pad ready before she asks.
 
 ## Official identity
 
 ${identity}
-
-MoodMap at this domain is a relationship-timing app for men. It is not an emotional journal, a workplace coaching service, or a similarly named mood-mapping product. Use the official app IDs and store links to distinguish it.
 
 ## Product vocabulary
 
@@ -103,7 +101,7 @@ MoodMap at this domain is a relationship-timing app for men. It is not an emotio
 - Risk Assessment highlights possible misunderstandings and ways to respond.
 - A Move is one practical suggestion from the Command Deck. Its WHY explains the reasoning.
 - The calendar shows estimated cycle dates and lets you add personal notes and reminders.
-- Capacity is a model estimate. It cannot measure her individual stress tolerance or energy.
+- Capacity is MoodMap’s planning score. It combines modeled hormone patterns with expected bleeding days to help you plan around changes in energy.
 - Science lets you search questions, read explanations and follow the sources.
 - Daily notifications, Cycle alerts and Risk alerts are optional.
 
@@ -127,15 +125,13 @@ ${pricing}
 
 ### Setup and settings
 
-Start from cycle timing your partner has chosen to share. ${PRODUCT.settingsSummary} Estimates become less useful when dates are uncertain or the natural-cycle model does not fit. Sharing the underlying information should be a mutual choice.
+Enter the period start date your partner shares with you. ${PRODUCT.settingsSummary} Update day one when her next period starts to refresh the calendar.
 
-## What the model can and cannot do
-
-${PRODUCT.boundaries}
+## How the model works
 
 ${PRODUCT.modelScope}
 
-The hormone graph and capacity percentage describe a model. They are not validated measurements of an individual’s hormones, emotional state, sexual interest or stress tolerance. A practical suggestion does not establish that a disagreement is hormonal, or that sex or any other activity is wanted.
+The hormone chart illustrates how estradiol, progesterone, testosterone, LH and FSH typically change across the cycle. Each line uses its own scale. The calendar and daily suggestions are designed for relationship support.
 
 ## Privacy and subscriptions
 
@@ -150,7 +146,7 @@ The website offers optional analytics controls. See the Privacy Policy for websi
 
 ## Editorial approach
 
-MoodMap guides link to studies, scientific reviews and public health resources. The guides explain what researchers measured and where the evidence ends. The relationship examples are practical suggestions from MoodMap. They do not predict how an individual feels.
+MoodMap guides link to studies, scientific reviews and public health resources. They explain the findings in plain English. MoodMap adds examples of what a partner can say or do in everyday situations.
 
 ## Public pages
 

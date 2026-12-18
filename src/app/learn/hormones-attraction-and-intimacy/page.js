@@ -24,7 +24,7 @@ const guide = {
       body: (
         <>
           <p>Sometimes. When 213 university students recorded changes in sexual desire every day for two cycles, the group showed a small rise around midcycle. Some felt more desire around their period instead. Others had no clear pattern at all. <a href="#source-1">[1]</a></p>
-          <p>That average hides an important detail for couples. If she tells you she’s especially interested in sex just before her period, you have a better clue about her timing than any chart can give you.</p>
+          <p>Get to know her pattern. If she tells you she loves a little extra flirting just before her period, remember that the next time you see those days coming up.</p>
           <h3>Where estrogen and progesterone come in</h3>
           <p>In a natural cycle, estradiol, a form of estrogen, climbs as ovulation approaches. Progesterone rises most sharply afterward, during the <Link href="/learn/luteal-phase-relationships">luteal phase</Link>. <a href="#source-2">[2]</a></p>
           <p>Researchers compared daily saliva samples with diary entries. Women tended to report more desire on days when their own estradiol was higher and less when progesterone was higher. The link between hormone levels and whether the women actually had sex was less clear. <a href="#source-3">[3]</a></p>
@@ -49,7 +49,7 @@ const guide = {
       title: "Can she want more closeness and less sex?",
       body: (
         <>
-          <p>Yes. In a 2025 study, women reported a stronger wish to spend time with people close to them during the luteal phase. That included close relationships beyond romance. The researchers measured interest in social connection, so the finding says little about what kind of touch she might want tonight. <a href="#source-6">[6]</a></p>
+          <p>Yes. A 2025 study found that women expressed a stronger desire for company during the luteal phase, especially with people they felt close to. <a href="#source-6">[6]</a></p>
           <p>Say she asks you to come to bed early. You’re picturing a very good reason to turn off the TV. She’s picturing falling asleep with her head on your chest.</p>
           <blockquote>“Come here. I’ve missed you today.”</blockquote>
           <p>Make room for her. If she settles in and closes her eyes, enjoy it. You might find that ten quiet minutes together were exactly what you needed, too.</p>
@@ -71,7 +71,7 @@ const guide = {
   ],
   faq: [
     { q: "Does a quieter week mean she’s losing attraction to me?", a: "A quiet week alone tells you very little. If you miss the time you used to spend together, say so. Ask what she misses too." },
-    { q: "Can MoodMap tell me when she wants sex?", a: "No. MoodMap estimates cycle timing from dates. It can’t measure her hormones or know what she wants. Ask her." },
+    { q: "How can MoodMap help me understand her sex drive?", a: "MoodMap explains how hormone changes across her cycle can affect desire and gives you ideas for getting closer. Start with a little flirting and see how she responds. “I’ve been thinking about that kiss in the kitchen all day. Want a repeat?”" },
     { q: "What if she feels no change around ovulation?", a: "That fits the range of patterns women report. If there’s a particular time or setting she enjoys, plan around that." },
   ],
   sources: [

@@ -33,7 +33,7 @@ const guide = {
         <>
           <p>Agree on a simple way for her to share a new date if she wants to. A text is enough.</p>
           <blockquote>“Started yesterday. Can you grab the overnight ones on your way over?”</blockquote>
-          <p>Pick up the right box and <Link href="/learn/period-tracking-for-men#update-a-date">update the start date in MoodMap</Link>. If she skips an update, leave the date alone. A projected start date is still a guess.</p>
+          <p>Pick up the right box and <Link href="/learn/period-tracking-for-men#update-a-date">update the start date in MoodMap</Link>. The calendar adjusts the next estimate. Each time she shares a new start date, enter that day as day one.</p>
         </>
       ),
     },
@@ -54,16 +54,16 @@ const guide = {
   ],
   faq: [
     {
-      q: "Will MoodMap pick up edits she makes in her app?",
-      a: "No. You enter the dates yourself. She can use a different tracker without giving you her login or sending a screenshot of her calendar.",
+      q: "How do I keep MoodMap up to date if she uses another app?",
+      a: "You enter the dates she shares directly on your phone. She keeps her own tracker, login and symptom history private.",
     },
     {
       q: "What if she wants me to stop tracking?",
       a: "Stop tracking, turn off the alerts and remove the dates, notes and reminders you saved about her. Check any separate calendar entries too. You can still keep her favorite supplies on hand.",
     },
     {
-      q: "Can a date estimate tell us when it’s safe to skip contraception?",
-      a: "No. MoodMap estimates cycle timing for everyday relationship guidance. It cannot confirm ovulation or identify safe days for unprotected sex.",
+      q: "What if we’re avoiding pregnancy?",
+      a: "Use contraception every time, including on days outside the estimated fertile window. Pregnancy is possible on those days too. Use MoodMap’s calendar to plan everyday support.",
     },
   ],
   sources: [

@@ -14,7 +14,7 @@ const guide = {
   example: {
     label: "Two calendar labels",
     title: "One event. Several days.",
-    body: "A calendar estimates when the egg might be released. It can’t tell you when it actually happened.",
+    body: "If Friday is the estimated day of ovulation, the fertile window starts the Sunday before.",
   },
   sections: [
     {
@@ -35,7 +35,7 @@ const guide = {
       body: (
         <>
           <p>One app might use her usual cycle length. Another might use the lengths of her last few cycles. Even with regular periods, <Link href="/learn/menstrual-cycle-phases-for-partners#window-ovulation">ovulation can happen earlier or later</Link> than expected. <a href="#source-2">[2]</a></p>
-          <p>If a calendar moves its estimate from Friday to Sunday, the highlighted days may move too. All that changed on the screen was the prediction.</p>
+          <p>Say you update her period start date and the estimate moves from Friday to Sunday. The highlighted window shifts two days along with it.</p>
         </>
       ),
     },
@@ -50,8 +50,8 @@ const guide = {
             <li><strong>Ovulation window, days 13–15.</strong> These three days surround the estimate. Ovulation itself is a single event.</li>
             <li><strong>Fertile window, days 9–15.</strong> The calendar includes the five days before the estimate, the estimated day and one extra day afterward.</li>
           </ul>
-          <p>The extra day is part of the <Link href="/intelligence#model-fit">calendar model</Link>. None of the dates can confirm ovulation or rule out pregnancy on an unmarked day.</p>
-          <p><strong>Do not use MoodMap for contraception or fertility planning.</strong> For advice on preventing pregnancy or trying to conceive, talk to a healthcare professional.</p>
+          <p>That extra day is part of <Link href="/intelligence#how-the-model-works">MoodMap’s calendar model</Link>. The highlights are estimates. Pregnancy is possible even on an unmarked day.</p>
+          <p><strong>Use MoodMap to understand her cycle.</strong> For contraception or fertility planning, ask a healthcare professional which method fits your situation.</p>
           <p id="connection">If you’re wondering whether she might feel more interested in sex around this time, read <Link href="/learn/hormones-attraction-and-intimacy#desire">how desire can change across the cycle</Link>.</p>
         </>
       ),
@@ -60,11 +60,11 @@ const guide = {
   faq: [
     {
       q: "Does a 28-day cycle mean she ovulates on day 14?",
-      a: "No. Day 14 is a common example. The timing can vary from one cycle to the next, even when her periods are regular.",
+      a: "Day 14 is a common estimate. Ovulation can happen earlier or later, even when her periods are regular.",
     },
     {
-      q: "Does a fertile window alert mean she’s ovulating today?",
-      a: "No. The alert follows the dates in the app. It can appear days before the estimated time of ovulation.",
+      q: "What does a fertile window alert mean?",
+      a: "It gives you a heads-up about the estimated fertile window, which starts five days before the estimated day of ovulation.",
     },
   ],
   sources: [

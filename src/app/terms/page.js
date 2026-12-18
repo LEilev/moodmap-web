@@ -21,7 +21,7 @@ import {
 export const metadata = pageMetadata({
   title: "Terms for App, Subscription, and Website Use",
   description:
-    "Read the terms for using MoodMap’s app, website, subscriptions, support features, and non-medical relationship-timing guidance.",
+    "Read the terms for using the MoodMap app, website, subscriptions, support features and daily relationship guidance.",
   path: "/terms",
 });
 
@@ -30,7 +30,7 @@ const LAST_UPDATED = displayDate(CONTENT_UPDATES["/terms"]);
 const toc = [
   { id: "section1", label: "1. Agreement to These Terms" },
   { id: "section2", label: "2. What MoodMap Is" },
-  { id: "section3", label: "3. Not Medical Advice" },
+  { id: "section3", label: "3. Health Information" },
   { id: "section4", label: "4. Eligibility" },
   { id: "section5", label: "5. Subscriptions, Billing & Refunds" },
   { id: "section6", label: "6. Acceptable Use" },
@@ -160,7 +160,9 @@ export default function TermsPage() {
             </IconRing>
             <h2 className="text-xl sm:text-2xl font-semibold">2. What MoodMap Is</h2>
             <p className="mt-2 text-sm leading-relaxed">
-              MoodMap provides cycle-aware insight designed to improve timing, interpretation, and emotional context in relationships. It is not a diagnostic tool.
+              MoodMap uses estimated cycle timing to explain how hormonal changes can affect
+              mood and energy. It offers daily suggestions for communication, intimacy and
+              everyday support.
             </p>
           </GlassCard>
 
@@ -168,11 +170,11 @@ export default function TermsPage() {
             <IconRing>
               <Stethoscope className="h-6 w-6 text-white drop-shadow" aria-hidden />
             </IconRing>
-            <h2 className="text-xl sm:text-2xl font-semibold">3. Not Medical Advice</h2>
+            <h2 className="text-xl sm:text-2xl font-semibold">3. Health Information</h2>
             <p className="mt-2 text-sm leading-relaxed">
-              MoodMap does not provide medical advice, medical diagnoses, or treatment. Any guidance
-              is general information and may not be accurate for your specific situation. If you
-              have medical questions or concerns, consult a qualified healthcare professional.
+              MoodMap provides general education about the menstrual cycle and practical
+              relationship guidance. For personal medical advice, diagnosis, treatment,
+              contraception or fertility planning, consult a qualified healthcare professional.
             </p>
           </GlassCard>
 

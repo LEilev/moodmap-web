@@ -75,7 +75,7 @@ export default function CyclePhasesForPartnersPage() {
         </GuideSection>
 
         <GuideSection id="everyday-examples" title={"The Six Cycle Windows Explained"}>
-          <p>Pick a window to see what may be changing and how you can help. Use these examples as a starting point. What she tells you matters more than the calendar.</p>
+          <p>Pick a window to see which hormones are changing, how she might feel and what you can do to help.</p>
           <CycleFigure name="windows" />
           <h3 id="window-menstruation" className={science.windowHeading}>1. Menstruation — Low Hormones. Active Chemistry.</h3>
           <p className={science.signal}><strong>Biological signal: Low estradiol and progesterone; bleeding begins.</strong>{" "}<SourceNumbers value={"1–3"} /></p>
@@ -133,7 +133,7 @@ export default function CyclePhasesForPartnersPage() {
           <p>Here’s how MoodMap groups the days in an example with five days of bleeding and a five-day PMS window. Select a window to see what it means.</p>
           <ExampleTimeline />
           <p>In this example, MoodMap estimates ovulation around day 14. The app groups days 13–15 into a single ovulation window. The <Link href="/learn/fertile-window-explained">fertile window</Link> covers a wider span.</p>
-          <p>Her dates may look different. <Link href="/intelligence#model-fit">See how MoodMap estimates her cycle and when the model may be a poor fit.</Link></p>
+          <p><Link href="/intelligence#model-fit">See how MoodMap uses her dates to estimate each cycle window.</Link></p>
         </GuideSection>
 
         <GuideSection id="biological-rhythm" title={"The Biological Rhythm"}>
@@ -154,8 +154,8 @@ export default function CyclePhasesForPartnersPage() {
           <p>Rising estradiol in the presence of low progesterone creates a different biological environment from the one that develops in mid-luteal, when both hormones are elevated. The picture changes again when their levels decline before menstruation.{" "}<SourceNumbers value={"2, 3"} /></p>
           <p>Her quality of sleep, workload, relationships, previous experiences and the demands of everyday life also shape her psychological state. Hormonal changes can influence how the brain processes and responds to these experiences.{" "}<SourceNumbers value={"7, 13, 28, 30"} /></p>
           <p>A conversation, a romantic gesture, an unexpected change of plans or a stressful situation may therefore be experienced differently at different points in her cycle.{" "}<SourceNumbers value={"18, 22, 26, 30"} /></p>
-          <p><strong>The same invitation can feel exciting one day and exhausting another. Pay attention to her answer.</strong></p>
-          <p>Understanding this changing hormonal environment is at the heart of MoodMap.</p>
+          <p><strong>The same invitation can feel exciting one day and exhausting another.</strong></p>
+          <p>MoodMap helps you recognize the difference. If she’s looking forward to seeing you but a night out sounds exhausting, bring dinner to her.</p>
           <h3 className={science.windowHeading}>Same hormones. Different combinations.</h3>
           <p>The following profiles illustrate how the hormonal environment evolves. Notice the steep estradiol rise before egg release, the progesterone rise afterward, and the different balance of both hormones in the middle of the luteal phase.{" "}<SourceNumbers value={"2, 3"} /></p>
           <CycleFigure name="cocktail" />
@@ -207,7 +207,7 @@ export default function CyclePhasesForPartnersPage() {
           </div>
         </GuideSection>
         <GuideSection id="scientific-references" title="Scientific References">
-          <p>The {REFERENCES.length} references below include original studies, scientific reviews and specialist medical literature. Published research informs the biological explanations. The relationship examples are MoodMap&apos;s practical editorial applications.</p>
+          <p>These {REFERENCES.length} sources include original studies, scientific reviews and specialist medical literature. MoodMap draws on this research to explain the biology behind everyday moments.</p>
           <ol className={science.references}>
             {REFERENCES.map(({ number, author, title, url, note }) => (
               <li key={number} id={`ref-${number}`} value={number}>

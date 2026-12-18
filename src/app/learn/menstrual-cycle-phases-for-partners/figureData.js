@@ -3,7 +3,7 @@ export const FIGURES = {
   "rhythm": {
     "width": 920,
     "height": 476,
-    "alt": "Two main ovarian phases, four schematic hormone profiles and five biological events. Not measured concentrations.",
+    "alt": "An illustrated 28-day cycle showing two ovarian phases, four schematic hormone curves and five biological events.",
     "title": "The biological rhythm of an illustrative 28-day cycle",
     "caption": "Illustrative 28-day ovulatory cycle, with each hormone independently scaled. Menses and PMS windows and ovulation timing vary. Sources",
     "sources": "1–3"
@@ -21,7 +21,7 @@ export const FIGURES = {
     "height": 398,
     "alt": "Hormonal environment and everyday circumstances can jointly shape subjective experience and inform a response.",
     "title": "Biology in context",
-    "caption": "Conceptual model: hormonal environment and everyday circumstances interact to shape subjective experience, rather than predict an individual feeling.",
+    "caption": "Hormonal changes, sleep, stress and everyday experiences can work together to shape how she feels.",
     "sources": "7, 10, 13, 28, 30"
   },
   "feedback": {

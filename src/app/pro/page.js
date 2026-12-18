@@ -252,14 +252,14 @@ function Comparison() {
           <div className={ui.body}>
             <p>Cycle alerts can flag the estimated fertile window, ovulation and PMS. Risk alerts highlight a possible pitfall and open that day’s Risk Assessment. You choose which alerts to enable.</p>
             <blockquote><strong>DON’T JUST WALK AWAY</strong>Need a break? Say when you’ll return. Return when you promised.</blockquote>
-            <p>That’s one example of a Risk alert. Cycle timing is an estimate. How she feels is hers to tell you.</p>
+            <p>That Risk alert gives you a way to take a breather and keep the conversation open. “Give me ten minutes. I’ll be back at eight.”</p>
           </div>
         </details>
         <details>
           <summary><Lightbulb size={19} aria-hidden="true" />What can I read in Science for free?<ChevronDown size={20} aria-hidden="true" /></summary>
           <div className={ui.body}>
             <p>Browse all 94 questions, search by topic and follow the original source links. Free includes 18 core answers. When available, the daily pick is also free and may overlap with those 18.</p>
-            <p>Premium opens every MoodMap answer, including what researchers found and where the evidence stops. Publishers set access to their own papers.</p>
+            <p>Premium opens all 94 answers. See what researchers studied, what they found and how it connects to everyday life.</p>
           </div>
         </details>
         <details>

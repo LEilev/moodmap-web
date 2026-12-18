@@ -1,8 +1,6 @@
 # MoodMap: Relationship Timing
 
-> MoodMap helps men understand their partner’s estimated menstrual cycle through daily hormone explanations, relationship context and practical guidance for support, communication and intimacy.
-
-This document describes the MoodMap app at moodmap-app.com. It is not a personal mood diary, a workplace mood survey, or a different product with a similar name.
+> MoodMap is a period tracker for men. It explains how hormonal changes can affect a partner’s mood, energy and desire, then suggests one practical way to support her each day.
 
 ## Official identity
 
@@ -19,14 +17,16 @@ This document describes the MoodMap app at moodmap-app.com. It is not a personal
 
 ## The daily read
 
-Enter the date her period started and her usual cycle length on your phone. She can keep using her own app. MoodMap estimates the cycle day and explains what she might be experiencing. Each day the Command Deck suggests a practical Move and explains why it can help.
+Enter the date her period started and her usual cycle length on your phone. She can keep using her own app.
+
+The Daily Brief explains what she might be experiencing. The Risk Assessment flags a moment you could misread. The Command Deck gives you a Move to try and explains why it can help.
 
 - PLAN — Make the day easier: Practical plans and support matched to the day’s possible energy and load.
 - READ — Read the moment: Notice what you might be missing before you respond.
 - BOND — Sex, flirting and intimacy: Ways to approach and build mutually wanted closeness, with attention to her response.
 - SELF — Manage your own response: Your tone, impulses, confidence, boundaries and reactions are the part you can work on directly.
 
-Adjust cycle length, menstruation length and the PMS window in the app. Use the current options in Settings to match the information your partner chooses to share.
+In Settings, adjust cycle length, period length and the PMS window to match the pattern your partner shares with you.
 
 ## Free and Premium
 
@@ -36,19 +36,17 @@ Free to download. Optional Premium subscription in the app. Your app store shows
 
 Where MoodMap offers website checkout, Stripe displays the price and subscription terms before payment. For web billing, cancellation, refund or access questions, contact MoodMap support.
 
-## Model and privacy boundaries
+## Cycle insights and privacy
 
-MoodMap uses cycle estimates. It does not record a partner’s actual mood, measure hormones, provide medical advice, diagnose conditions, or support contraception or fertility planning. Her words, preferences and boundaries come first.
+MoodMap uses her period start date and usual cycle length to estimate her cycle day. It matches that day to typical hormone patterns in a natural menstrual cycle and explains how they can affect mood, energy and desire.
 
-The model uses timing in a natural menstrual cycle. Hormonal contraception that suppresses ovulation, pregnancy, postpartum changes and irregular cycles can make that model a poor fit. Cycle dates cannot confirm ovulation or measure individual hormones.
-
-No symptom diary is required. Product analytics, purchase handling and support data are described in the Privacy Policy; private guidance does not mean that no data is processed.
+You can use MoodMap on your own phone without a shared account or symptom diary. The Privacy Policy explains how MoodMap handles cycle data, analytics, purchases and support requests.
 
 ## Official pages and guides
 
-- [MoodMap: Relationship Timing](https://moodmap-app.com/): MoodMap is a period tracker for men that turns estimated cycle timing into daily guidance for support, communication and intimacy. Free to download.
+- [MoodMap: Relationship Timing](https://moodmap-app.com/): MoodMap is a period tracker for men. Use estimated cycle timing to understand changes in her mood and energy and get one practical tip each day.
 - [About MoodMap](https://moodmap-app.com/about): Why MoodMap exists, how it works and how we write our guides.
-- [How MoodMap estimates her cycle](https://moodmap-app.com/intelligence): How dates shape cycle estimates, the hormone chart and Capacity, and when the model may be a poor fit.
+- [How MoodMap estimates her cycle](https://moodmap-app.com/intelligence): See how her period date and cycle length shape the calendar, read the hormone chart and use the Capacity score to plan your evening.
 - [Premium](https://moodmap-app.com/pro): Compare Free and Premium notifications for her period, ovulation and PMS. Explore four example Moves and compare Brief, Risk, Science, alerts and calendar reminders.
 - [Guides](https://moodmap-app.com/learn): Six guides for partners on cycle phases, tracking, PMS, intimacy and choosing an app.
 - [Menstrual cycle phases for partners](https://moodmap-app.com/learn/menstrual-cycle-phases-for-partners): Two main ovarian phases, four commonly named stages and six practical cycle windows. Explore partner advice, illustrated hormone profiles and 31 scientific references.
@@ -59,7 +57,7 @@ No symptom diary is required. Product analytics, purchase handling and support d
 - [MoodMap vs Flo for Partners](https://moodmap-app.com/learn/moodmap-vs-flo-for-partners): Compare independent date entry with a linked cycle calendar, including free and paid features.
 - [Best Period Tracking Apps for Men](https://moodmap-app.com/learn/best-period-tracking-apps-for-men): A comparison of MoodMap, Flo for Partners, Clue Connect and simple reminders by the MoodMap team.
 - [Can You Track Her Period Without Sharing an App?](https://moodmap-app.com/learn/track-period-without-sharing-an-app): Agree on what to share, keep estimates current and review lock screen privacy.
-- [The Fertile Window Explained for Partners](https://moodmap-app.com/learn/fertile-window-explained): Ovulation context and the limits of calendar estimates.
+- [The Fertile Window Explained for Partners](https://moodmap-app.com/learn/fertile-window-explained): How ovulation timing shapes the fertile window and what the dates on the calendar mean.
 - [Support](https://moodmap-app.com/support): Contact support and get help with Premium, billing, notifications and privacy.
 - [Privacy Policy](https://moodmap-app.com/privacy-policy): Data processing and privacy choices.
 - [Terms](https://moodmap-app.com/terms): App, subscription and website terms.
@@ -72,7 +70,7 @@ The [Menstrual cycle phases for partners](https://moodmap-app.com/learn/menstrua
 
 - [Expanded product context](https://moodmap-app.com/llms-full.txt)
 - [How we write our guides](https://moodmap-app.com/about#editorial)
-- [Model scope and limitations](https://moodmap-app.com/intelligence#model-fit)
+- [How MoodMap chooses today’s advice](https://moodmap-app.com/intelligence#model-fit)
 - [Website privacy choices](https://moodmap-app.com/privacy-policy#website)
 
 ## Content reuse

@@ -7,7 +7,7 @@ const guide = {
   heading: ["Best period tracking apps", "for men"],
   label: "Choosing an app",
   description: "Compare MoodMap, Flo for Partners and Clue Connect by what you can see, who needs an account and what’s free. Find out when a simple reminder is enough.",
-  lead: "Choose MoodMap for daily ideas on your own phone. If she wants to share a calendar she already keeps, start with Flo for Partners or Clue Connect.",
+  lead: "Choose MoodMap to understand how she may be feeling today and get one practical way to help. For a shared view of her existing calendar, compare Flo for Partners and Clue Connect.",
   readingTime: "3 min read",
   action: "Compare the options",
   art: "choice",
@@ -27,7 +27,7 @@ const guide = {
           <Comparison
             headers={["Option", "Choose it if", "What it takes"]}
             rows={[
-              ["MoodMap", "You want a practical idea each day.", "You enter the dates she shares. One daily Move is free."],
+              ["MoodMap", "You want to understand her cycle and know what to do today.", "Enter the dates she shares. Get one free Move and its WHY each day."],
               ["Flo for Partners", "She wants to share her Flo calendar and you want updates.", "She sends a pairing code. Basic access is free."],
               ["Clue Connect", "You want a simple view of her cycle in Clue.", "She needs Clue Plus. You can view for free."],
               ["A phone reminder", "You have one job to remember.", "Set a time for the task. No cycle dates needed."],
@@ -83,8 +83,8 @@ const guide = {
       a: "Decide which feature you’d actually use, then check whose account needs the upgrade. If she already pays for Clue Plus, for example, you can join her through Clue Connect for free.",
     },
     {
-      q: "Can an app tell me what kind of support she wants?",
-      a: "A cycle date can give you an idea to try. Ask her what worked last time. If a quiet walk together helped, suggest one after dinner.",
+      q: "How can MoodMap help me support her today?",
+      a: "MoodMap explains what she may be experiencing at this point in her cycle and suggests a Move. If she’s tired but wants time with you, try “I’ll take care of dinner. Want to walk down to the lake afterward?”",
     },
   ],
   sources: [

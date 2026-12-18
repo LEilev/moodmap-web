@@ -22,13 +22,13 @@ export const FAQ = [
   { q: "Does my girlfriend need to download MoodMap?", a: "No. You use MoodMap on your phone. She can keep her own tracker or skip the apps entirely." },
   { q: "Do I need to update the app every day?", a: "No. Update the start date when her next period begins. Neither of you needs to keep a daily symptom diary." },
   { q: "What do I get with MoodMap for free?", a: "You can track her cycle, read today’s hormone explanation, get one practical Move and turn on a daily notification. Premium adds the full Daily Brief and Risk Assessment, all Moves, guidance for other days and optional Cycle and Risk alerts." },
-  { q: "Is MoodMap a menstrual cycle mood chart for men?", a: "MoodMap explains how hormone changes might affect her mood or energy. Ask her how she’s feeling today. A calendar can’t tell you that." },
+  { q: "How does MoodMap compare with a menstrual cycle mood chart for men?", a: "A mood chart records how someone felt. MoodMap explains how hormonal changes can affect her mood and energy today and gives you a Move to try. She’s laughing again but still has cramps? Keep the jokes coming and the heating pad close." },
   { q: "Can a period tracker help me understand my wife’s hormones?", a: "Yes. The Hormones screen explains the pattern you might expect around her estimated cycle day. See our guide to menstrual cycle phases for partners.", link: { text: "menstrual cycle phases for partners", href: "/learn/menstrual-cycle-phases-for-partners" } },
   { q: "Can I use MoodMap to understand PMS?", a: "Yes. You can adjust the PMS window to match the pattern she describes. For ideas on what to say and do, see our guide to supporting your partner during PMS.", link: { text: "supporting your partner during PMS", href: "/learn/support-partner-during-pms" } },
-  { q: "Does MoodMap work with irregular cycles?", a: "MoodMap offers adjustable cycle settings, but calendar-based estimates become less reliable when cycle length and ovulation timing vary substantially. [5, 6]" },
-  { q: "Can MoodMap tell me when my partner wants sex?", a: "No. BOND gives you ways to flirt and build intimacy. Her response tells you whether she’s in the mood." },
+  { q: "How do I use MoodMap with irregular cycles?", a: "Update day one whenever her period starts. MoodMap refreshes the calendar and your alerts. When cycle length varies, treat future dates as a rough guide. [5, 6]" },
+  { q: "How can MoodMap help with intimacy?", a: "BOND gives you ways to flirt and build closeness. After a night you both loved, tell her over breakfast what you’re still smiling about." },
   { q: "Is MoodMap available for Android and iPhone?", a: "Yes. MoodMap is available through Google Play and the Apple App Store." },
-  { q: "Can I use MoodMap for contraception or fertility planning?", a: "No. MoodMap is designed for cycle education and relationship guidance, not contraception or fertility planning." },
+  { q: "What should we use for contraception or fertility planning?", a: "Use MoodMap’s estimates for everyday relationship guidance. To prevent pregnancy, use a reliable contraceptive method. A healthcare professional can help you choose a method or plan for pregnancy." },
 ];
 
 export const FREE_FEATURES = [
