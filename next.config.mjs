@@ -111,31 +111,7 @@ const nextConfig = {
         ],
       })),
       // ---------------------------------------------------------------------
-      // Version endpoint caching (CDN)
-      // Prevent hammering any upstream lookup; keep response fast.
-      // ---------------------------------------------------------------------
-      {
-        source: "/api/version",
-        headers: [
-          {
-            key: "Cache-Control",
-            value:
-              "public, max-age=0, s-maxage=7200, stale-while-revalidate=86400",
-          },
-        ],
-      },
-      {
-        source: "/api/version.json",
-        headers: [
-          {
-            key: "Cache-Control",
-            value:
-              "public, max-age=0, s-maxage=7200, stale-while-revalidate=86400",
-          },
-        ],
-      },
-
-      // ---------------------------------------------------------------------
+      // The version route sets its own CDN lifetime (shorter on Apple errors).
       // Apple association JSON content-type (belt + suspenders)
       // ---------------------------------------------------------------------
       {
