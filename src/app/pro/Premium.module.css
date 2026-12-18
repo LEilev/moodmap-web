@@ -83,7 +83,7 @@
   border-bottom: 1px solid var(--line);
 }
 @media (min-width: 53.01rem) {
-  .hero { row-gap: 0; }
+  .hero { row-gap: 0; padding-block: clamp(2.35rem, 3.5vw, 3.4rem) clamp(2.8rem, 4vw, 4.2rem); }
   .copy { align-self: end; }
   .actions { align-self: start; }
   .demo { grid-area: 1/2/3/3; }
@@ -120,8 +120,88 @@
 .switcher input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 3px; }
 .compareLink:hover, .fine a { text-decoration: underline; text-underline-offset: .23em; }
 
-/* A native radio group switches between both versions of the same notification. */
-.demo { display: grid; justify-items: center; width: min(100%, 31rem); justify-self: center; }
+/* Keep both choices independent and reserve the tallest text for each row.
+   Hidden variants take no focus and don't enter the accessibility tree. */
+.demo {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  width: min(100%, 31rem);
+  justify-self: center;
+  --period: visible;
+  --ovulation: hidden;
+  --pms: hidden;
+  --wash: #f6ded0;
+}
+.demo:has(input[value="ovulation"]:checked) {
+  --period: hidden;
+  --ovulation: visible;
+  --wash: #f9e8bc;
+}
+.demo:has(input[value="pms"]:checked) {
+  --period: hidden;
+  --pms: visible;
+  --wash: #f5d2d6;
+}
+.demo :is([data-example="period"], [data-phase-art="period"]) { visibility: var(--period); }
+.demo :is([data-example="ovulation"], [data-phase-art="ovulation"]) { visibility: var(--ovulation); }
+.demo :is([data-example="pms"], [data-phase-art="pms"]) { visibility: var(--pms); }
+.layers { display: grid; min-width: 0; }
+.layers > *, .art > * { grid-area: 1/1; }
+.stage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  padding-top: 3.15rem;
+  overflow: clip;
+}
+.stage::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 1.4rem;
+  left: 7%;
+  width: 86%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(from -120deg, #dc7159 0deg 88deg, transparent 88deg 89.5deg,
+    #e6aa45 89.5deg 150.5deg, transparent 150.5deg 152deg, #a4122a 152deg 240deg, transparent 240deg);
+  mask: radial-gradient(closest-side, transparent calc(100% - 3px), black calc(100% - 2.5px));
+}
+.picker { position: absolute; inset: 0; min-width: 0; width: 100%; z-index: 2; }
+.picker label {
+  --phase: #b13e26;
+  position: absolute;
+  top: 18%;
+  left: 15%;
+  width: max-content;
+  max-width: 100%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .35rem;
+  min-height: 44px;
+  padding: .4rem .96rem;
+  border: 1px solid var(--phase);
+  border-radius: 2rem;
+  color: var(--phase);
+  background: var(--paper);
+  box-shadow: 0 0 0 4px var(--paper);
+  font-size: .91rem;
+  font-weight: 680;
+  letter-spacing: -.01em;
+  cursor: pointer;
+}
+.picker label[for="phase-ovulation"] { --phase: #935304; top: 0; left: 50%; }
+.picker label[for="phase-pms"] { --phase: #930f24; left: 85%; }
+.picker input:checked + label { color: #fff; background: var(--phase); }
+.picker input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: -5px; }
+.picker input:checked:focus-visible + label { outline-color: white; }
+.picker label:hover { text-decoration: underline; text-underline-offset: .22em; }
 .art {
   width: 82%;
   aspect-ratio: 360/256;
@@ -137,21 +217,42 @@
   z-index: -1;
   width: 89%;
   aspect-ratio: 1;
-  top: 4%;
+  top: 0;
   left: 5.5%;
   border-radius: 50%;
-  background: #f6ded0;
+  background: var(--wash);
 }
 .art::after {
   background: radial-gradient(#a14d3224 .8px, transparent 1px) 0 0 / 6px 6px;
   mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
 }
-.art svg { width: 100%; height: auto; }
+.art > *, .art svg, .art img { display: block; width: 100%; height: auto; }
+.art [data-phase-art="period"] { width: 89%; }
+.art [data-phase-art="ovulation"] { width: 93%; }
+.art [data-phase-art="pms"] { width: 93%; }
+@container (max-width: 26rem) {
+  .picker label { padding-inline: .68rem; font-size: .83rem; gap: .24rem; }
+  .picker svg { width: 15px; }
+  .stage { padding-top: 3rem; }
+  .stage::before { width: 82%; left: 9%; }
+  .picker label:not([for="phase-ovulation"]) { top: 18%; }
+}
+@container (max-width: 20rem) {
+  .picker label { padding-inline: .5rem; }
+  .picker svg { display: none; }
+  .picker label:not([for="phase-ovulation"]) { top: 15%; }
+}
+@container (max-width: 16rem) {
+  .stage { padding-top: .4rem; gap: .8rem; }
+  .stage::before { display: none; }
+  .picker { position: static; display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; }
+  .picker label { position: static; transform: none; font-size: .77rem; }
+}
 .notification {
   z-index: 1;
   width: 100%;
   min-width: 0;
-  margin-top: -1.6rem;
+  margin-top: -1rem;
   padding: 1.3rem 1.6rem 1.5rem;
   border: 1px solid #fff;
   border-radius: 1.6rem;
@@ -212,6 +313,7 @@
 .bonus { display: grid; margin-top: 1rem; border-top: 1px solid #e7e4da; padding-top: .95rem; }
 .bonus > p {
   grid-area: 1/1;
+  align-self: center;
   display: flex;
   align-items: flex-start;
   gap: .57rem;
@@ -224,6 +326,14 @@
 .locked, .notification:has(input[value="free"]:checked) .extra { visibility: hidden; }
 .notification:has(input[value="free"]:checked) .locked { visibility: visible; }
 .caption { font-size: .84rem; text-align: center; text-wrap: balance; margin-top: 1.15rem; }
+@container (max-width: 23rem) {
+  .context { font-size: .79rem; gap: .29rem; }
+  .switcher label { padding-inline: .65rem; font-size: .82rem; }
+}
+@container (max-width: 21rem) {
+  .context svg, .switcher label svg { display: none; }
+  .switcher label { padding-inline: .47rem; }
+}
 
 /* Command Deck */
 .deck { display: grid; align-items: start; grid-template-columns: .85fr 1.15fr; gap: 7%; }
@@ -343,7 +453,7 @@
 .fine a { color: inherit; font-weight: 650; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .art svg { animation: float 4.5s ease-in-out; }
+  .art > * { animation: float 4.5s ease-in-out; }
   @keyframes float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-6px) rotate(1.5deg); }
@@ -383,23 +493,24 @@
   .page :global(.store-btn__icon), .page :global(.store-btn__icon) svg { height: 22px; width: 22px; }
 }
 @media (max-width: 40rem) {
-  .hero { gap: .83rem; padding-top: 1.55rem; }
+  .hero { gap: .82rem; padding-top: 1.15rem; }
+  .hero .eyebrow { margin-bottom: .64rem; }
+  .lead { margin-top: .72rem; line-height: 1.42; }
   .hero h1 { text-wrap: balance; font-size: clamp(2.25rem, 11vw, 3.7rem); }
   .page h2 { font-size: clamp(2.12rem, 8vw, 2.7rem); }
   .eyebrow { font-size: .7rem; }
   .lead, .intro { font-size: 1rem; }
   .intro { margin-top: 1rem; }
   .hero .note { font-size: .82rem; margin-top: .72rem; }
-  .notification { margin-top: -1.15rem; border-radius: 1.2rem; font-size: .96rem; padding-block: .9rem; }
-  .hook { margin-top: .72rem; }
-  .bonus { margin-top: .81rem; padding-top: .81rem; }
+  .notification { margin-top: -.5rem; border-radius: 1.2rem; font-size: .96rem; padding-block: .65rem; line-height: 1.42; }
+  .hook { margin-top: .5rem; }
+  .bonus { margin-top: .63rem; padding-top: .63rem; }
   .art { width: min(65%, 13.2rem); }
   .context { font-size: .79rem; gap: .29rem; }
   .tools { gap: .5rem; }
   .switcher label { padding-inline: .7rem; font-size: .82rem; }
   .bonus > p { font-size: .95rem; }
-  .caption { font-size: .8rem; margin-top: .8rem; }
-  .page .actions :global(.mm-store-row) { margin-top: .2rem; }
+  .caption { font-size: .8rem; margin-top: .45rem; }
   .laneIcon { width: 2.5rem; height: 2.5rem; }
   .laneIcon svg { width: 20px; }
   .page summary { gap: .68rem; }
@@ -451,6 +562,6 @@
   .compare tbody td:last-child::before { content: "Premium"; }
 }
 @media (forced-colors: active) {
-  .switcher input:checked + label { outline: 2px solid Highlight; }
+  .switcher input:checked + label, .picker input:checked + label { outline: 2px solid Highlight; }
   .notification { border-color: CanvasText; }
 }

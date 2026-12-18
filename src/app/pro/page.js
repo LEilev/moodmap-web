@@ -1,8 +1,10 @@
+import { Fragment } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import localFont from "next/font/local";
 import {
   ArrowDown, ArrowUpRight, Bell, BellRing, BookOpen, CalendarDays,
-  ChevronDown, Heart, Layers, LockKeyhole, NotebookPen,
+  ChevronDown, CloudMoon, Droplet, Heart, Layers, LockKeyhole, NotebookPen,
   Sparkles, Lightbulb, Sun, Eye, Coffee, Feather,
 } from "lucide-react";
 import StoreButtons from "../../components/StoreButtons";
@@ -73,27 +75,75 @@ const icons = {
 
 function Warmth() {
   return (
-    <div className={ui.art} aria-hidden="true">
-      <svg viewBox="0 0 360 256" fill="none" stroke="currentColor" strokeWidth="3.7" strokeLinecap="round" strokeLinejoin="round">
-        <g stroke="#ae422c" strokeWidth="3.3">
-          <path d="M62 110q1 15 14 16-13 1-14 16-1-15-14-16 13-1 14-16Zm242 45q0 12 11 13-10 1-11 13-1-12-11-13 10-1 11-13Z" />
-          <path d="m91 76-10-15m1 27-18-6m200 129 16 8m-11-20 15 1" />
-          <path d="M247 57c-18-13-34-28-25-38 8-9 19-3 22 6 3-13 15-19 22-12 12 13-7 32-19 44Z" fill="#d86046" stroke="none" />
-        </g>
-        <g transform="rotate(-12 180 144)">
-          <rect x="161" y="22" width="38" height="29" rx="7" fill="#fff9ec" />
-          <path d="M172 25v14m8-14v14m8-14v14" strokeWidth="2.4" />
-          <path d="M151 40h58q4 0 3 5l-7 23q41 2 42 42l2 99q0 27-27 27h-84q-27 0-27-27l2-99q1-40 42-42l-7-23q-1-5 3-5Z" fill="#e67e63" />
-          <path d="M155 68h50" />
-          <path d="M123 110q1-29 31-31m-32 43v6" stroke="#ffd9b9" strokeWidth="5" />
-          <path d="M230 87q8 11 8 24l2 94q0 21-20 21h-77" stroke="#ca5742" strokeWidth="6" />
-          <path d="M148 119q7-12 16 0m32 0q7-12 16 0m-43 8q11 13 22 0" />
-          <path d="M140 130h12m56 0h12" stroke="#c64b38" strokeWidth="7" />
-          <path d="M180 209c-19-14-35-30-35-44 0-20 24-26 35-7 12-19 35-13 35 7 0 14-16 30-35 44Z" fill="#fff7e6" />
-          <path d="M112 153c7 15 22 22 39 21 15-1 17 10 5 16q-22 10-44-7M248 153c-7 15-22 22-39 21-15-1-17 10-5 16q22 10 44-7" fill="#e67e63" />
-        </g>
-        <path d="M264 112c-12-18 14-20 2-39m17 34c-9-14 12-20 2-34M85 202c-12-14 13-19 0-35" stroke="#ac432e" strokeWidth="3.2" />
-      </svg>
+    <svg viewBox="0 0 360 256" fill="none" stroke="currentColor" strokeWidth="3.7" strokeLinecap="round" strokeLinejoin="round">
+      <g stroke="#ae422c" strokeWidth="3.3">
+        <path d="M62 110q1 15 14 16-13 1-14 16-1-15-14-16 13-1 14-16Zm242 45q0 12 11 13-10 1-11 13-1-12-11-13 10-1 11-13Z" />
+        <path d="m91 76-10-15m1 27-18-6m200 129 16 8m-11-20 15 1" />
+        <path d="M247 57c-18-13-34-28-25-38 8-9 19-3 22 6 3-13 15-19 22-12 12 13-7 32-19 44Z" fill="#d86046" stroke="none" />
+      </g>
+      <g transform="rotate(-12 180 144)">
+        <rect x="161" y="22" width="38" height="29" rx="7" fill="#fff9ec" />
+        <path d="M172 25v14m8-14v14m8-14v14" strokeWidth="2.4" />
+        <path d="M151 40h58q4 0 3 5l-7 23q41 2 42 42l2 99q0 27-27 27h-84q-27 0-27-27l2-99q1-40 42-42l-7-23q-1-5 3-5Z" fill="#e67e63" />
+        <path d="M155 68h50" />
+        <path d="M123 110q1-29 31-31m-32 43v6" stroke="#ffd9b9" strokeWidth="5" />
+        <path d="M230 87q8 11 8 24l2 94q0 21-20 21h-77" stroke="#ca5742" strokeWidth="6" />
+        <path d="M148 119q7-12 16 0m32 0q7-12 16 0m-43 8q11 13 22 0" />
+        <path d="M140 130h12m56 0h12" stroke="#c64b38" strokeWidth="7" />
+        <path d="M180 209c-19-14-35-30-35-44 0-20 24-26 35-7 12-19 35-13 35 7 0 14-16 30-35 44Z" fill="#fff7e6" />
+        <path d="M112 153c7 15 22 22 39 21 15-1 17 10 5 16q-22 10-44-7M248 153c-7 15-22 22-39 21-15-1-17 10-5 16q22 10 44-7" fill="#e67e63" />
+      </g>
+      <path d="M264 112c-12-18 14-20 2-39m17 34c-9-14 12-20 2-34M85 202c-12-14 13-19 0-35" stroke="#ac432e" strokeWidth="3.2" />
+    </svg>
+  );
+}
+
+// English Daily notifications for an illustrative 28-day cycle with 5 period
+// days and 5 PMS days. The example dates are not a prediction for the reader.
+const examples = [
+  {
+    id: "period", name: "Period", day: 1, Icon: Droplet,
+    hook: "Hormones low. Cramps up.",
+    body: "She may feel lighter and laugh at your jokes, then curl up when a cramp hits.",
+    tip: "Bring her the heat pack. Sit down beside her.",
+  },
+  {
+    id: "ovulation", name: "Ovulation", day: 14, Icon: Sun,
+    hook: "One look. Two dirty minds.",
+    body: "With high estrogen and low progesterone, she may think about sex while you're out.",
+    tip: "Catch her eye across the table and hold it.",
+  },
+  {
+    id: "pms", name: "PMS", day: 27, Icon: CloudMoon,
+    hook: "DON'T BREATHE",
+    body: "Before her period, some women find sounds like chewing harder to tolerate.",
+    tip: "If she's overloaded, kill the noise, not the conversation.",
+  },
+];
+
+function PhasePicker() {
+  return (
+    <div className={ui.stage}>
+      <fieldset className={ui.picker} data-phase-picker="">
+        <legend className="sr-only">Choose an example from the cycle</legend>
+        {examples.map(({ id, name, Icon }) => (
+          <Fragment key={id}>
+            <input className="sr-only" type="radio" id={"phase-" + id} name="phase"
+              value={id} defaultChecked={id === "period"} />
+            <label htmlFor={"phase-" + id}><Icon size={17} aria-hidden="true" />{name}</label>
+          </Fragment>
+        ))}
+      </fieldset>
+      <div className={ui.art} aria-hidden="true">
+        {examples.map(({ id }) => (
+          <div key={id} data-phase-art={id}>
+            {id === "period" ? <Warmth /> : (
+              <Image src={`/premium/${id}.webp`} width={960} height={640}
+                alt="" loading="eager" unoptimized />
+            )}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -101,11 +151,18 @@ function Warmth() {
 function DayPreview() {
   return (
     <div className={ui.demo}>
-      <Warmth />
+      <PhasePicker />
       <fieldset className={ui.notification} data-plan-demo="">
-        <legend className="sr-only">Compare an example Day 1 notification</legend>
+        <legend className="sr-only">Compare Free and Premium notifications</legend>
         <div className={ui.tools}>
-          <span className={ui.context}><Bell size={17} aria-hidden="true" /> Day 1 · Period</span>
+          <span className={ui.context}>
+            <Bell size={17} aria-hidden="true" />
+            <span className={ui.layers}>
+              {examples.map(({ id, day, name }) => (
+                <span key={id} data-example={id}>Day {day} · {name}</span>
+              ))}
+            </span>
+          </span>
           <div className={ui.switcher}>
             <input className="sr-only" type="radio" id="preview-free" name="preview" value="free" />
             <label htmlFor="preview-free">Free</label>
@@ -113,14 +170,26 @@ function DayPreview() {
             <label htmlFor="preview-premium"><Sparkles size={15} aria-hidden="true" />Premium</label>
           </div>
         </div>
-        <p className={ui.hook}>Hormones low. Cramps up.</p>
-        <p>She may feel lighter and laugh at your jokes, then curl up when a cramp hits.</p>
-        <div className={ui.bonus} aria-live="polite" aria-atomic="true">
-          <p className={ui.extra}><Heart size={17} fill="currentColor" aria-hidden="true" />Bring her the heat pack. Sit down beside her.</p>
-          <p className={ui.locked}><LockKeyhole size={17} aria-hidden="true" />Switch to Premium to see the extra tip.</p>
+        <div aria-live="polite" aria-atomic="true">
+          <div className={ui.layers}>
+            {examples.map(({ id, hook, body }) => (
+              <div key={id} data-example={id}>
+                <p className={ui.hook}>{hook}</p>
+                <p>{body}</p>
+              </div>
+            ))}
+          </div>
+          <div className={ui.bonus}>
+            {examples.map(({ id, tip }) => (
+              <p key={id} className={ui.extra} data-example={id}>
+                <Heart size={17} fill="currentColor" aria-hidden="true" />{tip}
+              </p>
+            ))}
+            <p className={ui.locked}><LockKeyhole size={17} aria-hidden="true" />Switch to Premium to see the extra tip.</p>
+          </div>
         </div>
       </fieldset>
-      <p className={ui.caption}>Example notification · Try both versions</p>
+      <p className={ui.caption}>Example notifications · 28-day cycle</p>
     </div>
   );
 }
