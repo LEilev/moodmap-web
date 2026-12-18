@@ -56,27 +56,6 @@
   color: var(--guide-ink);
   text-wrap: balance;
 }
-.options { display: flex; justify-content: center; flex-wrap: wrap; gap: .48rem; margin: .75rem 0 .5rem; }
-.options label {
-  border-radius: 2rem;
-  border: 1px solid var(--detail);
-  color: var(--detail);
-  font-size: .91rem;
-  font-weight: 680;
-  line-height: 1.3;
-  padding: .46rem .95rem;
-  min-height: 44px;
-  display: flex;
-  align-items: center;
-  cursor: pointer;
-}
-.options label:has(:checked) { background: var(--detail); color: white; }
-.options label:has(:focus-visible) { outline: 2px solid var(--guide-ink); outline-offset: 3px; }
-.options label:hover { text-decoration: underline; text-underline-offset: .25em; }
-.answers { display: grid; }
-.answers > * { grid-area: 1/1; }
-.example:has(input[value="linked"]:checked) .answers > :first-child,
-.example:not(:has(input[value="linked"]:checked)) .answers > :last-child { visibility: hidden; }
 .guide [data-guide-body] blockquote {
   font-weight: 610;
   line-height: 1.45;
@@ -103,7 +82,6 @@
   .guide h1 { font-size: clamp(2.02rem, 9.65vw, 3.8rem); }
   .picture { width: min(71%, 14.5rem); }
   .example { font-size: .97rem; padding: 1.08rem 1rem 1.17rem; }
-  .options label { padding-inline: .7rem; font-size: .85rem; }
   .table, .table tbody, .table tr { display: block; }
   .table thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden; }
   .table tr { padding-block: .95rem; border-bottom: 1px solid var(--guide-line); }

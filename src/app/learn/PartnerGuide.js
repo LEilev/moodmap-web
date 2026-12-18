@@ -90,34 +90,16 @@ export function Comparison({ headers, rows }) {
 }
 
 function Example({ example }) {
-  if (!example.choices) return (
+  return (
     <div className={styles.example}>
       <p className={styles.prompt}>{example.label}</p>
       <p className={styles.quote}>{example.title}</p>
       <p>{example.body}</p>
     </div>
   );
-  return (
-    <fieldset className={styles.example} data-guide-choice="">
-      <legend className="sr-only">{example.label}</legend>
-      <p className={styles.prompt} aria-hidden="true">{example.label}</p>
-      <div className={styles.options}>
-        {example.choices.map(({ id, label }, index) => (
-          <label key={id}>
-            <input className="sr-only" type="radio" name="setup" value={id} defaultChecked={!index} />{label}
-          </label>
-        ))}
-      </div>
-      <div className={styles.answers} aria-live="polite" aria-atomic="true">
-        {example.choices.map(({ id, title, body }) => (
-          <div key={id}><p className={styles.quote}>{title}</p><p>{body}</p></div>
-        ))}
-      </div>
-    </fieldset>
-  );
 }
 
-export function PartnerGuide({ guide }) {
+export function PartnerGuide({ guide, preview, actions }) {
   const { title, path, description, sections, heading, label, lead, readingTime, action, art, example, faq, sources, related } = guide;
   const schemas = [
     { ...articleJsonLd({ path, headline: title, description }), citation: sources.map(({ title, url }) => ({ "@type": "CreativeWork", name: title, url })) },
@@ -137,12 +119,12 @@ export function PartnerGuide({ guide }) {
       <GuideArticle path={path} title={title} pageClassName={featureClass + " " + styles.guide} enhancedContents contents={contents}
         opening={
           <GuideOpening path={path} label={label} readingTime={readingTime} heading={<>{heading[0]}{" "}<em>{heading[1]}</em></>}
-            lead={lead} actions={<a href={contents[0].href}>{action} <ArrowDown size={17} aria-hidden="true" /></a>}>
+            lead={lead} actions={actions ?? <a href={contents[0].href}>{action} <ArrowDown size={17} aria-hidden="true" /></a>}>
             <div className={styles.visual} data-art={art}>
               <IllustrationMotion className={styles.frame}>
                 <div className={styles.picture} aria-hidden="true"><GuidePicture art={art}/></div>
               </IllustrationMotion>
-              <Example example={example} />
+              {preview ?? <Example example={example} />}
             </div>
           </GuideOpening>
         }>

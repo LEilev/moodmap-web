@@ -1,4 +1,4 @@
-import { test, expect, expectPageGeometry } from "./fixtures.mjs";
+import { test, expect, expectPageGeometry, dismissPrivacy } from "./fixtures.mjs";
 
 test.describe("Partner illustrations without JavaScript", () => {
   test.use({ javaScriptEnabled: false, reducedMotion: "no-preference", viewport: { width: 320, height: 820 } });
@@ -28,17 +28,25 @@ test.describe("Partner illustrations without JavaScript", () => {
     await expect(pause).toBeHidden();
   });
 
-  test("the Flo comparison recommends either setup and keeps source links readable on a narrow phone", async ({ page }) => {
+  test("the Flo guide demos all four lanes without layout shifts or JavaScript", async ({ page }) => {
     await page.goto("/learn/moodmap-vs-flo-for-partners");
-    const group = page.locator("[data-guide-choice]");
-    const solo = group.getByRole("radio", { name: "My phone only" });
-    await expect(solo).toBeChecked();
-    await expect(group.getByText("Try MoodMap")).toBeVisible();
-    await solo.press("ArrowRight");
-    await expect(group.getByText("Try Flo for Partners")).toBeVisible();
-    await expect(group.getByText("Try MoodMap")).toBeHidden();
-    await expect(page.locator("main table tbody tr")).toHaveCount(4);
-    await expect(page.locator('#sources a[href^="https://help.flo.health/"]')).toHaveCount(5);
+    const deck = page.locator("[data-guide-choice]");
+    await page.evaluate(() => document.fonts.ready);
+    const height = (await deck.boundingBox()).height;
+    for (const lane of ["PLAN", "READ", "BOND", "SELF"]) {
+      const radio = deck.getByRole("radio", { name: lane, exact: true });
+      await expect(radio).toBeChecked();
+      const example = deck.locator(`[data-move="${lane}"]`);
+      await expect(example.getByText("WHY", { exact: true })).toBeVisible();
+      await expect(deck.locator("[data-move]:visible")).toHaveCount(1);
+      expect((await deck.boundingBox()).height).toBe(height);
+      await radio.press("ArrowRight");
+    }
+    await expect(deck.getByText("Bring the date home.")).toBeVisible();
+    await expect(page.locator("main table tbody tr")).toHaveCount(6);
+    await expect(page.locator('#sources a[href^="https://help.flo.health/"]')).toHaveCount(6);
+    await expect(page.locator("#sources li")).toHaveCount(11);
+    await expect(page.locator("[data-price-check]")).toHaveCount(0);
     await expectPageGeometry(page);
   });
 
@@ -53,4 +61,25 @@ test.describe("Partner illustrations without JavaScript", () => {
       await expect(move.getByText("WHY", { exact: true })).toBeVisible();
     }
   });
+});
+
+test("the Flo guide compares local renewal prices in either direction", async ({ page }) => {
+  await page.goto("/learn/moodmap-vs-flo-for-partners");
+  await dismissPrivacy(page);
+  const tool = page.locator("[data-price-check]");
+  await tool.locator("summary").click();
+  const moodMap = tool.getByLabel("MoodMap Premium");
+  const flo = tool.getByLabel("Flo Premium");
+  const result = tool.locator("output");
+  await moodMap.fill("9,99");
+  await flo.fill("19,98");
+  await expect(result).toContainText("MoodMap costs 50% less than Flo. You save 9,99");
+  await flo.fill("9.99");
+  await expect(result).toContainText("Both plans cost the same");
+  await flo.fill("0");
+  await expect(result).toContainText("Flo costs 100% less than MoodMap");
+  await moodMap.fill("1,200");
+  await expect(moodMap).toHaveAttribute("aria-invalid", "true");
+  await expect(result).toContainText("Skip currency symbols");
+  await expectPageGeometry(page);
 });
