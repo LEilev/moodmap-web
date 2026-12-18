@@ -99,8 +99,9 @@ export default function PeriodTrackingForMenPage() {
           <p className={tracker.note}>The chocolate example at the top of this guide draws on a review comparing average food intake across cycle phases. <SourceNumbers numbers={[7]} /></p>
         </GuideSection>
 
-        <GuideSection id="daily-guidance" title="What Does MoodMap Tell You Each Day?">
-          <p>She can keep the tracker she likes. MoodMap helps you decide what to do with the dates she shares. If she texts you about cramps, you’ve got a specific offer ready. “I’m making dinner tonight. Want me to pick up a heat pack on my way home?”</p>
+        <GuideSection id="daily-guidance" title="How Do Daily Cycle Tips Work?">
+          <p>Pick a time when you can act on the tip. If you pass the store on the way home, set your daily notification for the end of work. Free gives you a cycle insight in the notification and one practical Move in the app. Premium puts a tip right in the notification too.</p>
+          <p>If she texts you about cramps, you’ve got a specific offer ready. “I’m making dinner tonight. Want me to pick up a heat pack on my way home?”</p>
           <dl className={tracker.featureGrid}>{features.map(([name, description]) => (
             <div key={name}><dt>{name}</dt><dd>{description}</dd></div>
           ))}</dl>
@@ -110,12 +111,14 @@ export default function PeriodTrackingForMenPage() {
 
         <GuideSection id="why-track" title="Why Should Men Track Their Partner’s Menstrual Cycle?">
           <p>Think about the difference between buying her usual period supplies on your way home and making a second trip after she’s run out. A little notice can save both of you a lot of trouble.</p>
-          <p><strong>Discover what her cycle can reveal.</strong></p>
+          <h3>What does relationship advice based on her cycle look like?</h3>
           <ul>
             <li><strong>Menstruation.</strong> Nausea and fatigue can accompany cramps. If she’s feeling sick, check what she can stomach before you sort out dinner. <SourceNumbers numbers={[1]} /></li>
             <li><strong>Ovulation.</strong> Desire can increase around mid-cycle. If she’s flirting, put your phone down, hold her gaze and flirt back. <SourceNumbers numbers={[2]} /></li>
             <li><strong>Luteal phase.</strong> Some women feel a stronger pull toward people they’re close to. A quiet evening together might be exactly what she had in mind. <SourceNumbers numbers={[3]} /></li>
           </ul>
+          <h3 id="mood-tracker" className={tracker.anchor}>Can I understand my girlfriend’s mood without keeping a diary?</h3>
+          <p>MoodMap uses the dates she shares to explain how <Link href="/learn/understanding-her-hormones">hormone changes can affect her mood and energy</Link>. Neither of you needs to log a mood score. If she’s quiet after work, try “Want to tell me about it or take a walk together?” Let her answer guide the evening.</p>
         </GuideSection>
 
         <GuideSection id="calendar-guidance" title="How Do I Know Which Phase of Her Menstrual Cycle She's In?">
@@ -130,7 +133,7 @@ export default function PeriodTrackingForMenPage() {
         </GuideSection>
 
         <GuideSection id="for-partners" title="Can I Help My Boyfriend Understand My Menstrual Cycle?">
-          <p>Yes. Start with what you wish he understood. For example, “When my cramps start, I’d love it if you handled dinner.” If you choose to share dates, he can use MoodMap on his phone and you can keep using whichever app you prefer.</p>
+          <p>Yes. Start with what you wish he understood. For example, “When my cramps start, I’d love it if you handled dinner.” If you choose to share dates, <Link href="/learn/cycle-app-for-my-boyfriend">he can use MoodMap on his phone</Link> and you can keep using whichever app you prefer.</p>
         </GuideSection>
 
         <GuideSection id="privacy" title="Privacy and Cycle Estimates">

@@ -12,6 +12,11 @@ const artwork = {
 };
 
 const cards = [
+  ["/learn/understanding-her-hormones", "Cycle science", ["Her hormones", "and mood", "explained"], "pms", "#ede2f2"],
+  ["/learn/explain-pms-to-your-boyfriend", "A guide for you", ["How to", "explain PMS", "to him"], "solo", "#fae0d4"],
+  ["/learn/help-without-asking", "Sharing the mental load", ["Why do I", "have to ask", "every time?"], "calendar", "#e0ecdc"],
+  ["/learn/cycle-app-for-my-boyfriend", "Choosing an app", ["A cycle app", "for my", "boyfriend?"], "phones", "#e0edf0"],
+
   ["/learn", "Guides for partners", ["The cycle,", "explained.", "For real life."], "hug", "#dcebd9"],
   ["/pro", "Compare plans", ["MoodMap", "Premium", "vs Free"], "warmth", "#f6dfd2"],
   ["/learn/menstrual-cycle-phases-for-partners", "Cycle basics", ["Menstrual", "cycle phases", "for partners"], "hug", "#f5dfd5"],

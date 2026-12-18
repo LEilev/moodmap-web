@@ -115,7 +115,7 @@ MoodMap guides link to studies, scientific reviews and public health resources. 
 - [About MoodMap](https://moodmap-app.com/about): Why MoodMap exists, how it works and how we write our guides.
 - [How MoodMap estimates her cycle](https://moodmap-app.com/intelligence): See how her period date and cycle length shape the calendar, read the hormone chart and use the Capacity score to plan your evening.
 - [MoodMap Premium vs Free](https://moodmap-app.com/pro): Try three examples of daily notifications. Compare free and paid features, including Moves, alerts, Science and calendar reminders.
-- [Guides](https://moodmap-app.com/learn): Six guides for partners on cycle phases, tracking, PMS, intimacy and choosing an app.
+- [Guides](https://moodmap-app.com/learn): Guides for both partners on cycle phases, PMS, hormones, sharing the mental load and choosing an app.
 - [Support](https://moodmap-app.com/support): Contact support and get help with Premium, billing, notifications and privacy.
 - [Privacy Policy](https://moodmap-app.com/privacy-policy): Data processing and privacy choices.
 - [Terms](https://moodmap-app.com/terms): App, subscription and website terms.
@@ -131,6 +131,10 @@ MoodMap guides link to studies, scientific reviews and public health resources. 
 - [Best Period Tracking Apps for Men](https://moodmap-app.com/learn/best-period-tracking-apps-for-men): A comparison of MoodMap, Flo for Partners, Clue Connect and simple reminders by the MoodMap team.
 - [Can You Track Her Period Without Sharing an App?](https://moodmap-app.com/learn/track-period-without-sharing-an-app): Agree on what to share, keep estimates current and review lock screen privacy.
 - [The Fertile Window Explained for Partners](https://moodmap-app.com/learn/fertile-window-explained): How ovulation timing shapes the fertile window and what the dates on the calendar mean.
+- [Understanding Female Hormones for Men](https://moodmap-app.com/learn/understanding-her-hormones): How estrogen and progesterone can affect mood, sleep and energy. See what that can mean for your plans.
+- [How to Explain PMS to Your Boyfriend](https://moodmap-app.com/learn/explain-pms-to-your-boyfriend): Explain when PMS starts, what helps and how to talk when he blames your period. Choose a message to send him.
+- [Why Do I Always Have to Ask Him for Help?](https://moodmap-app.com/learn/help-without-asking): How to talk about the mental load, agree on one task and ask for help on your period without repeating the plan every month.
+- [Is There an App to Help My Boyfriend Understand My Cycle?](https://moodmap-app.com/learn/cycle-app-for-my-boyfriend): See what reminders he gets on his phone, what you can keep private and how to send him a setup guide.
 
 See the [28-day example](https://moodmap-app.com/learn/menstrual-cycle-phases-for-partners#cycle-variation) for an illustration of how timing can vary.
 

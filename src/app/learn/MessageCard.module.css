@@ -1,0 +1,36 @@
+.card {
+  position: relative;
+  border-radius: 1.4rem;
+  background: var(--ivory, #fffef9);
+  box-shadow: 0 16px 45px -16px #4c362026, 0 2px 3px #34281009;
+  padding: clamp(1.1rem, 2vw, 1.65rem);
+  color: var(--guide-ink);
+  text-align: left;
+  font-size: 1rem;
+  margin: 1rem auto;
+  max-width: 38rem;
+}
+.card .label {
+  color: #a03d29;
+  font-size: .74rem;
+  line-height: 1.35;
+  text-transform: uppercase;
+  font-weight: 745;
+  letter-spacing: .105em;
+}
+.text { margin-top: .68rem; line-height: 1.48; font-size: 1.1rem; text-wrap: pretty; font-weight: 540; }
+.card a.link { display: inline-flex; gap: .3rem; min-height: 44px; align-items: center; font-size: .875rem; color: #9d3823; font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
+.options, .actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .7rem; }
+.card button {
+  display: inline-flex; gap: .48rem; align-items: center; justify-content: center;
+  min-height: 44px; border-radius: .8rem; padding: .54rem .95rem; font-size: .92rem;
+  line-height: 1.2; font-weight: 680; color: inherit; background: #eeede5; cursor: pointer;
+}
+.options button { font-size: .86rem; border-radius: 2rem; padding: .48rem .75rem; }
+.options button[aria-pressed="true"] { background: #b53e28; color: white; }
+.actions button:first-child { background: var(--guide-ink); color: white; }
+.card button:focus-visible { outline: 3px solid #af4129; outline-offset: 3px; }
+.card button:hover { box-shadow: 0 0 0 1px #16252c; }
+.card button:disabled { cursor: wait; }
+.status:not(:empty) { margin-top: .7rem; font-size: .86rem; color: #385840; }
+.status textarea { display: block; margin-top: .55rem; padding: .6rem; width: 100%; border: 1px solid #7c867a; font-size: 1rem; border-radius: .4rem; }

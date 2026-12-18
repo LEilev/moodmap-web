@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import localFont from "next/font/local";
 import {
-  ArrowRight, ArrowUpRight, Clock3, Heart, HeartHandshake, Smartphone,
+  ArrowRight, ArrowUpRight, Clock3, Heart, HeartHandshake, MessageCircleHeart, Smartphone,
 } from "lucide-react";
 import { absoluteUrl, breadcrumbJsonLd, pageMetadata } from "../seo";
 import { CONTENT_UPDATES, PRODUCT } from "../../lib/product";
@@ -21,7 +21,7 @@ const accent = localFont({
 
 const PATH = "/learn";
 const TITLE = "Menstrual Cycle Guides for Partners";
-const DESCRIPTION = "Explore cycle phases, period tracking for men, PMS support and intimacy. Compare MoodMap, Flo for Partners and Clue Connect.";
+const DESCRIPTION = "Explore hormones, PMS, intimacy and period tracking for partners. Find a message to send him or compare MoodMap, Flo and Clue.";
 
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
 
@@ -47,13 +47,23 @@ const COLLECTIONS = [
     id: "everyday-support", title: "Everyday support", Icon: HeartHandshake,
     guides: [
       { href: "/learn/support-partner-during-pms", title: "Supporting her during PMS", description: "What to say, what to take off her plate and when to talk." },
+      { href: "/learn/understanding-her-hormones", title: "Her hormones and mood", description: "What estrogen and progesterone can mean for your plans." },
       { href: "/learn/hormones-attraction-and-intimacy", title: "Hormones, attraction and intimacy", description: "Why she might want to be close without wanting sex." },
+    ],
+  },
+  {
+    id: "for-you", title: "Help him understand", Icon: MessageCircleHeart,
+    guides: [
+      { href: "/learn/explain-pms-to-your-boyfriend", title: "How to explain PMS to him", description: "Choose a text for when you need help, quiet or a little company." },
+      { href: "/learn/help-without-asking", title: "Why do I always have to ask?", description: "How to share the planning as well as the chores." },
+      { href: "/learn/cycle-app-for-my-boyfriend", title: "A cycle app for my boyfriend?", description: "What he gets on his phone and what stays private." },
     ],
   },
   {
     id: "choosing-an-app", title: "Choosing an app", Icon: Smartphone,
     guides: [
       { href: "/learn/best-period-tracking-apps-for-men", title: "Best period trackers for men", description: "Compare MoodMap, Flo, Clue and a simple reminder." },
+      { href: "/learn/track-period-without-sharing-an-app", title: "Tracking on your own phone", description: "Agree on dates and decide what appears on your lock screen." },
       { href: "/learn/moodmap-vs-flo-for-partners", title: "MoodMap vs Flo for Partners", description: "Track on your own phone or follow her shared calendar?" },
     ],
   },
@@ -129,7 +139,7 @@ export default function LearnIndexPage() {
         <header className={styles.header}>
           <p className={styles.eyebrow}><Heart size={16} aria-hidden="true" fill="currentColor" /> MoodMap guides</p>
           <h1>The cycle, explained. <em className={accent.className}>For real life.</em></h1>
-          <p className={styles.lead}>Practical guides for partners on hormones, PMS and everyday support.</p>
+          <p className={styles.lead}>Understand her cycle, explain yours or find something to send him.</p>
         </header>
 
         <section aria-labelledby="essentials-heading">

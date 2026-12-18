@@ -50,16 +50,19 @@ const guide = {
       title: "How do we handle a difficult conversation during PMS?",
       body: (
         <>
+          <p><strong>When should you bring up something serious?</strong> Ask whether she has the time and energy for it. “I want to talk about the rent increase. Would tonight or tomorrow over breakfast be better?” If she wants to talk now, put your phone down. If you pick breakfast, be the one who brings it up.</p>
+          <h3 id="listen">She wants me to listen. What do I actually say?</h3>
+          <p>Give her a minute to finish. Then pick up on the part that mattered. “You did the whole presentation and he took the credit? I’d be furious too.” Give her time to add the bit she hasn’t told you yet. Your plan for confronting her manager can wait.</p>
           <h3>What if she’s upset with me?</h3>
           <p>She says, “You told me you’d call the landlord on Monday.” You remember saying exactly that. Asking whether her period is coming leaves her with the same broken shower and a second reason to be annoyed.</p>
           <blockquote>“You’re right. I forgot. I’ll call when they open tomorrow and let you know what they say.”</blockquote>
           <p>Set the reminder now. Make the call tomorrow and tell her how it went.</p>
-          <h3>Does it need a decision right now?</h3>
-          <p>If the plumber needs an answer in ten minutes, decide who can be home to let him in. The bigger question of why she keeps having to remind you deserves a conversation of its own.</p>
+          <p>If you already blamed her period, start there. “I brushed you off. I’m sorry. You asked me to do something and I didn’t follow through.”</p>
           <h3>How do I take a break and come back to it?</h3>
           <p>If either of you starts raising your voice, pause. If you snapped at her, own it before you ask for a break.</p>
           <blockquote>“I’m sorry I snapped. Can we take ten minutes after dinner to talk this through? I’ll bring it up.”</blockquote>
           <p>When the plates are cleared, go first. “You’ve had to ask me three times about the shower. Is that what’s been getting to you?” Give her time to answer.</p>
+          <p>On the other side of this conversation? Here’s <Link href="/learn/explain-pms-to-your-boyfriend">how to explain PMS to your boyfriend</Link> and ask for the help you want.</p>
         </>
       ),
     },
@@ -70,7 +73,9 @@ const guide = {
       body: (
         <>
           <p>Ask on an easy day. “When we left early on Saturday, did that help? Would you want to do that again?” One answer about a real evening gives you something specific to remember.</p>
-          <p>With the dates she shares, <Link href="/learn/period-tracking-for-men">MoodMap estimates her PMS window</Link>. If a quiet ride home helped last time, offer to drive before anyone starts arranging carpools. <Link href="/pro#phase-pms" data-mm-placement="guide-preview">See a PMS notification in MoodMap →</Link></p>
+          <h3 id="pms-tracker">How can a PMS tracker help me plan ahead?</h3>
+          <p><Link href="/learn/period-tracking-for-men#get-started">Set up MoodMap on your phone</Link> with the period start date and usual cycle length she shares. Adjust the PMS window in Settings to match how many days before her period she usually notices symptoms.</p>
+          <p>Say she felt better knowing you could leave early. Set yourself a reminder to offer to drive before anyone starts arranging carpools. Now she can say yes to the party without having to negotiate a ride home. <Link href="/pro#phase-pms" data-mm-placement="guide-preview">See a PMS notification in MoodMap →</Link></p>
         </>
       ),
     },

@@ -7,14 +7,14 @@ const guideLinks = (page) => page.locator('main a[href^="/learn/"], main a[href=
 test.describe("Guide index without JavaScript", () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
 
-  test("the six visible guides and their collection have the same order", async ({ page }) => {
+  test("the eleven visible guides and their collection have the same order", async ({ page }) => {
     await page.goto("/learn");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", site + "/learn");
     const links = guideLinks(page);
     const paths = await links.evaluateAll((nodes) => nodes.map((a) => a.getAttribute("href")));
     expect(paths).toEqual(destinations);
-    await expect(page.locator("main section h2")).toHaveText(["The essentials", "Everyday support", "Choosing an app"]);
+    await expect(page.locator("main section h2")).toHaveText(["The essentials", "Everyday support", "Help him understand", "Choosing an app"]);
     expect(paths.slice(0, TOP_GUIDES.length)).toEqual(TOP_GUIDES);
 
     const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
@@ -24,7 +24,7 @@ test.describe("Guide index without JavaScript", () => {
     expect(collection.description).toBe(await page.locator('meta[name="description"]').getAttribute("content"));
     const list = collection.mainEntity;
     expect(list["@type"]).toBe("ItemList");
-    expect(list.numberOfItems).toBe(6);
+    expect(list.numberOfItems).toBe(11);
     expect(list.itemListElement).toHaveLength(paths.length);
     for (const [index, entry] of list.itemListElement.entries()) {
       const link = links.nth(index);

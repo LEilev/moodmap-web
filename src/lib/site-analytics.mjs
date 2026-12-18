@@ -8,10 +8,11 @@ const KNOWN_PATHS = new Set([
     "menstrual-cycle-phases-for-partners", "period-tracking-for-men", "support-partner-during-pms",
     "hormones-attraction-and-intimacy", "moodmap-vs-flo-for-partners",
     "best-period-tracking-apps-for-men", "track-period-without-sharing-an-app",
+    "understanding-her-hormones", "explain-pms-to-your-boyfriend", "help-without-asking", "cycle-app-for-my-boyfriend",
     "fertile-window-explained", "luteal-phase-relationships",
   ].map((slug) => `/learn/${slug}`),
 ]);
-const EVENT_NAMES = new Set(["page_view", "store_click", "premium_click", "checkout_click", "begin_checkout", "thanks_opened"]);
+const EVENT_NAMES = new Set(["guide_copy", "guide_share", "page_view", "store_click", "premium_click", "checkout_click", "begin_checkout", "thanks_opened"]);
 const ENTRIES = new Set(["web", "homepage", "guide", "article", "pro", "paywall", "unknown", "stripe_redirect"]);
 
 export function analyticsPageAllowed(pathname) {

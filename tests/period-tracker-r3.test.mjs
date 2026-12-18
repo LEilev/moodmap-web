@@ -113,7 +113,7 @@ test("Three attributed store-link sections and confirmed subscription facts are 
 });
 
 test("Public product mirrors and the guides index agree with the revised page", async () => {
-  assert.equal(PUBLIC_PAGES.length, 17);
+  assert.equal(PUBLIC_PAGES.length, 21);
   assert.equal(PUBLIC_PAGES.find(({ path }) => path === SLUG).title, TITLE);
   assert.equal(CONTENT_UPDATES["/learn/menstrual-cycle-phases-for-partners"], "2026-12-18");
   assert.match(read("src/app/learn/page.js"), /title: TRACKER_GUIDE_TITLE/);

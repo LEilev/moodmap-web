@@ -39,10 +39,11 @@ const guide = {
     {
       id: "daily-guidance",
       label: "Daily guidance",
-      title: "MoodMap gives you a move to make",
+      title: "Which app can help me understand my girlfriend’s cycle?",
       body: (
         <>
-          <p>Say she wants to keep her tracker to herself. You can <Link href="/learn/period-tracking-for-men#get-started">set up MoodMap</Link> with the period start date and usual cycle length she shares. You’re the one who <Link href="/learn/period-tracking-for-men#update-a-date">updates the dates</Link>. <a href="#source-1">[1]</a></p>
+          <p>Choose MoodMap if you want daily tips you can use on your own phone. You can <Link href="/learn/period-tracking-for-men#get-started">set up MoodMap</Link> with the period start date and usual cycle length she shares. You’re the one who <Link href="/learn/period-tracking-for-men#update-a-date">updates the dates</Link>. <a href="#source-1">[1]</a></p>
+          <p>When she says “I’d love to see you, but I’m exhausted,” a useful app should give you an idea for tonight. Try “I’ll bring takeout. Want me to stay for a movie?”</p>
           <p>Free gives you one action in the app each day and explains why it might help. If she gets cramps on day one, that could mean getting her heating pad ready while she’s on her way home. <Link href="/pro#compare">Premium</Link> gives you more options and puts a practical tip in the daily notification. <Link href="/pro#phase-period" data-mm-placement="guide-preview">See the day one example →</Link></p>
         </>
       ),
@@ -83,8 +84,8 @@ const guide = {
       a: "Decide which feature you’d actually use, then check whose account needs the upgrade. If she already pays for Clue Plus, for example, you can join her through Clue Connect for free.",
     },
     {
-      q: "How can MoodMap help me support her today?",
-      a: "MoodMap explains what she may be experiencing at this point in her cycle and suggests a Move. If she’s tired but wants time with you, try “I’ll take care of dinner. Want to walk down to the lake afterward?”",
+      q: "What if my girlfriend wants me to remember what helped last month?",
+      a: "Save a note in MoodMap while it’s fresh. If she loved the soup you brought over on day one, write “Get the chicken soup from Rosa’s. Extra lemon.” Set a one-time reminder for free or choose Premium to repeat it next cycle.",
     },
   ],
   sources: [
