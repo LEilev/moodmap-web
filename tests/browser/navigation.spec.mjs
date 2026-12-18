@@ -88,3 +88,26 @@ test("guide contents links leave their headings below the sticky header", async 
     return bounds.y >= (header?.height || 0) - 1;
   }).toBe(true);
 });
+
+test("Back and Forward restore the matching guide after a native reference jump", async ({ page }) => {
+  const phases = "/learn/menstrual-cycle-phases-for-partners";
+  const luteal = "/learn/luteal-phase-relationships";
+  const heading = page.getByRole("heading", { level: 1 });
+  await page.goto("/learn");
+  await dismissPrivacy(page);
+  await page.locator(`main a[href="${phases}"]`).click();
+  await expect(heading).toHaveText("Menstrual cycle phases for partners");
+  await page.getByRole("navigation", { name: "On this page" }).getByRole("link", { name: /Scientific references/ }).click();
+  await expect(page.locator("#scientific-references")).toBeInViewport();
+  await page.getByRole("navigation", { name: "Related guides" }).locator(`a[href="${luteal}"]`).click();
+  await expect(heading).toHaveText("The luteal phase in relationships");
+
+  await page.goBack();
+  await expect(page).toHaveURL(phases + "#scientific-references");
+  await expect(heading).toHaveText("Menstrual cycle phases for partners");
+  await expect(page.locator("#scientific-references")).toBeVisible();
+
+  await page.goForward();
+  await expect(page).toHaveURL(luteal);
+  await expect(heading).toHaveText("The luteal phase in relationships");
+});

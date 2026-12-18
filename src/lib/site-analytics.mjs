@@ -82,6 +82,8 @@ export function clickEventForLink(anchor, currentUrl = SITE_ORIGIN) {
     return { name: "store_click", params: { ...params, platform: "android" } };
   }
   if (url.origin !== new URL(currentUrl).origin && url.origin !== SITE_ORIGIN) return null;
+  // Moving within Premium (including its download anchor) is not a referral.
+  if (url.pathname === "/pro" && new URL(currentUrl).pathname === "/pro") return null;
   if (url.pathname === "/pro") return { name: "premium_click", params };
   if (url.pathname === "/buy") {
     return { name: "checkout_click", params: { ...params, plan: url.searchParams.get("type"), entry: "pro" } };

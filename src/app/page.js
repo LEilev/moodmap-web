@@ -4,11 +4,8 @@ import localFont from "next/font/local";
 import { ArrowRight, Droplet, Sprout, Sun, Moon, Plus, Heart, Pause, Play } from "lucide-react";
 import StoreButtons from "../components/StoreButtons";
 import { HOME_METADATA, PRODUCT } from "../lib/product";
-import { mobileApplicationJsonLd } from "./seo";
+import { mobileApplicationJsonLd, OG_IMAGE_ALT, OG_IMAGE_SRC } from "./seo";
 import styles from "./Home.module.css";
-
-const OG_IMAGE_SRC = "/home/little-closer.jpg";
-const OG_IMAGE_ALT = "MoodMap, a period tracker for men. Two smiling oval figures hugging inside a cycle of four phases.";
 
 export const metadata = {
   title: { absolute: HOME_METADATA.title },
@@ -94,10 +91,7 @@ function Answer({ question, children, id }) {
 }
 
 export default function HomePage() {
-  const app = {
-    ...mobileApplicationJsonLd("/"),
-    image: new URL(OG_IMAGE_SRC, PRODUCT.siteUrl).href,
-  };
+  const app = mobileApplicationJsonLd("/");
 
   return (
     <main className={`${styles.page} ${sans.className}`}>
@@ -140,7 +134,7 @@ export default function HomePage() {
               Her mood can lift just as the cramps kick in. MoodMap draws on research into <Link href="/learn/menstrual-cycle-phases-for-partners">menstrual cycle phases</Link> to explain how her mood, energy and desire can change. You’ll know what to look for and how to respond. <Link href="/intelligence#model-fit">How the model works</Link>
             </Answer>
             <Answer question="Does she need an account?">
-              No. MoodMap works on your phone alone. She doesn’t need to connect an account or log symptoms. <Link href="/privacy-policy">Privacy policy</Link>
+              No. MoodMap works on your phone alone. She can keep using her own tracker. <Link href="/learn/track-period-without-sharing-an-app">How to track without sharing an app</Link> · <Link href="/privacy-policy">Privacy policy</Link>
             </Answer>
             <Answer question="What’s free?" id="premium">
               Daily cycle guidance and a practical tip are free. Optional Premium adds more advice, the full Command Deck and extra alerts. Your app store shows local prices and subscription terms before purchase. <Link href="/pro" data-mm-placement="home-premium" data-mm-context="/">Compare Free and Premium</Link>

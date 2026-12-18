@@ -2,18 +2,12 @@ import Link from "next/link";
 import GuideOpening, { featureClass } from "../GuideOpening";
 import GuideArticle, { GuideRelated, GuideSection, GuideStoreLinks, guideStyles as styles } from "../../../components/GuideArticle";
 import { PRODUCT } from "../../../lib/product";
-import { OG_IMAGE_SRC, articleJsonLd, breadcrumbJsonLd, faqJsonLd, mobileApplicationJsonLd } from "../../seo";
+import { pageMetadata, articleJsonLd, breadcrumbJsonLd, faqJsonLd, mobileApplicationJsonLd } from "../../seo";
 import { SLUG, TITLE, SEO_TITLE, DESCRIPTION, READING_TIME, REFERENCES, FAQ, FREE_FEATURES, PREMIUM_FEATURES } from "./guideData";
 import CycleDayExample from "./CycleDayExample";
 import tracker from "./TrackerGuide.module.css";
 
-export const metadata = {
-  title: SEO_TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: SLUG },
-  openGraph: { title: `${SEO_TITLE} | MoodMap`, description: DESCRIPTION, url: SLUG, type: "article", images: [OG_IMAGE_SRC] },
-  twitter: { card: "summary_large_image", title: `${SEO_TITLE} | MoodMap`, description: DESCRIPTION, images: [OG_IMAGE_SRC] },
-};
+export const metadata = pageMetadata({ title: SEO_TITLE, description: DESCRIPTION, path: SLUG });
 
 const contents = [
   { href: "#get-started", label: "How to start" },
@@ -49,7 +43,7 @@ const features = [
   ["Risk Assessment", "Spot an easy mistake, like taking a quiet evening personally, before you react."],
   ["Command Deck", "Each Move suggests something you can do and explains why it helps. PLAN handles logistics, READ helps you interpret the moment, BOND covers flirting and intimacy, and SELF focuses on your response."],
   ["Calendar", "Check estimated dates, save a note and set a reminder to pick up her usual supplies."],
-  ["Notifications", "Choose when to get a daily insight on your phone. Premium adds a practical tip to the notification."],
+  ["Notifications", <>Choose when to get a daily insight on your phone. Premium adds a practical tip to the notification. <Link href="/pro#phase-pms" data-mm-placement="guide-preview">See a PMS example →</Link></>],
 ];
 
 const subscriptionNote = "Free to download. Optional MoodMap Premium subscription.";

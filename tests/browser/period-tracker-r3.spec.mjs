@@ -38,14 +38,14 @@ test("Guide 2 R4 renders the query-focused article and its matching structured d
   await expect(main.locator("#ref-7")).toContainText("Tucker");
   const references = main.locator("#scientific-references li a");
   await expect(references).toHaveCount(7);
-  await expect(main.locator("#questions details")).toHaveCount(12);
+  await expect(main.locator("#questions details")).toHaveCount(13);
   const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll((elements) => elements.map((element) => JSON.parse(element.textContent)));
   const article = schemas.find((schema) => schema["@type"] === "Article" && schema.url.endsWith(path));
   expect(article.headline).toBe("Period Tracker for Men");
   expect(article.dateModified).toBe("2026-12-18");
   expect(article.citation.map((ref) => ref.url)).toEqual(await references.evaluateAll((links) => links.map((link) => link.href)));
   const faq = schemas.find((schema) => schema["@type"] === "FAQPage");
-  expect(faq.mainEntity).toHaveLength(12);
+  expect(faq.mainEntity).toHaveLength(13);
   for (const [index, question] of faq.mainEntity.entries()) {
     const details = main.locator("#questions details").nth(index);
     await expect(details.locator("summary")).toHaveText(question.name);

@@ -27,9 +27,9 @@ export const PRODUCT = Object.freeze({
   summary:
     "MoodMap is a period tracker for men. It explains how hormonal changes can affect a partner’s mood, energy and desire, then suggests one practical way to support her each day.",
   freeSummary:
-    "Free includes today’s Hormones explanation, one practical Move and its WHY, a calendar and optional daily notifications.",
+    "MoodMap Free includes a calendar, today’s hormone explanation and one practical Move with its WHY in the app. You can also get a daily insight by notification.",
   premiumSummary:
-    "Premium adds the full Daily Brief and Risk Assessment, all Command Deck Moves, guidance for other days, the complete Science library and optional Cycle and Risk alerts.",
+    "MoodMap Premium adds a tip to the daily notification, all Command Deck Moves, the full Daily Brief and Risk Assessment, guidance for other days, the complete Science library and optional Cycle and Risk alerts.",
   purchaseSummary:
     "Free to download. Optional Premium subscription in the app. Your app store shows local prices and subscription terms before purchase.",
   webPurchaseSummary:
@@ -146,10 +146,10 @@ export const PUBLIC_PAGES = Object.freeze([
   { path: "/", title: PRODUCT.name, description: HOME_METADATA.description },
   { path: "/about", title: "About MoodMap", description: "Why MoodMap exists, how it works and how we write our guides." },
   { path: "/intelligence", title: "How MoodMap estimates her cycle", description: "See how her period date and cycle length shape the calendar, read the hormone chart and use the Capacity score to plan your evening." },
-  { path: "/pro", title: "Premium", description: "Compare Free and Premium notifications for her period, ovulation and PMS. Explore four example Moves and compare Brief, Risk, Science, alerts and calendar reminders." },
+  { path: "/pro", title: "MoodMap Premium vs Free", description: "Try three examples of daily notifications. Compare free and paid features, including Moves, alerts, Science and calendar reminders." },
   { path: "/learn", title: "Guides", description: "Six guides for partners on cycle phases, tracking, PMS, intimacy and choosing an app." },
   { path: "/learn/menstrual-cycle-phases-for-partners", title: "Menstrual cycle phases for partners", description: "Two main ovarian phases, four commonly named stages and six practical cycle windows. Explore partner advice, illustrated hormone profiles and 31 scientific references." },
-  { path: "/learn/period-tracking-for-men", title: "Period Tracker for Men", description: "Use MoodMap on your phone without a linked partner account. See daily examples, setup and seven scientific references. Free includes today’s Hormones and one Move. Premium adds the full Brief and Risk, all Moves, past and upcoming daily guidance and optional Cycle and Risk alerts." },
+  { path: "/learn/period-tracking-for-men", title: "Period Tracker for Men", description: "Set up MoodMap on your phone with her period start date and usual cycle length. See daily tips, reminder options and what you get for free." },
   { path: "/learn/luteal-phase-relationships", title: "The Luteal Phase in Relationships", description: "How energy and the need for closeness can change after ovulation." },
   { path: "/learn/support-partner-during-pms", title: "How to Support Your Girlfriend During PMS", description: "What to say, how to offer practical help, when to pause a difficult conversation and how to pick it up again." },
   { path: "/learn/hormones-attraction-and-intimacy", title: "How Hormones Affect Attraction and Intimacy", description: "What the evidence says about sexual desire, attraction and closeness, with examples for partners." },

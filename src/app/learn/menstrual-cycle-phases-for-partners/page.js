@@ -3,23 +3,13 @@ import { ArrowDown } from "lucide-react";
 import GuideOpening, { featureClass } from "../GuideOpening";
 import WindowPicker from "./WindowPicker";
 import GuideArticle, { GuideRelated, GuideSection, GuideStoreLinks, guideStyles as styles } from "../../../components/GuideArticle";
-import { PRODUCT } from "../../../lib/product";
-import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from "../../seo";
+import { pageMetadata, articleJsonLd, breadcrumbJsonLd, faqJsonLd } from "../../seo";
 import CycleFigure, { ExampleTimeline } from "./CycleFigure";
 import SourceNumbers from "./SourceNumbers";
 import { SLUG, TITLE, DESCRIPTION, READING_TIME, REFERENCES, FAQ } from "./guideData";
 import science from "./CycleScience.module.css";
 
-const GUIDE_OG = "/og/menstrual-cycle-phases-for-partners.jpg";
-const GUIDE_OG_ALT = "MoodMap: menstrual cycle phases for partners — two main phases, six cycle windows.";
-
-export const metadata = {
-  title: "Menstrual Cycle Phases Guide for Partners",
-  description: DESCRIPTION,
-  alternates: { canonical: SLUG },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: SLUG, type: "article", images: [{ url: GUIDE_OG, width: 1200, height: 630, alt: GUIDE_OG_ALT }] },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: [{ url: GUIDE_OG, width: 1200, height: 630, alt: GUIDE_OG_ALT }] },
-};
+export const metadata = pageMetadata({ title: "Menstrual Cycle Phases Guide for Partners", description: DESCRIPTION, path: SLUG });
 
 function CitedAnswer({ value }) {
   return value.split(/(\[\d+(?:(?:[–-]\d+)|(?:,\s*\d+))*\])/g).map((part, index) =>
@@ -40,7 +30,7 @@ const contents = [
 
 export default function CyclePhasesForPartnersPage() {
   const schemas = [
-    { ...articleJsonLd({ path: SLUG, headline: TITLE, description: DESCRIPTION }), image: `${PRODUCT.siteUrl}${GUIDE_OG}`, citation: REFERENCES.map(({ url }) => url) },
+    { ...articleJsonLd({ path: SLUG, headline: TITLE, description: DESCRIPTION }), citation: REFERENCES.map(({ url }) => url) },
     breadcrumbJsonLd([{ name: "Home", href: "/" }, { name: "Guides", href: "/learn" }, { name: TITLE, href: SLUG }]),
     faqJsonLd(FAQ),
   ];
@@ -82,7 +72,9 @@ export default function CyclePhasesForPartnersPage() {
           <p>The preceding progesterone fall initiates changes in the uterine lining, including inflammation, tissue breakdown and prostaglandin release. Prostaglandins drive uterine contractions; they can also contribute to digestive symptoms.{" "}<SourceNumbers value={"1, 11"} /> Cramps, nausea, bloating, loose stools, headaches and fatigue can overlap.{" "}<SourceNumbers value={"11, 12"} /></p>
           <p>For women who experience PMS, the start of menstruation can also bring emotional relief, even while physical symptoms arrive. Symptoms may take a few days to settle.{" "}<SourceNumbers value={"2, 29"} /></p>
           <p><strong>She may feel emotionally better and physically worse at the same time.</strong></p>
-          <p className={science.response}><strong>What this means for you:</strong> Make something easier. Handle dinner, find her heating pad or take care of a task she would otherwise have to organize. A bathroom break may involve much more than you see. Keep the evening flexible and enjoy the company she wants.</p>
+          <p className={science.response}><strong>What this means for you:</strong> Make something easier. Handle dinner, find her heating pad or take care of a task she would otherwise have to organize. A bathroom break may involve much more than you see. Keep the evening flexible and enjoy the company she wants.
+            <Link className={science.preview} data-mm-placement="guide-preview" href="/pro#phase-period">Preview the Day 1 notification <span aria-hidden="true">→</span></Link>
+          </p>
           <h3 id="window-follicular" className={science.windowHeading}>2. Follicular — The Return of Momentum</h3>
           <p className={science.signal}><strong>Biological signal: Rising estradiol; progesterone remains low.</strong>{" "}<SourceNumbers value={"1–3"} /></p>
           <p>As the dominant follicle develops and menstrual symptoms ease, some women experience renewed energy and motivation.{" "}<SourceNumbers value={"1, 29, 30"} /> Estradiol interacts with reward-related brain systems.{" "}<SourceNumbers value={"7, 13"} /> Brain-imaging experiments have found stronger responses in certain reward circuits during the follicular phase than during the luteal phase.{" "}<SourceNumbers value={"13, 14"} /></p>
@@ -94,7 +86,9 @@ export default function CyclePhasesForPartnersPage() {
           <p className={science.signal}><strong>Biological signal: Sustained high estradiol triggers the LH surge; egg release follows.</strong>{" "}<SourceNumbers value={"1"} /></p>
           <p>Estradiol reaches its main peak around the late follicular and periovulatory transition. Progesterone begins rising around ovulation.{" "}<SourceNumbers value={"1–3"} /></p>
           <p>Daily hormone and diary studies have linked higher estradiol and lower progesterone to stronger reported sexual desire.{" "}<SourceNumbers value={"16"} /> Larger diary studies have also found increases in desire for one&apos;s partner and sexual initiation around the fertile window.{" "}<SourceNumbers value={"17"} /> The timing and strength of these changes differ between women.{" "}<SourceNumbers value={"18"} /></p>
-          <p className={science.response}><strong>What this means for you:</strong> Bring confidence, humor and initiative. Make time for a good evening, flirt back, hold eye contact and give her a genuine compliment. When attraction is mutual, let her see that you enjoy being wanted.</p>
+          <p className={science.response}><strong>What this means for you:</strong> Bring confidence, humor and initiative. Make time for a good evening, flirt back, hold eye contact and give her a genuine compliment. When attraction is mutual, let her see that you enjoy being wanted.
+            <Link className={science.preview} data-mm-placement="guide-preview" href="/pro#phase-ovulation">Preview the ovulation notification <span aria-hidden="true">→</span></Link>
+          </p>
           <p><strong>Don&apos;t be a spectator in your own relationship.</strong></p>
           <p><Link href="/learn/hormones-attraction-and-intimacy#attraction">Does her cycle change who she finds attractive?</Link></p>
           <h3 id="window-post-ovulation" className={science.windowHeading}>4. Post-Ovulation — A Different Kind of Pleasure</h3>
@@ -123,7 +117,9 @@ export default function CyclePhasesForPartnersPage() {
           <p>As progesterone changes, so does exposure to its neuroactive metabolite allopregnanolone. Research into PMDD, a more severe premenstrual disorder, implicates sensitivity to changing ovarian hormone and neurosteroid signals.{" "}<SourceNumbers value={"9, 26"} /> In a hormone-suppression and add-back experiment, symptoms returned when estradiol and progesterone were reintroduced in women with PMDD who had responded to ovarian suppression.{" "}<SourceNumbers value={"26"} /></p>
           <p><strong>Her hormones don&apos;t have to be abnormal for her experience to be difficult.</strong>{" "}<SourceNumbers value={"9, 26"} /></p>
           <p>Irritability, anxiety, low mood, fatigue, headaches, breast tenderness, appetite changes and disrupted sleep can occur together.{" "}<SourceNumbers value={"9, 24, 29"} /> The deadline, the noise, the traffic, the extra decision — the demands of everyday life may be the same, but how manageable they feel can change.{" "}<SourceNumbers value={"28–30"} /> The last straw doesn&apos;t have to weigh much.</p>
-          <p className={science.response}><strong>What this means for you:</strong> Take initiative. Sort out dinner, reduce unnecessary noise and stay in command of your own emotions. If a disagreement arises, listen to the concern, take responsibility for your part and say what you need to say without making one problem into three.</p>
+          <p className={science.response}><strong>What this means for you:</strong> Take initiative. Sort out dinner, reduce unnecessary noise and stay in command of your own emotions. If a disagreement arises, listen to the concern, take responsibility for your part and say what you need to say without making one problem into three.
+            <Link className={science.preview} data-mm-placement="guide-preview" href="/pro#phase-pms">Preview the PMS notification <span aria-hidden="true">→</span></Link>
+          </p>
           <p><strong>Be the mountain, not another storm.</strong></p>
           <p>If premenstrual symptoms repeatedly disrupt daily life, professional assessment can help identify PMS, PMDD or another condition.{" "}<SourceNumbers value={"29"} /> Severe or disruptive menstrual pain and bleeding also deserve assessment.{" "}<SourceNumbers value={"11, 31"} /></p>
         </GuideSection>

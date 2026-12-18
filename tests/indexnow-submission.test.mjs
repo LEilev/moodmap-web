@@ -153,3 +153,21 @@ test("IndexNow bounds request time and handles network failures without exposing
   assert.match(failed.errors[0], /Request failed/);
   assert.doesNotMatch(failed.errors[0], /private-query/);
 });
+
+test("migration mode adds only approved guide redirects and keeps normal submissions unchanged", async () => {
+  const h = harness();
+  assert.equal(await h.run(["--dry-run", "--include-redirects", "/learn"]), 0);
+  const paths = JSON.parse(h.logs[0]).urlList.map(value => {
+    const url = new URL(value);
+    assert.equal(url.origin, PRODUCT.siteUrl);
+    assert.equal(url.hash + url.search, "");
+    return url.pathname;
+  });
+  assert.equal(h.calls.length, 0);
+  assert.equal(paths[0], "/learn");
+  assert.ok(paths.includes("/learn/why-moodmap"));
+  assert.ok(paths.includes("/learn/moodmap-glossary"));
+  assert.ok(paths.slice(1).every(path => /^\/learn\/[a-z0-9-]+$/.test(path)));
+  assert.equal(await h.run(["--include-redirects", "/account"]), 1);
+  assert.equal(h.calls.length, 0);
+});

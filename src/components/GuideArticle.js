@@ -35,7 +35,7 @@ export function GuideSection({ id, title, children }) {
 
 export function GuideStoreLinks({ path, compact = false, placement = "guide-end", title = "Get your daily read in MoodMap", subscriptionNote = "Free to download. Optional Premium subscription." }) {
   return (
-    <div className={compact ? undefined : styles.download} data-mm-placement={placement} data-mm-context={path}>
+    <div id={placement === "guide-end" ? "download" : undefined} className={compact ? undefined : styles.download} data-mm-placement={placement} data-mm-context={path}>
       {!compact && <><span className={styles.downloadLabel}>A little more understanding. Every day.</span>
       <p className={styles.downloadTitle}>{title}</p></>}
       <div className={styles.storeLinks}>

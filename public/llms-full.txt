@@ -72,15 +72,21 @@ For example, her mood can lift as her period starts while cramps are still bothe
 - Cycle and Risk alerts — Optional cycle alerts and up to two Risk alerts per cycle
 - Calendar notes — Unlimited notes and reminders that can repeat next cycle or every cycle
 
-Free includes today’s Hormones explanation, one practical Move and its WHY, a calendar and optional daily notifications. Premium adds the full Daily Brief and Risk Assessment, all Command Deck Moves, guidance for other days, the complete Science library and optional Cycle and Risk alerts.
+MoodMap Free includes a calendar, today’s hormone explanation and one practical Move with its WHY in the app. You can also get a daily insight by notification. MoodMap Premium adds a tip to the daily notification, all Command Deck Moves, the full Daily Brief and Risk Assessment, guidance for other days, the complete Science library and optional Cycle and Risk alerts.
 
 Free to download. Optional Premium subscription in the app. Your app store shows local prices and subscription terms before purchase. Download MoodMap from the App Store or Google Play, then open the app to view Premium options.
 
 Where MoodMap offers website checkout, Stripe displays the price and subscription terms before payment. For web billing, cancellation, refund or access questions, contact MoodMap support.
 
-### Setup and settings
+### Can I use MoodMap without sharing an app?
 
-Enter the period start date your partner shares with you. In Settings, adjust cycle length, period length and the PMS window to match the pattern your partner shares with you. Update day one when her next period starts to refresh the calendar.
+Yes. Enter the period start date and usual cycle length your partner shares. She can keep her own app. [Set up MoodMap on your phone](https://moodmap-app.com/learn/period-tracking-for-men#get-started) or see [what to agree on together](https://moodmap-app.com/learn/track-period-without-sharing-an-app).
+
+In Settings, adjust cycle length, period length and the PMS window to match the pattern your partner shares with you. When her next period starts, [update day one](https://moodmap-app.com/learn/period-tracking-for-men#update-a-date) to refresh the calendar.
+
+### Can I get daily cycle tips on my phone?
+
+Choose every day or selected days. With Free, the notification gives you an insight and the app gives you one Move and its WHY. Premium includes a practical tip in the notification. See a daily notification for [day one](https://moodmap-app.com/pro#phase-period), [ovulation](https://moodmap-app.com/pro#phase-ovulation) or [PMS](https://moodmap-app.com/pro#phase-pms). Switch between Free and Premium to compare the messages.
 
 ## How the model works
 
@@ -108,7 +114,7 @@ MoodMap guides link to studies, scientific reviews and public health resources. 
 - [MoodMap: Relationship Timing](https://moodmap-app.com/): MoodMap is a period tracker for men. Use estimated cycle timing to understand changes in her mood and energy and get one practical tip each day.
 - [About MoodMap](https://moodmap-app.com/about): Why MoodMap exists, how it works and how we write our guides.
 - [How MoodMap estimates her cycle](https://moodmap-app.com/intelligence): See how her period date and cycle length shape the calendar, read the hormone chart and use the Capacity score to plan your evening.
-- [Premium](https://moodmap-app.com/pro): Compare Free and Premium notifications for her period, ovulation and PMS. Explore four example Moves and compare Brief, Risk, Science, alerts and calendar reminders.
+- [MoodMap Premium vs Free](https://moodmap-app.com/pro): Try three examples of daily notifications. Compare free and paid features, including Moves, alerts, Science and calendar reminders.
 - [Guides](https://moodmap-app.com/learn): Six guides for partners on cycle phases, tracking, PMS, intimacy and choosing an app.
 - [Support](https://moodmap-app.com/support): Contact support and get help with Premium, billing, notifications and privacy.
 - [Privacy Policy](https://moodmap-app.com/privacy-policy): Data processing and privacy choices.
@@ -117,7 +123,7 @@ MoodMap guides link to studies, scientific reviews and public health resources. 
 ## Guides
 
 - [Menstrual cycle phases for partners](https://moodmap-app.com/learn/menstrual-cycle-phases-for-partners): Two main ovarian phases, four commonly named stages and six practical cycle windows. Explore partner advice, illustrated hormone profiles and 31 scientific references.
-- [Period Tracker for Men](https://moodmap-app.com/learn/period-tracking-for-men): Use MoodMap on your phone without a linked partner account. See daily examples, setup and seven scientific references. Free includes today’s Hormones and one Move. Premium adds the full Brief and Risk, all Moves, past and upcoming daily guidance and optional Cycle and Risk alerts.
+- [Period Tracker for Men](https://moodmap-app.com/learn/period-tracking-for-men): Set up MoodMap on your phone with her period start date and usual cycle length. See daily tips, reminder options and what you get for free.
 - [The Luteal Phase in Relationships](https://moodmap-app.com/learn/luteal-phase-relationships): How energy and the need for closeness can change after ovulation.
 - [How to Support Your Girlfriend During PMS](https://moodmap-app.com/learn/support-partner-during-pms): What to say, how to offer practical help, when to pause a difficult conversation and how to pick it up again.
 - [How Hormones Affect Attraction and Intimacy](https://moodmap-app.com/learn/hormones-attraction-and-intimacy): What the evidence says about sexual desire, attraction and closeness, with examples for partners.

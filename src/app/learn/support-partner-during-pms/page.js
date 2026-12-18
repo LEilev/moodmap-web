@@ -70,7 +70,7 @@ const guide = {
       body: (
         <>
           <p>Ask on an easy day. “When we left early on Saturday, did that help? Would you want to do that again?” One answer about a real evening gives you something specific to remember.</p>
-          <p>With the dates she shares, <Link href="/learn/period-tracking-for-men">MoodMap estimates her PMS window</Link>. If a quiet ride home helped last time, offer to drive before anyone starts arranging carpools.</p>
+          <p>With the dates she shares, <Link href="/learn/period-tracking-for-men">MoodMap estimates her PMS window</Link>. If a quiet ride home helped last time, offer to drive before anyone starts arranging carpools. <Link href="/pro#phase-pms" data-mm-placement="guide-preview">See a PMS notification in MoodMap →</Link></p>
         </>
       ),
     },

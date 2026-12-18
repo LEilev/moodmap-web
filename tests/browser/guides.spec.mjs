@@ -75,3 +75,33 @@ test("top guides keep section navigation and keyboard answers usable across page
     await expectPageGeometry(page);
   }
 });
+
+test("the download link stays on the current guide or Premium on desktop and mobile", async ({ page }) => {
+  test.setTimeout(75_000);
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 844 });
+    for (const path of [...TOP_GUIDES, "/learn/support-partner-during-pms", "/pro"]) {
+      await page.goto(path + "?ref=guide");
+      if (path === TOP_GUIDES[0] && width === 1280) await dismissPrivacy(page);
+      if (width < 1024) {
+        await page.getByRole("button", { name: "Open menu" }).click();
+        await page.getByRole("link", { name: "Download MoodMap", exact: true }).click();
+        await expect(page.getByRole("dialog", { name: "Navigation menu" })).toBeHidden();
+      } else {
+        await page.getByRole("link", { name: "Get the app", exact: true }).click();
+      }
+      await expect(page).toHaveURL(path + "?ref=guide#download");
+      const target = page.locator("main #download");
+      await expect(target).toHaveCount(1);
+      for (const host of ["apps.apple.com", "play.google.com"]) {
+        const store = target.locator('a[href*="' + host + '"]');
+        await expect(store).toBeInViewport({ ratio: 0.98 });
+        await expect.poll(async () => {
+          const rect = await store.boundingBox();
+          const header = await page.locator("#site-shell > header").boundingBox();
+          return rect.y >= header.y + header.height - 1;
+        }).toBe(true);
+      }
+    }
+  }
+});

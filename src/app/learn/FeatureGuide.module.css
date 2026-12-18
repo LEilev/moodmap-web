@@ -77,21 +77,21 @@ main.page {
 .page [data-guide-body] section h2 { font-size: clamp(1.65rem, 2.6vw, 2.26rem); letter-spacing: -.048em; line-height: 1.13; font-weight: 675; }
 .page [data-guide-body] section p { text-wrap: pretty; }
 .page [data-guide-body] :is(h3[id],li[id]) { scroll-margin-top: 1rem; }
-.page [data-guide-body] [data-mm-placement] {
+.page [data-guide-body] :where(div)[data-mm-placement] {
   margin-top: 1.75rem;
   background: var(--guide-ink); color: var(--ivory); border-radius: 1.25rem;
   padding: clamp(1.15rem, 3vw, 2.25rem);
 }
-.page [data-guide-body] [data-mm-placement] > span { color: #f4b3a1; }
-.page [data-guide-body] [data-mm-placement] > p:first-of-type {
+.page [data-guide-body] :where(div)[data-mm-placement] > span { color: #f4b3a1; }
+.page [data-guide-body] :where(div)[data-mm-placement] > p:first-of-type {
   font: italic 400 clamp(1.8rem, 3.2vw, 2.8rem)/1.1 var(--guide-serif), Georgia, serif;
   margin: .55rem 0 1.35rem; max-width: 36ch; letter-spacing: -.025em;
 }
-.page [data-guide-body] [data-mm-placement] a { border-radius: 10px; }
-.page [data-guide-body] [data-mm-placement] a:hover { background: var(--period); }
+.page [data-guide-body] :where(div)[data-mm-placement] a { border-radius: 10px; }
+.page [data-guide-body] :where(div)[data-mm-placement] a:hover { background: var(--period); }
 .page [data-guide-body] details summary::after { color: var(--guide-accent); }
 .page :is(a,summary):focus-visible { outline: 3px solid var(--guide-accent); outline-offset: 4px; }
-.page [data-guide-body] [data-mm-placement] a:focus-visible { outline-color: var(--ivory); }
+.page [data-guide-body] :where(div)[data-mm-placement] a:focus-visible { outline-color: var(--ivory); }
 @media (min-width: 58.01rem) {
   .page [data-guide-progress] { max-height: calc(100dvh - 7.5rem); overflow: auto; padding-right: .35rem; }
   .page [data-guide-progress] a:focus-visible { outline-offset: -3px; }

@@ -12,6 +12,7 @@ import IllustrationMotion, { floatClass } from "../../components/IllustrationMot
 import ScrollReveal from "../../components/ScrollReveal";
 import { PLAN_COMPARISON, PRODUCT, CONTENT_UPDATES } from "../../lib/product";
 import { absoluteUrl, breadcrumbJsonLd, mobileApplicationJsonLd, pageMetadata } from "../seo";
+import PhasePickerControls from "./PhasePickerControls";
 import ui from "./Premium.module.css";
 
 const sans = localFont({
@@ -127,8 +128,7 @@ const examples = [
 function PhasePicker() {
   return (
     <IllustrationMotion className={ui.stage}>
-      <fieldset className={ui.picker} data-phase-picker="">
-        <legend className="sr-only">Choose an example from the cycle</legend>
+      <PhasePickerControls>
         {examples.map(({ id, name, Icon }) => (
           <Fragment key={id}>
             <input className="sr-only" type="radio" id={"phase-" + id} name="phase"
@@ -136,7 +136,7 @@ function PhasePicker() {
             <label htmlFor={"phase-" + id}><Icon size={17} aria-hidden="true" />{name}</label>
           </Fragment>
         ))}
-      </fieldset>
+      </PhasePickerControls>
       <div className={ui.art} aria-hidden="true">
         {examples.map(({ id }) => (
           <div key={id} className={floatClass} data-phase-art={id}>
@@ -188,7 +188,7 @@ function DayPreview() {
                 <Heart size={17} fill="currentColor" aria-hidden="true" />{tip}
               </p>
             ))}
-            <p className={ui.locked}><LockKeyhole size={17} aria-hidden="true" />Switch to Premium to see the extra tip.</p>
+            <p className={ui.locked}><LockKeyhole size={17} aria-hidden="true" />Your free tip is in the app. Premium adds one here.</p>
           </div>
         </div>
       </fieldset>
@@ -286,7 +286,7 @@ export default function ProPage() {
           <div className={ui.copy}>
             <p className={ui.eyebrow}><Heart size={17} fill="currentColor" aria-hidden="true" /> MoodMap Premium</p>
             <h1 id="premium-heading">Understand<br /> her cycle. <em className={accent.className}>Know what to do next.</em></h1>
-            <p className={ui.lead}>Get one practical tip a day for free. With Premium, see more ways to help today and plan for the days ahead.</p>
+            <p className={ui.lead}>Get one free tip a day in the app. Premium adds a tip to your daily notification and lets you plan ahead.</p>
           </div>
           <DayPreview />
           <div className={ui.actions}>

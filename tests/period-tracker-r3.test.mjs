@@ -17,7 +17,7 @@ test("Guide 2 R4 preserves the canonical URL and targets the actual product quer
   assert.match(SEO_TITLE, /Boyfriends & Husbands/);
   assert.match(DESCRIPTION, /period tracker for men/i);
   assert.match(code, /title: SEO_TITLE/);
-  assert.match(code, /alternates: \{ canonical: SLUG \}/);
+  assert.match(code, /pageMetadata\(\{ title: .*description: DESCRIPTION, path: SLUG \}\)/);
   assert.match(code, /<GuideArticle path=\{SLUG\} title=\{TITLE\}/);
   assert.match(READING_TIME, /^\d+ min read$/);
   assert.equal(CONTENT_UPDATES[SLUG], "2026-12-18");
@@ -69,7 +69,9 @@ test("Three static example days require neither personal data nor a client scrip
 });
 
 test("FAQ content matches the JSON-LD input and covers the documented searches", () => {
-  assert.equal(FAQ.length, 12);
+  assert.equal(FAQ.length, 13);
+  const daily = FAQ.find(({ q }) => q.includes("daily cycle tips"));
+  assert.match(daily.a, /one practical Move in the app.*Premium puts a tip in the notification/);
   assert.equal(new Set(FAQ.map(({ q }) => q)).size, FAQ.length);
   for (const item of FAQ) {
     assert.ok(item.a.length > 30);

@@ -72,7 +72,7 @@ export default function ModelPage() {
         <div className={guideStyles.content} data-guide-body="true">
           <GuideSection id="how-the-model-works" title="How does the calendar work?">
             <p><strong>The first day of bleeding is day one.</strong> MoodMap adds her usual cycle length to that date to estimate when the next period may begin. Correcting the start date keeps her usual cycle length intact.</p>
-            <p><strong>For ovulation,</strong> MoodMap subtracts 14 from the cycle length. That puts the estimate on day 14 of a 28-day cycle or day 16 of a 30-day cycle. Actual timing can vary even when her periods are regular.</p>
+            <p><strong>For ovulation,</strong> MoodMap subtracts 14 from the cycle length. That puts the estimate on day 14 of a 28-day cycle or day 16 of a 30-day cycle. Even with regular periods, <Link href="/learn/fertile-window-explained#ovulation-and-estimates">ovulation timing can vary</Link>.</p>
             <p><strong>The PMS window</strong> lets you choose how many days before her expected period you see PMS guidance. Her hormone chart and Capacity score stay the same when you change this setting.</p>
           </GuideSection>
 

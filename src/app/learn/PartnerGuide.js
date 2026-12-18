@@ -7,8 +7,7 @@ import GuideOpening, { featureClass } from "./GuideOpening";
 import styles from "./PartnerGuide.module.css";
 
 export function guideMetadata({ title, description, path }) {
-  const data = pageMetadata({ title, description, path });
-  return { ...data, openGraph: { ...data.openGraph, type: "article" } };
+  return pageMetadata({ title, description, path });
 }
 
 function HeartMark({ transform }) {

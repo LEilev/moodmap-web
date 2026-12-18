@@ -31,6 +31,7 @@ export function buildPublicContent() {
 ${PRODUCT.purchaseSummary} ${PRODUCT.purchaseInstructions}
 
 ${PRODUCT.webPurchaseSummary}`;
+  const examples = `See a daily notification for [day one](${url("/pro#phase-period")}), [ovulation](${url("/pro#phase-ovulation")}) or [PMS](${url("/pro#phase-pms")}). Switch between Free and Premium to compare the messages.`;
   const short = `# ${PRODUCT.name}
 
 > ${PRODUCT.summary}
@@ -52,6 +53,8 @@ ${PRODUCT.settingsSummary}
 ## Free and Premium
 
 ${pricing}
+
+${examples}
 
 ## Cycle insights and privacy
 
@@ -123,9 +126,15 @@ ${list(PREMIUM_FEATURES)}
 
 ${pricing}
 
-### Setup and settings
+### Can I use MoodMap without sharing an app?
 
-Enter the period start date your partner shares with you. ${PRODUCT.settingsSummary} Update day one when her next period starts to refresh the calendar.
+Yes. Enter the period start date and usual cycle length your partner shares. She can keep her own app. [Set up MoodMap on your phone](${url("/learn/period-tracking-for-men#get-started")}) or see [what to agree on together](${url("/learn/track-period-without-sharing-an-app")}).
+
+${PRODUCT.settingsSummary} When her next period starts, [update day one](${url("/learn/period-tracking-for-men#update-a-date")}) to refresh the calendar.
+
+### Can I get daily cycle tips on my phone?
+
+Choose every day or selected days. With Free, the notification gives you an insight and the app gives you one Move and its WHY. Premium includes a practical tip in the notification. ${examples}
 
 ## How the model works
 

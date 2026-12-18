@@ -2,6 +2,7 @@
 
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import nextConfig from "../next.config.mjs";
 import { PRODUCT, PUBLIC_PAGES } from "../src/lib/product.js";
 
 const ORIGIN = new URL(PRODUCT.siteUrl).origin;
@@ -14,13 +15,14 @@ const PUBLIC_PATHS = new Set([
   "/llms-full.txt",
 ]);
 
-const HELP = `Usage: npm run submit:indexnow -- [--dry-run] [URL ...]
+const HELP = `Usage: npm run submit:indexnow -- [--dry-run] [--include-redirects] [URL ...]
 
 Without URLs, submit the public-page registry and the two public product texts.
 With URLs, submit only those pages. Paths such as /learn are also accepted.
 Only known public pages on ${ORIGIN} are allowed; query strings, fragments,
 credentials and private routes are rejected before any request is made.
 
+  --include-redirects  Also notify engines of retired guide paths after a migration.
   --dry-run  Print the exact JSON payload without contacting IndexNow.
   --help     Show this help without contacting IndexNow.
 
@@ -61,8 +63,10 @@ export async function runIndexNow(args = [], {
   try {
     const inputs = [];
     let help = false;
+    let includeRedirects = false;
     for (const arg of args) {
       if (arg === "--dry-run") dryRun = true;
+      else if (arg === "--include-redirects") includeRedirects = true;
       else if (arg === "--help" || arg === "-h") help = true;
       else if (arg.startsWith("-")) throw new Error("Unknown option. Use --help for usage.");
       else inputs.push(arg);
@@ -77,11 +81,22 @@ export async function runIndexNow(args = [], {
     const urlList = inputs.length
       ? [...new Set(inputs.map(normalizePublicUrl))]
       : [...PUBLIC_PATHS].map((path) => `${ORIGIN}${path}`);
+    if (includeRedirects) {
+      // Only permanent, literal guide aliases in our own routing table. Do not
+      // include fragments, wildcard routes, private pages or user-supplied URLs.
+      const redirects = await nextConfig.redirects();
+      for (const { source, destination, permanent } of redirects) {
+        if (permanent && /^\/learn\/[a-z0-9-]+$/.test(source) &&
+            PUBLIC_PATHS.has(destination.split("#")[0])) {
+          urlList.push(ORIGIN + source);
+        }
+      }
+    }
     const key = env.INDEXNOW_KEY || DEFAULT_KEY;
     if (!/^[a-zA-Z0-9-]{8,128}$/.test(key)) {
       throw new Error("INDEXNOW_KEY must contain 8–128 letters, numbers or hyphens and match its published key file.");
     }
-    payload = { host: HOST, key, keyLocation: `${ORIGIN}/${key}.txt`, urlList };
+    payload = { host: HOST, key, keyLocation: `${ORIGIN}/${key}.txt`, urlList: [...new Set(urlList)] };
   } catch (cause) {
     error(`[IndexNow] ${cause.message}`);
     return 1;

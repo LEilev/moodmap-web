@@ -4,6 +4,7 @@ import Link from "next/link";
 import { getImageProps } from "next/image";
 import AppSiteClient from "../components/AppSiteClient";
 import { PrivacyPreferencesButton } from "../components/SitePrivacy";
+import DownloadLink from "../components/DownloadLink";
 import MobileMenu from "../components/MobileMenu";
 import chrome from "../components/SiteChrome.module.css";
 import {
@@ -122,9 +123,9 @@ export default function RootLayout({ children }) {
                 <Link href="/pro" className={`mm-nav-link ${chrome.navLink}`}>
                   Premium
                 </Link>
-                <Link href="/#download" className={chrome.downloadLink}>
+                <DownloadLink className={chrome.downloadLink}>
                   Get the app <span aria-hidden="true">↓</span>
-                </Link>
+                </DownloadLink>
               </nav>
 
               <MobileMenu brandMarkProps={brandMarkProps} className={chrome.menuShell} />

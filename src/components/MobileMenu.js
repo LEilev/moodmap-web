@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import DownloadLink from "./DownloadLink";
 import Link from "next/link";
 import { Download, Menu, X } from "lucide-react";
 import { lockPageScroll } from "../lib/menu-lifecycle.mjs";
@@ -159,10 +160,10 @@ export default function MobileMenu({ brandMarkProps, className = "" } = {}) {
             </nav>
 
             <div className="mm-mobile-panel__cta">
-              <Link href="/#download" className="mm-mobile-download" onClick={() => setOpen(false)}>
+              <DownloadLink className="mm-mobile-download" onClick={() => setOpen(false)}>
                 <Download className="h-4 w-4" aria-hidden="true" />
                 Download MoodMap
-              </Link>
+              </DownloadLink>
               <p>A quick daily read. A little more understanding.</p>
             </div>
           </aside>

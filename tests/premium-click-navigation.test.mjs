@@ -122,3 +122,21 @@ test("Next navigation still works while no choice, essential-only, DNT or a priv
     } finally { cleanup(); dom.restore(); }
   }
 });
+
+test("local Premium anchors are not counted as new Premium referrals", async () => {
+  const { clickEventForLink } = await import("../src/lib/site-analytics.mjs");
+  const dom = installDom("https://moodmap-app.com/pro");
+  try {
+    const link = dom.window.document.createElement("a");
+    for (const href of ["#download", "/pro#compare", "#moves"]) {
+      link.setAttribute("href", href);
+      assert.equal(clickEventForLink(link, dom.window.location.href), null);
+    }
+    link.setAttribute("href", "/pro#phase-pms");
+    link.dataset.mmPlacement = "guide-preview";
+    const hit = clickEventForLink(link, dom.window.location.origin + GUIDE);
+    assert.equal(hit.name, "premium_click");
+    assert.equal(hit.params.placement, "guide-preview");
+    assert.doesNotMatch(JSON.stringify(hit), /phase-pms/);
+  } finally { dom.restore(); }
+});

@@ -1,4 +1,4 @@
-import { test, expect, dismissPrivacy, expectPageGeometry } from "./fixtures.mjs";
+import { test, expect, dismissPrivacy, expectPageGeometry, events, TOP_GUIDES } from "./fixtures.mjs";
 import { PRODUCT } from "../../src/lib/product.js";
 
 // English app notifications: daily.menstruation.1, daily.ovulation.2 and daily.pms.9.
@@ -102,6 +102,15 @@ test("Premium compares plans and links to both official stores", async ({ page }
 test.describe("Premium without JavaScript", () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
 
+  test("phase links still reach the native picker so visitors can choose a notification manually", async ({ page }) => {
+    await page.goto(TOP_GUIDES[0]);
+    await page.locator('main a[href="/pro#phase-pms"]').click();
+    const pms = page.locator('label[for="phase-pms"]');
+    await expect(pms).toBeInViewport();
+    await pms.click();
+    await expect(page.getByText(examples[2].extra, { exact: true })).toBeInViewport();
+  });
+
   test("keyboard switches phases and plans independently and opens all four move categories", async ({ page }) => {
     await page.goto("/pro");
     await checkPreview(page);
@@ -115,6 +124,72 @@ test.describe("Premium without JavaScript", () => {
       await summary.press("Enter");
       await expect(move).not.toHaveAttribute("open", "");
     }
+    await expectPageGeometry(page);
+  });
+});
+
+test("cycle guide links open the matching notification without sending the phase in analytics", async ({ page, analyticsCalls }) => {
+  const guide = TOP_GUIDES[0];
+  await page.goto(guide);
+  await page.getByRole("button", { name: "Allow analytics", exact: true }).click();
+  for (const { phase, hook, extra } of examples) {
+    const id = phase.toLowerCase();
+    const windowId = id === "period" ? "menstruation" : id;
+    const fragment = `#window-${windowId}`;
+    const navigation = page.getByRole("navigation", { name: "Jump to a cycle window" });
+    await navigation.locator(`a[href="${fragment}"]`).click();
+    await expect(page.locator(fragment)).toBeInViewport();
+    const href = `/pro#phase-${id}`;
+    const link = page.locator(`main a[href="${href}"]`);
+    await expect(link).toHaveAccessibleName(/notification/i);
+    await expect(link).toHaveAttribute("data-mm-placement", "guide-preview");
+    await link.click();
+    await expect(page).toHaveURL(href);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", PRODUCT.siteUrl + "/pro");
+    await expect(page.locator(`#phase-${id}`)).toBeChecked();
+    await expect(page.locator("[data-phase-art]:visible")).toHaveAttribute("data-phase-art", id);
+    await expect(page.getByText(hook, { exact: true })).toBeInViewport();
+    await expect(page.getByText(extra, { exact: true })).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const topLabel = page.locator('label[for="phase-ovulation"]');
+    await expect.poll(async () => {
+      const header = await page.locator("#site-shell > header").boundingBox();
+      return (await topLabel.boundingBox()).y - header.height;
+    }).toBeGreaterThanOrEqual(0);
+    await page.goBack();
+    await expect(page).toHaveURL(guide + fragment);
+    await expect(link).toBeVisible();
+  }
+  await expect.poll(() => events(analyticsCalls, "premium_click").length).toBe(examples.length);
+  for (const [, , params] of events(analyticsCalls, "premium_click")) {
+    expect(params).toMatchObject({ placement: "guide-preview", content_path: guide });
+  }
+  expect(JSON.stringify(analyticsCalls)).not.toMatch(/#phase-|phase-pms|phase-ovulation|phase-period/);
+});
+
+test.describe("Premium on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("direct links, refresh and history select the intended phase without locking the controls", async ({ page }) => {
+    await page.goto("/pro#phase-pms");
+    await dismissPrivacy(page);
+    const pms = page.locator("#phase-pms");
+    const ovulation = page.locator("#phase-ovulation");
+    await expect(pms).toBeChecked();
+    await expect(page.locator('label[for="phase-ovulation"]')).toBeInViewport({ ratio: 1 });
+    await expect(page.getByText(examples[2].extra, { exact: true })).toBeInViewport();
+    await pms.press("ArrowLeft");
+    await expect(ovulation).toBeChecked();
+    await page.reload();
+    await expect(pms).toBeChecked();
+    await page.goto("/pro#phase-ovulation");
+    await expect(ovulation).toBeChecked();
+    await page.goBack();
+    await expect(pms).toBeChecked();
+    await page.goForward();
+    await expect(ovulation).toBeChecked();
+    await page.locator('label[for="preview-free"]').click();
+    await expect(page.getByText("Your free tip is in the app. Premium adds one here.")).toBeVisible();
     await expectPageGeometry(page);
   });
 });

@@ -12,7 +12,7 @@ const code = readFileSync(route, "utf8");
 test("R6 preserves the indexed route, original headline and public update registry", () => {
   assert.equal(SLUG, "/learn/menstrual-cycle-phases-for-partners");
   assert.equal(TITLE, "Menstrual cycle phases for partners");
-  assert.match(code, /alternates: \{ canonical: SLUG \}/);
+  assert.match(code, /pageMetadata\(\{ title: .*description: DESCRIPTION, path: SLUG \}\)/);
   assert.match(code, /title: "Menstrual Cycle Phases Guide for Partners"/);
   assert.equal(CONTENT_UPDATES[SLUG], "2026-12-18");
   assert.match(PUBLIC_PAGES.find(({ path }) => path === SLUG).description, /six practical cycle windows/);
@@ -85,10 +85,9 @@ test("R6.1 retains sources and adds phase navigation, a cited FAQ and early prod
       assert.ok(first >= 1 && last <= REFERENCES.length && first <= last);
     }
   }
-  const og = readFileSync(new URL("../public/og/menstrual-cycle-phases-for-partners.jpg", import.meta.url));
+  const og = readFileSync(new URL("../public/og/share/menstrual-cycle-phases-for-partners.jpg", import.meta.url));
   assert.equal(og.readUInt16BE(0), 0xffd8);
-  assert.match(code, /\/og\/menstrual-cycle-phases-for-partners\.jpg/);
-  assert.match(code, /image: `\$\{PRODUCT.siteUrl\}\$\{GUIDE_OG\}`/);
+  assert.match(code, /articleJsonLd\(\{ path: SLUG/);
 });
 
 // R6.2: independent citations immediately follow each hormone example.

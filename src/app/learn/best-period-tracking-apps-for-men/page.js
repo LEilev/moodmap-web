@@ -43,7 +43,7 @@ const guide = {
       body: (
         <>
           <p>Say she wants to keep her tracker to herself. You can <Link href="/learn/period-tracking-for-men#get-started">set up MoodMap</Link> with the period start date and usual cycle length she shares. You’re the one who <Link href="/learn/period-tracking-for-men#update-a-date">updates the dates</Link>. <a href="#source-1">[1]</a></p>
-          <p>Free gives you one action in the app each day and explains why it might help. If she gets cramps on day one, that could mean getting her heating pad ready while she’s on her way home. <Link href="/pro#compare">Premium</Link> gives you more options and puts a practical tip in the daily notification.</p>
+          <p>Free gives you one action in the app each day and explains why it might help. If she gets cramps on day one, that could mean getting her heating pad ready while she’s on her way home. <Link href="/pro#compare">Premium</Link> gives you more options and puts a practical tip in the daily notification. <Link href="/pro#phase-period" data-mm-placement="guide-preview">See the day one example →</Link></p>
         </>
       ),
     },

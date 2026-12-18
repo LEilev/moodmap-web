@@ -1,3 +1,4 @@
+import { SHARE_CARDS } from "../lib/share-cards";
 import {
   CONTENT_UPDATES,
   PRODUCT,
@@ -8,8 +9,8 @@ export const SITE_NAME = PRODUCT.brand;
 export const SITE_URL = PRODUCT.siteUrl;
 export const SITE_TITLE = `${PRODUCT.name} for Men`;
 export const BRAND_MARK_SRC = "/brand/moodmap-mark.png";
-export const OG_IMAGE_SRC = "/og/moodmap-og.jpg";
-export const OG_IMAGE_ALT = "MoodMap — a daily read of cycle context for your response.";
+export const OG_IMAGE_SRC = "/home/little-closer.jpg";
+export const OG_IMAGE_ALT = "MoodMap, a period tracker for men. Two smiling oval figures hugging inside a cycle of four phases.";
 export const OFFICIAL_APP_NAME = PRODUCT.name;
 export const APPLE_APP_ID = PRODUCT.appleAppId;
 export const APP_BUNDLE_ID = PRODUCT.bundleId;
@@ -29,25 +30,24 @@ export const DEFAULT_META_DESCRIPTION = PRODUCT.summary;
 // Next.js inherits each nested social metadata object as a whole. Keep a page's
 // canonical URL and sharing identity together instead of inheriting the home page.
 export function pageMetadata({ title, description, path }) {
-  const socialTitle = `${title} | ${SITE_NAME}`;
+  const socialTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+  const card = SHARE_CARDS[path];
+  const images = [{ url: card?.src ?? OG_IMAGE_SRC, width: 1200, height: 630, alt: card?.alt ?? OG_IMAGE_ALT }];
+  const article = path.startsWith("/learn/");
   return {
-    title,
+    title: { absolute: socialTitle },
     description,
     alternates: { canonical: path },
     openGraph: {
       title: socialTitle,
       description,
       url: path,
-      type: "website",
+      type: article ? "article" : "website",
+      ...(article && CONTENT_UPDATES[path] ? { modifiedTime: CONTENT_UPDATES[path] } : {}),
       siteName: SITE_NAME,
-      images: [{ url: OG_IMAGE_SRC, width: 1200, height: 630, alt: OG_IMAGE_ALT }],
+      images,
     },
-    twitter: {
-      card: "summary_large_image",
-      title: socialTitle,
-      description,
-      images: [{ url: OG_IMAGE_SRC, alt: OG_IMAGE_ALT }],
-    },
+    twitter: { card: "summary_large_image", title: socialTitle, description, images },
   };
 }
 
@@ -78,7 +78,6 @@ export function organizationJsonLd() {
       "Menstrual cycle phases and hormone patterns",
       "Capacity and stress sensitivity",
     ],
-    sameAs: [APPSTORE_URL, PLAYSTORE_URL],
   };
 }
 
@@ -103,7 +102,8 @@ export function mobileApplicationJsonLd(path = "/") {
     alternateName: ENTITY_ALTERNATE_NAMES,
     disambiguatingDescription: DISAMBIGUATION_DESCRIPTION,
     url: absoluteUrl("/"),
-    mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl(path) },
+    mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl("/") },
+    image: absoluteUrl(SHARE_CARDS[path]?.src ?? OG_IMAGE_SRC),
     description: DEFAULT_META_DESCRIPTION,
     operatingSystem: "iOS, Android",
     applicationCategory: "HealthApplication",
@@ -156,6 +156,8 @@ export function articleJsonLd({
   return {
     "@context": "https://schema.org",
     "@type": "Article",
+    "@id": `${url}#article`,
+    isPartOf: { "@id": `${SITE_URL}#website` },
     headline,
     description,
     inLanguage: "en",
@@ -166,14 +168,17 @@ export function articleJsonLd({
       "@id": url,
     },
     url,
-    image: absoluteUrl(OG_IMAGE_SRC),
+    image: absoluteUrl(SHARE_CARDS[path]?.src ?? OG_IMAGE_SRC),
     author: {
       "@type": "Organization",
-      name: SITE_NAME,
+      "@id": absoluteUrl("/about#editorial"),
+      name: "MoodMap editorial",
+      parentOrganization: { "@id": `${SITE_URL}#organization` },
       url: absoluteUrl("/about#editorial"),
     },
     publisher: {
       "@type": "Organization",
+      "@id": `${SITE_URL}#organization`,
       name: SITE_NAME,
       url: SITE_URL,
       logo: {
@@ -215,7 +220,7 @@ export function aboutPageJsonLd(description) {
   return {
     "@context": "https://schema.org",
     "@type": "AboutPage",
-    "@id": `${absoluteUrl(path)}#about-page`,
+    "@id": absoluteUrl(path),
     name: "About MoodMap",
     description,
     url: absoluteUrl(path),
@@ -223,22 +228,6 @@ export function aboutPageJsonLd(description) {
     isPartOf: { "@id": `${SITE_URL}#website` },
     publisher: { "@id": `${SITE_URL}#organization` },
     about: { "@id": `${SITE_URL}#mobile-application` },
-    mainEntity: {
-      "@type": "MobileApplication",
-      "@id": `${SITE_URL}#mobile-application`,
-      name: OFFICIAL_APP_NAME,
-      alternateName: ENTITY_ALTERNATE_NAMES,
-      disambiguatingDescription: DISAMBIGUATION_DESCRIPTION,
-      operatingSystem: "iOS, Android",
-      applicationCategory: "HealthApplication",
-      applicationSubCategory: "Period tracking and guidance for partners",
-      identifier: [
-        { "@type": "PropertyValue", propertyID: "iOS Bundle ID", value: APP_BUNDLE_ID },
-        { "@type": "PropertyValue", propertyID: "Android Package", value: ANDROID_PACKAGE_ID },
-        { "@type": "PropertyValue", propertyID: "Apple App ID", value: APPLE_APP_ID },
-      ],
-      url: SITE_URL,
-      sameAs: [APPSTORE_URL, PLAYSTORE_URL],
-    },
+    mainEntity: { "@id": `${SITE_URL}#mobile-application` },
   };
 }

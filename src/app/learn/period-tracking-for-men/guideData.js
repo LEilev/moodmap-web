@@ -18,7 +18,8 @@ export const REFERENCES = [
 // The same answer text is used in the visible FAQ and the JSON-LD.
 export const FAQ = [
   { q: "Is there a period tracker specifically designed for men?", a: "Yes. MoodMap helps boyfriends and husbands understand their partner’s cycle and gives them a practical way to support her each day." },
-  { q: "Can I get reminders on specific days?", a: "Yes. You can choose the days and time for daily notifications. You can also add a personal reminder to a calendar note." },
+  { q: "Can I get daily cycle tips on my phone?", a: "Yes. MoodMap Free sends a daily insight and gives you one practical Move in the app. Premium puts a tip in the notification, too. Choose a time and the days you want to hear from MoodMap." },
+  { q: "Can I get reminders on specific days?", a: "Yes. Save a calendar note and add a reminder for a date and time you choose. With Premium, you can repeat it next cycle or every cycle." },
   { q: "Does my girlfriend need to download MoodMap?", a: "No. You use MoodMap on your phone. She can keep her own tracker or skip the apps entirely." },
   { q: "Do I need to update the app every day?", a: "No. Update the start date when her next period begins. Neither of you needs to keep a daily symptom diary." },
   { q: "What do I get with MoodMap for free?", a: "You can track her cycle, read today’s hormone explanation, get one practical Move and turn on a daily notification. Premium adds the full Daily Brief and Risk Assessment, all Moves, guidance for other days and optional Cycle and Risk alerts." },
