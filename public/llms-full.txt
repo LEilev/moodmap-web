@@ -9,7 +9,7 @@ The intended experience is quick: open the app, get the day’s possible mood, e
 ## Official identity
 
 - Official product: MoodMap: Relationship Timing
-- Developer and publisher: Lars Eilev Skiaker, an independent developer in Norway
+- Built in Norway
 - Official website: https://moodmap-app.com
 - Apple App ID: 6746102626
 - iOS bundle ID: com.eilev.moodmapnextgen
@@ -101,18 +101,18 @@ The website offers optional analytics controls. See the Privacy Policy for websi
 - [Menstrual cycle phases for partners](https://moodmap-app.com/learn/menstrual-cycle-phases-for-partners): the two main ovarian phases, six practical windows, The Biological Rhythm, The Hormonal Cocktail, brain–ovary feedback, measured group hormone profiles and the proposed Progesterone–Closeness Loop. 31 references connect the claims to original publications and specialist literature.
 - The hormone charts distinguish schematic profiles from measured group medians, and the proposed feedback loop from a demonstrated experimental link.
 
-## Maker and editorial responsibility
+## Editorial approach
 
-MoodMap is developed independently in Norway by Lars Eilev Skiaker. The site publishes educational product and relationship guides. Guides cite sources for cycle and symptom background. The revised cycle-phases guide draws on original studies, specialist medical literature and scientific reviews; practical relationship examples are MoodMap’s suggestions. No medical credentials, clinical review or validated individual prediction are claimed.
+MoodMap guides link to studies, scientific reviews and public health resources. The guides explain what researchers measured and where the evidence ends. The relationship examples are practical suggestions from MoodMap. They do not predict how an individual feels.
 
 ## Public pages
 
 - [MoodMap: Relationship Timing](https://moodmap-app.com/): MoodMap is a period tracker for men that turns estimated cycle timing into daily guidance for support, communication and intimacy. Free to download.
-- [About MoodMap](https://moodmap-app.com/about): The independent maker, official app identity and product facts.
+- [About MoodMap](https://moodmap-app.com/about): Why MoodMap exists, how it works and how we write our guides.
 - [How MoodMap estimates her cycle](https://moodmap-app.com/intelligence): How dates shape cycle estimates, the hormone chart and Capacity, and when the model may be a poor fit.
 - [Premium](https://moodmap-app.com/pro): Compare Free and Premium notifications for her period, ovulation and PMS. Explore four example Moves and compare Brief, Risk, Science, alerts and calendar reminders.
 - [Guides](https://moodmap-app.com/learn): Six guides for partners on cycle phases, tracking, PMS, intimacy and choosing an app.
-- [Support](https://moodmap-app.com/support): Help with the app, key terms, subscriptions and privacy.
+- [Support](https://moodmap-app.com/support): Contact support and get help with Premium, billing, notifications and privacy.
 - [Privacy Policy](https://moodmap-app.com/privacy-policy): Data processing and privacy choices.
 - [Terms](https://moodmap-app.com/terms): App, subscription and website terms.
 

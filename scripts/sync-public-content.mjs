@@ -16,7 +16,7 @@ const escapeXml = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt
 
 export function buildPublicContent() {
   const identity = `- Official product: ${PRODUCT.name}
-- Developer and publisher: ${PRODUCT.founder}, an independent developer in Norway
+- Built in Norway
 - Official website: ${PRODUCT.siteUrl}
 - Apple App ID: ${PRODUCT.appleAppId}
 - iOS bundle ID: ${PRODUCT.bundleId}
@@ -72,7 +72,7 @@ The [Menstrual cycle phases for partners](${url("/learn/menstrual-cycle-phases-f
 ## Further product context
 
 - [Expanded product context](${url("/llms-full.txt")})
-- [Maker and editorial responsibility](${url("/about#maker")})
+- [How we write our guides](${url("/about#editorial")})
 - [Model scope and limitations](${url("/intelligence#model-fit")})
 - [Website privacy choices](${url("/privacy-policy#website")})
 
@@ -148,9 +148,9 @@ The website offers optional analytics controls. See the Privacy Policy for websi
 - [Menstrual cycle phases for partners](${url("/learn/menstrual-cycle-phases-for-partners")}): the two main ovarian phases, six practical windows, The Biological Rhythm, The Hormonal Cocktail, brain–ovary feedback, measured group hormone profiles and the proposed Progesterone–Closeness Loop. 31 references connect the claims to original publications and specialist literature.
 - The hormone charts distinguish schematic profiles from measured group medians, and the proposed feedback loop from a demonstrated experimental link.
 
-## Maker and editorial responsibility
+## Editorial approach
 
-MoodMap is developed independently in Norway by ${PRODUCT.founder}. The site publishes educational product and relationship guides. Guides cite sources for cycle and symptom background. The revised cycle-phases guide draws on original studies, specialist medical literature and scientific reviews; practical relationship examples are MoodMap’s suggestions. No medical credentials, clinical review or validated individual prediction are claimed.
+MoodMap guides link to studies, scientific reviews and public health resources. The guides explain what researchers measured and where the evidence ends. The relationship examples are practical suggestions from MoodMap. They do not predict how an individual feels.
 
 ## Public pages
 

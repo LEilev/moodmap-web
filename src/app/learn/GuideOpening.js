@@ -27,7 +27,7 @@ export default function GuideOpening({ path, readingTime, label, heading, lead, 
       </div>
       {children}
       <p className={feature.byline}>
-        <Link href="/about#maker">MoodMap editorial</Link>
+        <Link href="/about#editorial">MoodMap editorial</Link>
         <time dateTime={date}>{displayDate(date)}</time>
         <span>{readingTime}</span>
       </p>

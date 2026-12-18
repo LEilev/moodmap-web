@@ -90,3 +90,15 @@ test("the current guide library has no stale vocabulary, analytics paths or link
     assert.equal(safePagePath(oldPath), "/other");
   }
 });
+
+test("public copy and structured data keep personal contact details off marketing pages", () => {
+  const marketing = [
+    "src/app/about/page.js", "src/app/seo.js", "src/lib/product.js", "public/support.html",
+    "public/llms.txt", "public/.well-known/llms.txt", "public/llms-full.txt",
+  ];
+  for (const file of marketing) {
+    const text = read(file);
+    assert.doesNotMatch(text, /\bfounder\b|independent app by|developer and publisher|#maker|tel:\+|discord\.gg/i, file);
+  }
+  assert.match(read("public/support.html"), /href="\/support"/);
+});

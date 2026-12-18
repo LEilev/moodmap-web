@@ -7,7 +7,7 @@ This document describes the MoodMap app at moodmap-app.com. It is not a personal
 ## Official identity
 
 - Official product: MoodMap: Relationship Timing
-- Developer and publisher: Lars Eilev Skiaker, an independent developer in Norway
+- Built in Norway
 - Official website: https://moodmap-app.com
 - Apple App ID: 6746102626
 - iOS bundle ID: com.eilev.moodmapnextgen
@@ -47,7 +47,7 @@ No symptom diary is required. Product analytics, purchase handling and support d
 ## Official pages and guides
 
 - [MoodMap: Relationship Timing](https://moodmap-app.com/): MoodMap is a period tracker for men that turns estimated cycle timing into daily guidance for support, communication and intimacy. Free to download.
-- [About MoodMap](https://moodmap-app.com/about): The independent maker, official app identity and product facts.
+- [About MoodMap](https://moodmap-app.com/about): Why MoodMap exists, how it works and how we write our guides.
 - [How MoodMap estimates her cycle](https://moodmap-app.com/intelligence): How dates shape cycle estimates, the hormone chart and Capacity, and when the model may be a poor fit.
 - [Premium](https://moodmap-app.com/pro): Compare Free and Premium notifications for her period, ovulation and PMS. Explore four example Moves and compare Brief, Risk, Science, alerts and calendar reminders.
 - [Guides](https://moodmap-app.com/learn): Six guides for partners on cycle phases, tracking, PMS, intimacy and choosing an app.
@@ -60,7 +60,7 @@ No symptom diary is required. Product analytics, purchase handling and support d
 - [Best Period Tracking Apps for Men](https://moodmap-app.com/learn/best-period-tracking-apps-for-men): A comparison of MoodMap, Flo for Partners, Clue Connect and simple reminders by the MoodMap team.
 - [Can You Track Her Period Without Sharing an App?](https://moodmap-app.com/learn/track-period-without-sharing-an-app): Agree on what to share, keep estimates current and review lock screen privacy.
 - [The Fertile Window Explained for Partners](https://moodmap-app.com/learn/fertile-window-explained): Ovulation context and the limits of calendar estimates.
-- [Support](https://moodmap-app.com/support): Help with the app, key terms, subscriptions and privacy.
+- [Support](https://moodmap-app.com/support): Contact support and get help with Premium, billing, notifications and privacy.
 - [Privacy Policy](https://moodmap-app.com/privacy-policy): Data processing and privacy choices.
 - [Terms](https://moodmap-app.com/terms): App, subscription and website terms.
 
@@ -71,7 +71,7 @@ The [Menstrual cycle phases for partners](https://moodmap-app.com/learn/menstrua
 ## Further product context
 
 - [Expanded product context](https://moodmap-app.com/llms-full.txt)
-- [Maker and editorial responsibility](https://moodmap-app.com/about#maker)
+- [How we write our guides](https://moodmap-app.com/about#editorial)
 - [Model scope and limitations](https://moodmap-app.com/intelligence#model-fit)
 - [Website privacy choices](https://moodmap-app.com/privacy-policy#website)
 

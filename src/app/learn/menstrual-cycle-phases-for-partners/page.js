@@ -216,7 +216,7 @@ export default function CyclePhasesForPartnersPage() {
               </li>
             ))}
           </ol>
-          <p className={styles.finePrint}>Published by MoodMap editorial. <Link href="/about#maker">About the maker and editorial responsibility.</Link></p>
+          <p className={styles.finePrint}>Published by MoodMap editorial. <Link href="/about#editorial">How we write our guides.</Link></p>
         </GuideSection>
         <GuideStoreLinks path={SLUG} title="See what today might bring." subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
         <GuideRelated items={[

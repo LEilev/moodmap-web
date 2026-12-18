@@ -1,15 +1,27 @@
 import Link from "next/link";
-import pageStyles from "../../components/EditorialPage.module.css";
+import { CreditCard, Mail, Plus, Smartphone } from "lucide-react";
+import { InfoPage, Topic, ui } from "../../components/InfoPage";
 import { PRODUCT } from "../../lib/product";
-import { Mail, Phone, MapPin } from "lucide-react";
-import { pageMetadata } from "../seo";
+import { absoluteUrl, breadcrumbJsonLd, pageMetadata } from "../seo";
 
-export const metadata = pageMetadata({
-  title: "Support for App and Subscription Help",
-  description:
-    "Look up MoodMap terms and get help with iOS and Android, store subscriptions, web purchases, privacy and app access. Contact the developer directly.",
-  path: "/support",
-});
+const path = "/support";
+const description = "Contact MoodMap support or find help with Premium, billing, reminders, notifications, cycle dates and privacy on iPhone and Android.";
+export const metadata = pageMetadata({ title: "MoodMap Support", description, path });
+
+const schemas = [
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "@id": absoluteUrl(path),
+    url: absoluteUrl(path),
+    name: "MoodMap Support",
+    description,
+    inLanguage: "en",
+    about: { "@id": PRODUCT.siteUrl + "#organization" },
+    isPartOf: { "@id": PRODUCT.siteUrl + "#website" },
+  },
+  breadcrumbJsonLd([{ name: "Home", href: "/" }, { name: "Support", href: path }]),
+];
 
 const appTerms = [
   ["Hormones and Capacity", "Hormones explains the estimated changes for that day. Capacity combines the modeled hormone patterns and expected bleeding days into a score. Only she can tell you how much energy she has."],
@@ -20,147 +32,78 @@ const appTerms = [
   ["Calendar notes and reminders", "Save a note on a date and choose when to get a reminder. For example, set a reminder to pick up her favorite tea on your way home."],
 ];
 
+function Answer({ id, title, children }) {
+  return (
+    <details className={ui.answer} id={id}>
+      <summary>{title}<Plus size={19} aria-hidden="true" /></summary>
+      <div className={ui.body}>{children}</div>
+    </details>
+  );
+}
+
 export default function SupportPage() {
   return (
-    <main className={`${pageStyles.page} ${pageStyles.support} relative isolate min-h-screen`}>
-      <div className="mx-auto w-full max-w-5xl">
-        {/* Header */}
-        <header className={pageStyles.supportHeader}>
-          <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-3">
-            MoodMap Support
-          </h1>
-
-          <p className="text-base sm:text-lg text-white/75 leading-relaxed">
-            For help with {PRODUCT.name} on iOS or Android, contact {PRODUCT.founder}, the independent developer, using the options below.
-          </p>
-
-          <p className="mt-2 text-sm text-white/60">
-            We read every message and respond personally. Email is the fastest — Discord works too.
-          </p>
-
-          <p className="mt-3"><a className="mm-link" href="#app-terms">Look up a term in the app</a></p>
-
-          {/* At-a-glance (helps reviewers/users immediately) */}
-          <p className="mt-4 text-sm text-white/70">
-            Email:{" "}
-            <a className="mm-link" href={`mailto:${PRODUCT.supportEmail}`}>
-              {PRODUCT.supportEmail}
-            </a>{" "}
-            · Phone:{" "}
-            <a className="mm-link" href="tel:+4792997273">
-              +47 929 97 273
-            </a>
-          </p>
-        </header>
-
-        {/* Cards */}
-        <section className="mt-10 grid gap-6 md:grid-cols-2" aria-label="Support contact options">
-          {/* Email */}
-          <article className="glass-card glass-card-hover p-6 group">
-            <span className="glass-icon">
-              <Mail className="h-6 w-6 text-white drop-shadow" aria-hidden />
-            </span>
-            <h2 className="text-xl font-semibold">Email</h2>
-            <p className="mt-1">
-              <a className="mm-link" href={`mailto:${PRODUCT.supportEmail}`}>
-                {PRODUCT.supportEmail}
-              </a>
-            </p>
-            <div aria-hidden="true" className="glass-gloss" />
-          </article>
-
-          {/* Phone */}
-          <article className="glass-card glass-card-hover p-6 group">
-            <span className="glass-icon">
-              <Phone className="h-6 w-6 text-white drop-shadow" aria-hidden />
-            </span>
-            <h2 className="text-xl font-semibold">Phone</h2>
-            <p className="mt-1">
-              <a className="mm-link" href="tel:+4792997273">
-                +47 929 97 273
-              </a>
-            </p>
-            <div aria-hidden="true" className="glass-gloss" />
-          </article>
-
-          {/* Discord */}
-          <article className="glass-card glass-card-hover p-6 group md:col-span-1">
-            <span className="glass-icon" aria-hidden>
-              {/* Discord logo (inline svg) */}
-              <svg
-                className="h-6 w-6 text-white drop-shadow"
-                viewBox="0 0 24 24"
-                fill="currentColor"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path d="M20.317 4.369A19.791 19.791 0 0016.557 3.5c-.18.333-.37.77-.507 1.12a18.128 18.128 0 00-5.09 0 13.078 13.078 0 00-.517-1.12 19.736 19.736 0 00-3.76.869C3.866 7.363 3.3 10.262 3.5 13.106a19.9 19.9 0 005.965 3.022c.244-.333.465-.686.66-1.056-.363-.139-.716-.308-1.056-.509.089-.064.175-.13.257-.198a13.021 13.021 0 007.256 0c.083.068.169.134.257.198-.34.201-.693.37-1.056.509.195.37.416.723.66 1.056a19.9 19.9 0 005.964-3.022c.336-3.076-.573-5.94-2.296-8.737zM9.438 12.192c-.832 0-1.508-.781-1.508-1.742 0-.96.676-1.742 1.508-1.742.832 0 1.508.781 1.508 1.742 0 .96-.676 1.742-1.508 1.742zm5.125 0c-.832 0-1.508-.781-1.508-1.742 0-.96.676-1.742 1.508-1.742.832 0 1.508.781 1.508 1.742 0 .96-.676 1.742-1.508 1.742z" />
-              </svg>
-            </span>
-
-            <h2 className="text-xl font-semibold">Discord</h2>
-            <p className="mt-1">
-              <a
-                className="mm-link"
-                href="https://discord.gg/eeP9vBK6Vn"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Join the MoodMap Lounge
-              </a>
-            </p>
-            <p className="mt-1.5 text-sm text-white/70">
-              Chat with us, share feedback, and get early access to updates.
-            </p>
-            <div aria-hidden="true" className="glass-gloss" />
-          </article>
-
-          {/* Legal Address */}
-          <article className="glass-card glass-card-hover p-6 group md:col-span-1">
-            <span className="glass-icon">
-              <MapPin className="h-6 w-6 text-white drop-shadow" aria-hidden />
-            </span>
-            <h2 className="text-xl font-semibold">Legal address</h2>
-            <address className="not-italic leading-relaxed mt-1 text-white/70">
-              MoodMap<br />
-              Fageråsveien&nbsp;4<br />
-              1415&nbsp;Oppegård<br />
-              Norway
-            </address>
-            <div aria-hidden="true" className="glass-gloss" />
-          </article>
-        </section>
-
-        <section className="mt-8 glass-card p-6 sm:p-7" aria-labelledby="support-billing">
-          <h2 id="support-billing" className="text-xl font-semibold">Subscriptions and app access</h2>
-          <p className="mt-3 text-white/75 leading-relaxed">{PRODUCT.purchaseSummary} Manage an app-store subscription through the App Store or Google Play account used to purchase it, including billing and cancellation.</p>
-          <p className="mt-3 text-white/75 leading-relaxed">{PRODUCT.webPurchaseSummary} To request a new activation link for an existing web purchase, use <Link href="/account" className="mm-link">Recover a web purchase</Link>. For help, email <a className="mm-link" href={`mailto:${PRODUCT.supportEmail}`}>{PRODUCT.supportEmail}</a>.</p>
-          <p className="mt-3 text-white/75 leading-relaxed">For an app problem, tell us your device, app version, what you expected, and what happened. Remove personal cycle information from screenshots before sharing them. For privacy requests, see the <Link href="/privacy-policy" className="mm-link">Privacy Policy</Link>.</p>
-        </section>
-
-        <section id="app-terms" className="mt-8 glass-card p-6 sm:p-7" aria-labelledby="app-terms-title">
-          <h2 id="app-terms-title" className="text-xl font-semibold">What the terms in MoodMap mean</h2>
-          <dl className="mt-5 grid gap-5 sm:grid-cols-2 sm:gap-x-8">
-            {appTerms.map(([term, meaning]) => (
-              <div key={term}>
-                <dt className="font-semibold">{term}</dt>
-                <dd className="mt-1">{meaning}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="mt-5">
-            <Link className="mm-link" href="/intelligence#hormones-and-capacity">How to read the hormone chart</Link>
-            {" · "}
-            <Link className="mm-link" href="/pro#moves">See example Moves</Link>
-          </p>
-        </section>
-
-        {/* Back button */}
-        <div className="mt-12 text-center">
-          <Link href="/" className="btn-primary">
-            ← Back to Home
-          </Link>
+    <>
+      {schemas.map(schema => (
+        <script key={schema["@type"]} type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
+      ))}
+      <InfoPage support label="MoodMap support" title={<>How can we <em>help?</em></>}
+        intro={<>
+          <p className={ui.lead}>Tell us what happened and which phone and app version you’re using. Leave out personal cycle dates and payment details.</p>
+          <a className={ui.mail} href={`mailto:${PRODUCT.supportEmail}`}><Mail size={21} aria-hidden="true" />{PRODUCT.supportEmail}</a>
+        </>}>
+        <div className={ui.columns}>
+          <Topic id="support-billing" icon={CreditCard} title="Premium & billing">
+            <Answer title="I paid for Premium. How do I restore it?">
+              <p>Sign in to the same Apple or Google account you used to subscribe. In MoodMap, go to <strong>Settings → Your Plan → Restore purchases</strong>.</p>
+              <p>Purchased on our website? <Link href="/account">Request a new activation link</Link> using your purchase email.</p>
+            </Answer>
+            <Answer title="How do I cancel my subscription?">
+              <p>Manage your subscription where you bought it. Follow the steps for the <a href="https://support.apple.com/en-us/118428">App Store</a> or <a href="https://support.google.com/googleplay/answer/7018481?hl=en">Google Play</a>.</p>
+              <p>For a website subscription, <a href={`mailto:${PRODUCT.supportEmail}?subject=Cancel%20web%20subscription`}>email support</a> from the address you used at checkout.</p>
+            </Answer>
+            <Answer title="Where can I request a refund?">
+              <p>Check the receipt to see who billed you. For a store purchase, see <a href="https://support.apple.com/en-us/118223">Apple’s refund instructions</a> or <a href="https://support.google.com/googleplay/answer/2479637?hl=en">Google Play’s refund options</a>.</p>
+              <p>For a website purchase, <a href={`mailto:${PRODUCT.supportEmail}?subject=Website%20purchase`}>contact MoodMap support</a>. Please don’t send a card number.</p>
+            </Answer>
+            <Answer title="I bought Premium on the website. What now?">
+              <p>Open your activation email on the phone where you use MoodMap. If you can’t find the email, <Link href="/account">recover your web purchase</Link>.</p>
+              <p>{PRODUCT.webPurchaseSummary}</p>
+            </Answer>
+          </Topic>
+          <Topic id="app-help" icon={Smartphone} title="Using MoodMap">
+            <Answer title="How do I correct a period date?">
+              <p>In <strong>Calendar</strong>, tap <strong>New period started</strong>. Confirm today or tap <strong>Choose another date</strong> and select the first day of bleeding. MoodMap updates the estimates and keeps the usual cycle length.</p>
+              <p><Link href="/intelligence#how-the-model-works">How the calendar works</Link></p>
+            </Answer>
+            <Answer title="Why am I missing notifications?">
+              <p>Go to <strong>Settings → Notifications</strong>. Check <strong>All notifications</strong>, then check <strong>Daily Brief</strong> and <strong>Preferred time</strong>. If permission is blocked, tap <strong>Open device settings</strong>.</p>
+              <p>Under <strong>Controls and status</strong>, check <strong>Quiet hours</strong> and <strong>Pause notifications</strong>. Then open <strong>Delivery status</strong> and tap <strong>Refresh schedule</strong>.</p>
+            </Answer>
+            <Answer title="Can I hide notes on my lock screen?">
+              <p>Yes. In <strong>Settings → Notifications</strong>, find <strong>Personal Reminders</strong> and tap <strong>Manage notes</strong>. Turn off <strong>Show note text on the lock screen</strong>.</p>
+              <p>To keep other alerts discreet too, turn on <strong>Hide notification details</strong> in Notifications. <Link href="/privacy-policy">Read the Privacy Policy</Link>.</p>
+            </Answer>
+            <Answer id="app-terms" title={<span id="app-terms-title">What do the terms in MoodMap mean?</span>}>
+              <dl className={ui.terms}>
+                {appTerms.map(([term, meaning]) => <div key={term}><dt>{term}</dt><dd>{meaning}</dd></div>)}
+              </dl>
+              <p><Link href="/intelligence#hormones-and-capacity">Read the chart</Link> · <Link href="/pro#moves">See example Moves</Link></p>
+            </Answer>
+          </Topic>
         </div>
-      </div>
-    </main>
+
+        <section className={ui.contact} data-nosnippet="" aria-label="Business contact">
+          <Answer id="contact-details" title="Business contact details">
+            <address>
+              <span>Lars Eilev Skiaker</span>
+              <span>Fageråsveien 4, 1415 Oppegård, Norway</span>
+              <a href="tel:+4792997273">+47 929 97 273</a>
+            </address>
+          </Answer>
+        </section>
+      </InfoPage>
+    </>
   );
 }

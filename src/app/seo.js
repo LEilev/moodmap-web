@@ -69,7 +69,6 @@ export function organizationJsonLd() {
     url: SITE_URL,
     logo: absoluteUrl(BRAND_MARK_SRC),
     email: SUPPORT_EMAIL,
-    founder: { "@type": "Person", name: PRODUCT.founder, url: absoluteUrl("/about#maker") },
     areaServed: "Worldwide",
     knowsAbout: [
       "Relationship timing",
@@ -171,7 +170,7 @@ export function articleJsonLd({
     author: {
       "@type": "Organization",
       name: SITE_NAME,
-      url: absoluteUrl("/about#maker"),
+      url: absoluteUrl("/about#editorial"),
     },
     publisher: {
       "@type": "Organization",
@@ -211,14 +210,14 @@ export function faqJsonLd(items) {
   };
 }
 
-export function aboutPageJsonLd() {
+export function aboutPageJsonLd(description) {
   const path = "/about";
   return {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "@id": `${absoluteUrl(path)}#about-page`,
-    name: "About MoodMap: Official Relationship Timing App",
-    description: DISAMBIGUATION_DESCRIPTION,
+    name: "About MoodMap",
+    description,
     url: absoluteUrl(path),
     inLanguage: "en",
     isPartOf: { "@id": `${SITE_URL}#website` },

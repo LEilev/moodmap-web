@@ -12,7 +12,6 @@ export const PRODUCT = Object.freeze({
   appStoreUrl: "https://apps.apple.com/app/id6746102626",
   playStoreUrl: "https://play.google.com/store/apps/details?id=com.eilev.moodmapnextgen",
   supportEmail: "support@moodmap-app.com",
-  founder: "Lars Eilev Skiaker",
   factsReviewedOn: "2026-12-13",
   languages: [
     { code: "en", name: "English" },
@@ -145,7 +144,7 @@ export const CONTENT_UPDATES = Object.freeze({
 
 export const PUBLIC_PAGES = Object.freeze([
   { path: "/", title: PRODUCT.name, description: HOME_METADATA.description },
-  { path: "/about", title: "About MoodMap", description: "The independent maker, official app identity and product facts." },
+  { path: "/about", title: "About MoodMap", description: "Why MoodMap exists, how it works and how we write our guides." },
   { path: "/intelligence", title: "How MoodMap estimates her cycle", description: "How dates shape cycle estimates, the hormone chart and Capacity, and when the model may be a poor fit." },
   { path: "/pro", title: "Premium", description: "Compare Free and Premium notifications for her period, ovulation and PMS. Explore four example Moves and compare Brief, Risk, Science, alerts and calendar reminders." },
   { path: "/learn", title: "Guides", description: "Six guides for partners on cycle phases, tracking, PMS, intimacy and choosing an app." },
@@ -158,7 +157,7 @@ export const PUBLIC_PAGES = Object.freeze([
   { path: "/learn/best-period-tracking-apps-for-men", title: "Best Period Tracking Apps for Men", description: "A comparison of MoodMap, Flo for Partners, Clue Connect and simple reminders by the MoodMap team." },
   { path: "/learn/track-period-without-sharing-an-app", title: "Can You Track Her Period Without Sharing an App?", description: "Agree on what to share, keep estimates current and review lock screen privacy." },
   { path: "/learn/fertile-window-explained", title: "The Fertile Window Explained for Partners", description: "Ovulation context and the limits of calendar estimates." },
-  { path: "/support", title: "Support", description: "Help with the app, key terms, subscriptions and privacy." },
+  { path: "/support", title: "Support", description: "Contact support and get help with Premium, billing, notifications and privacy." },
   { path: "/privacy-policy", title: "Privacy Policy", description: "Data processing and privacy choices." },
   { path: "/terms", title: "Terms", description: "App, subscription and website terms." },
 ]);
