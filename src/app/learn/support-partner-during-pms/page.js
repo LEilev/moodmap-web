@@ -1,132 +1,101 @@
-import GuideArticle, { GuideFAQ, GuideProductExample, GuideRelated, GuideSection, GuideStoreLinks, guideStyles as styles } from "../../../components/GuideArticle";
-// src/app/learn/support-partner-during-pms/page.js
 import Link from "next/link";
-import { PRODUCT } from "../../../lib/product";
-import {
-  OG_IMAGE_SRC,
-  SourceTrustBlock,
-  articleJsonLd,
-  breadcrumbJsonLd,
-  faqJsonLd,
-} from "../../seo";
+import { PartnerGuide, guideMetadata } from "../PartnerGuide";
 
-const SLUG = "/learn/support-partner-during-pms";
-const META_DESCRIPTION =
-  "Practical PMS support for partners: what helps, what to avoid, and how timing, tone, food, space, and repair can lower late-cycle friction.";
-
-export const metadata = {
-  title: "How to Support Your Partner During PMS",
-  description: META_DESCRIPTION,
-  alternates: {
-    canonical: SLUG,
+const guide = {
+  path: "/learn/support-partner-during-pms",
+  title: "How to Support Your Girlfriend During PMS",
+  heading: ["How to support her", "during PMS"],
+  label: "Everyday support",
+  description: "What to say when your girlfriend has PMS, how to take a whole task off her plate and how to tell when she wants quiet company or time alone.",
+  lead: "Listen to what’s bothering her, take one job off her plate and follow through. Sometimes the most helpful thing you can do is make the room a little quieter.",
+  readingTime: "3 min read",
+  action: "See what helps",
+  art: "pms",
+  example: {
+    label: "On the couch",
+    title: "“Can we turn that off?”",
+    body: "Pause the show. She might want the TV off and your arm around her.",
   },
-  openGraph: {
-    title: "MoodMap Guide: How to Support Your Partner During PMS",
-    description: META_DESCRIPTION,
-    url: SLUG,
-    type: "article",
-    images: [OG_IMAGE_SRC],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: [OG_IMAGE_SRC],
-    title: "MoodMap Guide: How to Support Your Partner During PMS",
-    description: META_DESCRIPTION,
-  },
+  sections: [
+    {
+      id: "what-pms-can-feel-like",
+      label: "What she may feel",
+      title: "Why can a normal evening feel like too much?",
+      body: (
+        <>
+          <p>The TV is no louder than it was yesterday. Tonight every whistle in the game makes her wince.</p>
+          <p>Some women find noise or light harder to tolerate before their period. Poor sleep, headaches and trouble concentrating can also come with premenstrual syndrome (PMS). <a href="#source-1">[1]</a> Symptoms can change from one month to the next. <a href="#source-2">[2]</a></p>
+          <p>Turn the sound down first. If she starts telling you about her day, put the remote down too. You’ve just made it easier to hear each other.</p>
+        </>
+      ),
+    },
+    {
+      id: "what-helps",
+      label: "What helps tonight",
+      title: "What can I do for her tonight?",
+      body: (
+        <>
+          <h3>Finish the job you offer to do</h3>
+          <p>“I’ve got dinner. I’m making pasta unless you’re craving something else.” Pick up the ingredients on your way home and clean the pan afterward. If she still has to write your shopping list, she’s still planning dinner.</p>
+          <h3>Give her an easy way home</h3>
+          <p>She wants to see her friends but dreads getting stuck at the party until midnight. Offer to drive and agree on a signal to leave. When she gives you the signal, grab your coats. You can say, “We’re heading out. Good to see you guys.” Her cycle stays between you.</p>
+          <h3>Make room for quiet company</h3>
+          <p>“Want me beside you or would you like the sofa to yourself?” If she scoots over, take the spot. If she’d love half an hour alone, take the dog out for the long walk. Give her the full half hour.</p>
+        </>
+      ),
+    },
+    {
+      id: "what-to-avoid",
+      label: "What to say",
+      title: "What if she’s upset with me?",
+      body: (
+        <>
+          <p>She says, “You told me you’d call the landlord on Monday.” You remember saying exactly that. Asking whether her period is coming leaves her with the same broken shower and a second reason to be annoyed.</p>
+          <blockquote>“You’re right. I forgot. I’ll call when they open tomorrow and let you know what they say.”</blockquote>
+          <p>Set the reminder now. Then be the one who brings it up tomorrow.</p>
+          <p>If you disagree, say so calmly. If either of you starts shouting, take a break and set a time to come back. Here’s <Link href="/learn/pms-relationship-timing">how to pick up a difficult conversation again</Link>.</p>
+        </>
+      ),
+    },
+    {
+      id: "timing",
+      label: "Next time",
+      title: "How do I know what will help next time?",
+      body: (
+        <>
+          <p>Ask on an easy day. “When we left early on Saturday, did that help? Would you want to do that again?” One answer about a real evening gives you something specific to remember.</p>
+          <p>If she wants to share her dates, <Link href="/learn/period-tracking-for-men">MoodMap can estimate her PMS window</Link>. Use the heads-up to leave some flexibility in your plans. She may be the one who wants to stay until midnight this time.</p>
+        </>
+      ),
+    },
+  ],
+  faq: [
+    {
+      q: "What can I text my girlfriend when she has PMS?",
+      a: "Try “I’m heading to the store. I’ll grab your usual ginger tea. Anything else?” Swap in something you know she likes. If you’re long-distance, send a voice note she can play when she feels like it.",
+    },
+    {
+      q: "What if she says she’s fine?",
+      a: "Take her word for it. Keep the plans you made together. There’s no need to run through a list of symptoms.",
+    },
+    {
+      q: "When should she get help for PMS?",
+      a: "If symptoms interfere with everyday life, encourage her to talk to a healthcare professional. The NHS suggests keeping a symptom diary for at least two cycles to bring to an appointment. You can offer to help her get there.",
+    },
+  ],
+  sources: [
+    { title: "U.S. Office on Women’s Health — Premenstrual syndrome (PMS)", url: "https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome" },
+    { title: "NHS — PMS (premenstrual syndrome)", url: "https://www.nhs.uk/conditions/pre-menstrual-syndrome/" },
+  ],
+  related: [
+    { href: "/learn/pms-relationship-timing", label: "Difficult talks during PMS" },
+    { href: "/learn/luteal-phase-relationships", label: "The luteal phase and relationships" },
+    { href: "/learn/menstrual-cycle-phases-for-partners", label: "Menstrual cycle phases for partners" },
+  ],
 };
 
-export default function SupportPartnerDuringPMSPage() {
-  // One source of truth: used for BOTH JSON-LD and visible FAQs
-  const FAQ = [
-    {
-      q: "How can I support my partner during PMS?",
-      a: "Start with empathy and timing. Offer practical support, reduce friction (less pressure, fewer big debates), and ask what kind of support she wants today (comfort, space, or help).",
-    },
-    {
-      q: "What should I avoid saying or doing during PMS?",
-      a: "Avoid minimizing, teasing, escalating, or forcing heavy conversations. Don’t treat her emotions like a problem to ‘solve’ in the moment—lead with listening and calm.",
-    },
-    {
-      q: "Is MoodMap medical advice or fertility planning?",
-      a: "No. MoodMap is relationship guidance informed by general menstrual cycle context—meant for better timing and understanding. It is not medical advice and should not be used for contraception or fertility planning.",
-    },
-    {
-      q: "What if her cycle isn’t 28 days?",
-      a: `Cycles vary. ${PRODUCT.settingsSummary} Calendar estimates still cannot confirm ovulation or predict symptoms.`,
-    },
-  ];
+export const metadata = guideMetadata(guide);
 
-  const faqSchema = faqJsonLd(FAQ);
-  const articleSchema = articleJsonLd({
-    path: SLUG,
-    headline: "How to Support Your Partner During PMS",
-    description: META_DESCRIPTION,
-  });
-  const breadcrumbSchema = breadcrumbJsonLd([
-    { name: "Home", href: "/" },
-    { name: "Learn", href: "/learn" },
-    { name: "How to support your partner during PMS", href: SLUG },
-  ]);
-
-  return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <GuideArticle
-        path={SLUG}
-        title="How to support your partner during PMS"
-        lead="When PMS brings discomfort, tiredness or changes in mood, useful support starts with what she needs today. Offer a concrete choice, handle a practical task and keep your response steady."
-        contents={[
-          { href: "#what-pms-can-feel-like", label: "Possible symptoms" },
-          { href: "#what-helps", label: "What helps" },
-          { href: "#what-to-avoid", label: "Common backfires" },
-          { href: "#timing", label: "Timing and boundaries" },
-          { href: "#questions", label: "Common questions" },
-        ]}
-      >
-        <GuideSection id="what-pms-can-feel-like" title="PMS can feel different each time">
-          <p>PMS can include physical discomfort, tiredness, irritability and sleep changes. Some people have few or mild symptoms. The <a href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome">Office on Women’s Health describes the variation and common symptoms</a>.</p>
-          <ul><li>Discomfort such as bloating, breast tenderness, cramps or headaches.</li><li>Less energy after disrupted sleep or a demanding day.</li><li>Changes in mood or sensitivity to noise and light.</li></ul>
-          <div className={styles.summary}><p>Ask what would help instead of deciding what she needs from a phase label. “Would you like comfort, space or help with something?” is a useful starting point.</p></div>
-        </GuideSection>
-        <GuideSection id="what-helps" title="Make the support specific">
-          <div className={styles.stepGrid}>
-            <div className={styles.step}><span className={styles.stepNumber}>1</span><h3>Take care of one task</h3><p>Sort dinner, finish a shared chore or handle a piece of planning. Choose something useful and follow through without turning it into another decision for her.</p></div>
-            <div className={styles.step}><span className={styles.stepNumber}>2</span><h3>Offer the comfort she wants</h3><p>Ask whether food, warmth, quiet company or some space would help. Offer touch when it is welcome, and make room for a different preference.</p></div>
-            <div className={styles.step}><span className={styles.stepNumber}>3</span><h3>Keep your own response steady</h3><p>Slow down if you are getting defensive. Listen to the actual concern before suggesting solutions. You can stay clear about your needs while keeping a warm tone.</p></div>
-          </div>
-          <p>Try: “I’ll handle dinner. Would you rather have a quiet evening together or some time to yourself?” A specific offer is easier to answer than a long list of possibilities.</p>
-        </GuideSection>
-        <GuideProductExample path={SLUG}
-          title="Get the day’s context before making a plan">
-          <p>{PRODUCT.summary}</p>
-          <p>Use the Brief to consider comfort, food or the transition home before adding another demand. Let the daily read prompt support your partner actually wants.</p>
-        </GuideProductExample>
-        <GuideSection id="what-to-avoid" title="Common ways support can backfire">
-          <ul>
-            <li><strong>Minimizing:</strong> “It’s just hormones” dismisses the concern instead of addressing it.</li>
-            <li><strong>Solving before listening:</strong> ask whether she wants help or simply wants you to understand.</li>
-            <li><strong>Adding pressure:</strong> keep social plans, decisions and intimacy responsive to her interest and comfort.</li>
-            <li><strong>Arguing about your intention:</strong> if something landed badly, acknowledge it before defending what you meant.</li>
-            <li><strong>Taking over:</strong> support her preferences rather than treating her as incapable.</li>
-          </ul>
-        </GuideSection>
-        <GuideSection id="timing" title="Leave room for both people’s needs">
-          <p>If a non-urgent conversation can wait, agree on a better time. If it needs to happen now, make it clear and manageable. The <Link href="/learn/pms-relationship-timing">PMS timing guide</Link> focuses on starting, pausing and returning to those conversations.</p>
-          <p>Symptoms do not excuse harmful behavior or erase your boundaries. If symptoms regularly interfere with daily life, professional support may be useful; a relationship guide cannot assess or treat them.</p>
-          <p>{PRODUCT.settingsSummary} MoodMap’s dates remain estimates, so respond to what she tells you even when it differs from the calendar.</p>
-          <p>{PRODUCT.freeSummary} <Link href="/pro">See what Premium adds.</Link></p>
-        </GuideSection>
-        <GuideFAQ items={FAQ} />
-        <SourceTrustBlock path={SLUG} />
-        <GuideRelated items={[
-          { href: "/learn/pms-relationship-timing", label: "Choose a better moment for a difficult conversation" },
-          { href: "/learn/luteal-phase-relationships", label: "Luteal-phase relationship context" },
-          { href: "/learn/menstrual-cycle-phases-for-partners", label: "Understand the menstrual cycle" },
-        ]} />
-        <GuideStoreLinks path={SLUG} title="Try a daily support cue in MoodMap" />
-      </GuideArticle>
-    </>
-  );
+export default function Page() {
+  return <PartnerGuide guide={guide} />;
 }

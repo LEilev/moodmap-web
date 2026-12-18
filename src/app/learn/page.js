@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import localFont from "next/font/local";
 import {
-  ArrowRight, ArrowUpRight, BookOpen, Clock3, Heart, HeartHandshake, Sprout,
+  ArrowRight, ArrowUpRight, BookOpen, Clock3, Heart, HeartHandshake, Sprout, Smartphone,
 } from "lucide-react";
 import { absoluteUrl, breadcrumbJsonLd, pageMetadata } from "../seo";
 import { CONTENT_UPDATES, PRODUCT } from "../../lib/product";
@@ -21,7 +21,7 @@ const accent = localFont({
 
 const PATH = "/learn";
 const TITLE = "Menstrual Cycle Guides for Partners";
-const DESCRIPTION = "Explore menstrual cycle phases, period tracking for men and PMS support. Find practical ideas for conversations, intimacy and everyday life with your partner.";
+const DESCRIPTION = "Explore cycle phases, period tracking for men, PMS support and intimacy. Compare MoodMap, Flo for Partners and Clue Connect.";
 
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
 
@@ -48,6 +48,7 @@ const COLLECTIONS = [
     guides: [
       { href: "/learn/support-partner-during-pms", title: "Supporting her during PMS", description: "What to say and which tasks to take off her plate." },
       { href: "/learn/pms-relationship-timing", title: "Difficult talks during PMS", description: "When to talk, when to pause and how to pick it back up." },
+      { href: "/learn/hormones-attraction-and-intimacy", title: "Attraction and intimacy", description: "How desire and closeness can change across the cycle." },
       { href: "/learn/cycle-aware-relationship-timing", title: "Timing in a relationship", description: "How to approach plans, conversations and intimacy." },
     ],
   },
@@ -57,6 +58,14 @@ const COLLECTIONS = [
       { href: "/learn/menstrual-cycle-day-by-day-for-partners", title: "A 28-day cycle at a glance", description: "Follow one example from the first day of her period to the next." },
       { href: "/learn/fertile-window-explained", title: "The fertile window", description: "How ovulation timing varies and what dates alone can tell you." },
       { href: "/learn/luteal-phase-relationships", title: "The luteal phase", description: "How energy and the need for closeness can shift after ovulation." },
+    ],
+  },
+  {
+    id: "choosing-an-app", title: "Choosing an app", Icon: Smartphone,
+    guides: [
+      { href: "/learn/moodmap-vs-flo-for-partners", title: "MoodMap vs Flo for Partners", description: "One phone or a shared calendar? See how each works." },
+      { href: "/learn/best-period-tracking-apps-for-men", title: "Best period trackers for men", description: "Compare MoodMap, Flo, Clue and a simple reminder." },
+      { href: "/learn/track-period-without-sharing-an-app", title: "Tracking on your own phone", description: "What to agree on and how to keep reminders private." },
     ],
   },
   {

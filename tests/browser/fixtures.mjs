@@ -5,6 +5,8 @@ export const GUIDE_PATHS = [
   "luteal-phase-relationships", "pms-relationship-timing", "support-partner-during-pms",
   "fertile-window-explained", "cycle-aware-relationship-timing",
   "menstrual-cycle-day-by-day-for-partners", "moodmap-glossary", "why-moodmap",
+  "hormones-attraction-and-intimacy", "moodmap-vs-flo-for-partners",
+  "best-period-tracking-apps-for-men", "track-period-without-sharing-an-app",
 ].map((slug) => `/learn/${slug}`);
 export const TOP_GUIDES = GUIDE_PATHS.slice(0, 2);
 export const CORE_PATHS = ["/", "/pro", ...TOP_GUIDES];

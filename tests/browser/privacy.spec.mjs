@@ -17,9 +17,10 @@ test("essential-only choice keeps analytics off through navigation", async ({ pa
   expect(events(analyticsCalls, "premium_click")).toHaveLength(0);
   expect(events(analyticsCalls, "page_view")).toHaveLength(0);
   await page.getByRole("button", { name: "Privacy choices", exact: true }).click();
-  await expect(page.getByRole("checkbox", { name: /Analytics/ })).not.toBeChecked();
-  await expect(page.getByRole("checkbox", { name: /Referral attribution/ })).not.toBeChecked();
-  await expect(page.getByRole("checkbox")).toHaveCount(2);
+  const panel = page.getByRole("region", { name: "Your privacy choices" });
+  await expect(panel.getByRole("checkbox", { name: /Analytics/ })).not.toBeChecked();
+  await expect(panel.getByRole("checkbox", { name: /Referral attribution/ })).not.toBeChecked();
+  await expect(panel.getByRole("checkbox")).toHaveCount(2);
 });
 
 test("opt-in sends one sanitized page view and one real store click", async ({ page, analyticsCalls }) => {

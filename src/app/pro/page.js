@@ -8,6 +8,7 @@ import {
   Sparkles, Lightbulb, Sun, Eye, Coffee, Feather,
 } from "lucide-react";
 import StoreButtons from "../../components/StoreButtons";
+import IllustrationMotion, { floatClass } from "../../components/IllustrationMotion";
 import ScrollReveal from "../../components/ScrollReveal";
 import { PLAN_COMPARISON, PRODUCT, CONTENT_UPDATES } from "../../lib/product";
 import { absoluteUrl, breadcrumbJsonLd, mobileApplicationJsonLd, pageMetadata } from "../seo";
@@ -24,7 +25,7 @@ const accent = localFont({
 
 const path = "/pro";
 const title = "MoodMap Premium vs Free";
-const description = "Compare a real Day 1 notification and explore what MoodMap Premium adds to daily guidance, the Command Deck, Science, alerts and calendar reminders.";
+const description = "Compare MoodMap Free and Premium notifications for her period, ovulation and PMS. Try four example Moves and see what’s included in each plan.";
 export const metadata = pageMetadata({ title, description, path });
 
 const app = mobileApplicationJsonLd(path);
@@ -40,30 +41,32 @@ const schemas = [
   breadcrumbJsonLd([{ name: "Home", href: "/" }, { name: "Premium", href: path }]),
 ];
 
-// Excerpts from the English Day 1 cards for a 28/5/5 example. A day's
+// Adapted from the English Day 1 cards for a 28/5/5 example. A day's
 // selection and the Free grant can vary. Never use this as a daily quota.
 const moves = [
   {
     lane: "READ", Icon: Eye, free: true,
     title: "Her mood and her uterus keep different clocks.",
-    action: "You finally got her laughing again. Halfway through the joke she doubles over and says, “Ow.” Check how she’s feeling before you launch into part two.",
-    why: "She might be delighted to have her sense of humor back and still want the heating pad right where it is.",
+    action: "She’s laughing at your story when a cramp hits. Pause. Give her a minute. When she asks what happened next, pick up right where you left off.",
+    why: "She can feel relieved that her period has started and still be in pain. The laugh and the wince are both real.",
   },
   {
     lane: "PLAN", Icon: Coffee,
     title: "Bring the heating pad. Skip the TED Talk.",
-    action: "If cramps are the problem and she’d like some warmth, set up her usual heating pad or hot-water bottle where she wants it. Use comfortable heat and follow the product’s safety instructions.",
-    why: "If she’s doubled over with cramps, the last thing she needs is a scavenger hunt for the cord.",
+    action: "If she likes warmth for cramps, bring her heating pad to the sofa. Find the cord, plug it in and leave the controls within reach.",
+    why: "You’ve handled the scavenger hunt. She gets to stay curled up and choose the heat herself.",
   },
   {
     lane: "BOND", Icon: Heart,
     title: "A quiet way to say “I’m glad I’m here.”",
-    action: "If she wants you nearby on a quiet night, settle in beside her. Let her set the volume. You can do a surprising amount of flirting with a smile.",
+    action: "She lifts the blanket so you can join her. Slide in, put your phone down and give her that smile she knows.",
+    why: "She just made room for you. Giving her your full attention answers that little invitation.",
   },
   {
     lane: "SELF", Icon: Feather,
     title: "Take the rush out of your voice.",
-    action: "Listen to yourself when you’re in a hurry. Let a breath out, loosen your jaw and slow down enough to hear how your answer sounds.",
+    action: "You’re running late. A cramp stops her mid-sentence. Breathe out, loosen your jaw and say, “Take your time. I’ll let them know.”",
+    why: "A glance at your watch can say “hurry up” even when your words say the opposite. Sending the message takes care of the delay.",
   },
 ];
 
@@ -123,7 +126,7 @@ const examples = [
 
 function PhasePicker() {
   return (
-    <div className={ui.stage}>
+    <IllustrationMotion className={ui.stage}>
       <fieldset className={ui.picker} data-phase-picker="">
         <legend className="sr-only">Choose an example from the cycle</legend>
         {examples.map(({ id, name, Icon }) => (
@@ -136,7 +139,7 @@ function PhasePicker() {
       </fieldset>
       <div className={ui.art} aria-hidden="true">
         {examples.map(({ id }) => (
-          <div key={id} data-phase-art={id}>
+          <div key={id} className={floatClass} data-phase-art={id}>
             {id === "period" ? <Warmth /> : (
               <Image src={`/premium/${id}.webp`} width={960} height={640}
                 alt="" loading="eager" unoptimized />
@@ -144,7 +147,7 @@ function PhasePicker() {
           </div>
         ))}
       </div>
-    </div>
+    </IllustrationMotion>
   );
 }
 
@@ -200,12 +203,12 @@ function CommandDeck() {
       <div>
         <p className={ui.eyebrow}><Layers size={17} aria-hidden="true" /> Command Deck</p>
         <h2 id="deck-heading">One day. <em className={accent.className}>Eight Moves.</em></h2>
-        <p className={ui.intro}>Free gives you one Move and explains why it helps. In this Day 1 example, Premium adds seven more Moves. The mix changes each day.</p>
-        <p className={ui.hint}>Open a Move to read it <ArrowUpRight size={18} aria-hidden="true" /></p>
+        <p className={ui.intro}>Each Move gives you something to try and explains why it helps. In this Day 1 example, one Move is free. Premium adds seven more.</p>
+        <p className={ui.hint}>Try four of the eight Moves <ArrowUpRight size={18} aria-hidden="true" /></p>
       </div>
       <div className={ui.moves}>
         {moves.map(({ lane, Icon, title, action, why, free }) => (
-          <details key={lane} data-lane={lane}>
+          <details key={lane} name="day-one-moves" data-lane={lane} open={Boolean(free)}>
             <summary>
               <span className={ui.laneIcon}><Icon size={23} aria-hidden="true" /></span>
               <span><span className={ui.lane}>{lane}<span>{free ? "Free" : "Premium"}</span></span>{title}</span>
@@ -213,7 +216,7 @@ function CommandDeck() {
             </summary>
             <div className={ui.body}>
               <p>{action}</p>
-              {why && <p><strong>WHY</strong> {why}</p>}
+              <p><strong>WHY</strong> {why}</p>
             </div>
           </details>
         ))}
@@ -283,7 +286,7 @@ export default function ProPage() {
           <div className={ui.copy}>
             <p className={ui.eyebrow}><Heart size={17} fill="currentColor" aria-hidden="true" /> MoodMap Premium</p>
             <h1 id="premium-heading">Understand<br /> her cycle. <em className={accent.className}>Know what to do next.</em></h1>
-            <p className={ui.lead}>Free gives you one way to help today. With Premium, explore every Move, see what to watch for and plan ahead.</p>
+            <p className={ui.lead}>Get one practical tip a day for free. With Premium, see more ways to help today and plan for the days ahead.</p>
           </div>
           <DayPreview />
           <div className={ui.actions}>

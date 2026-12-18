@@ -78,12 +78,13 @@
 .read { display: inline-flex; align-items: center; gap: .58rem; margin-top: 1.8rem; font-size: 1rem; line-height: 1.4; font-weight: 705; }
 .read svg { flex-shrink: 0; }
 .collections {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.75rem, 3vw, 3rem); margin-top: clamp(3rem, 4.6vw, 4.2rem);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(1.4rem, 2.4vw, 2.3rem); margin-top: clamp(3rem, 4.6vw, 4.2rem);
 }
 .collection { --tile: #f5dcd1; --icon: #a23d26; }
 .collection:nth-child(2) { --tile: #dcead9; --icon: #375c41; }
-.collection:nth-child(3) { --tile: #e7dff0; --icon: #6b4e7f; }
+.collection:nth-child(3) { --tile: #f9e8bc; --icon: #814700; }
+.collection:nth-child(4) { --tile: #e7dff0; --icon: #6b4e7f; }
 .collection h2 {
   display: flex; align-items: center; gap: .8rem;
   margin-bottom: 1.25rem; font-size: clamp(1.35rem, 2vw, 1.65rem);
@@ -114,15 +115,18 @@
   .featuredCard:hover .read svg { transform: translateX(4px); }
   .row:hover > svg { transform: translate(2px, -2px); }
 }
-@media (min-width: 57.01rem) {
+@media (min-width: 72.01rem) {
   @supports (grid-template-rows: subgrid) {
     .collections { row-gap: 0; }
-    .collection { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
-    .collection ul { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+    .collection { display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+    .collection ul { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
     .row { height: 100%; }
   }
 }
-@media (max-width: 57rem) {
+@media (max-width: 72rem) {
+  .collections { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2.5rem; }
+}
+@media (max-width: 42rem) {
   .collections { grid-template-columns: minmax(0,1fr); gap: 2.1rem; }
   .collection h2 { margin-bottom: 1rem; font-size: 1.5rem; }
   .row { padding-block: 1rem; }

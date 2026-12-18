@@ -175,7 +175,7 @@
 .picker label {
   --phase: #b13e26;
   position: absolute;
-  top: 18%;
+  top: max(45px, 18%);
   left: 15%;
   width: max-content;
   max-width: 100%;
@@ -235,17 +235,18 @@
   .picker svg { width: 15px; }
   .stage { padding-top: 3rem; }
   .stage::before { width: 82%; left: 9%; }
-  .picker label:not([for="phase-ovulation"]) { top: 18%; }
 }
 @container (max-width: 20rem) {
   .picker label { padding-inline: .5rem; }
   .picker svg { display: none; }
-  .picker label:not([for="phase-ovulation"]) { top: 15%; }
 }
 @container (max-width: 16rem) {
   .stage { padding-top: .4rem; gap: .8rem; }
   .stage::before { display: none; }
   .picker { position: static; display: flex; flex-wrap: wrap; gap: .4rem; justify-content: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    .picker { padding-top: 44px; }
+  }
   .picker label { position: static; transform: none; font-size: .77rem; }
 }
 .notification {
@@ -453,11 +454,6 @@
 .fine a { color: inherit; font-weight: 650; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .art > * { animation: float 4.5s ease-in-out; }
-  @keyframes float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px) rotate(1.5deg); }
-  }
   .page summary > svg:last-child { transition: transform .17s ease; }
 }
 @media (max-width: 66rem) {

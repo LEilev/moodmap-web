@@ -1,0 +1,32 @@
+.frame { position: relative; }
+.toggle { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .float { animation: float 4.5s ease-in-out infinite; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px) rotate(1.5deg); }
+  }
+  .frame:has(> .toggle input:checked) .float { animation-play-state: paused; }
+  .toggle {
+    position: absolute;
+    z-index: 3;
+    inset: 0 auto auto 0;
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    color: #465554;
+  }
+  .toggle svg {
+    width: 28px;
+    height: 28px;
+    padding: 7px;
+    border-radius: 50%;
+    border: 1px solid #c9cbbf;
+    background: var(--paper, #f5f2e9);
+  }
+  .toggle:hover svg { background: #fffef9; }
+  .toggle input:focus-visible ~ svg { outline: 2px solid #15252c; outline-offset: 3px; }
+  .toggle input:checked + svg, .toggle input:not(:checked) ~ svg:last-child { display: none; }
+}
