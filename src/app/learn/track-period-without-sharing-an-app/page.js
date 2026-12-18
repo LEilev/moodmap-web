@@ -3,13 +3,13 @@ import { PartnerGuide, guideMetadata } from "../PartnerGuide";
 
 const guide = {
   path: "/learn/track-period-without-sharing-an-app",
-  title: "Can You Track Your Partner’s Cycle Without Sharing an App?",
-  heading: ["Can I track her cycle", "on my phone alone?"],
+  title: "Can You Track Her Period Without Sharing an App?",
+  heading: ["Can you track her period", "without sharing an app?"],
   label: "Privacy and setup",
-  description: "Track your partner’s cycle with dates she chooses to share. Compare a calendar, MoodMap and linked apps, then check what appears on your lock screen.",
-  lead: "Yes. With her okay, you can enter her period start date and usual cycle length in MoodMap on your phone. She can keep using her own app or skip tracking altogether.",
-  readingTime: "3 min read",
-  action: "Choose a setup",
+  description: "How to keep cycle dates and reminders private on your own phone, from shared calendars and lock screen previews to changing or deleting notes.",
+  lead: "Yes. She can keep her app to herself. Agree on what she wants you to remember, where you’ll save it and who else might see a reminder.",
+  readingTime: "2 min read",
+  action: "Check what’s private",
   art: "solo",
   example: {
     label: "A text you could send",
@@ -18,26 +18,22 @@ const guide = {
   },
   sections: [
     {
-      id: "choose-a-setup", label: "Three options", title: "How much do you actually need to share?",
+      id: "choose-a-setup", label: "What to save", title: "How much do you actually need to save?",
       body: (
         <>
           <p>Start with the job you want to do. If she wants a spare box of tampons at your place, buy her brand and restock when the box runs low. You can do that without saving a single date.</p>
-          <ul>
-            <li><strong>A personal calendar</strong> works for a simple reminder. Check which calendar you selected before you save it. A family calendar may be visible to everyone in the household.</li>
-            <li><strong>MoodMap on your phone</strong> gives you an estimated cycle day and a practical suggestion. There’s no invitation to accept, no linked account and no daily logging for her.</li>
-            <li><strong>A linked tracker</strong> makes sense if she wants updates from her app to reach yours automatically. Check together which details the app shares and how she can stop sharing.</li>
-          </ul>
+          <p>If you’d both like a heads-up before her next period, you can <Link href="/learn/period-tracking-for-men#get-started">set up MoodMap on your phone</Link> with her period start date and usual cycle length. She can keep her calendar, symptom history and login private.</p>
+          <p>Saving a reminder in your phone’s calendar? Check the calendar name before you tap Save. “Pick up tampons for Friday” could show up on every phone linked to the family calendar.</p>
         </>
       ),
     },
     {
-      id: "update-a-date", label: "Changing dates", title: "What if her period starts earlier than expected?",
+      id: "update-a-date", label: "Sharing updates", title: "How can she share just the start date?",
       body: (
         <>
-          <p>Agree on how you’ll get updates. One couple might settle on a simple text whenever she wants him to update the date.</p>
+          <p>Agree on a simple way for her to share a new date if she wants to. A text is enough.</p>
           <blockquote>“Started yesterday. Can you grab the overnight ones on your way over?”</blockquote>
-          <p>Pick up the right box. Then, in MoodMap’s calendar, tap <strong>New period started</strong>, choose yesterday and confirm it as day one. The estimates shift to the new start date. Her usual cycle length stays the same.</p>
-          <p>If she skips an update, leave the date alone. A projected start date is still a guess. The next time you make plans, ask what she feels like doing.</p>
+          <p>Pick up the right box and <Link href="/learn/period-tracking-for-men#update-a-date">update the start date in MoodMap</Link>. If she skips an update, leave the date alone. A projected start date is still a guess.</p>
         </>
       ),
     },
@@ -75,7 +71,7 @@ const guide = {
     { title: "Android Help — Control notifications on Android", url: "https://support.google.com/android/answer/9079661?hl=en" },
   ],
   related: [
-    { label: "MoodMap vs Flo for Partners", href: "/learn/moodmap-vs-flo-for-partners" },
+    { label: "Compare separate and shared calendars", href: "/learn/best-period-tracking-apps-for-men#compare" },
     { label: "Period tracker for men", href: "/learn/period-tracking-for-men" },
     { label: "How cycle estimates work", href: "/intelligence" },
   ],

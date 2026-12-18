@@ -14,7 +14,7 @@ test("R6 preserves the indexed route, original headline and public update regist
   assert.equal(TITLE, "Menstrual cycle phases for partners");
   assert.match(code, /alternates: \{ canonical: SLUG \}/);
   assert.match(code, /title: "Menstrual Cycle Phases Guide for Partners"/);
-  assert.equal(CONTENT_UPDATES[SLUG], "2026-12-17");
+  assert.equal(CONTENT_UPDATES[SLUG], "2026-12-18");
   assert.match(PUBLIC_PAGES.find(({ path }) => path === SLUG).description, /six practical cycle windows/);
   assert.match(READING_TIME, /^\d+ min read$/);
   for (const anchor of ["phase-overview", "everyday-examples", "cycle-variation", "support", "questions"]) {
@@ -109,7 +109,7 @@ test("Guide 1 puts practical windows before deep science and retains all three s
   assert.match(code, /<WindowPicker \/>/);
   assert.match(code, /Where is she in her cycle today/);
   assert.match(code, /period-tracking-for-men#get-started/);
-  assert.match(code, /period-tracking-for-men#free-premium/);
+  assert.match(code, /pro#compare/);
   const ctas = [...code.matchAll(/<GuideStoreLinks\b[^>]*\/>/g)].map(match => match[0]);
   assert.equal(ctas.length, 3);
   assert.ok(ctas[0].includes('placement="guide-window-overview"'));

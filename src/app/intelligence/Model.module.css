@@ -1,0 +1,56 @@
+.example {
+  width: min(100%, 30rem);
+  justify-self: center;
+  padding: clamp(1.25rem, 3.2vw, 2.5rem);
+  border-radius: 1.6rem;
+  background: #dcead9;
+  color: var(--guide-ink);
+}
+.example figcaption {
+  display: flex;
+  gap: .55rem;
+  align-items: center;
+  font-size: .8rem;
+  font-weight: 700;
+  color: #375c41;
+  letter-spacing: .055em;
+  text-transform: uppercase;
+}
+.example table {
+  width: 100%;
+  table-layout: fixed;
+  margin-top: 1.15rem;
+  text-align: left;
+}
+.example th {
+  color: #35523e;
+  font-weight: 610;
+  font-size: .91rem;
+  vertical-align: bottom;
+  padding-bottom: .6rem;
+}
+.example td {
+  padding: .6rem 0;
+  font-size: clamp(1.15rem, 2.2vw, 1.65rem);
+  font-weight: 650;
+  letter-spacing: -.045em;
+  border-block: 1px solid #bacfba;
+}
+.example tr > :last-child { text-align: right; }
+.example tbody tr:last-child { color: #375c41; }
+.example p {
+  margin-top: 1.25rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.example a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: .3rem;
+  font-size: .95rem;
+  font-weight: 680;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.example a:hover { color: #375c41; }

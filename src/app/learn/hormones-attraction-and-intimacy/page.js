@@ -62,9 +62,9 @@ const guide = {
       title: "What can you do with a cycle estimate?",
       body: (
         <>
-          <p>Use it as a reminder to make time for each other. If she’s been talking about that little Italian place for weeks, check the opening hours, sort out the babysitter and ask her out.</p>
-          <blockquote>“I can get us a table at seven on Friday. Want to wear that dress I love?”</blockquote>
-          <p>You’ve taken care of the planning and given her a little preview of the flirting to come. You can do that on any <Link href="/learn/menstrual-cycle-phases-for-partners">day of her cycle</Link>.</p>
+          <p>Use it as a reminder to make time for each other. Say she keeps playing the song you danced to on your first date. Find out when the band is coming to town and check that you’re both free.</p>
+          <blockquote>“They’re playing Friday. Want to give me another shot at that spin?”</blockquote>
+          <p>You remembered a detail, made a plan and started flirting before you even bought the tickets. You can do that on any <Link href="/learn/menstrual-cycle-phases-for-partners">day of her cycle</Link>.</p>
         </>
       ),
     },
@@ -85,7 +85,7 @@ const guide = {
   related: [
     { label: "Menstrual cycle phases for partners", href: "/learn/menstrual-cycle-phases-for-partners" },
     { label: "The luteal phase in relationships", href: "/learn/luteal-phase-relationships" },
-    { label: "Timing in a relationship", href: "/learn/cycle-aware-relationship-timing" },
+    { label: "Supporting her during PMS", href: "/learn/support-partner-during-pms" },
   ],
 };
 

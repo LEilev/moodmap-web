@@ -7,9 +7,18 @@ import { pageMetadata } from "../seo";
 export const metadata = pageMetadata({
   title: "Support for App and Subscription Help",
   description:
-    "Get help with MoodMap on iOS and Android, including app store subscriptions, web purchases, privacy, app access, and support contact details.",
+    "Look up MoodMap terms and get help with iOS and Android, store subscriptions, web purchases, privacy and app access. Contact the developer directly.",
   path: "/support",
 });
+
+const appTerms = [
+  ["Hormones and Capacity", "Hormones explains the estimated changes for that day. Capacity combines the modeled hormone patterns and expected bleeding days into a score. Only she can tell you how much energy she has."],
+  ["Daily Brief and Risk Assessment", "The Brief describes how the day might feel for her. The Risk Assessment points out something you could misread, like taking a quiet evening personally."],
+  ["Move and WHY", "A Move suggests something you can do, like getting her heating pad ready. Its WHY explains how that could help."],
+  ["Command Deck", "Find Moves by category. PLAN covers practical help, READ helps you understand the moment, BOND focuses on closeness and intimacy, and SELF helps you manage your response."],
+  ["Science", "Search for a question, read the explanation and follow the source links to the research."],
+  ["Calendar notes and reminders", "Save a note on a date and choose when to get a reminder. For example, set a reminder to pick up her favorite tea on your way home."],
+];
 
 export default function SupportPage() {
   return (
@@ -28,6 +37,8 @@ export default function SupportPage() {
           <p className="mt-2 text-sm text-white/60">
             We read every message and respond personally. Email is the fastest — Discord works too.
           </p>
+
+          <p className="mt-3"><a className="mm-link" href="#app-terms">Look up a term in the app</a></p>
 
           {/* At-a-glance (helps reviewers/users immediately) */}
           <p className="mt-4 text-sm text-white/70">
@@ -124,6 +135,23 @@ export default function SupportPage() {
           <p className="mt-3 text-white/75 leading-relaxed">{PRODUCT.purchaseSummary} Manage an app-store subscription through the App Store or Google Play account used to purchase it, including billing and cancellation.</p>
           <p className="mt-3 text-white/75 leading-relaxed">{PRODUCT.webPurchaseSummary} To request a new activation link for an existing web purchase, use <Link href="/account" className="mm-link">Recover a web purchase</Link>. For help, email <a className="mm-link" href={`mailto:${PRODUCT.supportEmail}`}>{PRODUCT.supportEmail}</a>.</p>
           <p className="mt-3 text-white/75 leading-relaxed">For an app problem, tell us your device, app version, what you expected, and what happened. Remove personal cycle information from screenshots before sharing them. For privacy requests, see the <Link href="/privacy-policy" className="mm-link">Privacy Policy</Link>.</p>
+        </section>
+
+        <section id="app-terms" className="mt-8 glass-card p-6 sm:p-7" aria-labelledby="app-terms-title">
+          <h2 id="app-terms-title" className="text-xl font-semibold">What the terms in MoodMap mean</h2>
+          <dl className="mt-5 grid gap-5 sm:grid-cols-2 sm:gap-x-8">
+            {appTerms.map(([term, meaning]) => (
+              <div key={term}>
+                <dt className="font-semibold">{term}</dt>
+                <dd className="mt-1">{meaning}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-5">
+            <Link className="mm-link" href="/intelligence#hormones-and-capacity">How to read the hormone chart</Link>
+            {" · "}
+            <Link className="mm-link" href="/pro#moves">See example Moves</Link>
+          </p>
         </section>
 
         {/* Back button */}

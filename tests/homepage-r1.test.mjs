@@ -46,7 +46,8 @@ test("Homepage's long-form links resolve to published pages and real section anc
       assert.ok(destination.includes('id="' + anchor + '"'), "Missing destination anchor " + href);
     }
   }
-  for (const path of ["/learn/period-tracking-for-men", "/learn/why-moodmap", "/learn/menstrual-cycle-phases-for-partners", "/intelligence", "/pro"]) {
+  assert.ok(destinations.includes("/pro#moves"));
+  for (const path of ["/learn/period-tracking-for-men", "/learn/menstrual-cycle-phases-for-partners", "/intelligence", "/pro"]) {
     assert.ok(destinations.some((href) => new URL(href, PRODUCT.siteUrl).pathname === path), path);
   }
 });

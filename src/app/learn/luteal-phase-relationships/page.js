@@ -1,142 +1,86 @@
-import GuideArticle, { GuideFAQ, GuideProductExample, GuideRelated, GuideSection, GuideStoreLinks, guideStyles as styles } from "../../../components/GuideArticle";
-import { PRODUCT } from "../../../lib/product";
 import Link from "next/link";
-import {
-  OG_IMAGE_SRC,
-  SourceTrustBlock,
-  articleJsonLd,
-  breadcrumbJsonLd,
-  faqJsonLd,
-} from "../../seo";
+import { PartnerGuide, guideMetadata } from "../PartnerGuide";
 
-const SLUG = "/learn/luteal-phase-relationships";
-const META_DESCRIPTION =
-  "A practical guide to luteal phase relationship timing: capacity, communication, stress sensitivity, support, intimacy, and lower-pressure repair.";
-
-export const metadata = {
-  title: "Luteal Phase Relationship Timing Guide",
-  description: META_DESCRIPTION,
-  alternates: { canonical: SLUG },
-  openGraph: {
-    title: "MoodMap Luteal Phase Relationship Timing Guide",
-    description: META_DESCRIPTION,
-    url: SLUG,
-    type: "article",
-    images: [OG_IMAGE_SRC],
+const guide = {
+  path: "/learn/luteal-phase-relationships",
+  title: "The Luteal Phase in Relationships",
+  heading: ["The luteal phase", "in relationships"],
+  label: "Everyday support",
+  description: "What changes after ovulation, how the luteal phase differs from PMS and why she may want your company even when she’s too tired to go out.",
+  lead: "She can be too tired for a night out and still wish she’d had more time with you. The weeks between ovulation and her next period can feel very different from one day to the next.",
+  readingTime: "2 min read",
+  action: "See what changes",
+  art: "pms",
+  example: {
+    label: "Friday night",
+    title: "“I wish we could skip the party.”",
+    body: "“Me too. How about a walk, just us? I know where we can get ice cream.”",
   },
-  twitter: {
-    card: "summary_large_image",
-    title: "MoodMap Luteal Phase Relationship Timing Guide",
-    description: META_DESCRIPTION,
-    images: [OG_IMAGE_SRC],
-  },
+  sections: [
+    {
+      id: "context",
+      label: "After ovulation",
+      title: "Is the whole luteal phase PMS?",
+      body: (
+        <>
+          <p>No. The <Link href="/learn/menstrual-cycle-phases-for-partners#window-luteal">luteal phase</Link> is the part of the cycle after ovulation. PMS describes symptoms some women experience before their period. She can go through the whole phase without them. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
+          <ul>
+            <li><strong>Early on,</strong> progesterone rises after the egg is released.</li>
+            <li><strong>About a week after ovulation,</strong> progesterone typically reaches its peak. <a href="#source-1">[1]</a></li>
+            <li><strong>As her next period approaches,</strong> progesterone falls if there’s no pregnancy. She may notice changes in sleep, energy or comfort. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></li>
+          </ul>
+        </>
+      ),
+    },
+    {
+      id: "notice",
+      label: "Energy and closeness",
+      title: "Why might she want company when she’s tired?",
+      body: (
+        <>
+          <p>Think about the difference between seeing one person you love and making small talk with twenty. One can sound wonderful on the same evening the other sounds exhausting.</p>
+          <p>In a 2025 study, women reported a stronger desire to spend time with people close to them during the luteal phase. That included friends and family. The finding is about <Link href="/learn/hormones-attraction-and-intimacy#closeness">feeling close to someone</Link>, which can mean many things. <a href="#source-3">[3]</a></p>
+          <p>Listen for the part of the plan she still wants. “Could we skip the party?” leaves a whole evening open. “I’d love an hour to myself” tells you exactly where to start.</p>
+        </>
+      ),
+    },
+    {
+      id: "practical-moves",
+      label: "Making plans",
+      title: "What if we keep missing each other?",
+      body: (
+        <>
+          <p>You finally sit down together at 10:30. She’s half asleep and you’re just getting started. If this keeps happening, move the time you spend together earlier.</p>
+          <blockquote>“I miss our walks. Want to sneak out for twenty minutes before dinner? I’ll cook when we get back.”</blockquote>
+          <p>If she says yes, leave the phones in your pockets. If you end up talking about the neighbor’s ridiculous new fence for the entire walk, that still counts.</p>
+        </>
+      ),
+    },
+  ],
+  faq: [
+    {
+      q: "Should I change plans just because the app says she’s in the luteal phase?",
+      a: "Keep plans you’re both looking forward to. If she’s mentioned feeling worn out, ask which part of the evening she’d most like to keep.",
+    },
+    {
+      q: "What if she wants to talk about something serious before her period?",
+      a: "Listen to what she’s asking for. If a decision can wait and you’re both tired, agree on a time to pick it up again and follow through.",
+    },
+  ],
+  sources: [
+    { title: "Cleveland Clinic. How progesterone changes during the menstrual cycle.", url: "https://my.clevelandclinic.org/health/diseases/24613-low-progesterone" },
+    { title: "U.S. Office on Women’s Health. Premenstrual syndrome (PMS).", url: "https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome" },
+    { title: "Makhanova et al. (2025). Social connection, progesterone and estradiol.", url: "https://pubmed.ncbi.nlm.nih.gov/40022805/" },
+  ],
+  related: [
+    { href: "/learn/support-partner-during-pms#what-to-avoid", label: "Difficult conversations during PMS" },
+    { href: "/learn/hormones-attraction-and-intimacy", label: "Hormones, attraction and intimacy" },
+    { href: "/intelligence#model-fit", label: "When cycle estimates are less useful" },
+  ],
 };
 
-const PRINCIPLES = [
-  {
-    title: "Notice energy and discomfort",
-    body: "If she is tired or uncomfortable, offer a practical assist before adding another task or decision. Check what she wants rather than assuming.",
-  },
-  {
-    title: "Make your point clear",
-    body: "A valid point can still land badly if the hour is wrong. Sarcasm, ambiguity, and closure pressure can become the real fight.",
-  },
-  {
-    title: "Reliability beats performance",
-    body: "Grand gestures are less useful than follow-through: do the thing, close the loop, lower the room, and stop asking for credit while she is overloaded.",
-  },
-  {
-    title: "Intimacy needs a softer read",
-    body: "Connection may still be there, but pace and comfort matter. A good partner reads openness instead of treating the phase like a yes or no switch.",
-  },
-];
+export const metadata = guideMetadata(guide);
 
-const MOVES = [
-  ["Reduce load", "Handle a practical task before it becomes another conversation."],
-  ["Shorten the talk", "Make one point, keep tone clean, and return later if capacity narrows."],
-  ["Stop closure-chasing", "Needing an answer now can turn your anxiety into her pressure."],
-  ["Use warm proof", "Food, logistics, calm touch, and follow-through often say more than a speech."],
-  ["Protect sleep and space", "Late-night heavy talks can punish both of you."],
-  ["Read pace before intimacy", "Move slowly, accept no cleanly, and let connection stay safe."],
-];
-
-const FAQ = [
-  {
-    q: "What is the luteal phase in relationships?",
-    a: "The luteal phase is the post-ovulation part of the cycle. In relationship timing, it can matter because capacity, stress sensitivity, recovery demand, and load tolerance may shift for some women.",
-  },
-  {
-    q: "Does the luteal phase cause conflict?",
-    a: "No. It does not cause conflict by itself. But a lower-margin day can make pressure, ambiguity, and unresolved load land harder, so timing and tone matter more.",
-  },
-  {
-    q: "How should a boyfriend act during the luteal phase?",
-    a: "Act steadier: reduce practical load, keep tone clean, avoid pressure, repair lightly, and choose better timing for heavy conversations.",
-  },
-  {
-    q: "Is this medical advice?",
-    a: "No. This is relationship-timing context, not diagnosis, hormone measurement, contraception, fertility planning, or treatment.",
-  },
-];
-
-export default function LutealPhaseRelationshipsPage() {
-  const articleSchema = articleJsonLd({
-    path: SLUG,
-    headline: "Luteal Phase Relationship Timing Guide",
-    description: META_DESCRIPTION,
-  });
-  const breadcrumbSchema = breadcrumbJsonLd([
-    { name: "Home", href: "/" },
-    { name: "Learn", href: "/learn" },
-    { name: "Luteal phase relationships", href: SLUG },
-  ]);
-  const faqSchema = faqJsonLd(FAQ);
-
-  return (
-    <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
-      <GuideArticle
-        path={SLUG}
-        title="Luteal phase relationships"
-        lead="The weeks after ovulation can bring changes in comfort, energy and mood for some people. Use that background to notice what she needs today, choose your tone and make room for connection."
-        contents={[
-          { href: "#context", label: "The luteal context" },
-          { href: "#notice", label: "What to notice" },
-          { href: "#practical-moves", label: "Practical moves" },
-          { href: "#questions", label: "Common questions" },
-        ]}
-      >
-        <GuideSection id="context" title="Start with the day she is having">
-          <div className={styles.summary}><p>The useful question is what the cycle context may add to the situation. A phase cannot settle an argument or tell you what she feels.</p></div>
-          <p>The luteal phase follows ovulation. Toward the next period, some people experience tiredness, breast tenderness, bloating, irritability or sleep changes; others notice little change. The <a href="https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome">Office on Women’s Health explains how PMS symptoms vary</a>.</p>
-          <p>If discomfort or poor sleep is part of her day, a small practical burden may matter more than another explanation. If she feels well and wants to connect, follow that response. For the wider sequence, see <Link href="/learn/menstrual-cycle-phases-for-partners">the menstrual cycle explained for partners</Link>.</p>
-        </GuideSection>
-        <GuideSection id="notice" title="Four things worth noticing">
-          <div className={styles.phaseGrid}>
-            {PRINCIPLES.map(({ title, body }) => <div key={title} className={styles.phase}><h3>{title}</h3><p>{body}</p></div>)}
-          </div>
-        </GuideSection>
-        <GuideProductExample path={SLUG}
-          title="A quick read before you respond">
-          <p>{PRODUCT.summary}</p>
-          <p>Use the luteal context to keep warmth and clarity together: make your point without adding unnecessary pressure. Her actual words and response guide the conversation.</p>
-        </GuideProductExample>
-        <GuideSection id="practical-moves" title="Practical moves for a harder day">
-          <ol>{MOVES.map(([title, body]) => <li key={title}><strong>{title}.</strong> {body}</li>)}</ol>
-          <p>For example: “I can sort dinner. Do you want company while you unwind, or a little space?” Offer a real choice, then follow through.</p>
-          <p>Pause a non-urgent discussion by agreeing when to return to it. Necessary decisions and personal boundaries still deserve attention, whatever the cycle day.</p>
-        </GuideSection>
-        <GuideFAQ items={FAQ} />
-        <SourceTrustBlock path={SLUG} />
-        <GuideRelated items={[
-          { href: "/learn/pms-relationship-timing", label: "Choose a better moment for a PMS conversation" },
-          { href: "/learn/support-partner-during-pms", label: "Practical ways to support a partner during PMS" },
-          { href: "/intelligence", label: "How MoodMap’s cycle model works" },
-        ]} />
-        <GuideStoreLinks path={SLUG} />
-      </GuideArticle>
-    </>
-  );
+export default function Page() {
+  return <PartnerGuide guide={guide} />;
 }

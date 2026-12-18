@@ -253,7 +253,7 @@ export const FAQ = [
   },
   {
     "q": "How is MoodMap different from a traditional period tracker?",
-    "a": "MoodMap combines estimated cycle timing with Hormones, Daily Brief, Cycle Intelligence and practical Command Deck guidance for partners. It explains biological patterns and offers relationship context rather than only showing dates. Optional notifications bring selected insights into everyday life."
+    "a": "MoodMap is built for partners. It uses the dates she shares to estimate where she is in her cycle, explain the day’s hormone pattern and suggest one practical thing you can do for her. She can keep using her own tracker."
   },
   {
     "q": "Does every woman have a 28-day cycle?",

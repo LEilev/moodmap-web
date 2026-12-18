@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { SLUG, TITLE, SEO_TITLE, DESCRIPTION, READING_TIME, FAQ, REFERENCES, FREE_FEATURES, PREMIUM_FEATURES, COMPARISON } from "../src/app/learn/period-tracking-for-men/guideData.js";
+import { SLUG, TITLE, SEO_TITLE, DESCRIPTION, READING_TIME, FAQ, REFERENCES, FREE_FEATURES, PREMIUM_FEATURES } from "../src/app/learn/period-tracking-for-men/guideData.js";
 import { CONTENT_UPDATES, PUBLIC_PAGES, PRODUCT } from "../src/lib/product.js";
 import { syncPublicContent } from "../scripts/sync-public-content.mjs";
 
@@ -20,7 +20,7 @@ test("Guide 2 R4 preserves the canonical URL and targets the actual product quer
   assert.match(code, /alternates: \{ canonical: SLUG \}/);
   assert.match(code, /<GuideArticle path=\{SLUG\} title=\{TITLE\}/);
   assert.match(READING_TIME, /^\d+ min read$/);
-  assert.equal(CONTENT_UPDATES[SLUG], "2026-12-17");
+  assert.equal(CONTENT_UPDATES[SLUG], "2026-12-18");
 });
 
 test("Search-intent sections and legacy deep links all have unique targets", () => {
@@ -88,8 +88,10 @@ test("FAQ content matches the JSON-LD input and covers the documented searches",
   const freeAnswer = FAQ.find(({ q }) => q.includes("for free?"))?.a;
   assert.match(freeAnswer, /hormone explanation.*one practical Move.*daily notification/i);
   assert.match(freeAnswer, /Premium.*all Moves.*Cycle and Risk alerts/i);
-  assert.equal(COMPARISON.length, 6);
-  assert.match(code, /COMPARISON\.map/);
+  for (const target of ["best-period-tracking-apps-for-men", "moodmap-vs-flo-for-partners", "track-period-without-sharing-an-app"]) {
+    assert.ok(code.includes(`/learn/${target}`), target);
+  }
+  assert.ok(code.includes('id="update-a-date"'));
 });
 
 test("Three attributed store-link sections and confirmed subscription facts are preserved", () => {
@@ -108,9 +110,9 @@ test("Three attributed store-link sections and confirmed subscription facts are 
 });
 
 test("Public product mirrors and the guides index agree with the revised page", async () => {
-  assert.equal(PUBLIC_PAGES.length, 22);
+  assert.equal(PUBLIC_PAGES.length, 17);
   assert.equal(PUBLIC_PAGES.find(({ path }) => path === SLUG).title, TITLE);
-  assert.equal(CONTENT_UPDATES["/learn/menstrual-cycle-phases-for-partners"], "2026-12-17");
+  assert.equal(CONTENT_UPDATES["/learn/menstrual-cycle-phases-for-partners"], "2026-12-18");
   assert.match(read("src/app/learn/page.js"), /title: TRACKER_GUIDE_TITLE/);
   assert.match(read("src/app/learn/page.js"), /minutes: TRACKER_GUIDE_READING_TIME/);
   for (const file of ["public/llms.txt", "public/llms-full.txt", "public/.well-known/llms.txt"]) {

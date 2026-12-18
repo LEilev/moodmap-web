@@ -4,8 +4,14 @@ const nextConfig = {
     return [
       // Product aliases: one canonical destination for each topic.
       { source: "/premium", destination: "/pro", permanent: true },
-      { source: "/how-moodmap-works", destination: "/learn/why-moodmap", permanent: true },
-      { source: "/learn/how-moodmap-works", destination: "/learn/why-moodmap", permanent: true },
+      // Point obsolete guide addresses directly to the replacement section.
+      { source: "/how-moodmap-works", destination: "/learn/period-tracking-for-men#daily-guidance", permanent: true },
+      { source: "/learn/how-moodmap-works", destination: "/learn/period-tracking-for-men#daily-guidance", permanent: true },
+      { source: "/learn/cycle-aware-relationship-timing", destination: "/learn/menstrual-cycle-phases-for-partners#support", permanent: true },
+      { source: "/learn/menstrual-cycle-day-by-day-for-partners", destination: "/learn/menstrual-cycle-phases-for-partners#cycle-variation", permanent: true },
+      { source: "/learn/pms-relationship-timing", destination: "/learn/support-partner-during-pms#what-to-avoid", permanent: true },
+      { source: "/learn/why-moodmap", destination: "/learn/period-tracking-for-men#daily-guidance", permanent: true },
+      { source: "/learn/moodmap-glossary", destination: "/support#app-terms", permanent: true },
       // ---------------------------------------------------------------------
       // SUPPORT (clean URL: /support)
       // - /support should NOT redirect (serve content)

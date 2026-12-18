@@ -116,7 +116,7 @@ export function PartnerGuide({ guide, preview, actions }) {
       {schemas.map(item => (
         <script key={item["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, "\\u003c") }} />
       ))}
-      <GuideArticle path={path} title={title} pageClassName={featureClass + " " + styles.guide} enhancedContents contents={contents}
+      <GuideArticle path={path} title={title} pageClassName={featureClass + " " + styles.guide} contents={contents}
         opening={
           <GuideOpening path={path} label={label} readingTime={readingTime} heading={<>{heading[0]}{" "}<em>{heading[1]}</em></>}
             lead={lead} actions={actions ?? <a href={contents[0].href}>{action} <ArrowDown size={17} aria-hidden="true" /></a>}>

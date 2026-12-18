@@ -43,7 +43,7 @@ ${identity}
 
 ## The daily read
 
-Today’s State gives a quick overview from estimated cycle timing. Hormones explains the modeled biology behind each day; Daily Brief connects the biology with everyday experience; Risk insights highlight possible friction. Calendar and Cycle Intelligence explain estimated cycle position and modeled hormone patterns. The Command Deck has four distinct lanes:
+Enter the date her period started and her usual cycle length on your phone. She can keep using her own app. MoodMap estimates the cycle day and explains what she might be experiencing. Each day the Command Deck suggests a practical Move and explains why it can help.
 
 ${lanes}
 
@@ -98,17 +98,14 @@ MoodMap at this domain is a relationship-timing app for men. It is not an emotio
 
 ## Product vocabulary
 
-- Today’s State: the daily overview of cycle day, phase, estimated capacity, risk and direction.
-- Hormones: explanations of the modeled hormonal environment and relevant biological mechanisms across the cycle.
-- Daily Brief (also called Day Brief): practical context connecting biology with everyday experience.
-- Risk Radar: possible tripwires, what to notice, likely misinterpretations and practical responses.
-- Command Deck: the PLAN, READ, BOND and SELF guidance lanes.
-- WHY: the reasoning behind a guidance card.
-- Cycle Calendar: dates, estimated cycle phases and timing windows, with context for a selected day.
-- Cycle Intelligence: modeled hormone context, Today’s Shift, Biology and possible effects.
-- Capacity: a practical cycle-based estimate, not a measured personal score or test result.
-- Notifications (including timing alerts): optional daily insights and Cycle and Risk alerts.
-- Premium: the optional paid expansion of the free daily experience.
+- Hormones explains the estimated hormone pattern for the selected day.
+- The Daily Brief explains what she might be feeling and how it could show up in everyday life.
+- Risk Assessment highlights possible misunderstandings and ways to respond.
+- A Move is one practical suggestion from the Command Deck. Its WHY explains the reasoning.
+- The calendar shows estimated cycle dates and lets you add personal notes and reminders.
+- Capacity is a model estimate. It cannot measure her individual stress tolerance or energy.
+- Science lets you search questions, read explanations and follow the sources.
+- Daily notifications, Cycle alerts and Risk alerts are optional.
 
 ### The four Command Deck lanes
 
@@ -163,7 +160,7 @@ ${pageList(PUBLIC_PAGES.filter((page) => !page.path.startsWith("/learn/")))}
 
 ${pageList(PUBLIC_PAGES.filter((page) => page.path.startsWith("/learn/")))}
 
-The day-by-day URL contains an illustrative 28-day cycle grouped into six windows. It is not 28 individual daily predictions and does not adapt those dates to a person.
+See the [28-day example](${url("/learn/menstrual-cycle-phases-for-partners#cycle-variation")}) for an illustration of how timing can vary.
 
 Product facts reviewed: ${PRODUCT.factsReviewedOn}. Individual revised pages show their own update dates. Unknown original publication dates are not supplied.
 `;

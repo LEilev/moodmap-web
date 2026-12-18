@@ -17,16 +17,16 @@ export const REFERENCES = [
 
 // The same answer text is used in the visible FAQ and the JSON-LD.
 export const FAQ = [
-  { q: "Is there a period tracker specifically designed for men?", a: "Yes. MoodMap is a menstrual cycle tracker designed for men, boyfriends and husbands. It combines estimated cycle timing with daily hormone explanations and practical relationship guidance." },
-  { q: "Can men use a period tracking app?", a: "Yes. With MoodMap, start with the first day of your partner’s most recent period and her usual cycle length. Use the dates she chooses to share." },
-  { q: "Does my girlfriend need to download MoodMap?", a: "No. MoodMap can be used independently on your phone without requiring a linked partner account." },
-  { q: "Do I need to update the app every day?", a: "No. Enter her period-start date, review her usual cycle settings and update the date when a new period begins. Daily symptom logging is not required." },
-  { q: "What do I get with MoodMap for free?", a: "You can track her cycle, read today’s hormone explanation, get one practical Move for the day and turn on a daily notification. Premium adds the full Brief and Risk, all Moves, full guidance for other days and optional Cycle and Risk alerts." },
-  { q: "Is MoodMap a menstrual cycle mood chart for men?", a: "MoodMap goes beyond a fixed mood chart by explaining modeled cycle biology and its possible relationship to emotions, energy, motivation and behavior. It does not assign a guaranteed mood to each day. Learn more in the 28-day cycle overview for partners.", link: { text: "28-day cycle overview for partners", href: "/learn/menstrual-cycle-day-by-day-for-partners" } },
-  { q: "Can a period tracker help me understand my wife’s hormones?", a: "A research-informed cycle tracker can explain expected hormonal patterns throughout the menstrual cycle. MoodMap presents those patterns through daily explanations and Cycle Intelligence. These explanations describe modeled biology rather than measured individual hormone concentrations." },
-  { q: "Can I use MoodMap to understand PMS?", a: "Yes. MoodMap includes a configurable PMS window, biological explanations and practical relationship guidance for the premenstrual period. Explore our guide to supporting your partner during PMS.", link: { text: "supporting your partner during PMS", href: "/learn/support-partner-during-pms" } },
+  { q: "Is there a period tracker specifically designed for men?", a: "Yes. MoodMap helps boyfriends and husbands understand their partner’s cycle and gives them a practical way to support her each day." },
+  { q: "Can I get reminders on specific days?", a: "Yes. You can choose the days and time for daily notifications. You can also add a personal reminder to a calendar note." },
+  { q: "Does my girlfriend need to download MoodMap?", a: "No. You use MoodMap on your phone. She can keep her own tracker or skip the apps entirely." },
+  { q: "Do I need to update the app every day?", a: "No. Update the start date when her next period begins. Neither of you needs to keep a daily symptom diary." },
+  { q: "What do I get with MoodMap for free?", a: "You can track her cycle, read today’s hormone explanation, get one practical Move and turn on a daily notification. Premium adds the full Daily Brief and Risk Assessment, all Moves, guidance for other days and optional Cycle and Risk alerts." },
+  { q: "Is MoodMap a menstrual cycle mood chart for men?", a: "MoodMap explains how hormone changes might affect her mood or energy. Ask her how she’s feeling today. A calendar can’t tell you that." },
+  { q: "Can a period tracker help me understand my wife’s hormones?", a: "Yes. The Hormones screen explains the pattern you might expect around her estimated cycle day. See our guide to menstrual cycle phases for partners.", link: { text: "menstrual cycle phases for partners", href: "/learn/menstrual-cycle-phases-for-partners" } },
+  { q: "Can I use MoodMap to understand PMS?", a: "Yes. You can adjust the PMS window to match the pattern she describes. For ideas on what to say and do, see our guide to supporting your partner during PMS.", link: { text: "supporting your partner during PMS", href: "/learn/support-partner-during-pms" } },
   { q: "Does MoodMap work with irregular cycles?", a: "MoodMap offers adjustable cycle settings, but calendar-based estimates become less reliable when cycle length and ovulation timing vary substantially. [5, 6]" },
-  { q: "Can MoodMap tell me when my partner wants sex?", a: "No. MoodMap’s BOND guidance explores romance, flirting and intimacy, but individual sexual desire cannot be determined from a calendar estimate." },
+  { q: "Can MoodMap tell me when my partner wants sex?", a: "No. BOND gives you ways to flirt and build intimacy. Her response tells you whether she’s in the mood." },
   { q: "Is MoodMap available for Android and iPhone?", a: "Yes. MoodMap is available through Google Play and the Apple App Store." },
   { q: "Can I use MoodMap for contraception or fertility planning?", a: "No. MoodMap is designed for cycle education and relationship guidance, not contraception or fertility planning." },
 ];
@@ -34,22 +34,13 @@ export const FAQ = [
 export const FREE_FEATURES = [
   "Cycle tracking and today’s estimated phase",
   "Today’s Hormones explanation",
-  "One complete Move for today",
+  "One complete Move and why it helps",
   "An optional daily notification",
 ];
 
 export const PREMIUM_FEATURES = [
-  "The full Daily Brief and Risk Radar",
+  "The full Daily Brief and Risk Assessment",
   "Every Move in PLAN, READ, BOND and SELF",
   "Full guidance for past and upcoming days",
   "Optional Cycle and Risk alerts",
-];
-
-export const COMPARISON = [
-  ["Can I use it on my own phone?", "Yes. Your partner doesn’t need to install MoodMap or link an account."],
-  ["Can I adjust the cycle?", "You can set cycle length, menstruation length and a PMS window."],
-  ["What do I learn beyond dates?", "A basic calendar shows estimated dates. MoodMap also explains the hormonal pattern and suggests what you could do today."],
-  ["Can I get a reminder?", "Choose a time for a daily update. Premium also offers alerts around cycle changes and possible points of friction."],
-  ["What do I need to record?", "Enter the date her period starts. No daily symptom log or mood rating is required."],
-  ["How much does it cost?", "You can keep using Free. Your app store shows local prices and renewal terms for optional Premium."],
 ];

@@ -1,13 +1,16 @@
 import { test as base, expect } from "@playwright/test";
 
-export const GUIDE_PATHS = [
+export const INDEX_GUIDES = [
   "menstrual-cycle-phases-for-partners", "period-tracking-for-men",
-  "luteal-phase-relationships", "pms-relationship-timing", "support-partner-during-pms",
-  "fertile-window-explained", "cycle-aware-relationship-timing",
-  "menstrual-cycle-day-by-day-for-partners", "moodmap-glossary", "why-moodmap",
-  "hormones-attraction-and-intimacy", "moodmap-vs-flo-for-partners",
-  "best-period-tracking-apps-for-men", "track-period-without-sharing-an-app",
+  "support-partner-during-pms", "hormones-attraction-and-intimacy",
+  "best-period-tracking-apps-for-men", "moodmap-vs-flo-for-partners",
 ].map((slug) => `/learn/${slug}`);
+export const GUIDE_PATHS = [
+  ...INDEX_GUIDES,
+  "/learn/luteal-phase-relationships",
+  "/learn/fertile-window-explained",
+  "/learn/track-period-without-sharing-an-app",
+];
 export const TOP_GUIDES = GUIDE_PATHS.slice(0, 2);
 export const CORE_PATHS = ["/", "/pro", ...TOP_GUIDES];
 export const GA_TEST_ID = "G-MOODMAPTEST";

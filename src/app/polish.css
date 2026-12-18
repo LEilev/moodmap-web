@@ -1,4 +1,4 @@
-/* Marketing pages only: home, Premium+, About, Intelligence and the retired partner page.
+/* Shared marketing styles for About and the partner page.
    Site chrome, materials, privacy controls and anchor offsets live in globals.css.
    Remaining responsive overrides retain their cascade order. */
 
@@ -1333,7 +1333,6 @@
 }
 
 .mm-v2-comparison-intro h2,
-.mm-v2-signal-intro h2,
 .mm-v2-boundary-panel h2,
 .mm-v2-definition-panel h2,
 .mm-v2-about-card h2,
@@ -1347,7 +1346,6 @@
 }
 
 .mm-v2-comparison-intro > p,
-.mm-v2-signal-intro > p,
 .mm-v2-definition-panel > p,
 .mm-v2-store-panel > div > p {
   margin-top: 18px;
@@ -1432,55 +1430,6 @@
   justify-content: center;
   gap: 12px;
   margin-top: 28px;
-}
-
-.mm-v2-signal-grid {
-  display: grid;
-  gap: clamp(36px, 6vw, 74px);
-  align-items: start;
-}
-
-.mm-v2-signal-list {
-  display: grid;
-  gap: 10px;
-}
-
-.mm-v2-signal-list article {
-  display: grid;
-  grid-template-columns: 42px 1fr;
-  gap: 14px;
-  border: 1px solid rgba(151, 183, 224, 0.11);
-  border-radius: 21px;
-  background: rgba(10, 18, 32, 0.58);
-}
-
-.mm-v2-signal-list article > span {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border: 1px solid rgba(246, 132, 58, 0.16);
-  border-radius: 13px;
-  color: rgba(255, 202, 162, 0.72);
-  background: rgba(246, 132, 58, 0.055);
-  font-size: 10px;
-  font-weight: 820;
-  letter-spacing: 0.08em;
-}
-
-.mm-v2-signal-list h3 {
-  color: rgba(245, 248, 252, 0.9);
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-}
-
-.mm-v2-signal-list p {
-  margin-top: 6px;
-  color: rgba(220, 230, 245, 0.56);
-  font-size: 13.5px;
-  line-height: 1.58;
 }
 
 .mm-v2-boundary-panel {
@@ -1669,10 +1618,6 @@
     grid-template-columns: minmax(0, 0.82fr) minmax(430px, 1fr);
   }
 
-  .mm-v2-signal-grid {
-    grid-template-columns: minmax(0, 0.74fr) minmax(440px, 1fr);
-  }
-
   .mm-v2-boundary-panel {
     grid-template-columns: minmax(0, 0.9fr) minmax(420px, 0.88fr);
   }
@@ -1830,8 +1775,6 @@
 .mm-v2-product-section {
   padding-top: clamp(54px, 5.7vw, 76px) !important;
 }
-
-/* Intelligence uses two real screens rather than a precomposed App Store poster. */
 .mm-v2-feature-grid {
   gap: clamp(42px, 5.6vw, 74px);
 }
@@ -1843,26 +1786,6 @@
 
 .mm-v2-feature-visual {
   min-height: 640px;
-}
-
-.mm-v3-intelligence-stack {
-  position: relative;
-  width: min(100%, 520px);
-  height: 640px;
-  margin-inline: auto;
-}
-
-.mm-v3-intelligence-stack::before {
-  content: "";
-  position: absolute;
-  inset: 12% 4% 4%;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(246, 132, 58, 0.15), rgba(169, 114, 255, 0.06) 42%, transparent 72%);
-  filter: blur(24px);
-}
-
-.mm-v3-intelligence-stack .mm-v3-phone-frame {
-  position: absolute;
 }
 
 .mm-v3-phone-frame--rear {
@@ -1960,31 +1883,13 @@
   right: 0;
 }
 
-.mm-v3-intelligence-stack--hero {
-  width: min(100%, 530px);
-  height: 650px;
-}
-
-.mm-v3-intelligence-stack--hero .mm-v3-phone-frame--rear {
-  top: 62px;
-  left: 0;
-  width: 246px;
-}
-
-.mm-v3-intelligence-stack--hero .mm-v3-phone-frame--front {
-  right: 0;
-  width: 290px;
-}
-
 .mm-v2-value-section,
-.mm-v2-signal-section,
 .mm-v2-boundary-section,
 .mm-v2-faq--subpage {
   padding-block: clamp(54px, 5.6vw, 76px) !important;
 }
 
 .mm-v2-comparison-intro h2,
-.mm-v2-signal-intro h2,
 .mm-v2-boundary-panel h2,
 .mm-v2-definition-panel h2,
 .mm-v2-about-card h2,
@@ -1996,8 +1901,7 @@
   margin-top: 28px;
 }
 
-.mm-v2-value-grid article,
-.mm-v2-signal-list article {
+.mm-v2-value-grid article {
   padding: 19px;
 }
 
@@ -2033,11 +1937,6 @@
 
   .mm-v2-feature-visual {
     min-height: 600px;
-  }
-
-  .mm-v3-intelligence-stack,
-  .mm-v3-intelligence-stack--hero {
-    height: 600px;
   }
 }
 
@@ -2076,21 +1975,13 @@
     min-height: 520px;
   }
 
-  .mm-v3-intelligence-stack,
-  .mm-v3-intelligence-stack--hero {
-    width: min(100%, 350px);
-    height: 515px;
-  }
-
-  .mm-v3-phone-frame--rear,
-  .mm-v3-intelligence-stack--hero .mm-v3-phone-frame--rear {
+  .mm-v3-phone-frame--rear {
     top: 52px;
     left: 0;
     width: 178px;
   }
 
-  .mm-v3-phone-frame--front,
-  .mm-v3-intelligence-stack--hero .mm-v3-phone-frame--front {
+  .mm-v3-phone-frame--front {
     right: 0;
     width: 228px;
   }
@@ -2173,35 +2064,6 @@
 /* 2 — Product: keep the high-value switcher, remove presentation-slide scale. */
 .mm-v4-product-section {
   padding-top: clamp(34px, 4vw, 54px) !important;
-}
-
-/* 3 — Intelligence: preserve distinction, reduce empty stage area. */
-.mm-v4-intelligence .mm-v2-feature-grid {
-  align-items: center;
-}
-
-.mm-v4-intelligence .mm-v2-feature-copy h2 {
-  font-size: clamp(40px, 4.6vw, 58px);
-}
-
-.mm-v4-intelligence .mm-v2-feature-visual {
-  min-height: 548px;
-}
-
-.mm-v4-intelligence .mm-v3-intelligence-stack {
-  width: min(100%, 470px);
-  height: 548px;
-}
-
-.mm-v4-intelligence .mm-v3-phone-frame--rear {
-  top: 54px;
-  left: 8px;
-  width: 210px;
-}
-
-.mm-v4-intelligence .mm-v3-phone-frame--front {
-  right: 10px;
-  width: 254px;
 }
 
 /* 4 — Setup, alerts, and the three-step flow live together. */
@@ -2500,10 +2362,6 @@
     grid-template-columns: minmax(0, 1.08fr) minmax(330px, 0.64fr);
   }
 
-  .mm-v4-intelligence .mm-v2-feature-grid {
-    grid-template-columns: minmax(0, 1fr) minmax(400px, 0.72fr);
-  }
-
   .mm-v4-premium-panel {
     grid-template-columns: minmax(0, 0.95fr) minmax(340px, 0.75fr);
   }
@@ -2528,14 +2386,6 @@
   .mm-v4-outcome-head {
     align-items: start;
     gap: 16px;
-  }
-
-  .mm-v4-intelligence .mm-v2-feature-visual {
-    min-height: 510px;
-  }
-
-  .mm-v4-intelligence .mm-v3-intelligence-stack {
-    height: 510px;
   }
 
   .mm-v4-trust-panel .mm-v2-trust-grid {
@@ -2574,26 +2424,6 @@
 
   .mm-v4-proof-grid article {
     padding: 13px;
-  }
-
-  .mm-v4-intelligence .mm-v2-feature-visual {
-    min-height: 478px;
-  }
-
-  .mm-v4-intelligence .mm-v3-intelligence-stack {
-    width: min(100%, 326px);
-    height: 478px;
-  }
-
-  .mm-v4-intelligence .mm-v3-phone-frame--rear {
-    top: 48px;
-    left: 0;
-    width: 160px;
-  }
-
-  .mm-v4-intelligence .mm-v3-phone-frame--front {
-    right: 0;
-    width: 214px;
   }
 
   .mm-v4-dual-grid .mm-v2-dual-card {
@@ -2648,7 +2478,7 @@
 }
 
 /* Shared editorial hierarchy: keep the closing sections in the same visual
-   language as the hero, product switcher, and Intelligence headline. */
+   language as the hero and product switcher. */
 .mm-v5-page .mm-v5-outcome-head h2,
 .mm-v5-page .mm-v5-faq-heading h2,
 .mm-v5-page .mm-v5-download-card h2 {
@@ -2675,27 +2505,6 @@
 
 /* Product switcher: make the app view the focus and remove the unreadably
    small explanatory sentence above the device. */
-
-/* Intelligence: give the differentiating product layer more visual weight. */
-.mm-v5-page .mm-v4-intelligence .mm-v2-feature-visual {
-  min-height: 580px;
-}
-
-.mm-v5-page .mm-v4-intelligence .mm-v3-intelligence-stack {
-  width: min(100%, 500px);
-  height: 580px;
-}
-
-.mm-v5-page .mm-v4-intelligence .mm-v3-phone-frame--rear {
-  top: 58px;
-  left: 4px;
-  width: 226px;
-}
-
-.mm-v5-page .mm-v4-intelligence .mm-v3-phone-frame--front {
-  right: 4px;
-  width: 274px;
-}
 
 .mm-v5-page .mm-v2-feature-lead {
   color: var(--mm5-body-strong);
@@ -2967,39 +2776,11 @@
   .mm-v5-page .mm-v5-faq-heading > p {
     max-width: 680px;
   }
-
-  .mm-v5-page .mm-v4-intelligence .mm-v2-feature-visual {
-    min-height: 540px;
-  }
-
-  .mm-v5-page .mm-v4-intelligence .mm-v3-intelligence-stack {
-    height: 540px;
-  }
 }
 
 @media (max-width: 767px) {
   .mm-v5-page .mm-v4-hero .mm-v2-poster--hero {
     width: min(100%, 306px) !important;
-  }
-
-  .mm-v5-page .mm-v4-intelligence .mm-v2-feature-visual {
-    min-height: 492px;
-  }
-
-  .mm-v5-page .mm-v4-intelligence .mm-v3-intelligence-stack {
-    width: min(100%, 344px);
-    height: 492px;
-  }
-
-  .mm-v5-page .mm-v4-intelligence .mm-v3-phone-frame--rear {
-    top: 50px;
-    left: 0;
-    width: 168px;
-  }
-
-  .mm-v5-page .mm-v4-intelligence .mm-v3-phone-frame--front {
-    right: 0;
-    width: 224px;
   }
 
   .mm-v5-page .mm-v4-dual-grid .mm-v2-dual-card .mm-v2-poster {
@@ -3051,7 +2832,6 @@
     border-radius: 22px;
   }
 
-  .mm-v5-page .mm-v4-intelligence .mm-v2-feature-copy h2,
   .mm-v5-page .mm-v4-premium-panel .mm-v2-premium-copy h2,
   .mm-v5-page .mm-v4-trust-panel .mm-v2-trust-intro h2,
   .mm-v5-page .mm-v5-outcome-head h2,
@@ -3059,24 +2839,6 @@
   .mm-v5-page .mm-v5-download-card h2 {
     font-size: clamp(35px, 10.6vw, 44px);
     letter-spacing: -0.055em;
-  }
-
-  .mm-v5-page .mm-v4-intelligence .mm-v2-feature-visual {
-    min-height: 456px;
-  }
-
-  .mm-v5-page .mm-v4-intelligence .mm-v3-intelligence-stack {
-    width: min(100%, 316px);
-    height: 456px;
-  }
-
-  .mm-v5-page .mm-v4-intelligence .mm-v3-phone-frame--rear {
-    top: 46px;
-    width: 152px;
-  }
-
-  .mm-v5-page .mm-v4-intelligence .mm-v3-phone-frame--front {
-    width: 208px;
   }
 
   .mm-v5-page .mm-v4-dual-grid .mm-v2-dual-card {
@@ -3149,197 +2911,4 @@
 
 .mm-v5-page .mm-v5-faq-card .mm-v2-faq-list details p {
   color: rgba(226, 235, 248, 0.7);
-}
-
-/* Intelligence subpage: tighter editorial rhythm without flattening the page. */
-.mm-v6-intelligence-page {
-  --mm6-body: rgba(224, 233, 247, 0.7);
-  --mm6-body-strong: rgba(234, 240, 249, 0.79);
-}
-
-.mm-v6-intelligence-page #how-the-model-works {
-  scroll-margin-top: 92px;
-}
-
-.mm-v6-intelligence-page .mm-v2-subhero {
-  padding-block: clamp(48px, 5vw, 70px) clamp(42px, 4.6vw, 64px);
-}
-
-.mm-v6-intelligence-page .mm-v2-value-section,
-.mm-v6-intelligence-page .mm-v2-signal-section,
-.mm-v6-intelligence-page .mm-v2-boundary-section,
-.mm-v6-intelligence-page .mm-v2-faq--subpage {
-  padding-block: clamp(46px, 4.7vw, 64px) !important;
-}
-
-.mm-v6-intelligence-page .mm-v2-subhero__lead,
-.mm-v6-intelligence-page .mm-v2-section-heading > p,
-.mm-v6-intelligence-page .mm-v2-signal-intro > p,
-.mm-v6-intelligence-page .mm-v2-faq-intro > p {
-  color: var(--mm6-body-strong);
-}
-
-.mm-v6-intelligence-page .mm-v2-value-grid p,
-.mm-v6-intelligence-page .mm-v2-signal-list p,
-.mm-v6-intelligence-page .mm-v2-boundary-copy p,
-.mm-v6-intelligence-page .mm-v2-faq-list details p {
-  color: var(--mm6-body);
-  font-size: 14.5px;
-  line-height: 1.6;
-}
-
-.mm-v6-intelligence-page .mm-v2-value-grid h3,
-.mm-v6-intelligence-page .mm-v2-signal-list h3 {
-  font-size: 15.5px;
-}
-
-.mm-v6-intelligence-page .mm-v2-boundary-panel {
-  padding: clamp(28px, 3.5vw, 42px);
-}
-
-.mm-v6-intelligence-page .mm-v2-faq-list summary {
-  font-size: 14.75px;
-}
-
-/* Sources now feel like part of the product page rather than a detached legal
-   appendix. The CTA below converts the high-intent reader without a lone button. */
-.mm-v6-intelligence-close {
-  padding-bottom: clamp(58px, 6vw, 82px);
-}
-
-.mm-v6-intelligence-source .glass-card {
-  border-color: rgba(151, 183, 224, 0.15);
-  border-radius: 28px;
-  background:
-    radial-gradient(620px 240px at 100% 0%, rgba(246, 132, 58, 0.055), transparent 72%),
-    rgba(13, 21, 35, 0.76);
-  box-shadow: 0 28px 86px rgba(0, 0, 0, 0.22);
-}
-
-.mm-v6-intelligence-source .glass-card > p:first-child {
-  color: rgba(220, 230, 245, 0.52);
-}
-
-.mm-v6-intelligence-source .glass-card > p,
-.mm-v6-intelligence-source .glass-card li {
-  color: rgba(225, 234, 246, 0.7);
-}
-
-.mm-v6-intelligence-cta {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: clamp(28px, 4.5vw, 64px);
-  margin-top: 18px;
-  border: 1px solid rgba(246, 198, 79, 0.2);
-  border-radius: 28px;
-  padding: clamp(27px, 3.4vw, 40px);
-  background:
-    radial-gradient(520px 240px at 0% 0%, rgba(246, 198, 79, 0.1), transparent 72%),
-    radial-gradient(420px 220px at 100% 100%, rgba(32, 214, 107, 0.055), transparent 72%),
-    rgba(15, 21, 32, 0.78);
-  box-shadow: 0 30px 92px rgba(0, 0, 0, 0.24);
-}
-
-.mm-v6-intelligence-cta h2 {
-  max-width: 690px;
-  margin-top: 17px;
-  color: var(--mm2-text);
-  font-size: clamp(34px, 4vw, 49px);
-  font-weight: 850;
-  letter-spacing: -0.06em;
-  line-height: 0.98;
-  text-wrap: balance;
-}
-
-.mm-v6-intelligence-cta p {
-  max-width: 730px;
-  margin-top: 14px;
-  color: var(--mm6-body);
-  font-size: 15px;
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-
-.mm-v6-intelligence-cta .mm-v2-primary-link {
-  min-width: 158px;
-  white-space: nowrap;
-}
-
-@media (max-width: 959px) {
-  .mm-v6-intelligence-page .mm-v2-subhero {
-    padding-top: 46px;
-  }
-
-  .mm-v6-intelligence-cta {
-    grid-template-columns: 1fr;
-    align-items: start;
-  }
-
-  .mm-v6-intelligence-cta .mm-v2-primary-link {
-    justify-self: start;
-  }
-}
-
-@media (max-width: 719px) {
-  .mm-v6-intelligence-page .mm-v2-subhero,
-  .mm-v6-intelligence-page .mm-v2-value-section,
-  .mm-v6-intelligence-page .mm-v2-signal-section,
-  .mm-v6-intelligence-page .mm-v2-boundary-section,
-  .mm-v6-intelligence-page .mm-v2-faq--subpage {
-    padding-block: 44px !important;
-  }
-
-  .mm-v6-intelligence-page .mm-v2-subhero__actions {
-    width: 100%;
-  }
-
-  .mm-v6-intelligence-page .mm-v2-subhero__actions .mm-v2-primary-link,
-  .mm-v6-intelligence-page .mm-v2-subhero__actions .mm-v2-secondary-link {
-    flex: 1 1 220px;
-  }
-
-  .mm-v6-intelligence-close {
-    padding-bottom: 56px;
-  }
-
-  .mm-v6-intelligence-cta {
-    border-radius: 24px;
-    padding: 24px 20px;
-  }
-
-  .mm-v6-intelligence-cta h2 {
-    font-size: clamp(34px, 10.5vw, 43px);
-  }
-
-  .mm-v6-intelligence-cta .mm-v2-primary-link {
-    width: 100%;
-    justify-self: stretch;
-  }
-}
-
-@media (max-width: 430px) {
-  .mm-v6-intelligence-page .mm-v2-subhero__actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .mm-v6-intelligence-page .mm-v2-subhero__actions .mm-v2-primary-link,
-  .mm-v6-intelligence-page .mm-v2-subhero__actions .mm-v2-secondary-link {
-    width: 100%;
-    min-height: 50px;
-    flex-basis: auto;
-  }
-
-  .mm-v6-intelligence-source .glass-card {
-    border-radius: 22px;
-  }
-
-  .mm-v6-intelligence-page .mm-v2-value-grid p,
-  .mm-v6-intelligence-page .mm-v2-signal-list p,
-  .mm-v6-intelligence-page .mm-v2-boundary-copy p,
-  .mm-v6-intelligence-page .mm-v2-faq-list details p,
-  .mm-v6-intelligence-cta p {
-    font-size: 14px;
-  }
 }

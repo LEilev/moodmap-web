@@ -13,29 +13,29 @@ const path = "/learn/moodmap-vs-flo-for-partners";
 const moves = [
   {
     lane: "PLAN", Icon: Coffee, title: "Bring the date home.",
-    action: "“I still want that date with you. Want me to bring dinner home? I’ve got our road trip playlist.”",
-    why: "She gets to skip the crowded restaurant and keep the part she was looking forward to. You.",
+    action: "“I still want that date with you. How about dinner here? I’ll pick up the food. I’ve got our road trip playlist.”",
+    why: "She can be counting the minutes until she sees you and dreading a room full of voices.",
   },
   {
     lane: "READ", Icon: Eye, title: "Ten minutes is an invitation.",
     action: "She asks for ten minutes together before she falls asleep. Turn off the TV and join her.",
-    why: "She chose you for her last ten minutes awake. Keep it to ten.",
+    why: "She can be done with the day and still want you. Take the invitation and the bedtime seriously.",
   },
   {
-    lane: "BOND", Icon: Heart, title: "Keep her close. Ease up.",
+    lane: "BOND", Icon: Heart, title: "Lower the volume. Keep the voltage.",
     action: "She asks for a gentler hug. Loosen your arms a little. “Better?” Give her that same smile.",
-    why: "She asked for a small change in how you hold her. She may still want the whole hug.",
+    why: "If her chest is sore, she may want a lighter touch and every bit as much affection.",
   },
   {
     lane: "SELF", Icon: Feather, title: "Save the stadium voice.",
     action: "She asks you to quiet down halfway through a story. Lean in and whisper the punch line.",
-    why: "She might be asking you to lower the volume because she wants to hear how it ends.",
+    why: "You heard “I’m tired of listening to you.” She might be leaning in to hear how it ends.",
   },
 ];
 
 function CommandDeck() {
   return (
-    <fieldset className={ui.deck} data-guide-choice="">
+    <fieldset id="command-deck" className={ui.deck} data-guide-choice="">
       <legend className="sr-only">Explore four MoodMap Command Deck examples</legend>
       <p className={ui.kicker}>Command Deck <span>·</span> PMS example</p>
       <div className={ui.lanes}>
@@ -60,9 +60,9 @@ const guide = {
   title: "MoodMap vs Flo for Partners",
   heading: ["MoodMap vs", "Flo for Partners"],
   label: "Period trackers for men",
-  description: "Which app is better for men? Try MoodMap’s Command Deck and compare daily tips, alerts, research, prices and calendar sharing with Flo for Partners.",
+  description: "MoodMap vs Flo for Partners. See how she might feel today, what you could misread and what to do next. Try four Moves and compare features and prices.",
   lead: <><span className={ui.positioning}>Flo is built around her reproductive health. <strong>MoodMap is built around what you do next.</strong></span></>,
-  readingTime: "4 min read",
+  readingTime: "5 min read",
   art: "pair",
   sections: [
     {
@@ -71,8 +71,12 @@ const guide = {
       title: "Which app is better for men?",
       body: (
         <>
-          <p><strong>MoodMap is the better choice for men who want a daily answer to “What can I do for her today?”</strong> You get a practical Move every day on your own phone. She can keep Flo, use another tracker or skip the apps altogether.</p>
-          <p>Flo for Partners gives you advice too. If you both want to follow the same calendar or a pregnancy together, Flo is the stronger fit. <a href="#source-1">[1]</a></p>
+          <p><strong>MoodMap is the better choice for men who want to understand how she might feel today and know what to do about it.</strong></p>
+          <p>Take <Link href="/learn/menstrual-cycle-phases-for-partners#window-menstruation">the first day of her period</Link>. Her mood can lift just as the cramps kick in. She’s laughing at your story, then she doubles over halfway through the punch line.</p>
+          <blockquote>Her mood and her uterus keep different clocks.</blockquote>
+          <p>Pause the story. Check in. Get the heating pad if she wants it. When she asks, “So what happened next?” pick up right where you left off.</p>
+          <p><strong>She can keep Flo. You can start today.</strong> Enter the period start date and usual cycle length she shares with you. Get one free Move every day, including the reason it helps.</p>
+          <p>Flo for Partners pairs with her account for shared calendar access, pregnancy updates and support tips. <a href="#source-1">[1]</a></p>
           <p className={ui.disclosure}>We make MoodMap. We compared <Link href="/pro">our Free and Premium plans</Link> with Flo’s published partner features, linked below.</p>
           <Comparison
             headers={["What matters", "MoodMap", "Flo for Partners"]}
@@ -94,16 +98,18 @@ const guide = {
       title: "She wants the date. The restaurant sounds exhausting.",
       body: (
         <>
-          <p>You booked the table two weeks ago. Now she’s wondering if she can handle a room full of people talking over each other. Some women find noise harder to tolerate before their period. <a href="#source-6">[6]</a></p>
+          <p>You booked the table two weeks ago. At five, she texts, “I’ve been looking forward to tonight all week. I just can’t do that restaurant.”</p>
           <div className={ui.notification}>
             <span><Bell size={16} aria-hidden="true" /> MoodMap Premium · PMS notification</span>
             <strong>DON&apos;T BREATHE</strong>
             <p>Before her period, some women find sounds like chewing harder to tolerate.</p>
             <p>If she&apos;s overloaded, kill the noise, not the conversation.</p>
           </div>
-          <p>The Daily Brief gives you context. Risk Assessment flags a mistake you might make. Tonight, that could mean hearing “I can’t face a restaurant” as “I don’t want to see you.”</p>
-          <p>That’s where the Command Deck comes in. <strong>PLAN</strong> gives you a way to keep the date. <strong>READ</strong> helps you catch an invitation you might miss. <strong>BOND</strong> gives you a way to stay close. <strong>SELF</strong> gets you to notice your own volume.</p>
-          <p>If she still wants to go out, keep the reservation. PMS doesn’t get a vote at the restaurant.</p>
+          <p><strong>Daily Brief.</strong> Before her period, everyday sounds can feel unusually intense. Imagine a dozen conversations, clattering plates and a speaker right above your table. <a href="#source-6">[6]</a></p>
+          <p><strong>Risk Assessment.</strong> You hear “I don’t want to see you.” Read the first half of her text again.</p>
+          <p><strong>Your Move.</strong> Call the restaurant. Ask if you can get her favorite dish to go. Then text her.</p>
+          <blockquote>“I can get your favorite ravioli to go. Still want to dress up for dinner in our kitchen?”</blockquote>
+          <p>That’s one <strong>PLAN</strong> Move. Open the Command Deck for <strong>READ</strong>, <strong>BOND</strong> and <strong>SELF</strong> too. Try all four <a href="#command-deck">at the top of this page</a>.</p>
           <Link className={ui.inline} href="/pro#moves">See a different day in the Command Deck <ArrowRight size={17} aria-hidden="true" /></Link>
         </>
       ),
@@ -111,14 +117,14 @@ const guide = {
     {
       id: "science",
       label: "The research",
-      title: "What does the research actually tell you?",
+      title: "From a research paper to your lock screen",
       body: (
         <>
-          <p>Take appetite. In a <a href="#source-7">review of 15 datasets covering 330 women</a>, participants ate about 168 more calories a day on average in the luteal phase than in the follicular phase. That average can’t tell you what she’s hungry for tonight.</p>
+          <p>Take appetite. In a <a href="#source-7">review of 15 datasets covering 330 women</a>, participants ate about 168 more calories a day on average in the luteal phase than in the follicular phase. That’s a group average. Her favorite chocolate is a detail you already know.</p>
           <p>One MoodMap Premium notification puts it this way.</p>
           <blockquote>“Finish her chocolate? Replace it before she’s home.”</blockquote>
-          <p>The number comes from the research. The chocolate advice is ours. In <strong>MoodMap Science</strong>, you can look up the question, follow the source and see where the evidence stops. You can also read <Link href="/learn/hormones-attraction-and-intimacy">what researchers found about desire and intimacy</Link>.</p>
-          <p>Flo has its own <a href="#source-8">research team</a> and medically reviewed partner content. Our focus is what you can use in a relationship, including the moments when the best thing to do is ask her.</p>
+          <p>The number comes from the research. The chocolate advice is ours. <strong>MoodMap Science puts 94 questions in your pocket.</strong> Search a topic, read the findings and follow the original sources. Want to go deeper? Start with <Link href="/learn/hormones-attraction-and-intimacy">desire and intimacy</Link>.</p>
+          <p>Flo has its own <a href="#source-8">research team</a> and medically reviewed partner content. MoodMap puts the WHY right under each Move. You can see what makes a particular suggestion worth trying today.</p>
         </>
       ),
     },
@@ -128,7 +134,7 @@ const guide = {
       title: "Your first Move is free. So is tomorrow’s.",
       body: (
         <>
-          <p>Free includes a daily Move and the reason behind it. You can also search all 94 Science questions, follow source links and read 18 core answers, plus a daily selection when available. She never needs a MoodMap subscription.</p>
+          <p>Free includes today’s hormone overview, an optional daily notification and one Move with its WHY. You also get Science search, source links, 18 core answers and a daily pick when available.</p>
           <p><strong>What would you pay for?</strong> More choices today, a look at tomorrow and reminders that follow her estimated cycle. Save “Restock the heat packs” once and <Link href="/pro#compare">Premium</Link> can bring it back on the same day of that phase next cycle.</p>
           <p>Flo also offers free partner access. For Premium, compare the renewal prices you see in each app. <a href="#source-9">Flo runs promotions</a>, so the first payment can be misleading.</p>
           <PriceCheck />
@@ -141,7 +147,7 @@ const guide = {
       title: "Can she keep Flo while I use MoodMap?",
       body: (
         <>
-          <p><strong>Yes.</strong> Say her period starts three days early. With Flo for Partners, you follow the calendar she updates. With MoodMap, you change the date yourself if she shares it. Until then, your estimate still uses the old date.</p>
+          <p><strong>Yes.</strong> Say her period starts three days early. With Flo for Partners, you follow the calendar she updates. With MoodMap, you <Link href="/learn/period-tracking-for-men#update-a-date">change the date yourself</Link> if she shares it. Until then, your estimate still uses the old date.</p>
           <p>That’s the trade-off for <Link href="/learn/track-period-without-sharing-an-app">keeping your apps separate</Link>. Her tracker stays hers. Remembering what helped last time can be your job.</p>
         </>
       ),
@@ -159,10 +165,10 @@ const guide = {
     },
   ],
   faq: [
+    { q: "Can MoodMap help me understand how she’s feeling today?", a: "Yes. MoodMap uses her estimated cycle day to explain how she might be feeling, what you could misread and what to do next. She can be exhausted and still want to be close. Try asking, “Want ten minutes together before we go to sleep?”" },
     { q: "Does Flo for Partners give men tips too?", a: "Yes. Flo offers support tips, cycle insights and push notifications. With MoodMap you can choose a Move from the Command Deck and read the reason behind it on your own phone." },
     { q: "Does he get a notification every day?", a: "In MoodMap, he can schedule a daily insight or choose specific days. Premium adds a practical tip. Flo describes daily insights during key phases and partner notifications. Its public guidance doesn’t specify a push alert every day of the cycle." },
     { q: "Is MoodMap cheaper than Flo for Partners?", a: "Both have free options. For paid plans, compare what each app will charge when it renews, in the same currency and for the same length of time." },
-    { q: "Can MoodMap tell me how she’s feeling?", a: "No. MoodMap estimates cycle timing from dates. She’s the one who knows how she feels." },
   ],
   sources: [
     { title: "Flo — Partner tips, articles and quizzes", url: "https://flo.health/product-tour/flo-for-partners" },

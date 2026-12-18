@@ -8,9 +8,7 @@ const KNOWN_PATHS = new Set([
     "menstrual-cycle-phases-for-partners", "period-tracking-for-men", "support-partner-during-pms",
     "hormones-attraction-and-intimacy", "moodmap-vs-flo-for-partners",
     "best-period-tracking-apps-for-men", "track-period-without-sharing-an-app",
-    "fertile-window-explained", "why-moodmap", "cycle-aware-relationship-timing",
-    "menstrual-cycle-day-by-day-for-partners", "luteal-phase-relationships", "pms-relationship-timing",
-    "moodmap-glossary",
+    "fertile-window-explained", "luteal-phase-relationships",
   ].map((slug) => `/learn/${slug}`),
 ]);
 const EVENT_NAMES = new Set(["page_view", "store_click", "premium_click", "checkout_click", "begin_checkout", "thanks_opened"]);

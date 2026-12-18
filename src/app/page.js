@@ -134,7 +134,7 @@ export default function HomePage() {
           </div>
           <div>
             <Answer question="What do I get each day?" id="command-deck">
-              A brief look at what may be changing in her cycle and a practical suggestion. The <Link href="/learn/why-moodmap#daily-guidance">Command Deck</Link> gives you options for planning a date, reading a moment, getting closer or managing your own reactions.
+              A brief look at what may be changing in her cycle and a practical suggestion. The <Link href="/pro#moves">Command Deck</Link> gives you options for planning a date, reading a moment, getting closer or managing your own reactions.
             </Answer>
             <Answer question="How accurate is it?">
               MoodMap estimates <Link href="/learn/menstrual-cycle-phases-for-partners">menstrual cycle phases</Link> from dates. Irregular cycles or hormonal contraception can make those estimates less useful. The app can’t measure her hormones or tell you how she feels. Her own words come first. <Link href="/intelligence#model-fit">How the model works</Link>

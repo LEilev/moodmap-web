@@ -22,10 +22,13 @@ test("Guide 2 R4 renders the query-focused article and its matching structured d
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Period Tracker for Men");
   await expect(page).toHaveTitle(/Period Tracker for Men.*Boyfriends & Husbands.*MoodMap/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://moodmap-app.com${path}`);
-  await expect(main.locator("header time")).toHaveAttribute("datetime", "2026-12-17");
+  await expect(main.locator("header time")).toHaveAttribute("datetime", "2026-12-18");
   await expectIntroLinks(page);
   await expect(main.locator("#get-started ol li")).toHaveCount(3);
-  await expect(main.locator("#choose-tracker tbody tr")).toHaveCount(6);
+  for (const target of ["best-period-tracking-apps-for-men", "moodmap-vs-flo-for-partners"]) {
+    await expect(main.locator(`#choose-tracker a[href^="/learn/${target}"]`)).toBeVisible();
+  }
+  await expect(main.locator("#update-a-date")).toBeVisible();
   await expect(main.locator("#free-premium ul").first()).toContainText("Hormones");
   await expect(main.locator("#free-premium ul").last()).toContainText("Cycle and Risk alerts");
   await expect(main.locator("#examples h2")).toContainText("Day 8");
@@ -39,7 +42,7 @@ test("Guide 2 R4 renders the query-focused article and its matching structured d
   const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll((elements) => elements.map((element) => JSON.parse(element.textContent)));
   const article = schemas.find((schema) => schema["@type"] === "Article" && schema.url.endsWith(path));
   expect(article.headline).toBe("Period Tracker for Men");
-  expect(article.dateModified).toBe("2026-12-17");
+  expect(article.dateModified).toBe("2026-12-18");
   expect(article.citation.map((ref) => ref.url)).toEqual(await references.evaluateAll((links) => links.map((link) => link.href)));
   const faq = schemas.find((schema) => schema["@type"] === "FAQPage");
   expect(faq.mainEntity).toHaveLength(12);

@@ -134,7 +134,6 @@
 
 .page.page :global(.mm-v2-value-grid) article,
 .page.page :global(.mm-v2-about-card),
-.page.page :global(.mm-v2-signal-list) article,
 .page.page :global(.mm-v2-faq-list) details,
 .page.page :global(.mm-v2-comparison-columns) article,
 .page.page :global(.glass-card) {
@@ -175,8 +174,7 @@
 .page.page :global(.mm-v2-definition-panel),
 .page.page :global(.mm-v2-store-panel),
 .page.page :global(.mm-v2-boundary-panel),
-.page.page :global(.mm-v2-comparison-panel),
-.page.page :global(.mm-v6-intelligence-cta) {
+.page.page :global(.mm-v2-comparison-panel) {
   border: 1px solid #d3d7ca;
   border-radius: 9px;
   background: #e8ece2;
@@ -202,11 +200,6 @@
 .page.page :global(.mm-v2-about-card) dd { font-weight: 500; }
 .page.page :global(.mm-v2-about-boundaries) > div { border-color: #d3d7ca; }
 
-.page.page :global(.mm-v6-intelligence-source) :global(.glass-card) p,
-.page.page :global(.mm-v6-intelligence-source) :global(.glass-card) li {
-  color: #4f5c59;
-}
-
 .page.page :global(.mm-v2-comparison-columns) :global(article.is-premium) {
   background: #f5efe1;
   border-color: #ccb88a;
@@ -220,14 +213,6 @@
 }
 
 .page.page :global(.mm-v2-comparison-columns) li svg { color: #526a55; }
-
-.page.page :global(.mm-v2-signal-list) article > span {
-  color: #526a55;
-  background: #edf0e6;
-  border-color: #c5cfbb;
-  border-radius: 50%;
-  font-size: .75rem;
-}
 
 .page.page :global(.mm-v2-faq-list) { gap: 0; border-top: 1px solid #d3d7ca; }
 .page.page :global(.mm-v2-faq-list) details { border: 0; border-bottom: 1px solid #d3d7ca; border-radius: 0; background: transparent; }
@@ -349,10 +334,7 @@
   .page.page :global(.mm-v2-value-grid),
   .page.page :global(.mm-v2-about-grid),
   .page.page :global(.mm-v2-comparison-columns) { grid-template-columns: minmax(0, 1fr); }
-  .page.page :global(.mm-v2-signal-list) article { grid-template-columns: 32px minmax(0, 1fr); gap: 12px; padding: 20px 16px; }
-  .page.page :global(.mm-v2-signal-list) article > span { width: 30px; height: 30px; }
   .page.page :global(.mm-v2-value-grid) p,
-  .page.page :global(.mm-v2-signal-list) p,
   .page.page :global(.mm-v2-boundary-copy) p,
   .page.page :global(.mm-v2-faq-list) details p { font-size: 1rem; }
 }

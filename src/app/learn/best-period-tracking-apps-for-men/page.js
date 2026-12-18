@@ -42,8 +42,8 @@ const guide = {
       title: "MoodMap gives you a move to make",
       body: (
         <>
-          <p>Say your girlfriend is happy to tell you when her period starts and wants to keep her tracker to herself. Enter the first day and her usual cycle length on your phone. You’ll update the start date yourself when the next period comes. <a href="#source-1">[1]</a></p>
-          <p>Free gives you one action in the app each day and explains why it might help. If she gets cramps on day one, that could mean getting her heating pad ready while she’s on her way home. <Link href="/pro">Premium</Link> gives you more options and puts a practical tip in the daily notification.</p>
+          <p>Say she wants to keep her tracker to herself. You can <Link href="/learn/period-tracking-for-men#get-started">set up MoodMap</Link> with the period start date and usual cycle length she shares. You’re the one who <Link href="/learn/period-tracking-for-men#update-a-date">updates the dates</Link>. <a href="#source-1">[1]</a></p>
+          <p>Free gives you one action in the app each day and explains why it might help. If she gets cramps on day one, that could mean getting her heating pad ready while she’s on her way home. <Link href="/pro#compare">Premium</Link> gives you more options and puts a practical tip in the daily notification.</p>
         </>
       ),
     },
@@ -54,11 +54,9 @@ const guide = {
       body: (
         <>
           <h3>Flo for Partners</h3>
-          <p>If she already logs her cycle in Flo, you can skip keeping a second calendar. She sends a code, you enter it in Flo and you get a read-only view of her cycle calendar. She can turn off sharing at any time. <a href="#source-2">[2]</a> <a href="#source-3">[3]</a></p>
-          <p>Flo also offers pregnancy updates. Basic cycle and pregnancy tracking are free for partners. Premium adds content such as videos and expert articles. <a href="#source-4">[4]</a></p>
+          <p>Flo gives you a read-only view of her shared calendar. She can turn off sharing at any time. <a href="#source-2">[2]</a> <a href="#source-3">[3]</a> Basic cycle and pregnancy tracking are free for partners. <a href="#source-4">[4]</a> Compare daily tips and alerts in <Link href="/learn/moodmap-vs-flo-for-partners#compare">MoodMap vs Flo for Partners</Link>.</p>
           <h3>Clue Connect</h3>
           <p>Clue is a good fit if she wants to share timing while keeping her symptom entries to herself. You see period days and estimates for PMS, ovulation and fertile days. Her logged pain, energy and mood stay out of your view. You both need Clue accounts, and only the person sharing needs Clue Plus. <a href="#source-5">[5]</a></p>
-          <p>For a closer look at keeping two calendars versus sharing one, read <Link href="/learn/moodmap-vs-flo-for-partners">MoodMap vs Flo for Partners</Link>.</p>
         </>
       ),
     },
@@ -81,8 +79,8 @@ const guide = {
       a: "Yes. With MoodMap, you can enter the dates she agrees to share on your own phone. Flo for Partners and Clue Connect use an invitation from her account.",
     },
     {
-      q: "What if her period starts earlier than expected?",
-      a: "With a separate tracker, update the start date if she shares it. If you’ve linked calendars, check the date in the shared view. Treat future dates as estimates.",
+      q: "What should we check before paying for a subscription?",
+      a: "Decide which feature you’d actually use, then check whose account needs the upgrade. If she already pays for Clue Plus, for example, you can join her through Clue Connect for free.",
     },
     {
       q: "Can an app tell me what kind of support she wants?",

@@ -1,19 +1,20 @@
-import { test, expect, GUIDE_PATHS, TOP_GUIDES, dismissPrivacy, expectPageGeometry } from "./fixtures.mjs";
+import { test, expect, INDEX_GUIDES, TOP_GUIDES, dismissPrivacy, expectPageGeometry } from "./fixtures.mjs";
 
 const site = "https://moodmap-app.com";
-const destinations = [...GUIDE_PATHS, "/intelligence"];
+const destinations = INDEX_GUIDES;
 const guideLinks = (page) => page.locator('main a[href^="/learn/"], main a[href="/intelligence"]');
 
 test.describe("Guide index without JavaScript", () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
 
-  test("every destination is reachable once and the collection matches the rendered order", async ({ page }) => {
+  test("the six visible guides and their collection have the same order", async ({ page }) => {
     await page.goto("/learn");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", site + "/learn");
     const links = guideLinks(page);
     const paths = await links.evaluateAll((nodes) => nodes.map((a) => a.getAttribute("href")));
-    expect([...paths].sort()).toEqual([...destinations].sort());
+    expect(paths).toEqual(destinations);
+    await expect(page.locator("main section h2")).toHaveText(["The essentials", "Everyday support", "Choosing an app"]);
     expect(paths.slice(0, TOP_GUIDES.length)).toEqual(TOP_GUIDES);
 
     const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
@@ -23,6 +24,7 @@ test.describe("Guide index without JavaScript", () => {
     expect(collection.description).toBe(await page.locator('meta[name="description"]').getAttribute("content"));
     const list = collection.mainEntity;
     expect(list["@type"]).toBe("ItemList");
+    expect(list.numberOfItems).toBe(6);
     expect(list.itemListElement).toHaveLength(paths.length);
     for (const [index, entry] of list.itemListElement.entries()) {
       const link = links.nth(index);
@@ -39,7 +41,7 @@ test.describe("Guide index without JavaScript", () => {
       // Check that the link can receive a pointer event even before hydration.
       await link.click({ trial: true });
     }
-    await page.locator('main a[href="/intelligence"]').click();
+    await page.locator('footer a[href="/intelligence"]').click();
     await expect(page).toHaveURL("/intelligence");
   });
 });
@@ -90,3 +92,28 @@ for (const width of [390, 1440]) {
     await expect(page).toHaveURL(TOP_GUIDES[0]);
   });
 }
+
+test("legacy guide links land directly at the replacement section", async ({ request, page }) => {
+  test.setTimeout(90_000);
+  const destinations = [
+    ["/learn/pms-relationship-timing", "/learn/support-partner-during-pms#what-to-avoid"],
+    ["/learn/cycle-aware-relationship-timing", "/learn/menstrual-cycle-phases-for-partners#support"],
+    ["/learn/menstrual-cycle-day-by-day-for-partners", "/learn/menstrual-cycle-phases-for-partners#cycle-variation"],
+    ["/learn/why-moodmap", "/learn/period-tracking-for-men#daily-guidance"],
+    ["/learn/moodmap-glossary", "/support#app-terms"],
+    ["/how-moodmap-works", "/learn/period-tracking-for-men#daily-guidance"],
+    ["/learn/how-moodmap-works", "/learn/period-tracking-for-men#daily-guidance"],
+  ];
+  for (const [source, to] of destinations) {
+    const response = await request.get(source, { maxRedirects: 0 });
+    expect(response.status()).toBe(308);
+    const url = new URL(response.headers().location, response.url());
+    expect(url.pathname + url.hash).toBe(to);
+    const result = await page.goto(source);
+    expect(result.status()).toBe(200);
+    await expect(page).toHaveURL(to);
+    await expect(page.locator(url.hash)).toHaveCount(1);
+    await expect(page.locator(url.hash)).toBeInViewport();
+  }
+});
+

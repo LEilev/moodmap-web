@@ -5,13 +5,26 @@ import science from "./CycleScience.module.css";
 
 const HORMONES = ["Estradiol", "Progesterone", "LH"];
 const WINDOWS = [
-  { id: "menstruation", title: "Menstruation", signal: "Low estradiol and progesterone · Bleeding begins", tone: "rose" },
-  { id: "follicular", title: "Follicular", signal: "Estradiol rises · Follicle develops", tone: "green" },
-  { id: "ovulation", title: "Ovulation", signal: "LH surge · Egg release", tone: "amber" },
-  { id: "post-ovulation", title: "Post-Ovulation", signal: "Estradiol falls from peak · Progesterone rises", tone: "blue" },
-  { id: "luteal", title: "Luteal", signal: "High progesterone · Secondary estradiol rise", tone: "violet" },
-  { id: "pms", title: "PMS", signal: "Hormonal decline · Possible symptoms", tone: "pms" },
+  { id: "menstruation", title: "Menstruation", signal: "Low estradiol and progesterone · Bleeding begins", tone: "rose", exampleDays: "1–5" },
+  { id: "follicular", title: "Follicular", signal: "Estradiol rises · Follicle develops", tone: "green", exampleDays: "6–12" },
+  { id: "ovulation", title: "Ovulation", signal: "LH surge · Egg release", tone: "amber", exampleDays: "13–15" },
+  { id: "post-ovulation", title: "Post-Ovulation", signal: "Estradiol falls from peak · Progesterone rises", tone: "blue", exampleDays: "16–18" },
+  { id: "luteal", title: "Luteal", signal: "High progesterone · Secondary estradiol rise", tone: "violet", exampleDays: "19–23" },
+  { id: "pms", title: "PMS", signal: "Hormonal decline · Possible symptoms", tone: "pms", exampleDays: "24–28" },
 ];
+
+export function ExampleTimeline() {
+  return (
+    <dl className={science.timeline}>
+      {WINDOWS.map(({ id, title, tone, exampleDays }) => (
+        <div key={id} data-tone={tone}>
+          <dt>Days {exampleDays}</dt>
+          <dd><a href={`#window-${id}`}>{title}</a></dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 function WindowNavigation() {
   return (

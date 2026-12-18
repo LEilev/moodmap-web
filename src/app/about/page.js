@@ -79,7 +79,7 @@ const FAQ = [
   },
   {
     q: "What makes MoodMap different from a period tracker?",
-    a: "MoodMap uses cycle timing to create a daily relationship read: Today’s State, Day Brief, Risk Radar, Command Deck, Calendar, Intelligence, and optional Timing Alerts. The emphasis is on what the user can do with that context.",
+    a: "Start with the date her period began and her usual cycle length. She can keep her own app. Your Daily Brief explains what she may be feeling, Risk Assessment flags possible misunderstandings and the Command Deck suggests what to do next.",
   },
   {
     q: "Is MoodMap medical or fertility advice?",
@@ -114,7 +114,7 @@ export default function AboutPage() {
             <p className="mm-v2-boundary">Private daily context. Clear limits. No emotional scorecard.</p>
             <div className="mm-v2-subhero__actions">
               <Link href="/#download" className="mm-v2-primary-link">Download MoodMap</Link>
-              <Link href="/intelligence" className="mm-v2-secondary-link">Explore Intelligence</Link>
+              <Link href="/intelligence" className="mm-v2-secondary-link">How estimates work</Link>
             </div>
           </div>
         </div>
@@ -124,10 +124,10 @@ export default function AboutPage() {
         <div className="mm-container">
           <div className="mm-v2-definition-panel" data-reveal>
             <span className="mm-v2-icon-chip"><AppWindow aria-hidden="true" /></span>
-            <span className="mm-section-label">The official definition</span>
-            <h2>MoodMap is one private daily relationship read based on cycle context.</h2>
+            <span className="mm-section-label">How it works</span>
+            <h2>One practical Move for you each day.</h2>
             <p>{PRODUCT.summary}</p>
-            <p>The Command Deck gives that context a practical shape: PLAN for the day, READ for HOW TO SURVIVE, BOND for sex, flirting, and intimacy, and SELF for your own reactions.</p>
+            <p>The <Link className="mm-link" href="/pro#moves">Command Deck</Link> groups suggestions into four areas. PLAN helps you take the lead, READ helps you understand the moment, BOND is about closeness and flirting, and SELF focuses on how you respond.</p>
           </div>
         </div>
       </section>
@@ -194,8 +194,8 @@ export default function AboutPage() {
         <div className="mm-container mm-v2-faq-grid">
           <div className="mm-v2-faq-intro" data-reveal>
             <span className="mm-section-label">Questions</span>
-            <h2>What MoodMap is—and is not.</h2>
-            <p>The category is new. The product definition should remain precise.</p>
+            <h2>How does MoodMap work?</h2>
+            <p>See what a cycle estimate can tell you and where it falls short.</p>
           </div>
           <div className="mm-v2-faq-list" data-reveal>
             {FAQ.map(({ q, a }, index) => (

@@ -2,7 +2,6 @@ import {
   CONTENT_UPDATES,
   PRODUCT,
   PRODUCT_FEATURES,
-  displayDate,
 } from "../lib/product";
 
 export const SITE_NAME = PRODUCT.brand;
@@ -22,7 +21,6 @@ export const ENTITY_ALTERNATE_NAMES = [
   PRODUCT.name,
   "MoodMap Relationship Timing",
   "MoodMap menstrual cycle guidance for men",
-  "MoodMap cycle-aware relationship intelligence",
 ];
 export const APPSTORE_URL = PRODUCT.appStoreUrl;
 export const PLAYSTORE_URL = PRODUCT.playStoreUrl;
@@ -53,25 +51,6 @@ export function pageMetadata({ title, description, path }) {
   };
 }
 
-export const SOURCE_LINKS = [
-  {
-    label: "ACOG — The Menstrual Cycle",
-    href: "https://www.acog.org/womens-health/infographics/the-menstrual-cycle",
-  },
-  {
-    label: "NHS — Periods and fertility in the menstrual cycle",
-    href: "https://www.nhs.uk/conditions/periods/fertility-in-the-menstrual-cycle/",
-  },
-  {
-    label: "Office on Women’s Health — Premenstrual syndrome",
-    href: "https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome",
-  },
-  {
-    label: "Cleveland Clinic — Premenstrual syndrome",
-    href: "https://my.clevelandclinic.org/health/diseases/24288-pms-premenstrual-syndrome",
-  },
-];
-
 export function absoluteUrl(path = "/") {
   if (!path) return SITE_URL;
   if (/^https?:\/\//i.test(path)) return path;
@@ -93,12 +72,11 @@ export function organizationJsonLd() {
     founder: { "@type": "Person", name: PRODUCT.founder, url: absoluteUrl("/about#maker") },
     areaServed: "Worldwide",
     knowsAbout: [
-      "Cycle-aware relationship intelligence",
       "Relationship timing",
       "Menstrual cycle context",
       "PMS support for partners",
-      "Cycle Intelligence",
-      "Risk Radar",
+      "Period tracking for men",
+      "Menstrual cycle phases and hormone patterns",
       "Capacity and stress sensitivity",
     ],
     sameAs: [APPSTORE_URL, PLAYSTORE_URL],
@@ -130,7 +108,7 @@ export function mobileApplicationJsonLd(path = "/") {
     description: DEFAULT_META_DESCRIPTION,
     operatingSystem: "iOS, Android",
     applicationCategory: "HealthApplication",
-    applicationSubCategory: "Cycle-aware relationship intelligence",
+    applicationSubCategory: "Period tracking and guidance for partners",
     inLanguage: PRODUCT.languages.map(({ code }) => code),
     audience: {
       "@type": "Audience",
@@ -233,27 +211,6 @@ export function faqJsonLd(items) {
   };
 }
 
-export function definedTermSetJsonLd({ path, name, description, terms }) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "DefinedTermSet",
-    "@id": `${absoluteUrl(path)}#defined-term-set`,
-    name,
-    description,
-    url: absoluteUrl(path),
-    inLanguage: "en",
-    publisher: { "@id": `${SITE_URL}#organization` },
-    hasDefinedTerm: terms.map((term) => ({
-      "@type": "DefinedTerm",
-      name: term.name,
-      description: term.definition,
-      termCode: term.slug,
-      inDefinedTermSet: `${absoluteUrl(path)}#defined-term-set`,
-      url: `${absoluteUrl(path)}#${term.slug}`,
-    })),
-  };
-}
-
 export function aboutPageJsonLd() {
   const path = "/about";
   return {
@@ -275,7 +232,7 @@ export function aboutPageJsonLd() {
       disambiguatingDescription: DISAMBIGUATION_DESCRIPTION,
       operatingSystem: "iOS, Android",
       applicationCategory: "HealthApplication",
-      applicationSubCategory: "Cycle-aware relationship intelligence",
+      applicationSubCategory: "Period tracking and guidance for partners",
       identifier: [
         { "@type": "PropertyValue", propertyID: "iOS Bundle ID", value: APP_BUNDLE_ID },
         { "@type": "PropertyValue", propertyID: "Android Package", value: ANDROID_PACKAGE_ID },
@@ -285,33 +242,4 @@ export function aboutPageJsonLd() {
       sameAs: [APPSTORE_URL, PLAYSTORE_URL],
     },
   };
-}
-
-export function SourceTrustBlock({ path }) {
-  const updated = CONTENT_UPDATES[path];
-  return (
-    <section className="mt-2">
-      <div className="glass-card p-6 sm:p-7 text-left">
-        <p className="text-sm text-white/75">
-          Published by MoodMap · <a className="mm-link" href="/about#maker">About the maker and editorial responsibility</a>
-          {updated && <> · Updated <time dateTime={updated}>{displayDate(updated)}</time></>}
-        </p>
-        <h2 className="mt-3 text-lg sm:text-xl font-semibold text-white">
-          Sources and editorial notes
-        </h2>
-        <p className="mt-2 text-sm leading-relaxed text-white/75">
-          These sources support the cycle and symptom information. The relationship examples are MoodMap’s practical suggestions, not clinically validated predictions about an individual person. Product information was checked against the public app listings on {displayDate(PRODUCT.factsReviewedOn)}. <a className="mm-link" href="/intelligence#model-fit">Read how the model works and who it fits.</a>
-        </p>
-        <ul className="mt-4 grid gap-2 text-sm text-white/75 leading-relaxed list-disc pl-5">
-          {SOURCE_LINKS.map(({ label, href }) => (
-            <li key={href}>
-              <a className="mm-link" href={href} target="_blank" rel="noopener noreferrer">
-                {label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
 }

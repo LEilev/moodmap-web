@@ -6,7 +6,7 @@ const guide = {
   title: "How to Support Your Girlfriend During PMS",
   heading: ["How to support her", "during PMS"],
   label: "Everyday support",
-  description: "What to say when your girlfriend has PMS, how to take a whole task off her plate and how to tell when she wants quiet company or time alone.",
+  description: "What to say when your girlfriend has PMS, how to take a job off her plate and how to handle a difficult conversation without dismissing her concerns.",
   lead: "Listen to what’s bothering her, take one job off her plate and follow through. Sometimes the most helpful thing you can do is make the room a little quieter.",
   readingTime: "3 min read",
   action: "See what helps",
@@ -46,14 +46,20 @@ const guide = {
     },
     {
       id: "what-to-avoid",
-      label: "What to say",
-      title: "What if she’s upset with me?",
+      label: "Difficult talks",
+      title: "How do we handle a difficult conversation during PMS?",
       body: (
         <>
+          <h3>What if she’s upset with me?</h3>
           <p>She says, “You told me you’d call the landlord on Monday.” You remember saying exactly that. Asking whether her period is coming leaves her with the same broken shower and a second reason to be annoyed.</p>
           <blockquote>“You’re right. I forgot. I’ll call when they open tomorrow and let you know what they say.”</blockquote>
-          <p>Set the reminder now. Then be the one who brings it up tomorrow.</p>
-          <p>If you disagree, say so calmly. If either of you starts shouting, take a break and set a time to come back. Here’s <Link href="/learn/pms-relationship-timing">how to pick up a difficult conversation again</Link>.</p>
+          <p>Set the reminder now. Make the call tomorrow and tell her how it went.</p>
+          <h3>Does it need a decision right now?</h3>
+          <p>If the plumber needs an answer in ten minutes, decide who can be home to let him in. The bigger question of why she keeps having to remind you deserves a conversation of its own.</p>
+          <h3>How do I take a break and come back to it?</h3>
+          <p>If either of you starts raising your voice, pause. If you snapped at her, own it before you ask for a break.</p>
+          <blockquote>“I’m sorry I snapped. Can we take ten minutes after dinner to talk this through? I’ll bring it up.”</blockquote>
+          <p>When the plates are cleared, go first. “You’ve had to ask me three times about the shower. Is that what’s been getting to you?” Give her time to answer.</p>
         </>
       ),
     },
@@ -88,7 +94,7 @@ const guide = {
     { title: "NHS — PMS (premenstrual syndrome)", url: "https://www.nhs.uk/conditions/pre-menstrual-syndrome/" },
   ],
   related: [
-    { href: "/learn/pms-relationship-timing", label: "Difficult talks during PMS" },
+    { href: "/learn/hormones-attraction-and-intimacy#closeness", label: "When she wants closeness and less sex" },
     { href: "/learn/luteal-phase-relationships", label: "The luteal phase and relationships" },
     { href: "/learn/menstrual-cycle-phases-for-partners", label: "Menstrual cycle phases for partners" },
   ],

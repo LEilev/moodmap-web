@@ -5,7 +5,7 @@ import WindowPicker from "./WindowPicker";
 import GuideArticle, { GuideRelated, GuideSection, GuideStoreLinks, guideStyles as styles } from "../../../components/GuideArticle";
 import { PRODUCT } from "../../../lib/product";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd } from "../../seo";
-import CycleFigure from "./CycleFigure";
+import CycleFigure, { ExampleTimeline } from "./CycleFigure";
 import SourceNumbers from "./SourceNumbers";
 import { SLUG, TITLE, DESCRIPTION, READING_TIME, REFERENCES, FAQ } from "./guideData";
 import science from "./CycleScience.module.css";
@@ -29,11 +29,11 @@ function CitedAnswer({ value }) {
 const contents = [
   { href: "#phase-overview", label: "Two, four or six?" },
   { href: "#everyday-examples", label: "The six cycle windows" },
-  { href: "#cycle-variation", label: "When timing varies" },
+  { href: "#cycle-variation", label: "A 28-day example" },
   { href: "#biological-rhythm", label: "The biological rhythm" },
   { href: "#hormonal-cocktail", label: "The hormonal cocktail" },
   { href: "#hormonal-signals", label: "The four main hormones" },
-  { href: "#support", label: "Daily guidance" },
+  { href: "#support", label: "Timing a conversation" },
   { href: "#questions", label: "Common questions" },
   { href: "#scientific-references", label: "Scientific references" },
 ];
@@ -47,7 +47,7 @@ export default function CyclePhasesForPartnersPage() {
   return (
     <>
       {schemas.map((schema, index) => <script key={index} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />)}
-      <GuideArticle path={SLUG} title={TITLE} contents={contents} enhancedContents pageClassName={`${featureClass} ${science.sciencePage}`}
+      <GuideArticle path={SLUG} title={TITLE} contents={contents} pageClassName={`${featureClass} ${science.sciencePage}`}
         opening={
           <GuideOpening path={SLUG} readingTime={READING_TIME} label="The science of her cycle"
             heading={<>Menstrual cycle phases{" "}<em>for partners</em></>}
@@ -96,6 +96,7 @@ export default function CyclePhasesForPartnersPage() {
           <p>Daily hormone and diary studies have linked higher estradiol and lower progesterone to stronger reported sexual desire.{" "}<SourceNumbers value={"16"} /> Larger diary studies have also found increases in desire for one&apos;s partner and sexual initiation around the fertile window.{" "}<SourceNumbers value={"17"} /> The timing and strength of these changes differ between women.{" "}<SourceNumbers value={"18"} /></p>
           <p className={science.response}><strong>What this means for you:</strong> Bring confidence, humor and initiative. Make time for a good evening, flirt back, hold eye contact and give her a genuine compliment. When attraction is mutual, let her see that you enjoy being wanted.</p>
           <p><strong>Don&apos;t be a spectator in your own relationship.</strong></p>
+          <p><Link href="/learn/hormones-attraction-and-intimacy#attraction">Does her cycle change who she finds attractive?</Link></p>
           <h3 id="window-post-ovulation" className={science.windowHeading}>4. Post-Ovulation — A Different Kind of Pleasure</h3>
           <p className={science.signal}><strong>Biological signal: Estradiol falls from its main peak as progesterone begins to rise.</strong>{" "}<SourceNumbers value={"1–3"} /></p>
           <p>As the corpus luteum develops, the balance of ovarian hormones changes.{" "}<SourceNumbers value={"1–3"} /> Progesterone can be converted into allopregnanolone, a neuroactive steroid that enhances the action of GABA at GABA-A receptors, part of the brain&apos;s inhibitory signaling system.{" "}<SourceNumbers value={"9"} /></p>
@@ -115,6 +116,7 @@ export default function CyclePhasesForPartnersPage() {
           <p>Progesterone contributes to the rise in body temperature after ovulation.{" "}<SourceNumbers value={"23"} /> Sleep-spindle activity also increases during the luteal phase. Some women experience poorer sleep as premenstrual symptoms emerge.{" "}<SourceNumbers value={"24"} /></p>
           <p>Energy intake is another interesting difference. A meta-analysis found average daily intake was approximately 168 kcal higher in the luteal phase than the follicular phase.{" "}<SourceNumbers value={"25"} /> That is a difference in food intake, not a prescribed extra calorie requirement or a finding specific to PMS.</p>
           <p className={science.response}><strong>What this means for you:</strong> Make room for the people and experiences that feel good to her. Good food, meaningful conversation, affection and time together can all be valuable. Familiar doesn&apos;t have to mean boring. Familiar can be deeply satisfying.</p>
+          <p><Link href="/learn/hormones-attraction-and-intimacy#closeness">Can she want more closeness and less sex?</Link></p>
           <h3 id="window-pms" className={science.windowHeading}>6. PMS — When the Same Load Hits Harder</h3>
           <p className={science.signal}><strong>Biological signal: Estradiol and progesterone decline toward menstruation.</strong>{" "}<SourceNumbers value={"1–3"} /></p>
           <p>PMS, or premenstrual syndrome, describes recurring symptoms that occur before menstruation and improve around or after its onset.{" "}<SourceNumbers value={"2, 29"} /> MoodMap gives the premenstrual symptom window its own place within the luteal phase.</p>
@@ -126,9 +128,12 @@ export default function CyclePhasesForPartnersPage() {
           <p>If premenstrual symptoms repeatedly disrupt daily life, professional assessment can help identify PMS, PMDD or another condition.{" "}<SourceNumbers value={"29"} /> Severe or disruptive menstrual pain and bleeding also deserve assessment.{" "}<SourceNumbers value={"11, 31"} /></p>
         </GuideSection>
         <GuideSection id="cycle-variation" title="Why the dates move">
-          <p>A 28-day cycle is an illustration. Cycle length and ovulation timing vary from cycle to cycle.{" "}<SourceNumbers value="2, 27" /></p>
-          <p>{PRODUCT.settingsSummary}</p>
-          <p><Link href="/intelligence#model-fit">See how MoodMap estimates cycle timing and where its model fits.</Link></p>
+          <p>Day one is the first day of her period. The next period starts a new count, even if it comes earlier or later than expected. Cycle length and ovulation timing can vary.{" "}<SourceNumbers value="2, 27" /></p>
+          <h3>A 28-day cycle at a glance</h3>
+          <p>Here’s how MoodMap groups the days in an example with five days of bleeding and a five-day PMS window. Select a window to see what it means.</p>
+          <ExampleTimeline />
+          <p>In this example, MoodMap estimates ovulation around day 14. The app groups days 13–15 into a single ovulation window. The <Link href="/learn/fertile-window-explained">fertile window</Link> covers a wider span.</p>
+          <p>Her dates may look different. <Link href="/intelligence#model-fit">See how MoodMap estimates her cycle and when the model may be a poor fit.</Link></p>
         </GuideSection>
 
         <GuideSection id="biological-rhythm" title={"The Biological Rhythm"}>
@@ -189,11 +194,12 @@ export default function CyclePhasesForPartnersPage() {
         </GuideSection>
 
         <GuideSection id="support" title="How can I put this into practice?">
-          <p>Say she’s unusually quiet after work. Her cycle is one piece of context. She might also have slept badly or had a rough meeting. Try asking, “Want to talk about it over dinner, or shall we just eat?”</p>
-          <p>In MoodMap, <strong>Hormones</strong> explains the estimated biology of the day. The <strong>Daily Brief</strong> brings it into everyday life, and <strong>Risk Radar</strong> points out easy misunderstandings. The <strong>Command Deck</strong> gives you practical ways to respond.</p>
-          <p>Turn on an optional daily notification to get a reminder on your phone. <Link href="/learn/period-tracking-for-men#free-premium">Compare Free and Premium</Link>.</p>
+          <h3>Timing a difficult conversation</h3>
+          <p>You need to sort out the weekend. She walks in after work, drops her bag and goes straight for the couch. Before you ask her to make three decisions, work out which one actually needs an answer tonight.</p>
+          <p className={science.response}>“I need to give the sitter an answer by seven. Are we still on for Saturday? I can sort out the rest tomorrow.”</p>
+          <p>If you agree to talk tomorrow, bring it up yourself. For a conversation that’s already getting heated, see <Link href="/learn/support-partner-during-pms#what-to-avoid">how to take a break and come back to the issue</Link>.</p>
+          <p>MoodMap’s <strong>Daily Brief</strong> explains how the day might feel. <strong>Risk Assessment</strong> points out what you might misread, and the <strong>Command Deck</strong> gives you practical ways to respond. <Link href="/pro#compare">Compare Free and Premium</Link>.</p>
           <GuideStoreLinks path={SLUG} placement="guide-inline" title="Bring today’s guidance with you." subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
-          <p>Read more about <Link href="/learn/support-partner-during-pms">support during PMS</Link> or <Link href="/learn/luteal-phase-relationships">relationships in the luteal phase</Link>.</p>
         </GuideSection>
         <GuideSection id="questions" title="Frequently Asked Questions">
           <div className={styles.faq}>
@@ -213,7 +219,12 @@ export default function CyclePhasesForPartnersPage() {
           <p className={styles.finePrint}>Published by MoodMap editorial. <Link href="/about#maker">About the maker and editorial responsibility.</Link></p>
         </GuideSection>
         <GuideStoreLinks path={SLUG} title="See what today might bring." subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
-        <GuideRelated items={[{ href: "/learn/period-tracking-for-men", label: "Period tracking for men" }, { href: "/learn/menstrual-cycle-day-by-day-for-partners", label: "A 28-day cycle overview" }, { href: "/intelligence", label: "Cycle Intelligence" }, { href: "/learn/fertile-window-explained", label: "Fertile-window context and its limits" }]} />
+        <GuideRelated items={[
+          { href: "/learn/period-tracking-for-men", label: "Period tracking for men" },
+          { href: "/learn/support-partner-during-pms", label: "Supporting her during PMS" },
+          { href: "/learn/luteal-phase-relationships", label: "The luteal phase in relationships" },
+          { href: "/learn/hormones-attraction-and-intimacy", label: "Hormones, attraction and intimacy" },
+        ]} />
       </GuideArticle>
     </>
   );
