@@ -1,4 +1,4 @@
-import { test, expect, INDEX_GUIDES, TOP_GUIDES, dismissPrivacy, expectPageGeometry } from "./fixtures.mjs";
+import { test, expect, INDEX_GUIDES, TOP_GUIDES, dismissPrivacy, expectPageGeometry, waitForGuideFonts } from "./fixtures.mjs";
 
 const site = "https://moodmap-app.com";
 const destinations = INDEX_GUIDES;
@@ -38,8 +38,13 @@ test.describe("Guide index without JavaScript", () => {
       expect(text).toContain(item.name);
       expect(text).toContain(item.description);
       await expect(link).toHaveAccessibleName(text);
-      // Check that the link can receive a pointer event even before hydration.
-      await link.click({ trial: true });
+      // On touch WebKit even a trial click can navigate. Check the real
+      // target page, then return to the list for the next item.
+      await link.click();
+      await expect(page).toHaveURL(paths[index]);
+      await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+      await page.goBack();
+      await expect(page).toHaveURL("/learn");
     }
     await page.locator('footer a[href="/intelligence"]').click();
     await expect(page).toHaveURL("/intelligence");
@@ -49,7 +54,7 @@ test.describe("Guide index without JavaScript", () => {
 test("guide links fit phone through desktop widths and enlarged text", async ({ page }) => {
   await page.goto("/learn");
   await dismissPrivacy(page);
-  await page.evaluate(() => document.fonts.ready);
+  await waitForGuideFonts(page);
   const links = guideLinks(page);
   await expect(links).toHaveCount(destinations.length);
   async function checkLayout(width) {

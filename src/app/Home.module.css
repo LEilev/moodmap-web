@@ -55,7 +55,7 @@
 }
 .free { margin-top: 14px; font-size: .9rem; color: var(--muted); }
 .free span { margin-inline: 4px; }
-.page :is(a, summary):focus-visible, .phase:has(:focus-visible) {
+.page :is(a, summary):focus-visible, .phase:focus-within {
   outline: 3px solid var(--ink);
   outline-offset: 5px;
 }
@@ -338,7 +338,7 @@
 }
 @media (forced-colors: active) {
   .phase:has(:checked) { border: 5px double Highlight; }
-  .phase:has(:focus-visible) { outline: 2px dotted CanvasText; }
+  .phase:focus-within { outline: 2px dotted CanvasText; }
 }
 
 .hint {

@@ -1,4 +1,4 @@
-import { test, expect, dismissPrivacy, expectPageGeometry, events } from "./fixtures.mjs";
+import { test, expect, expectRadioFocus, dismissPrivacy, expectPageGeometry, events } from "./fixtures.mjs";
 import { HOME_METADATA } from "../../src/lib/product.js";
 
 // Keep this filename so R3.3 replaces the earlier browser checks.
@@ -106,6 +106,7 @@ test("Phone download controls remain above privacy choices and work with keyboar
   const phases = page.getByRole("radio");
   await expect(phases.first()).toBeFocused();
   await phases.first().press("ArrowRight");
+  await expectRadioFocus(phases.nth(1));
   await expect(phases.nth(1)).toBeChecked();
   await phases.nth(1).press("Tab");
   const pause = page.getByRole("checkbox", { name: "Pause ring animation" });

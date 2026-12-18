@@ -1,4 +1,4 @@
-import { test, expect, dismissPrivacy, expectPageGeometry, events, TOP_GUIDES } from "./fixtures.mjs";
+import { test, expect, dismissPrivacy, expectPageGeometry, events, TOP_GUIDES, waitForGuideFonts } from "./fixtures.mjs";
 import { PRODUCT } from "../../src/lib/product.js";
 
 // English app notifications: daily.menstruation.1, daily.ovulation.2 and daily.pms.9.
@@ -21,7 +21,7 @@ const examples = [
 ];
 
 async function checkPreview(page) {
-  await page.evaluate(() => document.fonts.ready);
+  await waitForGuideFonts(page);
   const picker = page.locator("fieldset[data-phase-picker]");
   const demo = page.locator("fieldset[data-plan-demo]");
   const radio = (group, name) => group.getByRole("radio", { name, exact: true });
@@ -54,10 +54,11 @@ async function checkPreview(page) {
   async function change(group, from, arrow, to) {
     await radio(group, from).press(arrow);
     await expect(radio(group, to)).toBeFocused();
-    const label = group.locator("input:focus-visible + label");
+    const label = group.locator("input:focus + label");
     await expect(label).toBeVisible();
     await expect(label).toContainText(to);
-    await expect(label).not.toHaveCSS("outline-style", "none");
+    await expect(label).toHaveCSS("outline-style", "solid");
+    await expect(label).toHaveCSS("outline-width", "3px");
   }
 
   await check("Period", "Premium");
@@ -150,7 +151,7 @@ test("cycle guide links open the matching notification without sending the phase
     await expect(page.locator("[data-phase-art]:visible")).toHaveAttribute("data-phase-art", id);
     await expect(page.getByText(hook, { exact: true })).toBeInViewport();
     await expect(page.getByText(extra, { exact: true })).toBeVisible();
-    await page.evaluate(() => document.fonts.ready);
+    await waitForGuideFonts(page);
     const topLabel = page.locator('label[for="phase-ovulation"]');
     await expect.poll(async () => {
       const header = await page.locator("#site-shell > header").boundingBox();

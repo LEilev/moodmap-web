@@ -1,4 +1,4 @@
-import { test, expect, dismissPrivacy, expectPageGeometry } from "./fixtures.mjs";
+import { test, expect, expectRadioFocus, dismissPrivacy, expectPageGeometry, waitForGuideFonts } from "./fixtures.mjs";
 
 const path = "/learn/menstrual-cycle-phases-for-partners";
 
@@ -113,7 +113,7 @@ test.describe("Cycle window controls", () => {
   test("All six windows fit their labels and respond to touch and arrow keys", async ({ page }) => {
     await page.goto(path);
     await dismissPrivacy(page);
-    await page.evaluate(() => document.fonts.ready);
+    await waitForGuideFonts(page);
     const picker = page.locator("main header figure");
     const controls = picker.getByRole("radio");
     const tip = picker.locator("figcaption > div:visible");
@@ -124,7 +124,8 @@ test.describe("Cycle window controls", () => {
         expect(box.x).toBeGreaterThanOrEqual(0);
         expect(box.x + box.width).toBeLessThanOrEqual(width);
         expect(box.height).toBeLessThanOrEqual(46);
-        expect(box.height).toBeGreaterThanOrEqual(44);
+        // A 44px box can be reported as 43.99997 in Firefox.
+        expect(box.height).toBeGreaterThanOrEqual(44 - 0.001);
       }
     }
     await page.setViewportSize({ width: 390, height: 844 });
@@ -133,11 +134,20 @@ test.describe("Cycle window controls", () => {
       await expect(input).toBeChecked();
       await expect(tip).toHaveAttribute("id", "idea-" + await input.getAttribute("value"));
     }
-    await controls.last().focus();
-    for (const input of await controls.all()) {
-      await page.keyboard.press("ArrowRight");
-      await expect(input).toBeChecked();
-      await expect(tip).toHaveAttribute("id", "idea-" + await input.getAttribute("value"));
+    // WebKit can stop at the ends of a native group. Traverse both
+    // directions without assuming the last radio wraps to the first.
+    const choices = await controls.all();
+    await choices.at(-1).focus();
+    for (const [key, order] of [
+      ["ArrowLeft", choices.slice(0, -1).reverse()],
+      ["ArrowRight", choices.slice(1)],
+    ]) {
+      for (const input of order) {
+        await page.keyboard.press(key);
+        await expect(input).toBeChecked();
+        await expectRadioFocus(input);
+        await expect(tip).toHaveAttribute("id", "idea-" + await input.getAttribute("value"));
+      }
     }
     await expectPageGeometry(page);
   });

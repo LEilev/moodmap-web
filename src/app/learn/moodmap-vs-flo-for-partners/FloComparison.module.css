@@ -54,7 +54,7 @@
 .lanes input[value="SELF"] + label { --accent: #794808; --tint: #f9eac5; }
 .lanes label:hover { box-shadow: inset 0 0 0 1px var(--accent); }
 .lanes input:checked + label { background: var(--accent); color: white; }
-.lanes input:focus-visible + label { outline: 2px solid var(--guide-ink); outline-offset: 2px; }
+.lanes input:focus + label { outline: 2px solid var(--guide-ink); outline-offset: 2px; }
 
 /* Stack all four examples so the card stays the same size on every selection. */
 .move {

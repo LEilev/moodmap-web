@@ -1,4 +1,4 @@
-import { test, expect, dismissPrivacy, expectPageGeometry, events } from "./fixtures.mjs";
+import { test, expect, expectRadioFocus, dismissPrivacy, expectPageGeometry, events, waitForGuideFonts } from "./fixtures.mjs";
 
 const path = "/learn/period-tracking-for-men";
 const intro = '[data-mm-placement="guide-intro"]';
@@ -6,7 +6,7 @@ const apple = "https://apps.apple.com/app/id6746102626";
 const android = "https://play.google.com/store/apps/details?id=com.eilev.moodmapnextgen";
 
 async function expectIntroLinks(page) {
-  await page.evaluate(() => document.fonts.ready);
+  await waitForGuideFonts(page);
   const links = page.locator(intro).getByRole("link");
   await expect(links).toHaveCount(2);
   for (const link of await links.all()) {
@@ -88,9 +88,11 @@ test("Preview switches by keyboard without sharing or saving the selection", asy
   await expect(visible).toContainText(/replace it before she gets home/i);
   await controls.first().focus();
   await controls.first().press("ArrowRight");
+  await expectRadioFocus(controls.nth(1));
   await expect(controls.nth(1)).toBeChecked();
   await expect(visible).toContainText(/heating pad/i);
   await controls.nth(1).press("ArrowRight");
+  await expectRadioFocus(controls.last());
   await expect(controls.last()).toBeChecked();
   await expect(visible).toContainText(/table for two/i);
   await expect(visible).not.toContainText("Premium tip");

@@ -58,7 +58,7 @@
 .window:nth-of-type(5) { --tone: #735882; left: 16%; top: 73%; }
 .window:nth-of-type(6) { --tone: #920d24; left: 16%; top: 27%; }
 .window:has(:checked) { color: white; background: var(--tone); }
-.window:has(:focus-visible) { outline: 3px solid var(--guide-ink); outline-offset: 3px; }
+.window:focus-within { outline: 3px solid var(--guide-ink); outline-offset: 3px; }
 .ideas {
   width: min(100%, 25rem); margin: .2rem auto 0; padding: 1rem 1.25rem .45rem;
   display: grid; background: var(--ivory); border-radius: 1.15rem;

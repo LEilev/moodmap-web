@@ -117,7 +117,8 @@
 }
 .compareLink svg, .hint svg { color: var(--accent); flex: none; }
 .page summary svg, .bonus svg, .compare th svg, .context svg, .eyebrow svg { flex: none; }
-.switcher input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: 3px; }
+/* WebKit can drop :focus-visible when the arrow keys change the active radio. */
+.switcher input:focus + label { outline: 3px solid var(--ink); outline-offset: 3px; }
 .compareLink:hover, .fine a { text-decoration: underline; text-underline-offset: .23em; }
 
 /* Keep both choices independent and reserve the tallest text for each row.
@@ -205,8 +206,8 @@
 .picker label[for="phase-ovulation"] { --phase: #935304; top: 0; left: 50%; }
 .picker label[for="phase-pms"] { --phase: #930f24; left: 85%; }
 .picker input:checked + label { color: #fff; background: var(--phase); }
-.picker input:focus-visible + label { outline: 3px solid var(--ink); outline-offset: -5px; }
-.picker input:checked:focus-visible + label { outline-color: white; }
+.picker input:focus + label { outline: 3px solid var(--ink); outline-offset: -5px; }
+.picker input:checked:focus + label { outline-color: white; }
 .picker label:hover { text-decoration: underline; text-underline-offset: .22em; }
 .art {
   width: 82%;

@@ -15,7 +15,7 @@
 .choice input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .choice:has(:checked) { background: var(--guide-ink); border-color: var(--guide-ink); color: white; }
 .choice:hover { border-color: var(--guide-ink); }
-.choice:has(:focus-visible) { outline: 3px solid var(--guide-accent); outline-offset: 3px; }
+.choice:focus-within { outline: 3px solid var(--guide-accent); outline-offset: 3px; }
 .panel {
   grid-area: 1/1/2/-1; align-self: stretch;
   display: flex; flex-direction: column; align-items: center;

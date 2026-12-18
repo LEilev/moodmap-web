@@ -82,3 +82,23 @@ export async function capturePage(page, testInfo, name) {
 export function events(calls, name) {
   return calls.filter((call) => call[0] === "event" && call[1] === name);
 }
+
+// A page-context promise may never settle in Firefox with scripts disabled.
+// Start layout, then poll the synchronous loading state from the test process.
+export async function waitForGuideFonts(page) {
+  await expect.poll(() => page.evaluate(() => {
+    document.querySelector("main")?.getBoundingClientRect();
+    return document.fonts.status;
+  })).toBe("loaded");
+}
+
+// Cover both a wrapping label and a sibling label linked with htmlFor.
+export async function expectRadioFocus(radio) {
+  await expect(radio).toBeFocused();
+  await expect.poll(() => radio.evaluate((input) => {
+    const label = input.labels?.[0];
+    if (!label || !label.getClientRects().length) return 0;
+    const style = getComputedStyle(label);
+    return style.outlineStyle === "none" ? 0 : parseFloat(style.outlineWidth);
+  })).toBeGreaterThanOrEqual(2);
+}

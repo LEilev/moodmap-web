@@ -1,4 +1,4 @@
-import { test, expect, expectPageGeometry, dismissPrivacy } from "./fixtures.mjs";
+import { test, expect, expectRadioFocus, expectPageGeometry, dismissPrivacy, waitForGuideFonts } from "./fixtures.mjs";
 
 test.describe("Partner illustrations without JavaScript", () => {
   test.use({ javaScriptEnabled: false, reducedMotion: "no-preference", viewport: { width: 320, height: 820 } });
@@ -31,7 +31,7 @@ test.describe("Partner illustrations without JavaScript", () => {
   test("the Flo guide demos all four lanes without layout shifts or JavaScript", async ({ page }) => {
     await page.goto("/learn/moodmap-vs-flo-for-partners");
     const deck = page.locator("[data-guide-choice]");
-    await page.evaluate(() => document.fonts.ready);
+    await waitForGuideFonts(page);
     const height = (await deck.boundingBox()).height;
     for (const lane of ["PLAN", "READ", "BOND", "SELF"]) {
       const radio = deck.getByRole("radio", { name: lane, exact: true });
@@ -40,7 +40,13 @@ test.describe("Partner illustrations without JavaScript", () => {
       await expect(example.getByText("WHY", { exact: true })).toBeVisible();
       await expect(deck.locator("[data-move]:visible")).toHaveCount(1);
       expect((await deck.boundingBox()).height).toBe(height);
-      await radio.press("ArrowRight");
+      if (lane !== "SELF") await radio.press("ArrowRight");
+    }
+    for (const lane of ["BOND", "READ", "PLAN"]) {
+      await page.keyboard.press("ArrowLeft");
+      const radio = deck.getByRole("radio", { name: lane, exact: true });
+      await expect(radio).toBeChecked();
+      await expectRadioFocus(radio);
     }
     await expect(deck.getByText("Bring the date home.")).toBeVisible();
     await expect(page.locator("main table tbody tr")).toHaveCount(6);
