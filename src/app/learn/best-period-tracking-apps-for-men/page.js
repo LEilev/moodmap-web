@@ -88,7 +88,7 @@ const guide = {
     },
     {
       q: "What if my girlfriend wants me to remember what helped last month?",
-      a: "Save a note in MoodMap while it’s fresh. If she loved the soup you brought over on day one, write “Get the chicken soup from Rosa’s. Extra lemon.” Set a one-time reminder for free or choose Premium to repeat it next cycle.",
+      a: "If she loved the soup you brought over on day one, save “Get the chicken soup from Rosa’s. Extra lemon.” You can save up to three notes and set one-time reminders for free. Want the same reminder next cycle? Premium can repeat it for you.",
     },
   ],
   sources: [

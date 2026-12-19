@@ -19,7 +19,7 @@ export const REFERENCES = [
 export const FAQ = [
   { q: "Is there a period tracker for husbands and boyfriends?", a: "Yes. Enter the period start date and usual cycle length your partner shares. MoodMap gives you daily tips on your own phone, even if she uses a different app." },
   { q: "Can I get daily cycle tips on my phone?", a: "Yes. MoodMap Free sends a daily insight and gives you one practical Move in the app. Premium puts a tip in the notification, too. Choose a time and the days you want to hear from MoodMap." },
-  { q: "Can I get reminders on specific days?", a: "Yes. Save a calendar note like “Pick up the overnight pads” and choose a date and time for a free reminder. With Premium, you can repeat it next cycle or every cycle." },
+  { q: "Can I get reminders on specific days?", a: "Yes. Save “Pick up the overnight pads” and choose a date and time. Free lets you save up to three notes and set one-time reminders. With Premium, you can repeat the reminder next cycle or every cycle." },
   { q: "Does my girlfriend need to download MoodMap?", a: "No. You use MoodMap on your phone. She can keep her own tracker or skip the apps entirely." },
   { q: "Do I need to update the app every day?", a: "No. Update the start date when her next period begins. Neither of you needs to keep a daily symptom diary." },
   { q: "What do I get with MoodMap for free?", a: "You can track her cycle, read today’s hormone explanation, get one practical Move and turn on a daily notification. Premium adds the full Daily Brief and Risk Assessment, all Moves, guidance for other days and optional Cycle and Risk alerts." },

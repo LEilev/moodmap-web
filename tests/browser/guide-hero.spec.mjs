@@ -1,0 +1,50 @@
+import { expect, test, waitForGuideFonts } from "./fixtures.mjs";
+
+const artwork = "main header [data-art] img";
+
+for (const [slug, art] of [
+  ["support-partner-during-pms", "pms"],
+  ["luteal-phase-relationships", "pms"],
+  ["understanding-her-hormones", "pms"],
+  ["hormones-attraction-and-intimacy", "ovulation"],
+]) {
+  test(`${slug} reserves the hero and reveals the circle with the illustration`, async ({ page }) => {
+    const src = `/premium/${art}.webp`;
+    let release;
+    const pending = new Promise(resolve => { release = resolve; });
+    await page.route("**" + src, async route => {
+      await pending;
+      await route.continue();
+    });
+    const image = page.locator(artwork);
+    const circle = () => image.evaluate(img => getComputedStyle(img.parentElement, "::before").content);
+    const height = () => image.evaluate(img => img.parentElement.offsetHeight);
+    let reserved;
+    try {
+      await page.goto("/learn/" + slug, { waitUntil: "domcontentloaded" });
+      await waitForGuideFonts(page);
+      await expect(image).toHaveAttribute("src", src);
+      await expect(image).toHaveAttribute("fetchpriority", "high");
+      await expect(image).not.toHaveAttribute("loading", "lazy");
+      await expect(image).toBeHidden();
+      expect(await circle()).toBe("none");
+      reserved = await height();
+      expect(reserved).toBeGreaterThan(0);
+    } finally {
+      release();
+    }
+    await expect(image).toBeVisible();
+    expect(await image.evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
+    expect(await circle()).not.toBe("none");
+    expect(await height()).toBe(reserved);
+  });
+}
+
+test.describe("Hero without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the illustration is visible without hydration", async ({ page }) => {
+    await page.goto("/learn/support-partner-during-pms");
+    await expect(page.locator(artwork)).toBeVisible();
+  });
+});

@@ -1,9 +1,9 @@
-import Image from "next/image";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import GuideArticle, { GuideFAQ, GuideRelated, GuideSection, GuideStoreLinks } from "../../components/GuideArticle";
 import IllustrationMotion, { floatClass } from "../../components/IllustrationMotion";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, pageMetadata } from "../seo";
 import GuideOpening, { featureClass } from "./GuideOpening";
+import GuideHeroImage from "./GuideHeroImage";
 import styles from "./PartnerGuide.module.css";
 
 export function guideMetadata({ title, description, path }) {
@@ -34,7 +34,7 @@ function Phone({ transform, color, smile }) {
 
 function GuidePicture({ art }) {
   if (art === "pms" || art === "ovulation") {
-    return <Image className={floatClass} src={`/premium/${art}.webp`} width={960} height={640} alt="" unoptimized />;
+    return <GuideHeroImage key={art} src={`/premium/${art}.webp`} className={floatClass} />;
   }
   return (
     <svg viewBox="0 0 360 240" className={floatClass} fill="none" stroke="#17272c" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round">

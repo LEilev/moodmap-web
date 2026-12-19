@@ -27,6 +27,11 @@
   background: radial-gradient(#15252c10 .75px, transparent 1px) 0 0 / 6px 6px, var(--wash);
 }
 .picture > * { display: block; width: 100%; height: auto; }
+/* Keep the space reserved. Without scripts, show the artwork on its own. */
+.picture:has(> img[data-pending])::before { content: none; }
+@media (scripting: enabled) {
+  .frame:has(img[data-pending]) { visibility: hidden; }
+}
 .example {
   position: relative;
   width: 100%;
