@@ -1,0 +1,405 @@
+{
+  "days": [
+    {
+      "day": 26,
+      "windowDay": 3,
+      "capacity": 34,
+      "title": "Dinner Before Disaster",
+      "subtitle": "Rough day? Don't add hunger to the list.",
+      "hormones": [
+        "Estrogen and progesterone are falling as menstruation approaches. For women with PMS, these final days can bring a substantial symptom burden: irritability or emotional sensitivity alongside fatigue, poor sleep, headaches, or physical discomfort.",
+        "Appetite can join that combination. Estrogen plays a role in appetite regulation. Across the luteal phase, women consume around 170 more calories per day on average than during the follicular phase. The body may also use slightly more energy at rest.",
+        "Cravings for sweet, salty, or particularly satisfying foods can become more pronounced as her period approaches. Feeling bloated doesn't necessarily mean she isn't hungry.",
+        "Poor sleep can add another influence on hunger and food reward. Hunger itself has also been associated with greater irritability, anger, and reduced feelings of pleasure.",
+        "That gives you one practical thing to notice: going too long without eating may be making an already demanding evening harder.",
+        "It won't explain every emotion. It is still one avoidable strain you can help remove."
+      ],
+      "refs": [
+        8,
+        9,
+        13
+      ],
+      "brief": "If either of you is tired and hungry by dinnertime, skip the world's least productive conversation: “What do you want to eat?”",
+      "risk": "Food can remove one source of friction without solving the actual problem. If she's hungry and hurt by something you did, both may be true.",
+      "move": {
+        "lane": "SELF",
+        "title": "You ate. Did you apologize?",
+        "action": "If you got short with her over dinner, check what you said before the food came. A better mood after the first few bites can make it awfully easy to forget.",
+        "why": [
+          "At noon you thought her habit of reading the entire menu was charming. At eight you were ready to bring it up in front of a jury.",
+          "People often report feeling more irritable when they’re hungry. Maybe a sandwich has already taken care of your end of the problem. She’s still sitting across the table from the guy who said, “You always take forever.”",
+          "“I was rude about how long you were taking. I’m sorry. I’ll grab a snack before we go out next time.”",
+          "Own your tone even if you had a real reason to be in a hurry. You can work out a better time to eat together."
+        ]
+      },
+      "science": {
+        "question": "What happens to your temper when you’re hungrier than usual?",
+        "answer": [
+          "For three weeks, people rated their hunger and mood several times a day. When they felt hungrier than usual, they tended to report more anger and irritability and less pleasure.",
+          "These check-ins can’t tell us whether hunger caused the anger or whether eating would ease it."
+        ],
+        "ref": 13
+      },
+      "notificationKey": "chocolate"
+    },
+    {
+      "day": 27,
+      "windowDay": 4,
+      "capacity": 24,
+      "title": "Less Noise. Still You.",
+      "subtitle": "A quieter evening doesn't have to be a colder one.",
+      "hormones": [
+        "Estrogen and progesterone are approaching their lowest levels of the cycle.",
+        "Throughout the luteal phase, some progesterone has been converted into allopregnanolone, a powerful neurosteroid. It enhances the action of GABA, the brain's main inhibitory messenger, through GABA-A receptors.",
+        "Think of GABA as part of the brain's braking system. It helps regulate neural activity and is involved in anxiety, stress responses, and sleep.",
+        "But this system isn't static. Its receptors can adapt to changing neurosteroid levels, altering how the nervous system responds.",
+        "As progesterone falls, allopregnanolone generally falls with it. In particularly sensitive women, responses to this changing environment may contribute to anxiety, irritability, emotional sensitivity, or feeling overwhelmed.",
+        "Some of the most specific evidence comes from PMDD: a substance that normally strengthens inhibitory signaling can be associated with a very different emotional experience. The exact mechanisms are still being investigated.",
+        "This helps explain why women with significant symptoms can have hormone levels similar to those of women with very few symptoms. The amount of hormone is only part of the picture.",
+        "Her hormones don't have to be abnormal for her experience to be difficult."
+      ],
+      "refs": [
+        9,
+        14
+      ],
+      "brief": "She may have had enough of the noise, the demands, and the endless list of things that need doing. That doesn't mean she's had enough of you.",
+      "risk": "Don't use the hormone curve as a lie detector. If she raises a genuine concern, take it seriously.",
+      "move": {
+        "lane": "PLAN",
+        "title": "Bring the date home.",
+        "action": "If you both still want the date but getting there sounds exhausting, think about what you were looking forward to most. Offer to bring it home. Handle the change of plans yourself.",
+        "why": [
+          "“We can just stay in” might sound like you’re calling off the one evening she’s looked forward to all week. Tell her which part you’re still looking forward to.",
+          "“I still want that date with you. Want me to bring dinner home? I’ve got the playlist from our first road trip.”",
+          "If she’s in, cancel the reservation and pick up the food. Clear a spot where you can sit facing each other. Remember how often you used to do that before the two of you had a perfectly good couch pointed at the TV?",
+          "If she’s been looking forward to going out, keep the reservation. PMS doesn’t get a vote at the restaurant."
+        ]
+      },
+      "science": {
+        "question": "Why can even the sound of chewing be too much before her period?",
+        "answer": [
+          "Some people find noise or bright light harder to tolerate before their period.",
+          "A calendar can’t tell you how the room sounds to her tonight.",
+          "If she says it’s loud, turn off the TV. “I’ll clean up the kitchen. Want a few quiet minutes before we talk?”"
+        ],
+        "ref": 9
+      },
+      "notificationKey": "pms"
+    },
+    {
+      "day": 28,
+      "windowDay": 5,
+      "capacity": 24,
+      "notification": {
+        "hook": "PMS WORKS OVERTIME",
+        "body": "Premenstrual symptoms can peak as bleeding starts and last a few days.",
+        "premiumAddition": "Keep tomorrow flexible; her period isn't an all-clear."
+      },
+      "title": "No Midnight Miracle",
+      "subtitle": "Get ready for her period. Make today count.",
+      "hormones": [
+        "Estrogen and progesterone are expected to be near their lowest levels as her next period approaches.",
+        "When pregnancy has not occurred, the corpus luteum regresses. The withdrawal of progesterone triggers local inflammation within the endometrium, the lining of her uterus.",
+        "Enzymes break down the supporting structure of the tissue that will be shed. Prostaglandins also contribute to uterine contractions that can cause cramps.",
+        "The process leading to menstrual bleeding begins before the first visible drop of blood.",
+        "For women who experience PMS, the days around the start of bleeding can be especially demanding. Irritability, anxiety, low mood, or fatigue may overlap with headaches, bloating, breast tenderness, or abdominal discomfort.",
+        "Some symptoms may ease as bleeding begins while others persist. She may feel emotionally lighter while cramps or fatigue still make the day difficult.",
+        "Her symptoms can change before she starts to feel better.",
+        "Her body doesn't work to a midnight deadline."
+      ],
+      "refs": [
+        9,
+        10,
+        15
+      ],
+      "brief": "Don't wait for the first drop of blood to prepare what usually helps. Make sure she has the menstrual products she prefers, have dinner sorted out, and find the heating pad before she needs it.",
+      "risk": "Don't count down to her period as a guaranteed end to the symptoms. Severe, worsening, or disabling menstrual pain deserves medical attention, even if it happens regularly. Symptoms that seriously interfere with her life also deserve care; she shouldn't have to simply endure them every month.",
+      "move": {
+        "lane": "PLAN",
+        "title": "Take the first trip out the door.",
+        "action": "Pick one early job you can cover tomorrow and get ready for it tonight. Let her know what you’ve got so she can plan her morning.",
+        "why": [
+          "If the dog starts pacing at six, an offer at six fifteen has limited appeal. Put your shoes, a bag and the leash by the door tonight. Set your own alarm.",
+          "Tell her while she’s still deciding when to set hers. She may have an early start either way, but she gets to choose what to do with that extra half hour.",
+          "“I’ve got the early walk and I’ll feed him. If he tries to convince you he hasn’t had breakfast, he’s lying.”",
+          "If you’re taking the kids to an early practice, check the field and the ride home tonight. A morning off lasts a lot longer when it includes the return trip."
+        ]
+      },
+      "science": {
+        "question": "Did 27 women’s diaries show a shared pattern of fatigue and irritability before their periods?",
+        "answer": [
+          "In 27 women’s diaries, daily swings accounted for 79% to 98% of the variation in four symptoms, including irritability and fatigue. No single premenstrual pattern fit the group.",
+          "These women were healthy. Someone with PMDD can have a very different pattern."
+        ],
+        "ref": 16
+      }
+    }
+  ],
+  "curves": {
+    "Progesterone": [
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.5,
+      2.812,
+      3.125,
+      3.438,
+      3.75,
+      4.062,
+      4.375,
+      5.208,
+      6.042,
+      6.875,
+      19.688,
+      32.5,
+      55.313,
+      78.125,
+      89.062,
+      100.0,
+      97.596,
+      86.588,
+      71.892,
+      57.196,
+      42.5,
+      15.481,
+      2.5
+    ],
+    "Estradiol": [
+      12.879,
+      13.889,
+      14.899,
+      15.909,
+      20.202,
+      24.495,
+      28.788,
+      37.121,
+      45.455,
+      53.788,
+      70.076,
+      86.364,
+      100.0,
+      87.121,
+      71.97,
+      50.0,
+      51.337,
+      52.674,
+      54.011,
+      55.348,
+      56.684,
+      55.114,
+      53.22,
+      47.727,
+      38.636,
+      29.545,
+      20.455,
+      12.879
+    ],
+    "Testosterone": [
+      50.0,
+      50.0,
+      50.0,
+      50.0,
+      50.0,
+      50.0,
+      52.778,
+      55.556,
+      58.333,
+      61.111,
+      70.833,
+      80.556,
+      90.278,
+      100.0,
+      86.111,
+      80.556,
+      75.0,
+      72.222,
+      69.444,
+      66.667,
+      63.889,
+      61.111,
+      59.028,
+      56.944,
+      54.861,
+      52.778,
+      50.0,
+      47.222
+    ],
+    "LH": [
+      4.545,
+      4.545,
+      4.545,
+      4.545,
+      4.545,
+      4.545,
+      5.682,
+      6.818,
+      7.955,
+      9.091,
+      10.227,
+      11.364,
+      40.909,
+      100.0,
+      25.0,
+      9.091,
+      8.727,
+      8.364,
+      8.0,
+      7.636,
+      7.273,
+      6.909,
+      6.545,
+      6.182,
+      5.818,
+      5.455,
+      5.0,
+      4.545
+    ],
+    "FSH": [
+      66.667,
+      65.333,
+      64.0,
+      62.667,
+      61.333,
+      60.0,
+      58.667,
+      57.333,
+      56.0,
+      54.667,
+      53.333,
+      65.556,
+      77.778,
+      100.0,
+      77.778,
+      55.556,
+      53.704,
+      51.852,
+      50.0,
+      48.148,
+      46.296,
+      44.444,
+      47.222,
+      50.0,
+      52.778,
+      55.556,
+      61.111,
+      66.667
+    ]
+  },
+  "pms": {
+    "intro": "Hormone changes before her period can affect mood and body. Her symptoms can vary from one cycle to the next.",
+    "researchScope": "These sources describe possible symptoms. The practical suggestions are everyday ways to help.",
+    "careNote": "If symptoms regularly disrupt everyday life, a clinician can help.",
+    "sources": [
+      {
+        "id": "rcog-pms",
+        "label": "Royal College of Obstetricians and Gynaecologists",
+        "url": "https://www.rcog.org.uk/for-the-public/browse-our-patient-information/managing-premenstrual-syndrome-pms/"
+      },
+      {
+        "id": "owh-pms",
+        "label": "Office on Women's Health",
+        "url": "https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome"
+      },
+      {
+        "id": "nhs-pms",
+        "label": "NHS",
+        "url": "https://www.nhs.uk/conditions/pre-menstrual-syndrome/"
+      },
+      {
+        "id": "medline-pms",
+        "label": "MedlinePlus",
+        "url": "https://medlineplus.gov/ency/article/001505.htm"
+      },
+      {
+        "id": "bernstein-2014",
+        "label": "Bernstein et al. · BMC Women's Health (2014)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3901893/"
+      }
+    ],
+    "sections": [
+      {
+        "id": "mood",
+        "title": "Mood & emotions",
+        "summary": "Irritability, feeling low or tears coming more easily.",
+        "why": "Emotional changes can be part of her premenstrual pattern.",
+        "action": "Listen to the actual complaint. Keep your voice steady and skip the sarcastic comeback.",
+        "sourceIds": [
+          "rcog-pms"
+        ]
+      },
+      {
+        "id": "stress",
+        "title": "Stress & noise",
+        "summary": "More tension; noise and interruptions feel harder to handle.",
+        "why": "Anxiety and sensitivity to noise can increase before her period.",
+        "action": "Turn the noise down. Handle one practical problem instead of adding three more.",
+        "sourceIds": [
+          "owh-pms"
+        ]
+      },
+      {
+        "id": "focus",
+        "title": "Focus & memory",
+        "summary": "Losing focus or forgetting small details.",
+        "why": "Concentration and memory difficulties can be part of PMS.",
+        "action": "Say the important thing clearly. Write down the plan instead of repeating it louder.",
+        "sourceIds": [
+          "owh-pms"
+        ]
+      },
+      {
+        "id": "sleep",
+        "title": "Sleep & energy",
+        "summary": "Feeling drained, restless at night or sleeping more.",
+        "why": "Fatigue and disrupted sleep can occur before her period.",
+        "action": "Finish the evening's chores and keep bedtime clear. Save a heavy discussion for a rested moment.",
+        "sourceIds": [
+          "nhs-pms",
+          "medline-pms"
+        ]
+      },
+      {
+        "id": "appetite",
+        "title": "Hunger & cravings",
+        "summary": "Appetite changes or stronger food cravings.",
+        "why": "Premenstrual symptoms can include changes in how hungry she feels.",
+        "action": "Make sure dinner happens on time. Ask what sounds good, then take care of it.",
+        "sourceIds": [
+          "rcog-pms"
+        ]
+      },
+      {
+        "id": "gut",
+        "title": "Stomach & digestion",
+        "summary": "Bloating, cramps, constipation or loose stools.",
+        "why": "Digestive symptoms can start before bleeding begins.",
+        "action": "Make bathroom stops easy. Plan food she knows sits well with her.",
+        "sourceIds": [
+          "bernstein-2014"
+        ]
+      },
+      {
+        "id": "body",
+        "title": "Pain & tenderness",
+        "summary": "Sore breasts, headaches or back pain.",
+        "why": "Physical discomfort can make ordinary touch or activity less comfortable.",
+        "action": "Ease up on the hug if her breasts hurt. Offer a quieter evening when a headache takes over.",
+        "sourceIds": [
+          "medline-pms"
+        ]
+      },
+      {
+        "id": "closeness",
+        "title": "Touch & sex",
+        "summary": "Sexual desire and comfort with touch can change.",
+        "why": "Fatigue, low mood and soreness can change how intimacy feels.",
+        "action": "Bring warmth: sit close, kiss her, or offer a gentle back rub. Keep the touch comfortable.",
+        "sourceIds": [
+          "medline-pms"
+        ]
+      }
+    ]
+  }
+}

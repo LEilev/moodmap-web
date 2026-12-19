@@ -90,10 +90,10 @@ test("FAQ content matches the JSON-LD input and covers the documented searches",
   assert.ok(FAQ.some(({ q }) => q.includes("mood chart for men")));
   assert.ok(FAQ.some(({ q }) => q.includes("irregular cycles")));
   const freeAnswer = FAQ.find(({ q }) => q.includes("for free?"))?.a;
-  assert.match(freeAnswer, /hormone explanation.*one practical Move.*daily notification/i);
-  assert.match(freeAnswer, /calendar, hormone chart, selected Science answers, personal reminders/i);
+  assert.match(freeAnswer, /calendar.*five hormone curves.*full explanation.*Capacity.*Daily Brief.*Risk Assessment.*daily Move.*WHY/i);
+  assert.match(freeAnswer, /daily notification.*three notes.*one-time reminder.*94 Science questions.*18 core answers/i);
   assert.match(PREMIUM_FEATURES.join(" "), /Every Move.*Cycle and Risk alerts/i);
-  for (const target of ["best-period-tracking-apps-for-men", "moodmap-vs-flo-for-partners", "track-period-without-sharing-an-app"]) {
+  for (const target of ["best-period-tracking-apps-for-men", "moodmap-vs-duosync", "moodmap-vs-flo-for-partners", "track-period-without-sharing-an-app"]) {
     assert.ok(code.includes(`/learn/${target}`), target);
   }
   assert.ok(code.includes('id="update-a-date"'));
@@ -115,7 +115,7 @@ test("Three attributed store-link sections and confirmed subscription facts are 
 });
 
 test("Public product mirrors and the guides index agree with the revised page", async () => {
-  assert.equal(PUBLIC_PAGES.length, 21);
+  assert.equal(PUBLIC_PAGES.length, 22);
   assert.equal(PUBLIC_PAGES.find(({ path }) => path === SLUG).title, TITLE);
   assert.equal(CONTENT_UPDATES["/learn/menstrual-cycle-phases-for-partners"], "2026-12-19");
   assert.match(read("src/app/learn/page.js"), /title: TRACKER_GUIDE_TITLE/);

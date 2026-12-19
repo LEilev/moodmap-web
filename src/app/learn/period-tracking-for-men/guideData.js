@@ -22,7 +22,7 @@ export const FAQ = [
   { q: "Can I get reminders on specific days?", a: "Yes. Save “Pick up the overnight pads” and choose a date and time. You can save up to three notes for free, each with an optional one-time reminder. Premium lets you repeat a reminder next cycle or every cycle." },
   { q: "Does my girlfriend need to download MoodMap?", a: "No. You use MoodMap on your phone. She can keep her own tracker or skip the apps entirely." },
   { q: "Do I need to update the app every day?", a: "No. Update the start date when her next period begins. Neither of you needs to keep a daily symptom diary." },
-  { q: "What do I get with MoodMap for free?", a: "See her estimated cycle day and phase. Read today’s full hormone explanation, preview the Daily Brief and Risk Assessment, and get one practical Move with its full WHY. Free also includes the calendar, hormone chart, selected Science answers, personal reminders and an optional daily notification." },
+  { q: "What do I get with MoodMap for free?", a: "Use the full calendar and adjust cycle length, bleeding days and the PMS window. Check her estimated day and phase, explore five hormone curves and read today’s full explanation. Use Capacity to plan your evening. You can open the PMS guide, preview the Daily Brief and Risk Assessment and get a daily Move with its full WHY. Set a time for your daily notification and save up to three notes, each with an optional one-time reminder. Search 94 Science questions, open the original sources and read 18 core answers plus the daily pick when available." },
   { q: "How does MoodMap compare with a menstrual cycle mood chart for men?", a: "A mood chart records how someone felt. MoodMap explains how hormonal changes can affect her mood and energy today and gives you a Move to try. She’s laughing again but still has cramps? Keep the jokes coming and the heating pad close." },
   { q: "Can a period tracker help me understand my wife’s hormones?", a: "Yes. The free chart shows how hormone levels typically change across a cycle. Open Hormones for a full explanation of today’s pattern. Read how hormones can affect her mood and energy.", link: { text: "how hormones can affect her mood and energy", href: "/learn/understanding-her-hormones" } },
   { q: "Can I use MoodMap to understand PMS?", a: "Yes. You can adjust the PMS window to match the pattern she describes. For ideas on what to say and do, see our guide to supporting your partner during PMS.", link: { text: "supporting your partner during PMS", href: "/learn/support-partner-during-pms" } },
@@ -33,13 +33,16 @@ export const FAQ = [
 ];
 
 export const FREE_FEATURES = [
-  "Today’s full Hormones explanation and the hormone chart",
+  "Full calendar with estimates for her next period, PMS, ovulation and fertile window",
+  "Adjustable cycle length, bleeding days and PMS window",
+  "Today’s estimated cycle day and phase, plus a Capacity score for planning",
+  "Today’s full Hormones explanation and five interactive hormone curves",
+  "A PMS guide with practical advice on eight topics",
   "Previews of today’s Daily Brief and Risk Assessment",
   "One complete Move each day with its full WHY",
-  "Estimated cycle day, phase, next period, PMS window, ovulation and fertile window",
   "Up to three saved notes, each with an optional one-time reminder",
-  "An optional daily notification at your chosen time",
-  "Selected answers in the Science library",
+  "A daily notification at your chosen time, every day or on days MoodMap selects",
+  "Search all 94 Science questions, open sources and read 18 core answers plus the daily pick when available",
 ];
 
 export const PREMIUM_FEATURES = [

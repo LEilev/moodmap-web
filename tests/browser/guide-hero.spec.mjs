@@ -2,14 +2,14 @@ import { expect, test, waitForGuideFonts } from "./fixtures.mjs";
 
 const artwork = "main header [data-art] img";
 
-for (const [slug, art] of [
-  ["support-partner-during-pms", "pms"],
-  ["luteal-phase-relationships", "pms"],
-  ["understanding-her-hormones", "pms"],
-  ["hormones-attraction-and-intimacy", "ovulation"],
+for (const [slug, src] of [
+  ["support-partner-during-pms", "/premium/pms.webp"],
+  ["luteal-phase-relationships", "/premium/pms.webp"],
+  ["understanding-her-hormones", "/premium/pms.webp"],
+  ["hormones-attraction-and-intimacy", "/premium/ovulation.webp"],
+  ["moodmap-vs-duosync", "/home/little-closer.webp"],
 ]) {
   test(`${slug} reserves the hero and reveals the circle with the illustration`, async ({ page }) => {
-    const src = `/premium/${art}.webp`;
     let release;
     const pending = new Promise(resolve => { release = resolve; });
     await page.route("**" + src, async route => {

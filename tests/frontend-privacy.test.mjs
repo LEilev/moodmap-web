@@ -51,6 +51,27 @@ test("opt-in creates one GA script, exactly one initial pageview, and no raw URL
   dom.window.close();
 });
 
+test("the DuoSync guide reports only public sections after analytics consent", () => {
+  const path = "/learn/moodmap-vs-duosync";
+  const { window: win } = browser(path + "?private=secret#day-26");
+  const controller = createAnalyticsController(win, "G-TEST1234");
+  const view = section => controller.track("guide_section_view", { section, choice: "private", day: 26 });
+  assert.equal(view("demo"), false);
+  assert.equal(win.dataLayer, undefined);
+  saveConsent(win, { analytics: true, referral: false });
+  assert.equal(controller.pageView(), true);
+  const sections = ["demo", "comparison", "download"];
+  for (const section of sections) assert.equal(view(section), true);
+  assert.equal(view("day-26"), false);
+  saveConsent(win, { analytics: false, referral: false });
+  assert.equal(view("download"), false);
+  const rows = events(win);
+  assert.deepEqual(rows.slice(1).map(row => row[2].section), sections);
+  assert.ok(rows.every(row => row[2].page_path === path));
+  assert.doesNotMatch(JSON.stringify(rows), /private|secret|day-26|"day"|"choice"/);
+  win.close();
+});
+
 test("transaction/token and dynamic pages never initialize GA; an existing controller stops there", () => {
   for (const path of ["/thanks?s=cs_secret", "/activate?sig=secret", "/account", "/partner?code=private", "/users/private-person"]) {
     const dom = browser(path);

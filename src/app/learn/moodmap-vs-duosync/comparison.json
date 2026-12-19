@@ -1,0 +1,311 @@
+{
+  "rows": [
+    {
+      "label": "Free calendar",
+      "features": [
+        {
+          "text": "Full calendar. Browse dates and phases, including her estimated next period, PMS, ovulation and seven-day fertile window.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "text": "Cycle timeline with estimated phases. The full calendar is a Premium feature.",
+          "refs": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Free daily advice",
+      "features": [
+        {
+          "text": "Today’s headline and summary, previews of the Daily Brief and Risk Assessment, and a daily Move with its full WHY.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "text": "Daily suggestions. The app also shows quick tasks and phase tips.",
+          "refs": [
+            4,
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Hormones & planning",
+      "features": [
+        {
+          "text": "Free interactive chart with five curves and today’s full explanation. Capacity helps you plan using modeled hormone changes and expected bleeding days.",
+          "refs": [
+            12
+          ]
+        },
+        {
+          "text": "Phase guidance on energy, libido and how to prepare.",
+          "refs": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "label": "PMS guidance",
+      "features": [
+        {
+          "text": "Free PMS guide with practical advice on eight topics, including noise, sleep, cravings and intimacy. You choose how many days before her period it appears.",
+          "refs": []
+        },
+        {
+          "text": "PMS tips and suggested activities. Premium can alert you before PMS starts.",
+          "refs": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Notifications",
+      "features": [
+        {
+          "text": "Free insight at your chosen time, every day or on days MoodMap selects. Hide details on your lock screen. Premium adds a tip and optional Cycle and Risk alerts.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "text": "Premium alerts ahead of PMS, ovulation and her period.",
+          "refs": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Cycle settings",
+      "features": [
+        {
+          "text": "Update the start date, cycle length, bleeding days and PMS window for free.",
+          "refs": [
+            7
+          ]
+        },
+        {
+          "text": "Set the start date and average cycle length. One free start-date change every 30 days.",
+          "refs": [
+            2,
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Notes & reminders",
+      "features": [
+        {
+          "text": "Save up to three notes for free, each with an optional one-time reminder. Premium adds unlimited notes and reminders that can repeat with her cycle.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "text": "Dedicated anniversary and birthday reminders, plus custom dates.",
+          "refs": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Home screen widget",
+      "features": [
+        {
+          "text": "No",
+          "refs": []
+        },
+        {
+          "text": "Yes",
+          "refs": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Science",
+      "features": [
+        {
+          "text": "Search all 94 questions and open original sources for free. Read 18 core answers plus the daily pick when available. Some picks overlap with the 18.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "text": "Phase explanations and tips. We couldn’t verify a searchable research library.",
+          "refs": [
+            6
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Languages",
+      "features": [
+        {
+          "text": "8 including Norwegian, Italian and Polish.",
+          "refs": [
+            1
+          ]
+        },
+        {
+          "text": "6 including Japanese.",
+          "refs": [
+            5
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Monthly plan",
+      "features": [
+        {
+          "text": "$3.99",
+          "refs": []
+        },
+        {
+          "text": "$9.99",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "label": "Yearly plan",
+      "features": [
+        {
+          "text": "$29.99",
+          "refs": []
+        },
+        {
+          "text": "$29.99",
+          "refs": []
+        }
+      ]
+    },
+    {
+      "label": "Premium trial",
+      "features": [
+        {
+          "text": "No trial advertised. You can keep using MoodMap Free for as long as you like.",
+          "refs": [
+            3
+          ]
+        },
+        {
+          "text": "A trial may be available. Check the offer in your app for eligibility and duration.",
+          "refs": [
+            11
+          ]
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "q": "Can I track my girlfriend’s period without her downloading an app?",
+      "a": "Yes. Both MoodMap and DuoSync work on your phone without linking accounts. Ask which dates she’s comfortable sharing and update them together when her period starts."
+    },
+    {
+      "q": "Can I use MoodMap for free without starting a trial?",
+      "a": "Yes. Keep using the full calendar, adjustable PMS window, daily hormone explanations, five hormone curves and Capacity score. You also get daily notifications, the PMS guide, previews of Brief and Risk, a daily Move with its WHY, and up to three notes with optional one-time reminders. Search all 94 Science questions, open the original sources and read 18 core answers. The daily pick is free when available."
+    },
+    {
+      "q": "Can I keep using DuoSync for free?",
+      "a": "Yes. DuoSync says the timeline and daily suggestions are free. Its full calendar and advance phase notifications require Premium."
+    },
+    {
+      "q": "Which app lets me change her period start date for free?",
+      "a": "Both do. DuoSync’s release notes specify one free date change every 30 days. In MoodMap, tap New period started and confirm the actual date. The estimates update and her usual cycle length stays the same. You can also adjust bleeding days and the PMS window for free."
+    },
+    {
+      "q": "Which period tracker is better for irregular cycles?",
+      "a": "Choose MoodMap if you want to adjust the PMS window to fit the pattern she describes. A calendar alone can’t tell you exactly when she ovulated. We haven’t compared the apps for prediction accuracy."
+    },
+    {
+      "q": "Does MoodMap actually measure her hormones?",
+      "a": "No. The curves show typical patterns for estradiol, progesterone, testosterone, LH and FSH. Capacity is a planning score based on modeled hormone changes and expected bleeding days. It can’t tell you how much energy she has. If she’s excited about a night out, keep the reservation."
+    },
+    {
+      "q": "What if she already uses Flo or Clue?",
+      "a": "She can keep using either. If you’d prefer to follow a calendar she updates, compare period tracking apps for men, including Flo for Partners and Clue Connect."
+    }
+  ],
+  "sources": [
+    {
+      "title": "MoodMap on the US App Store · Prices and features",
+      "url": "https://apps.apple.com/us/app/moodmap-period-tracker-for-men/id6746102626"
+    },
+    {
+      "title": "DuoSync on the US App Store · Prices and version history",
+      "url": "https://apps.apple.com/us/app/duosync-period-tracker-for-men/id6758741853"
+    },
+    {
+      "title": "MoodMap · Free and Premium features",
+      "url": "https://moodmap-app.com/pro"
+    },
+    {
+      "title": "DuoSync on Google Play · Screenshots 3 and 4 and developer reply",
+      "url": "https://play.google.com/store/apps/details?hl=en-US&id=com.duosync.app"
+    },
+    {
+      "title": "DuoSync · Free access, widgets and languages",
+      "url": "https://duosync.io/best-period-tracker-apps-with-partner-mode-for-men-2026/"
+    },
+    {
+      "title": "DuoSync · Cycle setup, tips and reminders",
+      "url": "https://duosync.io/duosync-period-tracker-for-partners/"
+    },
+    {
+      "title": "MoodMap · Calendar settings and date changes",
+      "url": "https://moodmap-app.com/learn/period-tracking-for-men"
+    },
+    {
+      "title": "Nutrition Reviews · Energy intake across the menstrual cycle",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/39008822/"
+    },
+    {
+      "title": "Office on Women’s Health · PMS symptoms and timing",
+      "url": "https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome"
+    },
+    {
+      "title": "PubMed · Timing of symptoms around the start of menstruation",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/283792/"
+    },
+    {
+      "title": "DuoSync · Free trial terms, section 6",
+      "url": "https://duosync.io/duosync-terms-and-conditions/"
+    },
+    {
+      "title": "MoodMap · How the hormone chart and Capacity score work",
+      "url": "https://moodmap-app.com/intelligence"
+    },
+    {
+      "title": "Swami et al. · Hunger and irritability in everyday life",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0269629"
+    },
+    {
+      "title": "Hantsoo and Epperson · Allopregnanolone and sensitivity in PMDD",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7231988/"
+    },
+    {
+      "title": "Physiological Reviews · How menstruation begins",
+      "url": "https://journals.physiology.org/doi/10.1152/physrev.00031.2019"
+    },
+    {
+      "title": "Lorenz et al. · Daily variation in mood symptoms",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5708589/"
+    }
+  ]
+}

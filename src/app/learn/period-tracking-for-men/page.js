@@ -80,7 +80,7 @@ export default function PeriodTrackingForMenPage() {
         </GuideSection>
 
         <GuideSection id="free-premium" title="Is There a Free Period Tracker for Men?">
-          <p>Yes. <strong>You can use MoodMap every day without a subscription.</strong> Update the calendar when her period starts and the estimates adjust automatically.</p>
+          <p>Yes. <strong>You can keep using MoodMap for free.</strong> Update the calendar when her period starts and the estimates adjust automatically.</p>
           <div className={tracker.accessGrid}>
             <div><h3>Free</h3><ul>{FREE_FEATURES.map((feature) => <li key={feature}>{feature}</li>)}</ul></div>
             <div><h3>MoodMap Premium</h3><ul>{PREMIUM_FEATURES.map((feature) => <li key={feature}>{feature}</li>)}</ul></div>
@@ -128,6 +128,7 @@ export default function PeriodTrackingForMenPage() {
 
         <GuideSection id="choose-tracker" title="What Makes a Good Period Tracker for Men?">
           <p id="comparison" className={tracker.anchor}>Planning a weekend away? Check the estimated PMS window in MoodMap’s free calendar. If she usually wants a quieter weekend then, leave some room in the schedule. Premium can also alert you before the window starts. <Link href="/learn/best-period-tracking-apps-for-men">Compare period trackers for men</Link>.</p>
+          <p>Want to keep your own calendar? <Link href="/learn/moodmap-vs-duosync#compare">Compare MoodMap and DuoSync</Link> to see which calendar features, notifications and reminders you can use for free.</p>
           <p>Already using Flo? See <Link href="/learn/moodmap-vs-flo-for-partners">MoodMap vs Flo for Partners</Link> to decide who updates the dates and what you each see.</p>
         </GuideSection>
 

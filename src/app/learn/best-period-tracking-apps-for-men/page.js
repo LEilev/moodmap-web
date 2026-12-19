@@ -8,9 +8,9 @@ const guide = {
   title: "Best Period Tracking Apps for Men",
   heading: ["Best period tracking apps", "for men"],
   label: "Choosing an app",
-  description: "Compare MoodMap, Flo for Partners and Clue Connect by what you can see, who needs an account and what’s free. Find out when a simple reminder is enough.",
-  lead: "MoodMap gives you your own cycle calendar, daily hormone explanations and practical advice for free. For a shared view of her existing calendar, compare Flo for Partners and Clue Connect.",
-  readingTime: "3 min read",
+  description: "Compare MoodMap, DuoSync, Flo for Partners and Clue Connect. See which apps give you a free calendar, daily guidance and reminders on your own phone.",
+  lead: "For your own calendar, MoodMap gives you free cycle tracking, daily hormone explanations, practical advice and reminders. DuoSync has a free timeline and daily suggestions. For a shared view of her existing calendar, compare Flo for Partners and Clue Connect.",
+  readingTime: "4 min read",
   action: "Compare the options",
   art: "choice",
   example: {
@@ -25,16 +25,20 @@ const guide = {
       title: "Which app fits the way you share?",
       body: (
         <>
-          <p>We make MoodMap. We compared our features with Flo’s and Clue’s published instructions. We looked at setup, what a partner can see and who needs a subscription.</p>
+          <p>We make MoodMap. We used our app and the published guides for DuoSync, Flo and Clue to compare four apps. We checked who updates the dates, what you can see on your phone and who needs a subscription.</p>
           <Comparison
             headers={["Option", "Choose it if", "What it takes"]}
             rows={[
-              ["MoodMap", "You want your own calendar and guidance for today.", "Enter the dates she shares. The calendar, hormone chart and daily explanation are free."],
+              ["MoodMap", "You want your own calendar, hormone charts and practical guidance for today.", "Enter a date she shares. The full calendar, adjustable PMS window, hormone explanations, daily notifications and personal reminders are free."],
+              ["DuoSync", "You want a home screen widget and reminders for birthdays and anniversaries.", "Enter the dates she shares. The timeline and daily suggestions are free. The full calendar and advance phase alerts require Premium."],
               ["Flo for Partners", "She wants to share her Flo calendar and you want updates.", "She sends a pairing code. Basic access is free."],
               ["Clue Connect", "You want a simple view of her cycle in Clue.", "She needs Clue Plus. You can view for free."],
               ["A phone reminder", "You have one job to remember.", "Set a time for the task. No cycle dates needed."],
             ]}
           />
+          <h3>How do MoodMap and DuoSync compare?</h3>
+          <p>Both work on your phone without a second app on hers. DuoSync can remind you a week before your anniversary. <a href="#source-7">[7]</a> <a href="#source-8">[8]</a> MoodMap Premium can repeat a reminder on the first day of her period. If it starts three days late, update the date and your reminder to restock the heat packs can move with it. <a href="#source-9">[9]</a></p>
+          <p>In DuoSync’s Day 26 example, you send her a sweet voice message. <a href="#source-10">[10]</a> MoodMap asks whether you owe her an apology for snapping before dinner. See the two examples and try three days of advice in <Link href="/learn/moodmap-vs-duosync#day-26">MoodMap vs DuoSync</Link>.</p>
         </>
       ),
     },
@@ -45,10 +49,17 @@ const guide = {
       body: (
         <>
           <p><strong>You can read the entire Hormones section for today, free every day.</strong> On the first day of her period, for example, her mood might lift just as the cramps kick in. That’s worth knowing before you make plans for tonight.</p>
-          <p>To <Link href="/learn/period-tracking-for-men#get-started">set up MoodMap</Link>, enter the period start date and usual cycle length she shares. The calendar estimates her next period, PMS window, ovulation and fertile window. If her period starts early, <Link href="/learn/period-tracking-for-men#update-a-date">update the date</Link> and the estimates shift with it. <a href="#source-1">[1]</a></p>
-          <p>Free also includes previews of the Daily Brief and Risk Assessment, plus one Move and its WHY each day. Try this Day 1 example.</p>
+          <p>To <Link href="/learn/period-tracking-for-men#get-started">set up MoodMap</Link>, enter the period start date she shares. You can keep using these features without a subscription. <a href="#source-1">[1]</a> <a href="#source-9">[9]</a></p>
+          <ul>
+            <li><strong>Plan ahead.</strong> See her estimated next period, PMS, ovulation and fertile window. Adjust cycle length, bleeding days and the PMS window. If her period starts early, <Link href="/learn/period-tracking-for-men#update-a-date">update the date</Link> and the estimates shift with it.</li>
+            <li><strong>Understand today.</strong> Check her estimated day and phase. Explore five hormone curves and use <Link href="/intelligence">Capacity</Link>, a planning score based on modeled hormone changes and expected bleeding days.</li>
+            <li><strong>Get a heads-up.</strong> Choose a time for a <Link href="/pro#phase-period" data-mm-placement="guide-preview">daily notification</Link> every day or on days MoodMap selects. Save up to three notes, each with an optional one-time reminder.</li>
+            <li><strong>Check the science.</strong> Search 94 questions, open the original sources and read 18 core answers. The daily pick is also free when available and may be one of those 18.</li>
+            <li><strong>Know what to do.</strong> Explore eight topics in the PMS guide. Preview the Daily Brief and Risk Assessment and get a daily Move with its full WHY.</li>
+          </ul>
+          <p>Here’s an example of a free Move on the first day of her period.</p>
           <GuideMove move={dayOneRead} when="Day 1" whyLabel="Why does this help?" href="/pro#moves" linkText="Try four Day 1 Moves" />
-          <p>Want a heads-up before you leave for work? Set a time for a free <Link href="/pro#phase-period" data-mm-placement="guide-preview">daily notification</Link>. Premium adds a practical tip to that insight and unlocks all of today’s Moves. <Link href="/pro#compare">Compare Free and Premium</Link>.</p>
+          <p>Want to plan for the weekend? Premium lets you read ahead, choose from every Move and get a practical tip in the notification itself. <Link href="/pro#compare">Compare Free and Premium</Link>.</p>
         </>
       ),
     },
@@ -81,7 +92,7 @@ const guide = {
   faq: [
     {
       q: "Can I use a period tracker without my girlfriend downloading it?",
-      a: "Yes. With MoodMap, you can enter the dates she agrees to share on your own phone. Flo for Partners and Clue Connect use an invitation from her account.",
+      a: "Yes. MoodMap and DuoSync let you enter the dates she chooses to share on your own phone. Flo for Partners and Clue Connect let you follow a calendar she shares from her account.",
     },
     {
       q: "What should we check before paying for a subscription?",
@@ -99,6 +110,10 @@ const guide = {
     { title: "Flo · Free and Premium partner access", url: "https://help.flo.health/hc/en-us/articles/20524949465876-Do-I-need-to-have-a-subscription-to-access-Flo-for-Partners" },
     { title: "Clue · Sharing cycle data with a partner", url: "https://support.helloclue.com/hc/en-us/articles/29049992708509-How-to-share-cycle-data-with-a-partner-friend-or-family-member" },
     { title: "Apple · Using Reminders on iPhone", url: "https://support.apple.com/en-us/102484" },
+    { title: "DuoSync · Free timeline, daily suggestions and Premium features", url: "https://duosync.io/best-period-tracker-apps-with-partner-mode-for-men-2026/" },
+    { title: "DuoSync · Birthday, anniversary and custom reminders", url: "https://duosync.io/duosync-period-tracker-for-partners/" },
+    { title: "MoodMap · Free and Premium features", url: "https://moodmap-app.com/pro" },
+    { title: "DuoSync · Day 26 example on Google Play", url: "https://play.google.com/store/apps/details?hl=en-US&id=com.duosync.app" },
   ],
   related: [
     { label: "Tracking without sharing an app", href: "/learn/track-period-without-sharing-an-app" },
@@ -107,7 +122,7 @@ const guide = {
   ],
 };
 
-export const metadata = guideMetadata(guide);
+export const metadata = guideMetadata({ ...guide, title: "Best Period Tracker for Men? 4 Apps Compared" });
 
 export default function Page() {
   return <PartnerGuide guide={guide} />;

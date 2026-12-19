@@ -56,7 +56,7 @@ test("product aliases permanently redirect to existing canonical pages", async (
 });
 
 test("all indexed public pages retain their source routes", () => {
-  assert.equal(PUBLIC_PAGES.length, 21);
+  assert.equal(PUBLIC_PAGES.length, 22);
   for (const { path: slug } of PUBLIC_PAGES) {
     assert.ok(exists(`src/app${slug === "/" ? "" : slug}/page.js`), `Missing canonical page: ${slug}`);
   }

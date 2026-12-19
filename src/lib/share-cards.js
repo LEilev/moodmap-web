@@ -26,6 +26,7 @@ const cards = [
   ["/learn/luteal-phase-relationships", "Everyday support", ["The luteal", "phase", "in relationships"], "hug", "#ebe2f1"],
   ["/learn/fertile-window-explained", "Cycle basics", ["The fertile", "window", "explained"], "calendar", "#faeac6"],
   ["/learn/best-period-tracking-apps-for-men", "Choosing an app", ["Best period", "tracking apps", "for men"], "calendar", "#deebdc"],
+  ["/learn/moodmap-vs-duosync", "Period trackers for men", ["MoodMap", "vs DuoSync", "What’s free?"], "hug", "#f4d6ca"],
   ["/learn/moodmap-vs-flo-for-partners", "Choosing an app", ["MoodMap", "vs Flo", "for Partners"], "phones", "#e0edf0"],
   ["/learn/track-period-without-sharing-an-app", "Privacy and setup", ["Can you track", "her period", "without sharing an app?"], "solo", "#eae3f3"],
 ];

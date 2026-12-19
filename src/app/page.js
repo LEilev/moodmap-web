@@ -151,6 +151,7 @@ export default function HomePage() {
             </Answer>
             <Answer question="Does she need an account?">
               <p>No. Enter the dates she shares on your own phone. She can keep her tracker, and you can set your own reminders without linking accounts.</p>
+              <p><Link href="/learn/best-period-tracking-apps-for-men">Compare period trackers for men</Link> to see which apps use a shared calendar.</p>
               <p><Link href="/learn/track-period-without-sharing-an-app">How to track without sharing an app</Link> · <Link href="/privacy-policy">Privacy policy</Link></p>
             </Answer>
           </div>

@@ -21,9 +21,6 @@ const accent = localFont({
 
 const PATH = "/learn";
 const TITLE = "Menstrual Cycle Guides for Partners";
-const DESCRIPTION = "Explore 13 menstrual cycle guides for partners. Read a hormone chart, find words for a hard PMS conversation or compare MoodMap, Flo and Clue.";
-
-export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
 
 const FEATURED = [
   {
@@ -62,7 +59,8 @@ const COLLECTIONS = [
   {
     id: "choosing-an-app", title: "Choosing an app", Icon: Smartphone,
     guides: [
-      { href: "/learn/best-period-tracking-apps-for-men", title: "Best period trackers for men", description: "Compare MoodMap, Flo, Clue and a simple reminder." },
+      { href: "/learn/best-period-tracking-apps-for-men", title: "Best period trackers for men", description: "Compare MoodMap, DuoSync, Flo, Clue and a simple phone reminder." },
+      { href: "/learn/moodmap-vs-duosync", title: "MoodMap vs DuoSync", description: "Which calendar features are free? Explore three days of hormone charts, science and practical advice." },
       { href: "/learn/track-period-without-sharing-an-app", title: "Tracking on your own phone", description: "Agree on dates and decide what appears on your lock screen." },
       { href: "/learn/moodmap-vs-flo-for-partners", title: "MoodMap vs Flo for Partners", description: "Track on your own phone or follow her shared calendar?" },
     ],
@@ -77,6 +75,9 @@ const COLLECTIONS = [
 ];
 
 const guides = [...FEATURED, ...COLLECTIONS.flatMap((collection) => collection.guides)];
+const DESCRIPTION = `Explore ${guides.length} menstrual cycle guides for partners. Read a hormone chart, find words for a hard PMS conversation or compare MoodMap, DuoSync, Flo and Clue.`;
+export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
+
 const breadcrumb = breadcrumbJsonLd([{ name: "Home", href: "/" }, { name: "Guides", href: PATH }]);
 const collection = {
   "@context": "https://schema.org",
@@ -168,7 +169,7 @@ export default function LearnIndexPage() {
 
         <div className={styles.collections}>
           {COLLECTIONS.map(({ id, title, guides: entries, Icon }) => (
-            <section key={id} className={styles.collection} aria-labelledby={id}>
+            <section key={id} className={styles.collection} aria-labelledby={id} style={{ "--guide-count": entries.length }}>
               <h2 id={id}><span><Icon size={22} strokeWidth={1.8} aria-hidden="true" /></span>{title}</h2>
               <ul>
                 {entries.map(({ href, title: name, description }) => (

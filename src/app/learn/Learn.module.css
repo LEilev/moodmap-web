@@ -124,8 +124,8 @@
   }
   @supports (grid-template-rows: subgrid) {
     .collections { row-gap: 0; }
-    .collection:nth-child(-n+3) { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
-    .collection:nth-child(-n+3) ul { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+    .collection:nth-child(-n+3) { display: grid; grid-row: span calc(var(--guide-count) + 1); grid-template-rows: subgrid; }
+    .collection:nth-child(-n+3) ul { display: grid; grid-row: span var(--guide-count); grid-template-rows: subgrid; }
     .collection:nth-child(4) { margin-top: var(--gutter); }
     .row { height: 100%; }
   }

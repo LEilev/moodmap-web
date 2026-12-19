@@ -124,7 +124,7 @@ test.describe("Guide 2 without JavaScript", () => {
     const answer = page.locator("#questions details").filter({ hasText: "What do I get with MoodMap for free?" });
     await answer.locator("summary").click();
     await expect(answer.locator("p")).toBeVisible();
-    await expect(answer.locator("p")).toContainText("one practical Move");
+    await expect(answer.locator("p")).toContainText("94 Science questions");
     await expectPageGeometry(page);
   });
 });

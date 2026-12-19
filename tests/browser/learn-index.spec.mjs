@@ -6,14 +6,14 @@ const guideLinks = (page) => page.locator('main a[href^="/learn/"], main a[href=
 test.describe("Guide index without JavaScript", () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
 
-  test("all thirteen visible guides and their collection have the same order", async ({ page }) => {
+  test("all fourteen visible guides and their collection have the same order", async ({ page }) => {
     test.setTimeout(60_000);
     await page.goto("/learn");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", site + "/learn");
     const links = guideLinks(page);
     const paths = await links.evaluateAll((nodes) => nodes.map((a) => a.getAttribute("href")));
-    expect(paths).toHaveLength(13);
+    expect(paths).toHaveLength(14);
     expect(paths).toEqual(GUIDE_PATHS);
     await expect(page.locator("main section h2")).toHaveText(["The essentials", "Everyday support", "Help him understand", "Choosing an app", "Cycle timing"]);
     expect(paths.slice(0, TOP_GUIDES.length)).toEqual(TOP_GUIDES);

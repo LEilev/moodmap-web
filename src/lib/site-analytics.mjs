@@ -7,13 +7,13 @@ const KNOWN_PATHS = new Set([
   "/buy", "/thanks", "/activate", "/account",
   ...[
     "menstrual-cycle-phases-for-partners", "period-tracking-for-men", "support-partner-during-pms",
-    "hormones-attraction-and-intimacy", "moodmap-vs-flo-for-partners",
+    "hormones-attraction-and-intimacy", "moodmap-vs-flo-for-partners", "moodmap-vs-duosync",
     "best-period-tracking-apps-for-men", "track-period-without-sharing-an-app",
     "understanding-her-hormones", "explain-pms-to-your-boyfriend", "help-without-asking", "cycle-app-for-my-boyfriend",
     "fertile-window-explained", "luteal-phase-relationships",
   ].map((slug) => `/learn/${slug}`),
 ]);
-const EVENT_NAMES = new Set(["guide_copy", "guide_share", "page_view", "store_click", "premium_click", "checkout_click", "begin_checkout", "thanks_opened"]);
+const EVENT_NAMES = new Set(["guide_copy", "guide_share", "guide_section_view", "page_view", "store_click", "premium_click", "checkout_click", "begin_checkout", "thanks_opened"]);
 const ENTRIES = new Set(["web", "homepage", "guide", "article", "pro", "paywall", "unknown", "stripe_redirect"]);
 
 export function analyticsPageAllowed(pathname) {
@@ -48,6 +48,11 @@ export function sanitizeAnalyticsEvent(name, params = {}) {
   if (!EVENT_NAMES.has(name)) return null;
   if (!params || typeof params !== "object") params = {};
   const safe = {};
+  if (name === "guide_section_view") {
+    // Only public article milestones. Never collect example choices or free text.
+    if (!["demo", "comparison", "download"].includes(params.section)) return null;
+    safe.section = params.section;
+  }
   if (["store_click", "premium_click", "checkout_click"].includes(name)) {
     safe.placement = safePlacement(params.placement);
     if (typeof params.context === "string") {

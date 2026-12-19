@@ -4,7 +4,7 @@ export const GUIDE_PATHS = [
   "menstrual-cycle-phases-for-partners", "period-tracking-for-men",
   "support-partner-during-pms", "understanding-her-hormones", "hormones-attraction-and-intimacy",
   "explain-pms-to-your-boyfriend", "help-without-asking", "cycle-app-for-my-boyfriend",
-  "best-period-tracking-apps-for-men", "track-period-without-sharing-an-app", "moodmap-vs-flo-for-partners",
+  "best-period-tracking-apps-for-men", "moodmap-vs-duosync", "track-period-without-sharing-an-app", "moodmap-vs-flo-for-partners",
   "luteal-phase-relationships", "fertile-window-explained",
 ].map((slug) => `/learn/${slug}`);
 export const TOP_GUIDES = GUIDE_PATHS.slice(0, 2);
