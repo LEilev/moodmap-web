@@ -59,7 +59,7 @@ export default function ThanksClient({ state = "invalid", deepLink = "", session
   return (
     <main className="min-h-screen flex items-center justify-center bg-primary-blue text-white px-5 py-16">
       <div className="w-full max-w-xl bg-white/5 border border-white/15 p-6 sm:p-9 rounded-3xl">
-        <Image src="/icon.png" alt="MoodMap" width={60} height={60} className="mx-auto mb-5 rounded-2xl" priority />
+        <Image src="/icon.png?v=2" alt="MoodMap" width={60} height={60} className="mx-auto mb-5 rounded-2xl" priority />
         {ready ? <>
           <h1 className="text-3xl font-bold text-center mb-3">Your payment is confirmed</h1>
           <p className="text-center mb-7 text-white/85">Open the latest version of MoodMap on your phone to activate Premium. The app will confirm when your access is ready.</p>

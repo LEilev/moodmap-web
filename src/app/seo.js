@@ -9,6 +9,7 @@ export const SITE_NAME = PRODUCT.brand;
 export const SITE_URL = PRODUCT.siteUrl;
 export const SITE_TITLE = `${PRODUCT.name} for Men`;
 export const BRAND_MARK_SRC = "/brand/moodmap-mark.png";
+export const APP_ICON_SRC = "/icon.png";
 export const OG_IMAGE_SRC = "/home/little-closer.jpg";
 export const OG_IMAGE_ALT = "MoodMap, a period tracker for men. Two smiling oval figures hugging inside a cycle of four phases.";
 export const OFFICIAL_APP_NAME = PRODUCT.name;
@@ -67,7 +68,7 @@ export function organizationJsonLd() {
     alternateName: ENTITY_ALTERNATE_NAMES,
     disambiguatingDescription: DISAMBIGUATION_DESCRIPTION,
     url: SITE_URL,
-    logo: absoluteUrl(BRAND_MARK_SRC),
+    logo: absoluteUrl(APP_ICON_SRC),
     email: SUPPORT_EMAIL,
     areaServed: "Worldwide",
     knowsAbout: [
@@ -183,7 +184,9 @@ export function articleJsonLd({
       url: SITE_URL,
       logo: {
         "@type": "ImageObject",
-        url: absoluteUrl(BRAND_MARK_SRC),
+        url: absoluteUrl(APP_ICON_SRC),
+        width: 1024,
+        height: 1024,
       },
     },
     isAccessibleForFree: true,

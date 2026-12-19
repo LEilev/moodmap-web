@@ -79,7 +79,7 @@ export default function CycleDayExample() {
           <Keepsake art={art} />
           <div className={ui.alert}>
             <div className={ui.brand}>
-              <Image src="/brand/moodmap-mark.png" width={22} height={22} alt="" unoptimized />
+              <Image src="/icon.png?v=2" width={22} height={22} className="rounded-[5px]" alt="" />
               MoodMap <span><Bell size={14} aria-hidden="true" /> Example</span>
             </div>
             <p className={ui.when}>{when}</p>

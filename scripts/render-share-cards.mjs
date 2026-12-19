@@ -1,6 +1,6 @@
 // Run after npm run build, with Playwright Chromium installed. The checked-in
 // cards are static assets. No browser is needed during build or in production.
-import { mkdir, readFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { resolve } from "node:path";
 import { chromium } from "@playwright/test";
@@ -15,6 +15,13 @@ const data = async (file, mime) => `data:${mime};base64,${await readFile(resolve
 const sans = await data("src/app/home-assets/dm-sans-latin-wght-normal.woff2", "font/woff2");
 const serif = await data("src/app/home-assets/instrument-serif-latin-400-italic.woff2", "font/woff2");
 const mark = await data("public/brand/moodmap-mark.png", "image/png");
+const homeCard = {
+  src: "/home/little-closer.jpg",
+  label: "Period tracker for men",
+  lines: ["Understand", "her cycle.", "Show up better."],
+  art: "hug",
+  tint: "#f5dfd5",
+};
 const icon = (Icon, props = {}) => renderToStaticMarkup(createElement(Icon, { size: 25, ...props }));
 
 // Pull the final rendered SVG directly from each applicable component, including
@@ -85,11 +92,18 @@ function template(path, { art: key, label, lines, tint }) {
     figure.hug > *{width:88%}
     figure.chocolate > *{width:85%}
     figure.warmth > *{width:109%}
+    .home figure{position:relative}
+    .home figure img{width:84%;transform:translateY(-20px)}
+    .home figcaption{position:absolute;bottom:57px;width:100%;text-align:center;font-size:10px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}
+    .home .orbit span:first-child{color:white!important;background:#b8422b;border-color:#b8422b}
     </style>
     <main><header><img alt="" src="${mark}">MoodMap</header>
     <p>${icon(Heart, {size: 19, fill: "currentColor"})}${label}</p>
     <h1><span>${lines[0]}</span><span>${lines[1]}</span><em>${lines[2]}</em></h1></main>
-    <aside><figure class="${key}">${art[key]}</figure>${orbit(path)}</aside>
+    <aside class="${path === "/" ? "home" : ""}">
+      <figure class="${key}">${art[key]}${path === "/" ? "<figcaption>A little closer</figcaption>" : ""}</figure>
+      ${orbit(path)}
+    </aside>
     </html>`;
 }
 
@@ -98,7 +112,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   await page.route("**/*", (route) => route.abort());
-  for (const [path, card] of Object.entries(SHARE_CARDS)) {
+  for (const [path, card] of Object.entries({ "/": homeCard, ...SHARE_CARDS })) {
     await page.setContent(template(path, card));
     await page.evaluate(async () => {
       await document.fonts.ready;
@@ -120,6 +134,10 @@ try {
     await page.screenshot({ path: resolve(root, "public" + card.src), type: "jpeg", quality: 92 });
     console.log(card.src);
   }
+  // Keep previously shared URLs in sync with the current artwork.
+  const cycleCard = SHARE_CARDS["/learn/menstrual-cycle-phases-for-partners"];
+  await copyFile(resolve(root, "public" + homeCard.src), resolve(root, "public/og/moodmap-og.jpg"));
+  await copyFile(resolve(root, "public" + cycleCard.src), resolve(root, "public/og/menstrual-cycle-phases-for-partners.jpg"));
 } finally {
   await browser.close();
 }
