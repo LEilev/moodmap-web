@@ -1,0 +1,15 @@
+.range { margin: 1rem 0 .45rem; font-weight: 650; font-size: .92rem; }
+.days { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: clamp(.1rem, .6vw, .32rem); }
+.days span {
+  display: grid; place-items: center; aspect-ratio: 1;
+  border-radius: 50%; background: #efefe8; color: var(--guide-muted);
+  font-size: clamp(.72rem, 3.4vw, .95rem); font-weight: 660; font-variant-numeric: tabular-nums;
+}
+.days .inside { background: var(--ovulation); color: #73440d; }
+.days:last-child .inside { background: var(--post); color: #1a5059; }
+.days .estimate { color: var(--ivory); background: var(--guide-ink); font-weight: 770; }
+.more { display: inline-flex; align-items: center; gap: .35rem; margin-top: .5rem; min-height: 44px; font-weight: 670; font-size: .93rem; }
+@media (forced-colors: active) {
+  .days .inside { outline: 1px solid CanvasText; }
+  .days .estimate { outline: 2px solid Highlight; text-decoration: underline; }
+}

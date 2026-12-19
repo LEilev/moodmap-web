@@ -14,8 +14,8 @@ const examples = [
     extra: "Catch her eye across the table and hold it.",
   },
   {
-    phase: "PMS", hook: "DON'T BREATHE",
-    body: "Before her period, some women find sounds like chewing harder to tolerate.",
+    phase: "PMS", hook: "DON'T BREATHE.",
+    body: "Before her period, ordinary sounds like chewing can become harder to tolerate. Breathe responsibly.",
     extra: "If she's overloaded, kill the noise, not the conversation.",
   },
 ];

@@ -22,7 +22,7 @@ test("Guide 2 R4 renders the query-focused article and its matching structured d
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Period Tracker for Men");
   await expect(page).toHaveTitle(/Period Tracker for Men.*Boyfriends & Husbands.*MoodMap/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://moodmap-app.com${path}`);
-  await expect(main.locator("header time")).toHaveAttribute("datetime", "2026-12-18");
+  await expect(main.locator("header time")).toHaveAttribute("datetime", "2026-12-19");
   await expectIntroLinks(page);
   await expect(main.locator("#get-started ol li")).toHaveCount(3);
   for (const target of ["best-period-tracking-apps-for-men", "moodmap-vs-flo-for-partners"]) {
@@ -33,7 +33,7 @@ test("Guide 2 R4 renders the query-focused article and its matching structured d
   await expect(main.locator("#free-premium ul").last()).toContainText("Cycle and Risk alerts");
   await expect(main.locator("#examples h2")).toContainText("Day 8");
   await expect(main.locator("#examples strong")).toHaveText(["Hormones", "Daily Brief", "Your Move"]);
-  await expect(main.locator('#examples a[href="#ref-7"]')).toHaveCount(1);
+  await expect(main.locator('#examples a[href="#ref-7"]')).toHaveCount(0);
   await expect(main.locator('#sample-chocolate a[href="#ref-7"]')).toHaveCount(1);
   await expect(main.locator("#ref-7")).toContainText("Tucker");
   const references = main.locator("#scientific-references li a");
@@ -42,7 +42,7 @@ test("Guide 2 R4 renders the query-focused article and its matching structured d
   const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll((elements) => elements.map((element) => JSON.parse(element.textContent)));
   const article = schemas.find((schema) => schema["@type"] === "Article" && schema.url.endsWith(path));
   expect(article.headline).toBe("Period Tracker for Men");
-  expect(article.dateModified).toBe("2026-12-18");
+  expect(article.dateModified).toBe("2026-12-19");
   expect(article.citation.map((ref) => ref.url)).toEqual(await references.evaluateAll((links) => links.map((link) => link.href)));
   const faq = schemas.find((schema) => schema["@type"] === "FAQPage");
   expect(faq.mainEntity).toHaveLength(13);
@@ -85,17 +85,17 @@ test("Preview switches by keyboard without sharing or saving the selection", asy
   const visible = preview.locator("[data-preview]:visible");
   await expect(controls.first()).toBeChecked();
   await expect(visible).toContainText("Premium tip");
-  await expect(visible).toContainText(/replace it before she gets home/i);
+  await expect(visible).toContainText("Finish her chocolate? Replace it before she's home.");
   await controls.first().focus();
   await controls.first().press("ArrowRight");
   await expectRadioFocus(controls.nth(1));
   await expect(controls.nth(1)).toBeChecked();
-  await expect(visible).toContainText(/heating pad/i);
+  await expect(visible).toContainText("Bring her the heat pack. Sit down beside her.");
   await controls.nth(1).press("ArrowRight");
   await expectRadioFocus(controls.last());
   await expect(controls.last()).toBeChecked();
-  await expect(visible).toContainText(/table for two/i);
-  await expect(visible).not.toContainText("Premium tip");
+  await expect(visible).toContainText("If she's let it go, let the last word go with it.");
+  await expect(visible).toContainText("Premium tip");
   await expect(controls.last()).toHaveAccessibleName(/Day 8.*Follicular/);
   await expect(controls.last()).toHaveAttribute("aria-describedby", await visible.getAttribute("id"));
   expect(await snapshot()).toEqual(before);
@@ -117,7 +117,7 @@ test.describe("Guide 2 without JavaScript", () => {
     await page.goto(path);
     await expectIntroLinks(page);
     const sample = page.locator("main fieldset");
-    for (const [label, art] of [[/Day 1/, "warmth"], [/Day 8/, "date"], [/PMS/, "chocolate"]]) {
+    for (const [label, art] of [[/Day 1/, "warmth"], [/Day 8/, "talk"], [/PMS/, "chocolate"]]) {
       await sample.getByRole("radio", { name: label }).check();
       await expect(sample.locator("[data-preview]:visible")).toHaveAttribute("data-preview", art);
     }

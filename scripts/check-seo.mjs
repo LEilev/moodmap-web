@@ -103,6 +103,21 @@ for (const path of paths) {
   const data = all('script[type="application/ld+json"]').map(node => JSON.parse(node.textContent));
   counts.schemas += data.length;
   for (const type of ["Organization", "WebSite"]) assert.equal(data.filter(o => o["@type"] === type).length, 1, path);
+  if (path === "/learn") {
+    const expected = paths.filter(p => p.startsWith("/learn/")).map(absolute);
+    const visible = all("main a[href]").map(a => a.href).filter(href => href.startsWith(absolute("/learn/")));
+    assert.equal(visible.length, expected.length, "Each guide needs one link on /learn");
+    assert.deepEqual(new Set(visible), new Set(expected), "The guide index must match the sitemap");
+    const collection = data.find(o => o["@type"] === "CollectionPage");
+    assert.equal(collection?.url, url);
+    assert.equal(collection.dateModified, CONTENT_UPDATES[path]);
+    assert.equal(collection.description, description);
+    const list = collection.mainEntity;
+    assert.equal(list["@type"], "ItemList");
+    assert.equal(list.numberOfItems, expected.length);
+    assert.deepEqual(list.itemListElement.map(entry => [entry.position, entry.item.url]),
+      visible.map((href, i) => [i + 1, href]), "CollectionPage must match guide links in reading order");
+  }
   if (path.startsWith("/learn/")) {
     const article = data.find(o => o["@type"] === "Article");
     assert.equal(article?.url, url);

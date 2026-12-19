@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PmsNotification from "./PmsNotification";
 import { PartnerGuide, guideMetadata } from "../PartnerGuide";
 
 const guide = {
@@ -25,7 +26,9 @@ const guide = {
         <>
           <p>The TV is no louder than it was yesterday. Tonight every whistle in the game makes her wince.</p>
           <p>Some women find noise or light harder to tolerate before their period. Poor sleep, headaches and trouble concentrating can also come with premenstrual syndrome (PMS). <a href="#source-1">[1]</a> Symptoms can change from one month to the next. <a href="#source-2">[2]</a></p>
-          <p>Turn the sound down first. If she starts telling you about her day, put the remote down too. You’ve just made it easier to hear each other.</p>
+          <p>Turn the sound down first. If she starts telling you about her day, put the remote down too.</p>
+          <p>Imagine getting this before you even switched on the game.</p>
+          <PmsNotification />
         </>
       ),
     },
@@ -56,7 +59,7 @@ const guide = {
           <h3>What if she’s upset with me?</h3>
           <p>She says, “You told me you’d call the landlord on Monday.” You remember saying exactly that. Asking whether her period is coming leaves her with the same broken shower and a second reason to be annoyed.</p>
           <blockquote>“You’re right. I forgot. I’ll call when they open tomorrow and let you know what they say.”</blockquote>
-          <p>Set the reminder now. Make the call tomorrow and tell her how it went.</p>
+          <p>Set the reminder now.</p>
           <p>If you already blamed her period, start there. “I brushed you off. I’m sorry. You asked me to do something and I didn’t follow through.”</p>
           <h3>How do I take a break and come back to it?</h3>
           <p>If either of you starts raising your voice, pause. If you snapped at her, own it before you ask for a break.</p>
@@ -75,7 +78,7 @@ const guide = {
           <p>Ask on an easy day. “When we left early on Saturday, did that help? Would you want to do that again?” One answer about a real evening gives you something specific to remember.</p>
           <h3 id="pms-tracker">How can a PMS tracker help me plan ahead?</h3>
           <p><Link href="/learn/period-tracking-for-men#get-started">Set up MoodMap on your phone</Link> with the period start date and usual cycle length she shares. Adjust the PMS window in Settings to match how many days before her period she usually notices symptoms.</p>
-          <p>Say she felt better knowing you could leave early. Set yourself a reminder to offer to drive before anyone starts arranging carpools. Now she can say yes to the party without having to negotiate a ride home. <Link href="/pro#phase-pms" data-mm-placement="guide-preview">See a PMS notification in MoodMap →</Link></p>
+          <p>Say she felt better knowing you could leave early. Set yourself a reminder to offer to drive before anyone starts arranging carpools. Now she can say yes to the party without having to negotiate a ride home.</p>
         </>
       ),
     },

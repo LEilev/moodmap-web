@@ -134,7 +134,7 @@ export function PartnerGuide({ guide, preview, actions }) {
             <li key={url} id={`source-${index + 1}`}><a href={url}>{title} <ArrowUpRight size={15} aria-hidden="true" /></a></li>
           ))}</ol>
         </GuideSection>
-        <GuideStoreLinks path={path} title="Get one practical Move every day." />
+        <GuideStoreLinks path={path} title={guide.downloadTitle ?? "Get one practical Move every day."} />
         <GuideRelated items={related} />
       </GuideArticle>
     </>

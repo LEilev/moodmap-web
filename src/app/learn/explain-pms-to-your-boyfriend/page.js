@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PmsWindowExample } from "../CalendarExamples";
 import MessageCard from "../MessageCard";
 import { PartnerGuide, guideMetadata } from "../PartnerGuide";
 
@@ -27,7 +28,7 @@ const guide = {
     {
       id: "message", label: "A text for him", title: "What can I send him right now?",
       body: <>
-        <p>Pick the kind of support you want tonight. The link gives him something he can read on his own. You can change the wording in your chat before sending it.</p>
+        <p>Choose what would help tonight. He’ll get your message and a link straight to the part that explains it. You can edit the message in your chat before you send it.</p>
         <MessageCard options={messages} label="What would help?"/>
         <p>Long distance? Try “Could you call me on your walk home? I miss your voice, and I’d love to hear about your day.”</p>
       </>,
@@ -37,6 +38,8 @@ const guide = {
       body: <>
         <p><strong>PMS can start in the weeks before bleeding.</strong> Trouble sleeping, irritability, tiredness and bloating can all be part of it. Symptoms often ease within a few days of your period starting. The timing and symptoms can change between cycles. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
         <p>Think back to a moment he remembers. “At your sister’s on Sunday I kept losing the thread of the conversation. I’d been awake since four. Next time, could we head home after dinner?”</p>
+        <PmsWindowExample />
+        <p><Link href="/learn/cycle-app-for-my-boyfriend#reminders">See what he can set up →</Link></p>
         <h3 id="when-to-talk">When should I talk to my partner about PMS?</h3>
         <p>Ask for help as soon as you need it. Save the bigger conversation for a moment when you can both listen, like a walk the next morning. If he wants to understand what happens in the days leading up to your period, send him <Link href="/learn/understanding-her-hormones#mood">this short guide to hormones and mood</Link>.</p>
       </>,

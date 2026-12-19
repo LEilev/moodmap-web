@@ -63,7 +63,7 @@ export default function PeriodTrackingForMenPage() {
         opening={
           <GuideOpening path={SLUG} readingTime={READING_TIME} label="MoodMap for boyfriends & husbands"
             heading={<>Period Tracker{" "}<em>for Men</em></>}
-            lead={<>Enter the date her last period began and her usual cycle length. Get a daily hormone update and <strong>one practical tip.</strong></>}
+            lead={<>Enter the date her last period began and her usual cycle length. Get <strong>one free Move every day</strong>, plus the reason it helps.</>}
             actions={<GuideStoreLinks path={SLUG} compact placement="guide-intro" subscriptionNote="Free to start. She doesn’t need the app." />}>
             <CycleDayExample />
           </GuideOpening>
@@ -89,14 +89,13 @@ export default function PeriodTrackingForMenPage() {
         </GuideSection>
 
         <GuideSection id="examples" title="What Could Day 8 Look Like?">
-          <p>Imagine her period started a week ago. That makes today day eight. In this example the bleeding has stopped, and she’s talking about getting out of the house again.</p>
+          <p>Imagine her period started a week ago. That makes today day eight. Here’s how you might use the follicular phase insight to plan a date.</p>
           <div className={tracker.story}>
             <p><strong>Hormones</strong>During the follicular phase, estradiol typically rises while progesterone stays low. <SourceNumbers numbers={[4]} /></p>
             <p><strong>Daily Brief</strong>She’s mentioned that little Italian place twice. If she sounds excited about going, take the hint.</p>
             <p><strong>Your Move</strong>“I found us a table for Friday at seven. Want to try it?”</p>
           </div>
           <p>She told you where she wanted to go. You remembered and made the plan.</p>
-          <p className={tracker.note}>The chocolate example at the top of this guide draws on a review comparing average food intake across cycle phases. <SourceNumbers numbers={[7]} /></p>
         </GuideSection>
 
         <GuideSection id="daily-guidance" title="How Do Daily Cycle Tips Work?">

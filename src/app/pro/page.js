@@ -1,3 +1,5 @@
+import { DAILY_EXAMPLES, RISK_ALERT } from "../../lib/notification-examples.mjs";
+import { dayOneRead } from "../../lib/move-examples.mjs";
 import { Fragment } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -45,12 +47,7 @@ const schemas = [
 // Adapted from the English Day 1 cards for a 28/5/5 example. A day's
 // selection and the Free grant can vary. Never use this as a daily quota.
 const moves = [
-  {
-    lane: "READ", Icon: Eye, free: true,
-    title: "Her mood and her uterus keep different clocks.",
-    action: "She’s laughing at your story when a cramp hits. Pause. Give her a minute. When she asks what happened next, pick up right where you left off.",
-    why: "She can feel relieved that her period has started and still be in pain. The laugh and the wince are both real.",
-  },
+  { ...dayOneRead, Icon: Eye, free: true },
   {
     lane: "PLAN", Icon: Coffee,
     title: "Bring the heating pad. Skip the TED Talk.",
@@ -105,24 +102,9 @@ function Warmth() {
 // English Daily notifications for an illustrative 28-day cycle with 5 period
 // days and 5 PMS days. The example dates are not a prediction for the reader.
 const examples = [
-  {
-    id: "period", name: "Period", day: 1, Icon: Droplet,
-    hook: "Hormones low. Cramps up.",
-    body: "She may feel lighter and laugh at your jokes, then curl up when a cramp hits.",
-    tip: "Bring her the heat pack. Sit down beside her.",
-  },
-  {
-    id: "ovulation", name: "Ovulation", day: 14, Icon: Sun,
-    hook: "One look. Two dirty minds.",
-    body: "With high estrogen and low progesterone, she may think about sex while you're out.",
-    tip: "Catch her eye across the table and hold it.",
-  },
-  {
-    id: "pms", name: "PMS", day: 27, Icon: CloudMoon,
-    hook: "DON'T BREATHE",
-    body: "Before her period, some women find sounds like chewing harder to tolerate.",
-    tip: "If she's overloaded, kill the noise, not the conversation.",
-  },
+  { id: "period", name: "Period", day: 1, Icon: Droplet, ...DAILY_EXAMPLES.period },
+  { id: "ovulation", name: "Ovulation", day: 14, Icon: Sun, ...DAILY_EXAMPLES.ovulation },
+  { id: "pms", name: "PMS", day: 27, Icon: CloudMoon, ...DAILY_EXAMPLES.pms },
 ];
 
 function PhasePicker() {
@@ -183,9 +165,9 @@ function DayPreview() {
             ))}
           </div>
           <div className={ui.bonus}>
-            {examples.map(({ id, tip }) => (
+            {examples.map(({ id, premiumAddition }) => (
               <p key={id} className={ui.extra} data-example={id}>
-                <Heart size={17} fill="currentColor" aria-hidden="true" />{tip}
+                <Heart size={17} fill="currentColor" aria-hidden="true" />{premiumAddition}
               </p>
             ))}
             <p className={ui.locked}><LockKeyhole size={17} aria-hidden="true" />Your free tip is in the app. Premium adds one here.</p>
@@ -251,7 +233,7 @@ function Comparison() {
           <summary><BellRing size={19} aria-hidden="true" />How do Cycle and Risk alerts work?<ChevronDown size={20} aria-hidden="true" /></summary>
           <div className={ui.body}>
             <p>Cycle alerts can flag the estimated fertile window, ovulation and PMS. Risk alerts highlight a possible pitfall and open that day’s Risk Assessment. You choose which alerts to enable.</p>
-            <blockquote><strong>DON’T JUST WALK AWAY</strong>Need a break? Say when you’ll return. Return when you promised.</blockquote>
+            <blockquote><strong>{RISK_ALERT.hook}</strong>{RISK_ALERT.body + "\n" + RISK_ALERT.premiumAddition}</blockquote>
             <p>That Risk alert gives you a way to take a breather and keep the conversation open. “Give me ten minutes. I’ll be back at eight.”</p>
           </div>
         </details>

@@ -60,17 +60,25 @@
 .window:has(:checked) { color: white; background: var(--tone); }
 .window:focus-within { outline: 3px solid var(--guide-ink); outline-offset: 3px; }
 .ideas {
-  width: min(100%, 25rem); margin: .2rem auto 0; padding: 1rem 1.25rem .45rem;
+  width: min(100%, 28rem); margin: .2rem auto 0; padding: 1.15rem clamp(1rem, 5cqi, 1.4rem) .95rem;
   display: grid; background: var(--ivory); border-radius: 1.15rem;
   box-shadow: 0 12px 34px #36201613, 0 2px 5px #37270f0a;
   font-size: 1rem; font-weight: 520; line-height: 1.45;
 }
-.ideas div { grid-area: 1/1; visibility: hidden; display: flex; flex-direction: column; justify-content: space-between; }
+.ideas div { grid-area: 1/1; visibility: hidden; display: flex; flex-direction: column; }
+.day, .tip b {
+  display: block; font-size: .73rem; line-height: 1.4; font-weight: 740;
+  text-transform: uppercase; letter-spacing: .075em; color: var(--ink);
+}
+.title { font-size: clamp(1.25rem, 6cqi, 1.55rem); font-weight: 685; line-height: 1.14; letter-spacing: -.04em; margin: .4rem 0; }
+.title + p { color: var(--guide-muted); font-weight: 465; }
+.tip { border-top: 1px solid var(--guide-line); margin: .78rem 0 0; padding-top: .72rem; }
+.tip b { margin-bottom: .24rem; }
+.ideas small { color: var(--guide-muted); font-size: .77rem; line-height: 1.4; font-weight: 490; }
 .ideas a {
   display: flex; align-items: center; min-height: 44px; gap: .35rem; width: fit-content;
-  font-size: .88rem; font-weight: 720; color: var(--guide-accent);
+  font-size: .92rem; font-weight: 720; color: var(--ink); margin-top: auto;
 }
-.picker:has([value="pms"]:checked) .ideas a { color: #930f24; }
 .ideas a:hover { text-decoration: underline; text-underline-offset: .22em; }
 .picker:has([value="menstruation"]:checked) .ideas div:nth-child(1),
 .picker:has([value="follicular"]:checked) .ideas div:nth-child(2),

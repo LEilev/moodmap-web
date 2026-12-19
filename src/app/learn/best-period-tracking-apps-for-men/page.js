@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { dayOneRead } from "../../../lib/move-examples.mjs";
+import GuideMove from "../GuideMove";
 import { Comparison, PartnerGuide, guideMetadata } from "../PartnerGuide";
 
 const guide = {
@@ -38,13 +40,14 @@ const guide = {
     },
     {
       id: "daily-guidance",
-      label: "Daily guidance",
-      title: "Which app can help me understand my girlfriend’s cycle?",
+      label: "A free daily Move",
+      title: "What do you actually get for free in MoodMap?",
       body: (
         <>
-          <p>Choose MoodMap if you want daily tips you can use on your own phone. You can <Link href="/learn/period-tracking-for-men#get-started">set up MoodMap</Link> with the period start date and usual cycle length she shares. You’re the one who <Link href="/learn/period-tracking-for-men#update-a-date">updates the dates</Link>. <a href="#source-1">[1]</a></p>
-          <p>When she says “I’d love to see you, but I’m exhausted,” a useful app should give you an idea for tonight. Try “I’ll bring takeout. Want me to stay for a movie?”</p>
-          <p>Free gives you one action in the app each day and explains why it might help. If she gets cramps on day one, that could mean getting her heating pad ready while she’s on her way home. <Link href="/pro#compare">Premium</Link> gives you more options and puts a practical tip in the daily notification. <Link href="/pro#phase-period" data-mm-placement="guide-preview">See the day one example →</Link></p>
+          <p><strong>You get one free Move every day and the reason it helps.</strong> To <Link href="/learn/period-tracking-for-men#get-started">set up MoodMap</Link> on your phone, enter the period start date and usual cycle length she shares. You’re the one who <Link href="/learn/period-tracking-for-men#update-a-date">updates the dates</Link>. <a href="#source-1">[1]</a></p>
+          <p>The free selection can change. Here’s one example from the first day of her period. Open the WHY to see what you might have missed.</p>
+          <GuideMove move={dayOneRead} when="Day 1" whyLabel="Why does this help?" href="/pro#moves" linkText="Try four Day 1 Moves" />
+          <p>With Premium, you can choose from all of today’s Moves and get a tip in the <Link href="/pro#phase-period" data-mm-placement="guide-preview">daily notification</Link> too. <Link href="/pro#compare">Compare Free and Premium</Link>.</p>
         </>
       ),
     },

@@ -78,12 +78,14 @@
 .read { display: inline-flex; align-items: center; gap: .58rem; margin-top: 1.8rem; font-size: 1rem; line-height: 1.4; font-weight: 705; }
 .read svg { flex-shrink: 0; }
 .collections {
+  --gutter: clamp(1.5rem, 3.8vw, 3.25rem);
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.5rem, 3.8vw, 3.25rem); margin-top: clamp(3rem, 4.6vw, 4.2rem);
+  gap: var(--gutter); margin-top: clamp(3rem, 4.6vw, 4.2rem);
 }
 .collection { --tile: #f5dcd1; --icon: #a23d26; }
 .collection:nth-child(2) { --tile: #dcebd9; --icon: #385840; }
 .collection:nth-child(3) { --tile: #f9e8bc; --icon: #814700; }
+.collection:nth-child(4) { --tile: #dce7f1; --icon: #315471; }
 .collection h2 {
   display: flex; align-items: center; gap: .8rem;
   margin-bottom: 1.25rem; font-size: clamp(1.35rem, 2vw, 1.65rem);
@@ -115,10 +117,16 @@
   .row:hover > svg { transform: translate(2px, -2px); }
 }
 @media (min-width: 56.01rem) {
+  .collection:nth-child(4) { grid-column: 1 / -1; }
+  .collection:nth-child(4) ul {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+  }
   @supports (grid-template-rows: subgrid) {
     .collections { row-gap: 0; }
-    .collection { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
-    .collection ul { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+    .collection:nth-child(-n+3) { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+    .collection:nth-child(-n+3) ul { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+    .collection:nth-child(4) { margin-top: var(--gutter); }
     .row { height: 100%; }
   }
 }

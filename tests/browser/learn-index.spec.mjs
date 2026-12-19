@@ -1,20 +1,21 @@
-import { test, expect, INDEX_GUIDES, TOP_GUIDES, dismissPrivacy, expectPageGeometry, waitForGuideFonts } from "./fixtures.mjs";
+import { test, expect, GUIDE_PATHS, TOP_GUIDES, dismissPrivacy, expectPageGeometry, waitForGuideFonts } from "./fixtures.mjs";
 
 const site = "https://moodmap-app.com";
-const destinations = INDEX_GUIDES;
 const guideLinks = (page) => page.locator('main a[href^="/learn/"], main a[href="/intelligence"]');
 
 test.describe("Guide index without JavaScript", () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
 
-  test("the eleven visible guides and their collection have the same order", async ({ page }) => {
+  test("all thirteen visible guides and their collection have the same order", async ({ page }) => {
+    test.setTimeout(60_000);
     await page.goto("/learn");
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", site + "/learn");
     const links = guideLinks(page);
     const paths = await links.evaluateAll((nodes) => nodes.map((a) => a.getAttribute("href")));
-    expect(paths).toEqual(destinations);
-    await expect(page.locator("main section h2")).toHaveText(["The essentials", "Everyday support", "Help him understand", "Choosing an app"]);
+    expect(paths).toHaveLength(13);
+    expect(paths).toEqual(GUIDE_PATHS);
+    await expect(page.locator("main section h2")).toHaveText(["The essentials", "Everyday support", "Help him understand", "Choosing an app", "Cycle timing"]);
     expect(paths.slice(0, TOP_GUIDES.length)).toEqual(TOP_GUIDES);
 
     const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll((scripts) =>
@@ -24,7 +25,7 @@ test.describe("Guide index without JavaScript", () => {
     expect(collection.description).toBe(await page.locator('meta[name="description"]').getAttribute("content"));
     const list = collection.mainEntity;
     expect(list["@type"]).toBe("ItemList");
-    expect(list.numberOfItems).toBe(11);
+    expect(list.numberOfItems).toBe(paths.length);
     expect(list.itemListElement).toHaveLength(paths.length);
     for (const [index, entry] of list.itemListElement.entries()) {
       const link = links.nth(index);
@@ -56,7 +57,7 @@ test("guide links fit phone through desktop widths and enlarged text", async ({ 
   await dismissPrivacy(page);
   await waitForGuideFonts(page);
   const links = guideLinks(page);
-  await expect(links).toHaveCount(destinations.length);
+  await expect(links).toHaveCount(GUIDE_PATHS.length);
   async function checkLayout(width) {
     await page.setViewportSize({ width, height: 900 });
     await expectPageGeometry(page);
@@ -66,8 +67,17 @@ test("guide links fit phone through desktop widths and enlarged text", async ({ 
     }).map((link) => link.pathname));
     expect(small, `targets below 44px at ${width}px`).toEqual([]);
   }
-  for (const width of [320, 390, 430, 768, 820, 920, 1024, 1440]) {
+  for (const width of [320, 390, 430, 768, 820, 896, 897, 920, 1024, 1440]) {
     await checkLayout(width);
+    const timing = page.getByRole("region", { name: "Cycle timing" }).getByRole("link");
+    const first = await timing.nth(0).boundingBox();
+    const second = await timing.nth(1).boundingBox();
+    if (width <= 896) {
+      expect(second.y).toBeGreaterThanOrEqual(first.y + first.height);
+    } else {
+      expect(second.y).toBe(first.y);
+      expect(second.x).toBeGreaterThanOrEqual(first.x + first.width);
+    }
     for (const card of await page.locator("main a[data-art]").all()) {
       const title = await card.locator("h3").boundingBox();
       const art = await card.locator("div[aria-hidden=true]").boundingBox();

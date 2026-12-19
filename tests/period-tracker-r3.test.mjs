@@ -20,7 +20,7 @@ test("Guide 2 R4 preserves the canonical URL and targets the actual product quer
   assert.match(code, /pageMetadata\(\{ title: .*description: DESCRIPTION, path: SLUG \}\)/);
   assert.match(code, /<GuideArticle path=\{SLUG\} title=\{TITLE\}/);
   assert.match(READING_TIME, /^\d+ min read$/);
-  assert.equal(CONTENT_UPDATES[SLUG], "2026-12-18");
+  assert.equal(CONTENT_UPDATES[SLUG], "2026-12-19");
 });
 
 test("Search-intent sections and legacy deep links all have unique targets", () => {
@@ -47,6 +47,7 @@ test("All seven research sources are distinct, cited and available as article me
   assert.equal(REFERENCES[6].url, "https://pubmed.ncbi.nlm.nih.gov/39008822/");
   for (const { url } of REFERENCES) assert.match(url, /^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/\d+\/$/);
   const used = [...code.matchAll(/<SourceNumbers numbers=\{\[([\d,\s]+)\]\}/g)].flatMap((match) => match[1].split(",").map(Number));
+  used.push(...[...example.matchAll(/href="#ref-(\d+)"/g)].map(match => Number(match[1])));
   assert.deepEqual([...new Set(used)].sort((a,b) => a-b), REFERENCES.map(({ number }) => number));
   assert.match(code, /citation: REFERENCES\.map/);
   assert.match(code, /id=\{`ref-\$\{number\}`\}/);
@@ -115,7 +116,7 @@ test("Three attributed store-link sections and confirmed subscription facts are 
 test("Public product mirrors and the guides index agree with the revised page", async () => {
   assert.equal(PUBLIC_PAGES.length, 21);
   assert.equal(PUBLIC_PAGES.find(({ path }) => path === SLUG).title, TITLE);
-  assert.equal(CONTENT_UPDATES["/learn/menstrual-cycle-phases-for-partners"], "2026-12-18");
+  assert.equal(CONTENT_UPDATES["/learn/menstrual-cycle-phases-for-partners"], "2026-12-19");
   assert.match(read("src/app/learn/page.js"), /title: TRACKER_GUIDE_TITLE/);
   assert.match(read("src/app/learn/page.js"), /minutes: TRACKER_GUIDE_READING_TIME/);
   for (const file of ["public/llms.txt", "public/llms-full.txt", "public/.well-known/llms.txt"]) {

@@ -1,5 +1,5 @@
 .sample {
-  width: min(100%, 31rem); margin: 0 auto; padding: 0; border: none;
+  width: min(100%, 31rem); min-inline-size: 0; margin: 0 auto; padding: 0; border: none;
   display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1rem .38rem;
   justify-self: center; align-items: start; isolation: isolate;
   --wash: var(--pms);
@@ -23,7 +23,7 @@
 }
 .sample:has(.choice:nth-of-type(1) :checked) [data-preview="chocolate"],
 .sample:has(.choice:nth-of-type(2) :checked) [data-preview="warmth"],
-.sample:has(.choice:nth-of-type(3) :checked) [data-preview="date"] { visibility: visible; }
+.sample:has(.choice:nth-of-type(3) :checked) [data-preview="talk"] { visibility: visible; }
 .panel::before {
   content: ""; width: 91%; aspect-ratio: 1; border-radius: 50%;
   background: radial-gradient(#16242a13 .75px, transparent 1px) 0 0/6px 6px, var(--wash);
@@ -52,7 +52,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .panel:not([data-preview="chocolate"]) .art { transition: transform .25s ease-out; }
   .sample:has(.choice:nth-of-type(2) :checked) [data-preview="warmth"] .art,
-  .sample:has(.choice:nth-of-type(3) :checked) [data-preview="date"] .art { transform: rotate(5deg); }
+  .sample:has(.choice:nth-of-type(3) :checked) [data-preview="talk"] .art { transform: rotate(5deg); }
 }
 @media (forced-colors: active) { .choice:has(:checked) { border: 5px double Highlight; } }
 @supports not selector(:has(*)) {
@@ -69,8 +69,15 @@
 }
 .cite { line-height: 1.2; font-size: .78em; vertical-align: .27em; }
 .cite a { padding-inline: .1em; }
-.alert .cite { color: var(--guide-accent); font-weight: 650; }
-.alert .cite:hover { text-decoration: underline; }
+.study { display: block; color: var(--guide-muted); font-size: .82rem; line-height: 1.42; margin: -.55rem 0 .85rem; }
+.study a, .more a { color: var(--guide-accent); font-weight: 670; text-decoration: underline; text-underline-offset: .18em; }
+.more { grid-column: 1 / -1; grid-row: 3; color: var(--guide-muted); font-size: .89rem; line-height: 1.48; }
+.more a { display: flex; width: fit-content; align-items: center; gap: .35rem; min-height: 44px; }
+.more a svg { flex-shrink: 0; }
+@media (max-width: 24rem) {
+  .brand { flex-wrap: wrap; }
+  .brand span { font-size: .72rem; }
+}
 .page .steps { display: grid; gap: .85rem; padding: 0; margin: 1.35rem 0; list-style: none; counter-reset: setup; }
 .page .steps li {
   counter-increment: setup; display: grid; grid-template-columns: 2.2rem minmax(0,1fr); column-gap: .9rem; margin: 0;

@@ -47,7 +47,7 @@ test("R6.1 phase navigation, source numbers and current section indicator work",
   await expect(page).toHaveURL(/#ref-3$/);
   await expect(reference).toBeInViewport();
   await expect(contents.getByRole("link", { name: /Scientific references/ })).toHaveAttribute("aria-current", "location");
-  await expect(page.getByRole("heading", { name: "Where is she in her cycle today?" })).toHaveCount(1);
+  await expect(page.getByRole("heading", { name: "Which window might she be in today?" })).toHaveCount(1);
   await expect(page.locator("#questions details")).toHaveCount(14);
   await expectPageGeometry(page);
 });
@@ -67,7 +67,8 @@ test("Guide 1 introduces all three ways of counting and links to setup", async (
   const overview = page.locator("#phase-overview");
   await expect(overview.locator("dl dt span")).toHaveText(["2", "4", "6"]);
   const early = overview.locator("aside");
-  await expect(early.getByRole("heading", { name: "Where is she in her cycle today?" })).toBeVisible();
+  await expect(early.getByRole("heading", { name: "Which window might she be in today?" })).toBeVisible();
+  await expect(early).toContainText("one free Move, including the WHY");
   await expect(early.locator('[data-mm-placement="guide-window-overview"] a')).toHaveCount(2);
   await expect(early.locator("a[href$='#get-started']")).toHaveAttribute("href", "/learn/period-tracking-for-men#get-started");
   await expect(page.locator('#support [data-mm-placement="guide-inline"] a')).toHaveCount(2);
@@ -84,6 +85,15 @@ test.describe("Cycle windows without scripts", () => {
     await expect(controls).toHaveCount(6);
     const tip = picker.locator("figcaption > div:visible");
     await expect(tip).toContainText("heating pad");
+    await expect(picker.locator("figcaption small")).toHaveText("28-day example · 5 period days · 5-day PMS window");
+    const summaries = {
+      menstruation: [1, "PMS Out, Cramps In"],
+      follicular: [6, "She's Getting Her Day Back"],
+      ovulation: [14, "More Than Good Company"],
+      "post-ovulation": [16, "A Change of Pace"],
+      luteal: [19, "The People Who Matter"],
+      pms: [27, "Less Noise. Still You."],
+    };
     await page.emulateMedia({ reducedMotion: "reduce" });
     const colors = new Set();
     for (const input of await controls.all()) {
@@ -91,6 +101,10 @@ test.describe("Cycle windows without scripts", () => {
       const value = await input.getAttribute("value");
       await expect(tip).toHaveCount(1);
       await expect(tip).toHaveAttribute("id", "idea-" + value);
+      const [day, title] = summaries[value];
+      await expect(tip).toContainText("Day " + day + " ·");
+      await expect(tip.locator("strong")).toHaveText(title);
+      await expect(tip.locator("b")).toHaveText("One idea for today");
       const id = "#window-" + value;
       await expect(tip.locator("a")).toHaveAttribute("href", id);
       await expect(page.locator(id)).toHaveCount(1);

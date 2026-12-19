@@ -109,6 +109,6 @@ p.disclosure { font-size: .88em; }
 .notification svg { flex-shrink: 0; }
 .notification > strong { font-size: 1.23em; letter-spacing: -.035em; }
 div.notification > p { font-size: .93em; margin: .4rem 0 0; line-height: 1.52; }
-div.notification > p:last-child { color: #89142d; font-weight: 660; }
+div.notification > p > span { color: #89142d; font-weight: 660; }
 a.inline { display: inline-flex; align-items: center; gap: .4rem; font-weight: 680; }
 .inline svg { flex-shrink: 0; }

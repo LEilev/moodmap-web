@@ -1,0 +1,90 @@
+.card {
+  --accent: #674982;
+  --tint: #eee7f5;
+  max-width: 39rem;
+  margin-block: 1.5rem;
+  padding: clamp(1.1rem, 2.6vw, 1.75rem);
+  padding-bottom: .9rem;
+  border-radius: 1.35rem;
+  background: var(--ivory);
+  box-shadow: 0 16px 45px -16px #4c362026, 0 2px 3px #34281009;
+  color: var(--guide-ink);
+  line-height: 1.5;
+}
+.card[data-guide-move="BOND"] { --accent: #9d351f; --tint: #f9e0d5; }
+.card figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .8rem;
+  color: var(--guide-muted);
+  font-size: .82rem;
+  line-height: 1.35;
+  font-weight: 670;
+}
+.lane {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  border-radius: .65rem;
+  color: var(--accent);
+  background: var(--tint);
+  font-size: .75rem;
+  font-weight: 760;
+  letter-spacing: .065em;
+  padding: .38rem .65rem;
+}
+.when { margin-inline-start: auto; font-weight: 550; }
+figure.card[data-guide-move] h3 {
+  font-size: clamp(1.38rem, 2.3vw, 1.85rem);
+  line-height: 1.15;
+  letter-spacing: -.04em;
+  font-weight: 695;
+  text-wrap: balance;
+  margin: 1rem 0 .65rem;
+}
+.card p.action { margin: 0 0 1rem; color: var(--guide-ink); }
+.card details { border-top: 1px solid var(--guide-line); }
+.card summary,
+.card .link {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  min-height: 48px;
+  padding-block: .55rem;
+  line-height: 1.35;
+  font-size: .96rem;
+  font-weight: 680;
+}
+.card summary { color: var(--accent); cursor: pointer; list-style: none; justify-content: space-between; }
+.card summary::-webkit-details-marker { display: none; }
+.card summary:hover { text-decoration: underline; text-underline-offset: .2em; }
+.card svg { flex-shrink: 0; }
+.card details[open] summary svg { transform: rotate(180deg); }
+.card p.why { margin: 0 0 1.05rem; font-size: .96em; }
+.dialogue { display: grid; gap: .45rem; padding-bottom: 1rem; }
+.card .dialogue p {
+  width: fit-content;
+  max-width: 90%;
+  margin: 0;
+  border-radius: 1rem 1rem 1rem .25rem;
+  padding: .58rem .92rem;
+  font-size: 1rem;
+  font-weight: 550;
+  color: var(--guide-ink);
+  background: var(--tint);
+}
+.card .dialogue p:nth-child(even) {
+  justify-self: end;
+  border-radius: 1rem 1rem .25rem 1rem;
+  background: var(--paper);
+}
+.card .link { display: inline-flex; margin-top: .12rem; }
+@media (max-width: 32rem) {
+  .when { flex-basis: 100%; }
+  .card figcaption { font-size: .78rem; }
+}
+@media (forced-colors: active) {
+  .card, .lane, .dialogue p { border: 1px solid CanvasText; }
+  .card summary { color: ButtonText; }
+}

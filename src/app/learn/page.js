@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import localFont from "next/font/local";
 import {
-  ArrowRight, ArrowUpRight, Clock3, Heart, HeartHandshake, MessageCircleHeart, Smartphone,
+  ArrowRight, ArrowUpRight, CalendarDays, Clock3, Heart, HeartHandshake, MessageCircleHeart, Smartphone,
 } from "lucide-react";
 import { absoluteUrl, breadcrumbJsonLd, pageMetadata } from "../seo";
 import { CONTENT_UPDATES, PRODUCT } from "../../lib/product";
@@ -21,7 +21,7 @@ const accent = localFont({
 
 const PATH = "/learn";
 const TITLE = "Menstrual Cycle Guides for Partners";
-const DESCRIPTION = "Explore hormones, PMS, intimacy and period tracking for partners. Find a message to send him or compare MoodMap, Flo and Clue.";
+const DESCRIPTION = "Explore 13 menstrual cycle guides for partners. Read a hormone chart, find words for a hard PMS conversation or compare MoodMap, Flo and Clue.";
 
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH });
 
@@ -36,7 +36,7 @@ const FEATURED = [
   {
     href: "/learn/period-tracking-for-men",
     title: TRACKER_GUIDE_TITLE,
-    description: "Start with her period date and cycle length. Get one practical tip a day.",
+    description: "Use her period date and cycle length. Preview three daily notifications.",
     minutes: TRACKER_GUIDE_READING_TIME,
     art: "chocolate",
   },
@@ -46,8 +46,8 @@ const COLLECTIONS = [
   {
     id: "everyday-support", title: "Everyday support", Icon: HeartHandshake,
     guides: [
-      { href: "/learn/support-partner-during-pms", title: "Supporting her during PMS", description: "What to say, what to take off her plate and when to talk." },
-      { href: "/learn/understanding-her-hormones", title: "Her hormones and mood", description: "What estrogen and progesterone can mean for your plans." },
+      { href: "/learn/support-partner-during-pms", title: "Supporting her during PMS", description: "What to do when the TV is too loud or you owe her an apology." },
+      { href: "/learn/understanding-her-hormones", title: "Her hormones and mood", description: "Compare estrogen and progesterone on Day 8 and Day 21." },
       { href: "/learn/hormones-attraction-and-intimacy", title: "Hormones, attraction and intimacy", description: "Why she might want to be close without wanting sex." },
     ],
   },
@@ -55,7 +55,7 @@ const COLLECTIONS = [
     id: "for-you", title: "Help him understand", Icon: MessageCircleHeart,
     guides: [
       { href: "/learn/explain-pms-to-your-boyfriend", title: "How to explain PMS to him", description: "Choose a text for when you need help, quiet or a little company." },
-      { href: "/learn/help-without-asking", title: "Why do I always have to ask?", description: "How to share the planning as well as the chores." },
+      { href: "/learn/help-without-asking", title: "Why do I always have to ask?", description: "Hand over Tuesday dinner, from groceries to washing the pan." },
       { href: "/learn/cycle-app-for-my-boyfriend", title: "A cycle app for my boyfriend?", description: "What he gets on his phone and what stays private." },
     ],
   },
@@ -65,6 +65,13 @@ const COLLECTIONS = [
       { href: "/learn/best-period-tracking-apps-for-men", title: "Best period trackers for men", description: "Compare MoodMap, Flo, Clue and a simple reminder." },
       { href: "/learn/track-period-without-sharing-an-app", title: "Tracking on your own phone", description: "Agree on dates and decide what appears on your lock screen." },
       { href: "/learn/moodmap-vs-flo-for-partners", title: "MoodMap vs Flo for Partners", description: "Track on your own phone or follow her shared calendar?" },
+    ],
+  },
+  {
+    id: "cycle-timing", title: "Cycle timing", Icon: CalendarDays,
+    guides: [
+      { href: "/learn/luteal-phase-relationships", title: "The luteal phase in relationships", description: "Why she might want to leave the party and still want your company." },
+      { href: "/learn/fertile-window-explained", title: "The fertile window explained", description: "Why MoodMap marks seven days for a six-day fertile window." },
     ],
   },
 ];

@@ -1,27 +1,13 @@
 import Image from "next/image";
-import { Bell, Heart } from "lucide-react";
+import { ArrowDown, Bell, Heart } from "lucide-react";
+import { DAILY_EXAMPLES } from "../../../lib/notification-examples.mjs";
 import ui from "./TrackerGuide.module.css";
 
 // Illustrative previews. Radio selection never stores, transmits or infers dates.
 const examples = [
-  {
-    label: "PMS", when: "Before her period", art: "chocolate",
-    title: "That chocolate was not abandoned",
-    body: "On average, women ate about 170 more calories a day in the luteal phase than in the follicular phase.",
-    move: "If you finish her chocolate, replace it before she gets home.",
-  },
-  {
-    label: "Day 1", when: "Period", art: "warmth",
-    title: "Hormones low. Cramps up.",
-    body: "She can feel relieved that her period has started and still be in pain.",
-    move: "If heat helps her, get the heating pad ready before she has to ask.",
-  },
-  {
-    label: "Day 8", when: "Follicular", art: "date",
-    title: "She mentioned that little restaurant.",
-    body: "If she’s feeling more like herself again, pick up on the plans she was excited about.",
-    move: "Find a table for two. Give her a time and a place to look forward to.",
-  },
+  { label: "PMS", when: "Before her period", art: "chocolate", ...DAILY_EXAMPLES.chocolate },
+  { label: "Day 1", when: "Period", art: "warmth", ...DAILY_EXAMPLES.period },
+  { label: "Day 8", when: "Follicular", art: "talk", ...DAILY_EXAMPLES.follicular },
 ];
 
 function Keepsake({ art }) {
@@ -52,11 +38,11 @@ function Keepsake({ art }) {
           <path d="M147 54h-10q-29 1-30 31" stroke="#ffd2b7" />
         </g>
       ) : (
-        <g transform="rotate(12 150 85)">
-          <rect x="80" y="34" width="140" height="120" rx="14" fill="#fffef9" />
-          <path d="M80 69V47q0-13 13-13h114q13 0 13 13v22z" fill="#789974" />
-          <path d="M112 22v25m76-25v25" strokeWidth="7" />
-          <Heart x="123" y="83" width="54" height="54" strokeWidth="1.35" fill="#dc7159" />
+        <g transform="rotate(-6 150 85)">
+          <path d="M77 58q0-33 34-33h48q32 0 32 33t-32 33h-41l-28 17 5-21q-18-8-18-29z" fill="#fff8e5" />
+          {[108, 133, 158].map(x => <circle key={x} cx={x} cy="56" r="5" fill="#71946d" stroke="none"/>)}
+          <path d="M131 108q0-32 33-32h33q32 0 32 32 0 18-17 27l4 18-26-13h-26q-33 0-33-32z" fill="#93b18c" />
+          <Heart x="162" y="90" width="36" height="36" strokeWidth="1.8" fill="#f2a591" />
         </g>
       )}
     </svg>
@@ -67,31 +53,36 @@ export default function CycleDayExample() {
   return (
     <fieldset className={ui.sample}>
       <legend className="sr-only">Explore three example days in MoodMap</legend>
-      {examples.map(({ label, when, art, title, body, move }, index) => (
+      {examples.map(({ label, when, art }, index) => (
         <label key={art} className={ui.choice}>
           <input type="radio" name="guide-example" value={art} defaultChecked={!index}
             aria-label={label + " · " + when} aria-describedby={"sample-" + art} />
           {label}
         </label>
       ))}
-      {examples.map(({ art, title, body, move, when }, index) => (
+      {examples.map(({ art, hook, body, premiumAddition, when }) => (
         <div key={art} className={ui.panel} id={"sample-" + art} data-preview={art}>
           <Keepsake art={art} />
           <div className={ui.alert}>
             <div className={ui.brand}>
-              <Image src="/icon.png?v=2" width={22} height={22} className="rounded-[5px]" alt="" />
-              MoodMap <span><Bell size={14} aria-hidden="true" /> Example</span>
+              <Image src="/favicon-96x96.png" unoptimized width={22} height={22} className="rounded-[5px]" alt="" />
+              MoodMap <span><Bell size={14} aria-hidden="true" /> Daily · Premium example</span>
             </div>
             <p className={ui.when}>{when}</p>
-            <h2>{title}</h2>
-            <p>{body}{art === "chocolate" && <> <a href="#ref-7" className={ui.cite} aria-label="Scientific reference 7">[7]</a></>}</p>
+            <h2>{hook}</h2>
+            <p>{body}</p>
+            {art === "chocolate" && <small className={ui.study}>Compared with the follicular phase. <a href="#ref-7" aria-label="Scientific reference 7">[7]</a></small>}
             <div className={ui.move}>
-              <strong>{index === 0 ? "Premium tip" : "Your move"}</strong>
-              <p>{move}</p>
+              <strong>Premium tip</strong>
+              <p>{premiumAddition}</p>
             </div>
           </div>
         </div>
       ))}
+      <div className={ui.more}>
+        Free includes the daily insight. Open MoodMap for one free Move and its WHY. Premium adds a tip to the notification.
+        <a href="#get-started">See the three setup steps <ArrowDown size={16} aria-hidden="true" /></a>
+      </div>
     </fieldset>
   );
 }

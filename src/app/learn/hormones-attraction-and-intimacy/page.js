@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { ovulationBond } from "../../../lib/move-examples.mjs";
+import GuideMove from "../GuideMove";
 import { PartnerGuide, guideMetadata } from "../PartnerGuide";
 
 const guide = {
@@ -10,6 +12,7 @@ const guide = {
   lead: "Sexual desire rises a little around midcycle on average. Her own pattern may be different, and she can feel very attracted to you even on a night when all she wants is your arm around her.",
   readingTime: "3 min read",
   action: "Explore the evidence",
+  downloadTitle: "Get one free Move every day.",
   art: "ovulation",
   example: {
     label: "Across the table",
@@ -26,7 +29,7 @@ const guide = {
           <p>Sometimes. When 213 university students recorded changes in sexual desire every day for two cycles, the group showed a small rise around midcycle. Some felt more desire around their period instead. Others had no clear pattern at all. <a href="#source-1">[1]</a></p>
           <p>Get to know her pattern. If she tells you she loves a little extra flirting just before her period, remember that the next time you see those days coming up.</p>
           <h3>Where estrogen and progesterone come in</h3>
-          <p>In a natural cycle, estradiol, a form of estrogen, climbs as ovulation approaches. Progesterone rises most sharply afterward, during the <Link href="/learn/luteal-phase-relationships">luteal phase</Link>. <a href="#source-2">[2]</a></p>
+          <p>In a natural <Link href="/learn/menstrual-cycle-phases-for-partners">menstrual cycle</Link>, estradiol, a form of estrogen, climbs as ovulation approaches. Progesterone rises most sharply afterward, during the <Link href="/learn/luteal-phase-relationships">luteal phase</Link>. <a href="#source-2">[2]</a></p>
           <p>Researchers compared daily saliva samples with diary entries. Women tended to report more desire on days when their own estradiol was higher and less when progesterone was higher. The link between hormone levels and whether the women actually had sex was less clear. <a href="#source-3">[3]</a></p>
         </>
       ),
@@ -58,13 +61,12 @@ const guide = {
     },
     {
       id: "date-night",
-      label: "Planning a date",
-      title: "What can you do with a cycle estimate?",
+      label: "Flirting back",
+      title: "When should you flirt back?",
       body: (
         <>
-          <p>Use it as a reminder to make time for each other. Say she keeps playing the song you danced to on your first date. Find out when the band is coming to town and check that you’re both free.</p>
-          <blockquote>“They’re playing Friday. Want to give me another shot at that spin?”</blockquote>
-          <p>You remembered a detail, made a plan and started flirting before you even bought the tickets. You can do that on any <Link href="/learn/menstrual-cycle-phases-for-partners">day of her cycle</Link>.</p>
+          <p>A cycle estimate can remind you to plan a night together. That look she just gave you across the table? That’s your cue.</p>
+          <GuideMove move={ovulationBond} when="Ovulation" href="/pro#phase-ovulation" linkText="Preview the ovulation notification" />
         </>
       ),
     },

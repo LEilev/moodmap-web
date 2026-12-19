@@ -1,0 +1,6 @@
+.preview figure { background: #f6e3df; }
+.preview strong { display: block; margin-top: 0; }
+.tip { font-weight: 680; color: #903723; }
+.link { display: inline-flex; gap: .38rem; align-items: center; min-height: 44px; }
+.link svg { flex: none; }
+:global(html[data-mm-preview="A"]) .preview { display: none; }

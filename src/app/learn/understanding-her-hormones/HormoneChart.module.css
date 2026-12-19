@@ -1,0 +1,17 @@
+.legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; font-size: clamp(.78rem, 3vw, .92rem); font-weight: 670; }
+.legend span { display: flex; align-items: center; gap: .35rem; }
+.legend span::before { content: ""; width: 1.4rem; border-top: 3px solid currentColor; }
+.legend .progesterone::before { border-top-style: dashed; }
+.estradiol { color: #ac3825; }
+.progesterone { color: #26625e; }
+.chart { display: block; width: 100%; height: auto; margin-block: .4rem; color: var(--guide-muted); }
+.observation { font-weight: 590; font-size: .97rem; }
+.science { margin: 1rem 0 .5rem; border-block: 1px solid #becfc3; }
+.science summary { position: relative; padding: 1rem 2rem 1rem 0; cursor: pointer; list-style: none; font-weight: 675; }
+.science summary span { margin-bottom: .4rem; }
+.science summary::-webkit-details-marker { display: none; }
+.science summary::after { content: "+"; position: absolute; right: .12rem; top: .67rem; font-size: 1.45rem; font-weight: 470; }
+.science[open] summary::after { content: "−"; }
+.science > p { margin: 0; }
+.science a { margin-bottom: .5rem; }
+.more { display: inline-flex; align-items: center; gap: .35rem; min-height: 44px; font-weight: 670; font-size: .93rem; }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HisPhoneExample } from "../CalendarExamples";
 import MessageCard from "../MessageCard";
 import { PartnerGuide, guideMetadata } from "../PartnerGuide";
 
@@ -30,18 +31,22 @@ const guide = {
     {
       id: "reminders", label: "Tips and alerts", title: "Can he get a notification before my period?",
       body: <>
-        <p><strong>Yes. Premium includes optional Cycle alerts.</strong> He can also adjust the PMS window to fit the timing you describe. <Link href="/pro#phase-pms" data-mm-placement="guide-preview">Compare the Free and Premium PMS messages →</Link></p>
+        <p><strong>Yes. Premium includes optional Cycle alerts.</strong> He can get a heads-up before your estimated PMS window starts.</p>
+        <h3>What will he actually see?</h3>
+        <p>You tell him which pads to buy. He writes it down. Compare that reminder with the two alerts MoodMap can send him.</p>
+        <HisPhoneExample />
+        <p><a href="#send">See the message you can send him →</a></p>
         <h3>What does he get for free?</h3>
-        <p>He chooses the time and days for a daily insight on his phone. He can open the app for the day’s practical Move and its explanation. With Premium, a practical tip appears in the notification too. <a href="#source-3">[3]</a></p>
+        <p>He chooses the time and days for a daily insight on his phone. He can open MoodMap for one free Move and the reason it helps. With Premium, a practical tip appears in the daily notification too. <a href="#source-3">[3]</a> <Link href="/pro#phase-pms" data-mm-placement="guide-preview">Compare Free and Premium daily notifications during PMS →</Link></p>
         <h3>Can he set his own reminders?</h3>
-        <p>Yes. He can add a calendar note such as “Pick up her usual supplies” and set a one-time reminder for free. Premium lets him repeat a reminder next cycle or every cycle. <Link href="/pro">See the full comparison</Link>.</p>
+        <p>Yes. He can save up to three notes and set one-time reminders for free. If he wants the pharmacy reminder again, Premium lets him repeat it next cycle or every cycle on the same day of that phase, when it exists. <Link href="/pro#compare">See the full comparison</Link>.</p>
       </>,
     },
     {
       id: "send", label: "Send him the setup", title: "How do I suggest it without managing another app for him?",
       body: <>
-        <p>Start with something he already does that you appreciate. The link below takes him straight to the setup steps.</p>
-        <MessageCard message="I loved that you had the heating pad ready last time. Would you try this on your phone? We can talk about which dates I’m happy to share, and you can set it up." href={tracker + "#get-started"} />
+        <p>The link takes him straight to the three setup steps. You can decide together which dates to share when he’s ready.</p>
+        <MessageCard message="Would you try this on your phone? I can tell you which dates I’m happy to share. Could you take care of the setup?" href={tracker + "#get-started"} />
       </>,
     },
     {
@@ -49,7 +54,7 @@ const guide = {
       body: <>
         <p>MoodMap uses what he enters on his own phone. Your Flo account, symptom log and private notes stay separate. Talk about what he’ll save and who can read his notification previews. Both iPhone and Android have <Link href="/learn/track-period-without-sharing-an-app#lock-screen">lock screen controls</Link>. <a href="#source-1">[1]</a> <a href="#source-2">[2]</a></p>
         <h3>What if I want support without tracking?</h3>
-        <p>Send him a guide with no dates attached. Try “When I say it’s a rough day, I’d love you to take over dinner. Can you pick one of these ideas to try?”</p>
+        <p>You can send a guide without sharing any dates.</p>
         <MessageCard label="A guide without tracking" message="I’d like to keep my dates private. These ideas are pretty close to what I mean when I say I need a hand. Could we pick one together?" href="/learn/support-partner-during-pms#what-helps" />
       </>,
     },

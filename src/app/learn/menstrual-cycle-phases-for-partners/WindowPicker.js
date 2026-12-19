@@ -5,13 +5,45 @@ import {
 } from "lucide-react";
 import ui from "./WindowPicker.module.css";
 
+// Today headlines and subtitles from the English app for a 28/5/5 example.
+// Each idea is written for the guide, not a promise of a particular free Move.
 const choices = [
-  { id: "menstruation", name: "Period", Icon: Droplet, Gesture: Coffee, ink: "#a73922", tip: "If cramps are setting in, get her heating pad ready before she asks." },
-  { id: "follicular", name: "Follicular", Icon: Sprout, Gesture: Flower2, ink: "#38613a", tip: "She’s excited about a new idea? Ask what she wants to try first." },
-  { id: "ovulation", name: "Ovulation", Icon: Sun, Gesture: Sparkles, ink: "#965401", tip: "If she’s flirting with you, put your phone down and flirt back." },
-  { id: "post-ovulation", name: "Post-ovulation", Icon: Sunset, Gesture: HeartHandshake, ink: "#255568", tip: "Had a great night together? Tell her what you’re still smiling about." },
-  { id: "luteal", name: "Luteal", Icon: Moon, Gesture: MoonStar, ink: "#614272", tip: "She’s tired but wants company? Bring dinner and keep it easy." },
-  { id: "pms", name: "PMS", Icon: CloudMoon, Gesture: CloudLightning, ink: "#930f24", tip: "If even small noises are getting to her, turn off the TV before you talk." },
+  {
+    id: "menstruation", name: "Period", Icon: Droplet, Gesture: Coffee, ink: "#a73922",
+    day: 1, title: "PMS Out, Cramps In",
+    subtitle: "As bleeding begins, PMS may ease just as cramps or menstrual headaches arrive.",
+    tip: "If heat helps, find the heating pad and plug it in before you sit down.",
+  },
+  {
+    id: "follicular", name: "Follicular", Icon: Sprout, Gesture: Flower2, ink: "#38613a",
+    day: 6, title: "She's Getting Her Day Back",
+    subtitle: "As bleeding and cramps ease, everyday choices can feel easier again.",
+    tip: "She mentioned getting out again? “The night market opens at six. Want to grab dinner there?”",
+  },
+  {
+    id: "ovulation", name: "Ovulation", Icon: Sun, Gesture: Sparkles, ink: "#965401",
+    day: 14, title: "More Than Good Company",
+    subtitle: "She may want more company, more flirting, and more of you.",
+    tip: "She’s holding your gaze across the table. Put your phone down and flirt back.",
+  },
+  {
+    id: "post-ovulation", name: "Post-ovulation", Icon: Sunset, Gesture: HeartHandshake, ink: "#255568",
+    day: 16, title: "A Change of Pace",
+    subtitle: "The intensity may ease while her interest and affection stay strong.",
+    tip: "Had a great night together? Tell her what you’re still smiling about over breakfast.",
+  },
+  {
+    id: "luteal", name: "Luteal", Icon: Moon, Gesture: MoonStar, ink: "#614272",
+    day: 19, title: "The People Who Matter",
+    subtitle: "It's not just how social she feels. It's who she wants around.",
+    tip: "She wants to see you but dreads the crowd. Offer to bring dinner over.",
+  },
+  {
+    id: "pms", name: "PMS", Icon: CloudMoon, Gesture: CloudLightning, ink: "#930f24",
+    day: 27, title: "Less Noise. Still You.",
+    subtitle: "A quieter evening doesn't have to be a colder one.",
+    tip: "If the TV is getting on her nerves, turn it off. If she lifts the blanket, join her.",
+  },
 ];
 
 export default function WindowPicker() {
@@ -35,12 +67,16 @@ export default function WindowPicker() {
         ))}
       </fieldset>
       <figcaption className={ui.ideas}>
-        {choices.map(({ id, name, tip }) => (
-          <div key={id} id={"idea-" + id}>
-            <p>{tip}</p>
+        {choices.map(({ id, name, day, title, subtitle, tip, ink }) => (
+          <div key={id} id={"idea-" + id} style={{ "--ink": ink }}>
+            <span className={ui.day}>MoodMap · Day {day} · {name}</span>
+            <strong className={ui.title}>{title}</strong>
+            <p>{subtitle}</p>
+            <p className={ui.tip}><b>One idea for today</b>{tip}</p>
             <a href={"#window-" + id}>Explore {name === "Period" ? "menstruation" : name === "PMS" ? name : name.toLowerCase()} <ArrowDown size={16} aria-hidden="true" /></a>
           </div>
         ))}
+        <small>28-day example · 5 period days · 5-day PMS window</small>
       </figcaption>
     </figure>
   );

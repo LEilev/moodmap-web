@@ -14,8 +14,8 @@ test("R6 preserves the indexed route, original headline and public update regist
   assert.equal(TITLE, "Menstrual cycle phases for partners");
   assert.match(code, /pageMetadata\(\{ title: .*description: DESCRIPTION, path: SLUG \}\)/);
   assert.match(code, /title: "Menstrual Cycle Phases Guide for Partners"/);
-  assert.equal(CONTENT_UPDATES[SLUG], "2026-12-18");
-  assert.match(PUBLIC_PAGES.find(({ path }) => path === SLUG).description, /six practical cycle windows/);
+  assert.equal(CONTENT_UPDATES[SLUG], "2026-12-19");
+  assert.match(PUBLIC_PAGES.find(({ path }) => path === SLUG).description, /six MoodMap windows.*28-day example.*31 scientific references/);
   assert.match(READING_TIME, /^\d+ min read$/);
   for (const anchor of ["phase-overview", "everyday-examples", "cycle-variation", "support", "questions"]) {
     assert.ok(code.includes(`id="${anchor}"`), `Missing legacy anchor: ${anchor}`);
@@ -106,7 +106,7 @@ test("The hormonal cocktail cites cortisol, melatonin and ghrelin separately", (
 test("Guide 1 puts practical windows before deep science and retains all three store-link placements", () => {
   assert.ok(code.indexOf('id="everyday-examples"') < code.indexOf('id="hormonal-cocktail"'));
   assert.match(code, /<WindowPicker \/>/);
-  assert.match(code, /Where is she in her cycle today/);
+  assert.match(code, /Which window might she be in today/);
   assert.match(code, /period-tracking-for-men#get-started/);
   assert.match(code, /pro#compare/);
   const ctas = [...code.matchAll(/<GuideStoreLinks\b[^>]*\/>/g)].map(match => match[0]);

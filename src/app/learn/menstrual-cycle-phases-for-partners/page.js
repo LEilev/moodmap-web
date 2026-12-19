@@ -41,7 +41,7 @@ export default function CyclePhasesForPartnersPage() {
         opening={
           <GuideOpening path={SLUG} readingTime={READING_TIME} label="The science of her cycle"
             heading={<>Menstrual cycle phases{" "}<em>for partners</em></>}
-            lead={<><strong>What changes across her cycle?</strong> Choose a window to explore the science and find one way to help.</>}
+            lead={<><strong>What changes across her cycle?</strong> Pick a window. See what might change for her and one thing you can do today.</>}
             actions={<a href="#phase-overview">Two phases, four stages, six windows <ArrowDown size={18} aria-hidden="true" /></a>}>
             <WindowPicker />
           </GuideOpening>
@@ -57,8 +57,8 @@ export default function CyclePhasesForPartnersPage() {
               <dd>We give the days <strong>just after ovulation</strong> and the <strong>PMS window</strong> their own space. The beginning and end of the luteal phase can feel very different. <SourceNumbers value="2, 3, 29" /></dd></div>
           </dl>
           <aside className={science.earlyProduct} aria-label="Cycle tracking for partners">
-            <h3>Where is she in her cycle today?</h3>
-            <p>Start with a period date she shares and her usual cycle length. MoodMap estimates the day and gives you a hormone explanation and one practical Move for free.</p>
+            <h3>Which window might she be in today?</h3>
+            <p>With her OK, enter the date her last period began and her usual cycle length. MoodMap estimates her cycle day. You get today’s hormone explanation and one free Move, including the WHY.</p>
             <Link href="/learn/period-tracking-for-men#get-started">See the three setup steps →</Link>
             <GuideStoreLinks path={SLUG} compact placement="guide-window-overview" subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
           </aside>

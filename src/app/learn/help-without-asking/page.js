@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RepeatExample } from "../CalendarExamples";
 import MessageCard from "../MessageCard";
 import { PartnerGuide, guideMetadata } from "../PartnerGuide";
 
@@ -11,6 +12,7 @@ const guide = {
   lead: "He may be doing half the chores while you’re still keeping track of all of them. Start with one job he can take over, including remembering when it needs doing.",
   readingTime: "3 min read",
   action: "What makes asking so tiring?",
+  downloadTitle: "He can set this up on his phone.",
   art: "choice",
   example: {
     label: "A text worth getting",
@@ -53,8 +55,10 @@ const guide = {
         <>
           <p>Keep the Tuesday plan every week. Then agree on one extra thing that would make a rough period day easier.</p>
           <blockquote>“When I text you ‘cramps,’ could you take the dog out after dinner? I’d love to have a bath and go straight to bed.”</blockquote>
-          <p>If you’d rather skip the text, he could take the evening walk whenever he sees you reach for the heating pad. Choose a cue you both like.</p>
-          <p>If you want to share dates, he can <Link href="/learn/cycle-app-for-my-boyfriend">use MoodMap on his phone</Link>. With Premium, he can set a reminder like “Check the freezer for an easy dinner” to repeat next cycle. You can also keep your dates private and stick with the heating pad cue.</p>
+          <p>If you’d rather keep your dates private and skip the text, agree on a cue. When you reach for the heating pad, he grabs the leash.</p>
+          <p>Maybe the job you want him to take over is dinner on the first day of your period, whatever day of the week that falls on. If you’d like to share dates, he can put the job on his own calendar. He picks the time and writes the reminder. You get to forget about dinner.</p>
+          <RepeatExample />
+          <p><Link href="/learn/cycle-app-for-my-boyfriend#reminders">See how he can set his own reminders →</Link></p>
         </>
       ),
     },

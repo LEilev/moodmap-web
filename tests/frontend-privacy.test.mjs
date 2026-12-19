@@ -216,3 +216,49 @@ test("delegated link classification distinguishes store, Premium and checkout cl
   assert.ok(dom.window.localStorage.getItem(CONSENT_KEY) === null);
   dom.window.close();
 });
+
+test("optional inline demo trial assigns only consenting guide visits and keeps the arm through Premium", () => {
+  for (const [byte, arm] of [[127, "A"], [128, "B"]]) {
+    const dom = browser("/learn/support-partner-during-pms#listen");
+    const win = dom.window;
+    const controller = createAnalyticsController(win, "G-TEST1234", true);
+    const root = win.document.documentElement;
+    Object.defineProperty(win.crypto, "getRandomValues", { value: array => array.fill(byte) });
+    assert.equal(controller.pageView(), false);
+    assert.equal(win.sessionStorage.length, 0);
+    assert.equal(root.dataset.mmPreview, undefined);
+    saveConsent(win, { analytics: true, referral: false });
+    assert.ok(controller.pageView());
+    assert.equal(events(win)[0][2].guide_variant, arm);
+    assert.equal(root.dataset.mmPreview, arm);
+    controller.track("premium_click", { guide_variant: "ignore", text: "secret" });
+    win.history.replaceState({}, "", "/pro#phase-pms");
+    const pro = createAnalyticsController(win, "G-TEST1234", true);
+    pro.pageView();
+    pro.track("store_click", { platform: "android" });
+    assert.deepEqual(events(win).map(row => row[2].guide_variant), [arm, arm, arm, arm]);
+    win.history.replaceState({}, "", "/learn/help-without-asking");
+    pro.track("guide_copy", { guide_variant: "ignore", note: "secret" });
+    assert.equal(events(win).at(-1)[2].guide_variant, undefined);
+    assert.doesNotMatch(JSON.stringify(events(win)), /#listen|#phase-pms|ignore|secret/);
+    saveConsent(win, { analytics: false, referral: false });
+    pro.disable();
+    assert.equal(win.sessionStorage.getItem("mm_guide_preview_v1"), null);
+    assert.equal(root.dataset.mmPreview, undefined);
+    dom.window.close();
+  }
+});
+
+test("direct Premium, blocked storage and a disabled test keep the full example unassigned", () => {
+  for (const mode of ["pro", "blocked", "off"]) {
+    const dom = browser(mode === "pro" ? "/pro" : "/learn/support-partner-during-pms");
+    const win = dom.window;
+    saveConsent(win, { analytics: true, referral: false });
+    if (mode === "blocked") Object.defineProperty(win, "sessionStorage", { get() { throw new Error("blocked"); } });
+    const controller = createAnalyticsController(win, "G-TEST1234", mode !== "off");
+    assert.ok(controller.pageView());
+    assert.equal(events(win)[0][2].guide_variant, undefined);
+    assert.equal(win.document.documentElement.dataset.mmPreview, undefined);
+    dom.window.close();
+  }
+});

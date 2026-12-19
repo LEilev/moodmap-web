@@ -1,3 +1,4 @@
+import { PREVIEW_TEST, guideVariant, clearGuideVariant } from "./guide-preview-test.mjs";
 import { hasConsent } from "./site-consent.mjs";
 
 export const SITE_ORIGIN = "https://moodmap-app.com";
@@ -92,7 +93,7 @@ export function clickEventForLink(anchor, currentUrl = SITE_ORIGIN) {
   return null;
 }
 
-export function createAnalyticsController(win, measurementId) {
+export function createAnalyticsController(win, measurementId, previewTest = PREVIEW_TEST) {
   const id = /^G-[A-Z0-9]{4,20}$/i.test(measurementId || "") ? measurementId : "";
   let initialized = false;
   let lastPath = null;
@@ -141,6 +142,10 @@ export function createAnalyticsController(win, measurementId) {
   function track(name, params) {
     const safe = sanitizeAnalyticsEvent(name, params);
     if (!safe || !enable()) return false;
+    if (previewTest) {
+      const arm = guideVariant(win, safePagePath(win.location.pathname), name);
+      if (arm) safe.guide_variant = arm;
+    }
     win.gtag("event", name, { ...safe, ...context(), send_to: id, transport_type: "beacon" });
     return true;
   }
@@ -155,6 +160,7 @@ export function createAnalyticsController(win, measurementId) {
   }
 
   function disable() {
+    if (previewTest && !hasConsent(win, "analytics")) clearGuideVariant(win);
     if (id) win[`ga-disable-${id}`] = true;
     lastPath = null;
   }

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LockScreenExample } from "../CalendarExamples";
 import { PartnerGuide, guideMetadata } from "../PartnerGuide";
 
 const guide = {
@@ -6,7 +7,7 @@ const guide = {
   title: "Can You Track Her Period Without Sharing an App?",
   heading: ["Can you track her period", "without sharing an app?"],
   label: "Privacy and setup",
-  description: "How to keep cycle dates and reminders private on your own phone, from shared calendars and lock screen previews to changing or deleting notes.",
+  description: "Track her period on your own phone with the dates she shares. See how to update them, avoid a shared calendar and hide note text on your lock screen.",
   lead: "Yes. She can keep her app to herself. Agree on what she wants you to remember, where you’ll save it and who else might see a reminder.",
   readingTime: "2 min read",
   action: "Check what’s private",
@@ -41,13 +42,15 @@ const guide = {
       id: "lock-screen", label: "Lock screen", title: "Who else could read the reminder?",
       body: (
         <>
-          <p>Imagine your phone lighting up on the table at dinner. Before you save a personal reminder, check what someone sitting beside you could read.</p>
+          <p>Your phone lights up at dinner. What can the person next to you read? Try hiding the note below.</p>
+          <LockScreenExample />
+          <p>Your phone’s notification settings also control what appears on the lock screen.</p>
           <ul>
-            <li>In MoodMap, turn off <strong>Show note text on the lock screen</strong> to hide your wording. Discreet mode also hides note text.</li>
             <li>On <a href="#source-1">iPhone</a>, look for Show Previews under Notifications and choose When Unlocked or Never.</li>
             <li>On <a href="#source-2">Android</a>, check the lock screen options under Notifications. Available controls vary by phone.</li>
           </ul>
           <p>Anyone who uses your unlocked phone may still see saved notes. On a shared device, agree on what belongs there before saving anything. See <Link href="/privacy-policy#section1">how MoodMap handles data</Link>.</p>
+          <p><Link href="/learn/period-tracking-for-men#get-started">Set up MoodMap on your phone →</Link></p>
         </>
       ),
     },

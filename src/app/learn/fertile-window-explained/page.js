@@ -1,4 +1,5 @@
 import Link from "next/link";
+import FertileWindow from "./FertileWindow";
 import { PartnerGuide, guideMetadata } from "../PartnerGuide";
 
 const guide = {
@@ -14,7 +15,7 @@ const guide = {
   example: {
     label: "Two calendar labels",
     title: "One event. Several days.",
-    body: "If Friday is the estimated day of ovulation, the fertile window starts the Sunday before.",
+    body: "If ovulation happens on Friday, the six-day fertile window starts the Sunday before.",
   },
   sections: [
     {
@@ -45,13 +46,14 @@ const guide = {
       title: "Why does MoodMap show seven days?",
       body: (
         <>
-          <p>MoodMap shows a wider estimate around the predicted date. If the app estimates ovulation on day 14, here’s how to read the two windows.</p>
+          <p>The six-day fertile window ends on ovulation day. MoodMap can only estimate that date, so its calendar highlights one extra day afterward.</p>
           <ul>
-            <li><strong>Ovulation window, days 13–15.</strong> These three days surround the estimate. Ovulation itself is a single event.</li>
-            <li><strong>Fertile window, days 9–15.</strong> The calendar includes the five days before the estimate, the estimated day and one extra day afterward.</li>
+            <li><strong>Fertile window, days 9–15.</strong> If the estimate is day 14, count back five days to day 9 and forward one day to day 15.</li>
+            <li><strong>Ovulation window, days 13–15.</strong> These three days surround the same estimate. Ovulation itself is a single event.</li>
           </ul>
-          <p>That extra day is part of <Link href="/intelligence#how-the-model-works">MoodMap’s calendar model</Link>. The highlights are estimates. Pregnancy is possible even on an unmarked day.</p>
-          <p><strong>Use MoodMap to understand her cycle.</strong> For contraception or fertility planning, ask a healthcare professional which method fits your situation.</p>
+          <p>Try a 28-day cycle, then switch to 30 days. Watch which dates move.</p>
+          <FertileWindow />
+          <p>For contraception or fertility planning, ask a healthcare professional which method fits your situation.</p>
           <p id="connection">If you’re wondering whether she might feel more interested in sex around this time, read <Link href="/learn/hormones-attraction-and-intimacy#desire">how desire can change across the cycle</Link>.</p>
         </>
       ),

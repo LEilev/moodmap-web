@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HormoneChart, { estradiolStudy } from "./HormoneChart";
 import { PartnerGuide, guideMetadata } from "../PartnerGuide";
 
 const guide = {
@@ -23,9 +24,10 @@ const guide = {
       title: "What do estrogen and progesterone do?",
       body: (
         <>
-          <p><strong>Estrogen helps rebuild the lining of the uterus.</strong> Estradiol, a form of estrogen, rises as an egg matures. It reaches its main peak just before ovulation, when the ovary releases the egg.</p>
+          <p><strong>Estrogen helps rebuild the lining of the uterus.</strong> Estradiol, a form of estrogen, rises as an egg matures. It reaches its main peak just before <Link href="/learn/menstrual-cycle-phases-for-partners#window-ovulation">ovulation</Link>, when the ovary releases the egg.</p>
           <p><strong>Progesterone helps prepare that lining for a possible pregnancy.</strong> It rises after ovulation, around the time estradiol makes a second, smaller climb. If pregnancy doesn’t occur, both hormones fall and her period begins. <a href="#source-1">[1]</a></p>
-          <p>That gives you a way to read a <Link href="/learn/menstrual-cycle-phases-for-partners">cycle chart</Link>. The interesting part for your relationship is how she feels as those levels change.</p>
+          <p>Follow the same two lines from Day 8 to Day 21. What’s changed?</p>
+          <HormoneChart />
         </>
       ),
     },
@@ -62,7 +64,7 @@ const guide = {
           <p>Find out what she still wants to do. If she’s excited about the hike and dreading the group, you’ve already got a date.</p>
           <blockquote>“I’ll tell the guys we’re doing our own thing. Want to take the trail past the bakery?”</blockquote>
           <p>Later, ask what made the difference. Maybe it was the quiet. Maybe it was getting a whole morning with you. Remember that part when you plan the next one.</p>
-          <p>With the dates she shares, <Link href="/learn/period-tracking-for-men">MoodMap estimates her cycle phase</Link> and explains the day’s hormone pattern. You can save an idea like “Bakery walk, just us” in your calendar and set a reminder before Saturday. <Link href="/pro#phase-pms" data-mm-placement="guide-preview">Preview a PMS notification →</Link></p>
+          <p>With the dates she shares, <Link href="/learn/period-tracking-for-men">MoodMap estimates her cycle phase</Link> and explains the day’s hormone pattern. Save “Bakery walk, just us” in MoodMap and set a reminder for Friday.</p>
         </>
       ),
     },
@@ -81,6 +83,7 @@ const guide = {
     { title: "U.S. Office on Women’s Health — Premenstrual syndrome.", url: "https://womenshealth.gov/menstrual-cycle/premenstrual-syndrome" },
     { title: "NHS — Period pain.", url: "https://www.nhs.uk/symptoms/period-pain/" },
     { title: "Arslan et al. (2021). Ovulation and sexual desire in over 26,000 diary entries.", url: "https://pubmed.ncbi.nlm.nih.gov/30148371/" },
+    estradiolStudy,
   ],
   related: [
     { label: "How to support her during PMS", href: "/learn/support-partner-during-pms" },

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { lutealRead } from "../../../lib/move-examples.mjs";
+import GuideMove from "../GuideMove";
 import { PartnerGuide, guideMetadata } from "../PartnerGuide";
 
 const guide = {
@@ -40,7 +42,9 @@ const guide = {
         <>
           <p>Think about the difference between seeing one person you love and making small talk with twenty. One can sound wonderful on the same evening the other sounds exhausting.</p>
           <p>In a 2025 study, women reported a stronger desire for company during the luteal phase, especially with people close to them. <a href="#source-3">[3]</a> In a relationship, <Link href="/learn/hormones-attraction-and-intimacy#closeness">feeling close</Link> can be as simple as sitting together on the porch after dinner.</p>
-          <p>Listen for the part of the plan she still wants. “Could we skip the party?” leaves a whole evening open. “I’d love an hour to myself” tells you exactly where to start.</p>
+          <p>What if you made it to the party? She’s reaching for her coat with one hand. She’s holding yours with the other.</p>
+          <GuideMove move={lutealRead} when="Luteal phase" href="/pro#moves" linkText="Try the Command Deck" />
+          <p>“What sounds good when we get home?” If she says she wants an hour to herself, give her the hour.</p>
         </>
       ),
     },

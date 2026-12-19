@@ -1,3 +1,5 @@
+import { DAILY_EXAMPLES } from "../../../lib/notification-examples.mjs";
+import { dayOneRead } from "../../../lib/move-examples.mjs";
 import { Fragment } from "react";
 import Link from "next/link";
 import { ArrowDown, Coffee, Eye, Feather, Heart, Bell, ArrowRight } from "lucide-react";
@@ -17,9 +19,9 @@ const moves = [
     why: "She can be counting the minutes until she sees you and dreading a room full of voices.",
   },
   {
-    lane: "READ", Icon: Eye, title: "Ten minutes is an invitation.",
-    action: "She asks for ten minutes together before she falls asleep. Turn off the TV and join her.",
-    why: "She can be done with the day and still want you. Take the invitation and the bedtime seriously.",
+    lane: "READ", Icon: Eye, title: "Which part did she cancel?",
+    action: "“I’ve been looking forward to tonight all week. I just can’t do that restaurant.” Read it again. The restaurant is the part she wants to change.",
+    why: "It’s easy to hear the last sentence and forget the first one.",
   },
   {
     lane: "BOND", Icon: Heart, title: "Lower the volume. Keep the voltage.",
@@ -71,12 +73,7 @@ const guide = {
       title: "Which app is better for men?",
       body: (
         <>
-          <p><strong>MoodMap is the better choice for men who want to understand how she might feel today and know what to do about it.</strong></p>
-          <p>Take <Link href="/learn/menstrual-cycle-phases-for-partners#window-menstruation">the first day of her period</Link>. Her mood can lift just as the cramps kick in. She’s laughing at your story, then she doubles over halfway through the punch line.</p>
-          <blockquote>Her mood and her uterus keep different clocks.</blockquote>
-          <p>Pause the story. Check in. Get the heating pad if she wants it. When she asks, “So what happened next?” pick up right where you left off.</p>
-          <p><strong>She can keep Flo. You can start today.</strong> Enter the period start date and usual cycle length she shares with you. Get one free Move every day, including the reason it helps.</p>
-          <p>Flo for Partners pairs with her account for shared calendar access, pregnancy updates and support tips. <a href="#source-1">[1]</a></p>
+          <p><strong>She can keep Flo.</strong> Want to follow the calendar she updates? Flo for Partners lets her share it with you. <a href="#source-1">[1]</a> Prefer to enter the dates she shares and get one free Move a day on your own phone? Try MoodMap.</p>
           <p className={ui.disclosure}>We make MoodMap. We compared <Link href="/pro">our Free and Premium plans</Link> with Flo’s published partner features, linked below.</p>
           <Comparison
             headers={["What matters", "MoodMap", "Flo for Partners"]}
@@ -101,16 +98,19 @@ const guide = {
           <p>You booked the table two weeks ago. At five, she texts, “I’ve been looking forward to tonight all week. I just can’t do that restaurant.”</p>
           <div className={ui.notification}>
             <span><Bell size={16} aria-hidden="true" /> MoodMap Premium · PMS notification</span>
-            <strong>DON&apos;T BREATHE</strong>
-            <p>Before her period, some women find sounds like chewing harder to tolerate.</p>
-            <p>If she&apos;s overloaded, kill the noise, not the conversation.</p>
+            <strong>{DAILY_EXAMPLES.pms.hook}</strong>
+            <p>{DAILY_EXAMPLES.pms.body} <span>{DAILY_EXAMPLES.pms.premiumAddition}</span></p>
           </div>
           <p><strong>Daily Brief.</strong> Before her period, everyday sounds can feel unusually intense. Imagine a dozen conversations, clattering plates and a speaker right above your table. <a href="#source-6">[6]</a></p>
-          <p><strong>Risk Assessment.</strong> You hear “I don’t want to see you.” Read the first half of her text again.</p>
+          <p><strong>Risk Assessment.</strong> You’re about to cancel the whole date.</p>
           <p><strong>Your Move.</strong> Call the restaurant. Ask if you can get her favorite dish to go. Then text her.</p>
           <blockquote>“I can get your favorite ravioli to go. Still want to dress up for dinner in our kitchen?”</blockquote>
           <p>That’s one <strong>PLAN</strong> Move. Open the Command Deck for <strong>READ</strong>, <strong>BOND</strong> and <strong>SELF</strong> too. Try all four <a href="#command-deck">at the top of this page</a>.</p>
-          <Link className={ui.inline} href="/pro#moves">See a different day in the Command Deck <ArrowRight size={17} aria-hidden="true" /></Link>
+          <h3>What changes on Day 1?</h3>
+          <p>Take <Link href="/learn/menstrual-cycle-phases-for-partners#window-menstruation">the first day of her period</Link>. Her mood can lift just as the cramps kick in. She’s laughing at your story, then she doubles over halfway through the punch line.</p>
+          <blockquote>{dayOneRead.title}</blockquote>
+          <p>Pause the story. Check in. Get the heating pad if she wants it. When she asks, “So what happened next?” pick up right where you left off.</p>
+          <Link className={ui.inline} href="/pro#moves">Try four Day 1 Moves <ArrowRight size={17} aria-hidden="true" /></Link>
         </>
       ),
     },
@@ -121,8 +121,8 @@ const guide = {
       body: (
         <>
           <p>Take appetite. In a <a href="#source-7">review of 15 datasets covering 330 women</a>, participants ate about 168 more calories a day on average in the luteal phase than in the follicular phase. That’s a group average. Her favorite chocolate is a detail you already know.</p>
-          <p>One MoodMap Premium notification puts it this way.</p>
-          <blockquote>“Finish her chocolate? Replace it before she’s home.”</blockquote>
+          <p>Here’s the tip Premium adds to that day’s notification.</p>
+          <blockquote>{DAILY_EXAMPLES.chocolate.premiumAddition}</blockquote>
           <p>The number comes from the research. The chocolate advice is ours. <strong>MoodMap Science puts 94 questions in your pocket.</strong> Search a topic, read the findings and follow the original sources. Want to go deeper? Start with <Link href="/learn/hormones-attraction-and-intimacy">desire and intimacy</Link>.</p>
           <p>Flo has its own <a href="#source-8">research team</a> and medically reviewed partner content. MoodMap puts the WHY right under each Move. You can see what makes a particular suggestion worth trying today.</p>
         </>
