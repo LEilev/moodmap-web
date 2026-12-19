@@ -1,0 +1,211 @@
+// Public, untrusted usage counts. These are never proof of payment or entitlement.
+// Keep the mobile schema and server allowlist identical. No free-form properties.
+import { createHash, timingSafeEqual } from "node:crypto";
+import schema from "./app-metrics-schema.json" with { type: "json" };
+
+const DAY = 86400000;
+const MAX_BODY = 20 * 1024;
+const MAX_REPORT = 9000;
+const BATCH_ROWS = 40;
+const PER_ROW = 50;
+const DAY_LIMIT = 20000;
+const FIELD_LIMIT = 2500;
+const RATE_LIMIT = 240;
+const PREFIX = "mm:{metrics-v1}:";
+const dimensions = ["event", "source", "plan", "age", "detail"];
+const allowed = dimensions.map((name) => new Set(schema[name]));
+const rowFields = [...dimensions, "n"];
+const envelope = ["v", "batch", "platform", "version", "build", "rows"];
+const json = /^application\/json(?:\s*;\s*charset=(?:utf-8|"utf-8"))?$/i;
+
+function reply(status, body, headers = {}) {
+  const options = { status, headers: {
+    "Cache-Control": "private, no-store, max-age=0",
+    "X-Content-Type-Options": "nosniff",
+    "X-Robots-Tag": "noindex, nofollow",
+    "Referrer-Policy": "no-referrer",
+    ...headers,
+  } };
+  return body === undefined ? new Response(null, options) : Response.json(body, options);
+}
+
+function configured(redis, env) {
+  return redis && env.MM_METRICS_ENABLED === "1" &&
+    /^[A-Za-z0-9._~+/=-]{32,256}$/.test(env.MM_METRICS_REPORT_TOKEN ?? "");
+}
+
+function exactKeys(value, keys) {
+  return value !== null && typeof value === "object" && !Array.isArray(value) &&
+    Object.keys(value).length === keys.length && keys.every((k) => Object.hasOwn(value, k));
+}
+
+function validBuild(platform, version, build) {
+  return (platform === "android" || platform === "ios") && version === "5.1.1" &&
+    typeof build === "string" && build.length <= 20 &&
+    (build === "unknown" || /^\d{1,10}(?:\.\d{1,10}){0,2}$/.test(build));
+}
+
+function validDimensions(values) {
+  return values.length === dimensions.length && values.every((value, i) =>
+    typeof value === "string" && !value.includes("|") && allowed[i].has(value));
+}
+
+function counters(batch) {
+  if (!exactKeys(batch, envelope) || batch.v !== 1 ||
+      typeof batch.batch !== "string" || !/^[a-f0-9]{32}$/.test(batch.batch) ||
+      !validBuild(batch.platform, batch.version, batch.build) ||
+      !Array.isArray(batch.rows) || batch.rows.length < 1 || batch.rows.length > BATCH_ROWS) return null;
+  const fields = new Map();
+  for (const row of batch.rows) {
+    if (!exactKeys(row, rowFields) || !Number.isInteger(row.n) || row.n < 1 || row.n > PER_ROW) return null;
+    const values = dimensions.map((key) => row[key]);
+    if (!validDimensions(values)) return null;
+    const field = [batch.platform, batch.version, batch.build, ...values].join("|");
+    // Split client counters can share a cell. Forty rows of 50 permit at most 2,000.
+    fields.set(field, (fields.get(field) || 0) + row.n);
+  }
+  return Array.from(fields).flat();
+}
+
+// Enforce the byte cap on the actual stream even without Content-Length.
+async function readBatch(request) {
+  if (!request.body) throw new Error();
+  const reader = request.body.getReader();
+  const decoder = new TextDecoder("utf-8", { fatal: true });
+  let bytes = 0;
+  let text = "";
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      bytes += value.byteLength;
+      if (bytes > MAX_BODY) {
+        void reader.cancel().catch(() => {});
+        return null;
+      }
+      text += decoder.decode(value, { stream: true });
+    }
+    return { value: JSON.parse(text + decoder.decode()) };
+  } finally {
+    reader.releaseLock();
+  }
+}
+
+// One write operation, including deduplication across UTC midnight. No IP,
+// device key or ID is used for rate limits. Only accepted batches create keys.
+// The short-lived dedupe key contains a digest of a random per-submission nonce.
+// All keys share a cluster hash tag. Field names are unique within a batch.
+const record = `
+if redis.call("EXISTS", KEYS[2]) == 1 then return 0 end
+if tonumber(redis.call("GET", KEYS[3]) or "0") >= tonumber(ARGV[2]) then return -1 end
+if tonumber(redis.call("GET", KEYS[4]) or "0") >= tonumber(ARGV[3]) then return -2 end
+local fields = redis.call("HLEN", KEYS[1])
+if fields + (#ARGV - 4) / 2 > tonumber(ARGV[4]) then
+  for i = 5, #ARGV, 2 do
+    if redis.call("HEXISTS", KEYS[1], ARGV[i]) == 0 then fields = fields + 1 end
+  end
+  if fields > tonumber(ARGV[4]) then return -2 end
+end
+for i = 5, #ARGV, 2 do redis.call("HINCRBY", KEYS[1], ARGV[i], ARGV[i+1]) end
+redis.call("EXPIREAT", KEYS[1], ARGV[1])
+redis.call("SET", KEYS[2], "1", "EX", 172800)
+if redis.call("INCR", KEYS[3]) == 1 then redis.call("EXPIRE", KEYS[3], 120) end
+if redis.call("INCR", KEYS[4]) == 1 then redis.call("EXPIRE", KEYS[4], 86400) end
+return 1
+`;
+
+const utcDate = (ms) => new Date(ms).toISOString().slice(0, 10);
+const dayKey = (date) => PREFIX + "day:" + date;
+
+export async function ingestAppMetrics(request, { redis, env, now = Date.now() }) {
+  if (!configured(redis, env)) return reply(503);
+  if (new URL(request.url).search) return reply(400);
+  if (!json.test(request.headers.get("content-type") ?? "") ||
+      !/^identity$/i.test(request.headers.get("content-encoding") || "identity")) return reply(415);
+  const size = request.headers.get("content-length");
+  if (size !== null && (!/^\d+$/.test(size) || Number(size) > MAX_BODY)) return reply(413);
+  let body;
+  try {
+    body = await readBatch(request);
+  } catch {
+    return reply(400);
+  }
+  if (!body) return reply(413);
+  const fields = counters(body.value);
+  if (!fields) return reply(400);
+
+  const date = utcDate(now);
+  const start = Math.floor(now / DAY) * DAY;
+  const digest = createHash("sha256").update(body.value.batch).digest("hex");
+  const keys = [
+    dayKey(date), PREFIX + "once:" + digest,
+    PREFIX + "minute:" + Math.floor(now / 60000), PREFIX + "volume:" + date,
+  ];
+  try {
+    const status = await redis.eval(record, keys, [
+      (start + 90 * DAY) / 1000, RATE_LIMIT, DAY_LIMIT, FIELD_LIMIT, ...fields,
+    ]);
+    if (status === 1 || status === 0) return reply(204);
+    if (status === -1 || status === -2) {
+      const wait = status === -1 ? 60 : Math.ceil((start + DAY - now) / 1000);
+      return reply(429, undefined, { "Retry-After": String(wait) });
+    }
+  } catch { /* No request, error details or raw Redis URLs in logs. */ }
+  return reply(503);
+}
+
+function reportDays(query, now) {
+  for (const key of query.keys()) {
+    if ((key !== "days" && key !== "end") || query.getAll(key).length !== 1) return null;
+  }
+  const span = query.get("days") ?? "28";
+  const date = query.get("end") ?? utcDate(now);
+  if (!/^(?:[1-9]|[1-8]\d|90)$/.test(span) || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+  const end = Date.parse(date + "T00:00:00Z");
+  const first = end - (Number(span) - 1) * DAY;
+  if (!Number.isFinite(end) || utcDate(end) !== date || end > now ||
+      first < (Math.floor(now / DAY) - 89) * DAY) return null;
+  return Array.from({ length: Number(span) }, (_, i) => utcDate(first + i * DAY));
+}
+
+function authorized(request, expected) {
+  const bearer = request.headers.get("authorization") ?? "";
+  if (!/^Bearer [A-Za-z0-9._~+/=-]{32,256}$/i.test(bearer)) return false;
+  const given = Buffer.from(bearer.slice(7));
+  const secret = Buffer.from(expected);
+  return given.length === secret.length && timingSafeEqual(given, secret);
+}
+
+export async function reportAppMetrics(request, { redis, env, now = Date.now() }) {
+  if (!configured(redis, env)) return reply(503);
+  if (!authorized(request, env.MM_METRICS_REPORT_TOKEN)) {
+    return reply(401, undefined, { "WWW-Authenticate": "Bearer" });
+  }
+  const dates = reportDays(new URL(request.url).searchParams, now);
+  if (!dates) return reply(400);
+  const rows = [];
+  try {
+    for (let i = 0; i < dates.length; i += 8) {
+      const group = dates.slice(i, i + 8);
+      const pipeline = redis.pipeline();
+      for (const date of group) pipeline.hgetall(dayKey(date));
+      const result = await pipeline.exec();
+      if (!Array.isArray(result) || result.length !== group.length) return reply(503);
+      for (const [index, hash] of result.entries()) {
+        if (hash === null) continue;
+        if (typeof hash !== "object" || Array.isArray(hash)) return reply(503);
+        for (const [field, n] of Object.entries(hash)) {
+          const [platform, version, build, ...values] = field.split("|");
+          if (!validBuild(platform, version, build) || !validDimensions(values) ||
+              !Number.isSafeInteger(n) || n < 1 || n > DAY_LIMIT * BATCH_ROWS * PER_ROW) return reply(503);
+          if (rows.length >= MAX_REPORT) return reply(413, { error: "shorten_window" });
+          const [event, source, plan, age, detail] = values;
+          rows.push({ date: group[index], platform, version, build, event, source, plan, age, detail, n });
+        }
+      }
+    }
+  } catch {
+    return reply(503);
+  }
+  return reply(200, { v: 1, rows });
+}

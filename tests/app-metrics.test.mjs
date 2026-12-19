@@ -1,0 +1,179 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { ingestAppMetrics, reportAppMetrics } from "../src/lib/app-metrics.mjs";
+
+const env = { MM_METRICS_ENABLED: "1", MM_METRICS_REPORT_TOKEN: "only-in-this-test".repeat(3) };
+const now = Date.parse("2026-12-19T23:59:59Z");
+const row = { event: "mm_paywall_screen_viewed", source: "risk", plan: "none", age: "d0", detail: "none", n: 1 };
+const entry = { v: 1, batch: "0123456789abcdef".repeat(2), platform: "android", version: "5.1.1", build: "311", rows: [row] };
+const url = "https://moodmap-app.com/api/app-metrics";
+const payload = (data, headers = {}, query = "") => new Request(url + query, {
+  method: "POST",
+  headers: { "Content-Type": "application/json; charset=utf-8", ...headers },
+  body: typeof data === "string" || data instanceof Uint8Array ? data : JSON.stringify(data),
+});
+const report = (query, auth = "Bearer " + env.MM_METRICS_REPORT_TOKEN) =>
+  new Request(url + "/report" + query, { headers: { Authorization: auth } });
+
+function stub() {
+  const writes = [], reads = [];
+  return {
+    reads, writes, results: new Map(),
+    async eval(script, keys, args) {
+      writes.push({ script, keys, args });
+      return 1;
+    },
+    pipeline() {
+      const keys = [];
+      return {
+        hgetall(key) { keys.push(key); reads.push(key); return this; },
+        exec: async () => keys.map(key => this.results.get(key) ?? null),
+      };
+    },
+  };
+}
+
+test("app metrics stay disabled without server opt-in, Redis and a dedicated report secret", async () => {
+  const redis = stub();
+  for (const config of [
+    { redis, env: {} },
+    { redis: null, env },
+    { redis, env: { ...env, MM_METRICS_ENABLED: "0" } },
+    { redis, env: { ...env, MM_METRICS_REPORT_TOKEN: "too-short" } },
+    { redis, env: { ...env, MM_METRICS_REPORT_TOKEN: " ".repeat(64) } },
+  ]) {
+    assert.equal((await ingestAppMetrics(payload(entry), config)).status, 503);
+    assert.equal((await reportAppMetrics(report(""), config)).status, 503);
+  }
+  assert.equal(redis.writes.length + redis.reads.length, 0);
+});
+
+test("ingress writes only validated dimensions and anonymous counters, using the UTC server day", async () => {
+  const redis = stub();
+  const result = await ingestAppMetrics(payload({ ...entry, rows: [row, { ...row, n: 2 }] }, {
+    Cookie: "user=private", "User-Agent": "Device model", "x-forwarded-for": "127.0.0.1",
+  }), { redis, env, now });
+  assert.equal(result.status, 204);
+  assert.match(result.headers.get("cache-control"), /no-store/);
+  assert.equal(result.headers.get("access-control-allow-origin"), null);
+  assert.equal(result.headers.get("set-cookie"), null);
+  assert.equal(redis.writes.length, 1);
+  const { keys, args } = redis.writes[0];
+  assert.equal(keys[0], "mm:{metrics-v1}:day:2026-12-19");
+  assert.equal(args[0] * 1000, Date.parse("2027-03-19T00:00:00Z"));
+  assert.deepEqual(args.slice(4), ["android|5.1.1|311|mm_paywall_screen_viewed|risk|none|d0|none", 3]);
+  const retained = JSON.stringify({ keys, args });
+  assert.doesNotMatch(retained, /127\.0\.0\.1|Device model|private|only-in-this-test|0123456789abcdef/);
+  const ios = { ...entry, platform: "ios", build: "1.0.313" };
+  assert.equal((await ingestAppMetrics(payload(ios), { redis, env, now: now + 2000 })).status, 204);
+  assert.equal(redis.writes[1].keys[0], "mm:{metrics-v1}:day:2026-12-20");
+  assert.equal(keys[1], redis.writes[1].keys[1]); // same nonce across midnight
+  assert.ok(redis.writes[1].args[4].startsWith("ios|5.1.1|1.0.313|"));
+});
+
+test("split counters for the same cell sum without discarding a batch or undercounting a report", async () => {
+  const redis = stub();
+  const key = "mm:{metrics-v1}:day:2026-12-19";
+  const full = { ...row, n: 50 };
+  for (const [rows, total] of [[[full, row], 51], [Array(40).fill(full), 2000]]) {
+    assert.equal((await ingestAppMetrics(payload({ ...entry, rows }), { redis, env, now })).status, 204);
+    const [field, n] = redis.writes.at(-1).args.slice(4);
+    assert.equal(n, total);
+    redis.results.set(key, { [field]: 20000 * total });
+    const response = await reportAppMetrics(report("?days=1"), { redis, env, now });
+    assert.equal(response.status, 200);
+    assert.equal((await response.json()).rows[0].n, 20000 * total);
+  }
+});
+
+test("unexpected fields, identifiers, dates, content, invalid counts and out-of-contract builds reject the entire batch", async () => {
+  const redis = stub();
+  for (const input of [
+    null, [], 1, "not JSON", new Uint8Array([0xFF]), { ...entry, v: "1" }, { ...entry, user: 1 },
+    { ...entry, batch: "device" }, { ...entry, platform: "web" }, { ...entry, version: "future" },
+    { ...entry, build: 1 }, { ...entry, build: "1234567890123456789" }, { ...entry, build: "x|y" },
+    { ...entry, rows: [] }, { ...entry, rows: Array(41).fill(row) },
+    ...[
+      null, [], { extra: false }, { n: 0 }, { n: "1" }, { n: 1.5 }, { n: -2 }, { n: 51 },
+      { n: true }, { user_id: "test" }, { request_id: "abc" }, { content_id: "daily.pms.9" },
+      { text: "test" }, { cycle_day: 3 }, { date: "2026-01-01" }, { source: "__proto__" },
+      { event: "unregistered" }, { source: "risk|another" }, { detail: "arbitrary-text" },
+      { plan: { id: "yearly" } }, { age: "2026-12-19" },
+    ].map(change => ({ ...entry, rows: [row, !change || Array.isArray(change) ? change : { ...row, ...change }] })),
+  ]) {
+    assert.equal((await ingestAppMetrics(payload(input), { redis, env, now })).status, 400);
+  }
+  assert.equal(redis.writes.length, 0);
+});
+
+test("ingress rejects queries, non-JSON, content encoding and oversized streams without writing", async () => {
+  const redis = stub();
+  for (const [request, status] of [
+    [payload(entry, {}, "?email=private"), 400],
+    [payload(entry, { "Content-Type": "text/plain" }), 415],
+    [payload(entry, { "Content-Encoding": "gzip" }), 415],
+    [payload(entry, { "Content-Length": "20481" }), 413],
+    [payload(" ".repeat(20481) + JSON.stringify(entry)), 413],
+  ]) {
+    assert.equal((await ingestAppMetrics(request, { redis, env, now })).status, status);
+  }
+  assert.equal(redis.writes.length, 0);
+});
+
+test("retries are acknowledged and limits and storage errors are explicit", async () => {
+  for (const [code, expected] of [[0, 204], [-1, 429], [-2, 429], [null, 503], ["error", 503]]) {
+    const redis = { eval: async () => { if (code === "error") throw new Error("internal"); return code; } };
+    const response = await ingestAppMetrics(payload(entry), { redis, env, now });
+    assert.equal(response.status, expected);
+    if (expected === 429) assert.ok(Number(response.headers.get("retry-after")) >= 1);
+    assert.equal(await response.text(), "");
+  }
+});
+
+test("report requires the exact Bearer token and rejects other filters, dates and oversized windows", async () => {
+  const redis = stub();
+  for (const candidate of ["", "Bearer bad", "Basic " + env.MM_METRICS_REPORT_TOKEN,
+    "Bearer " + env.MM_METRICS_REPORT_TOKEN.replace("only", "else")]) {
+    const response = await reportAppMetrics(report("?token=" + env.MM_METRICS_REPORT_TOKEN, candidate), { redis, env, now });
+    assert.equal(response.status, 401);
+    assert.match(response.headers.get("cache-control"), /no-store/);
+  }
+  for (const filter of ["?token=x", "?days=0", "?days=91", "?days=0x15", "?days=1&days=2", "?days=1.2",
+    "?end=2026-12-20", "?end=2026-11-31", "?days=90&end=2026-12-18", "?days=1&end=2026-12-01&end=2026-12-02"]) {
+    assert.equal((await reportAppMetrics(report(filter), { redis, env, now })).status, 400);
+  }
+  assert.equal(redis.reads.length, 0);
+});
+
+test("report yields aggregates only, supports UTC pagination, and never returns malformed backend data", async () => {
+  const redis = stub();
+  const field = "android|5.1.1|311|mm_paywall_screen_viewed|risk|none|d0|none";
+  const key = "mm:{metrics-v1}:day:2026-12-18";
+  redis.results.set(key, { [field]: 542 });
+  const response = await reportAppMetrics(report("?days=90"), { redis, env, now });
+  assert.equal(response.status, 200);
+  assert.equal(redis.reads.length, 90);
+  assert.equal(response.headers.get("access-control-allow-origin"), null);
+  assert.equal(response.headers.get("set-cookie"), null);
+  assert.match(response.headers.get("cache-control"), /private, no-store/);
+  assert.deepEqual(await response.json(), { v: 1, rows: [{ date: "2026-12-18", platform: "android",
+    version: "5.1.1", build: "311", ...row, n: 542 }] });
+  assert.deepEqual(await (await reportAppMetrics(report("?days=2&end=2026-12-17"), { redis, env, now })).json(),
+    { v: 1, rows: [] });
+  for (const hash of [{ "unexpected|field": 1 }, { [field]: "invalid" }, { [field]: -1 }, true]) {
+    redis.results.set(key, hash);
+    assert.equal((await reportAppMetrics(report(""), { redis, env, now })).status, 503);
+  }
+  redis.pipeline = () => { throw new Error("private"); };
+  assert.equal((await reportAppMetrics(report(""), { redis, env, now })).status, 503);
+});
+
+test("large reports fail explicitly rather than returning truncated totals", async () => {
+  const redis = stub();
+  const hash = {};
+  for (let i = 0; i < 2300; i++) hash["ios|5.1.1|" + i + "|mm_paywall_screen_viewed|risk|none|d0|none"] = 1;
+  for (let d = 16; d < 20; d++) redis.results.set("mm:{metrics-v1}:day:2026-12-" + d, hash);
+  const response = await reportAppMetrics(report("?days=4"), { redis, env, now });
+  assert.equal(response.status, 413);
+  assert.deepEqual(await response.json(), { error: "shorten_window" });
+});

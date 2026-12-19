@@ -149,7 +149,7 @@ export const CONTENT_UPDATES = Object.freeze({
   "/learn/help-without-asking": "2026-12-19",
   "/learn/cycle-app-for-my-boyfriend": "2026-12-19",
   "/support": "2026-12-19",
-  "/privacy-policy": "2026-12-18",
+  "/privacy-policy": "2026-12-19",
   "/terms": "2026-12-18",
 });
 

@@ -31,7 +31,7 @@ const toc = [
   { id: "website", label: "Website privacy choices" },
   { id: "section4", label: "4. Data Security" },
   { id: "section5", label: "5. Data Deletion" },
-  { id: "section6", label: "6. No Medical Records or Diagnostic Data" },
+  { id: "section6", label: "6. No Medical Records or Medical Test Results" },
   { id: "section7", label: "7. Email Notifications (Optional)" },
   { id: "section8", label: "8. Your Rights" },
   { id: "section9", label: "9. Changes to This Policy" },
@@ -170,23 +170,17 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul className="mt-2 list-disc list-inside text-sm text-blue-100 space-y-1.5">
               <li>
-                <strong>Financial Information (Purchase History)</strong>: We
-                collect purchase history through RevenueCat to process in-app
-                purchases and subscriptions. This data is used for app
-                functionality (e.g., validating purchases) and analytics (e.g.,
-                understanding usage patterns).
+                <strong>Purchases and subscriptions.</strong> RevenueCat processes
+                purchase history and identifiers to validate purchases, restore
+                Premium and manage subscriptions. Its subscription reports help us
+                understand sales and renewals. These services operate independently
+                of optional app usage sharing.
               </li>
               <li>
                 <strong>App Information and Performance (Crash Logs)</strong>: We
                 collect crash logs through Expo to monitor app performance,
                 diagnose issues, and improve stability. This data is optional and
                 used solely for analytics.
-              </li>
-              <li>
-                <strong>Device or Other IDs</strong>: We may collect device
-                identifiers to validate purchases and understand app reliability
-                and usage patterns. This data is used for app functionality and
-                analytics.
               </li>
               <li>
                 <strong>Cycle Settings Stored on Device</strong>: MoodMap may store
@@ -201,11 +195,39 @@ export default function PrivacyPolicyPage() {
                 so we can respond to your request.
               </li>
             </ul>
-            <p className="mt-3 text-sm leading-relaxed">
-              <strong>Note:</strong> MoodMap is private by design: no public profile,
-              no partner feed, and no data selling. We do not collect personally
-              identifiable information such as names or email addresses unless you
-              choose to provide it, for example at website checkout or in a support request.
+            <h3 className="mt-4 text-base font-semibold">Optional app usage sharing</h3>
+            <p className="mt-2 text-sm leading-relaxed">
+              Sharing is off by default. If you turn on <strong>Share usage data</strong>,
+              the app starts counting how often people open screens, use features,
+              interact with MoodMap notifications or reach each step of a purchase.
+              You can use the app and buy Premium with sharing off.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              MoodMap receives counts such as how often Risk leads to a Premium offer,
+              which plan people select, whether a purchase succeeds or fails and
+              where delays or errors occur. Counts are grouped by platform, app
+              version and build, and time since installation. Our hosting service
+              may process network information such as your IP address to receive
+              the request. We exclude IP addresses from the counters.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              These reports exclude user and device IDs, transaction IDs, receipts,
+              cycle data, reading IDs, profiles, personal reminders, notes,
+              search queries, questions and notification text. We do not sell your
+              data or use these reports for advertising.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              Your phone stores your choice and remembers which milestones it has
+              counted. Unsent counts expire after 24 hours and are discarded when
+              the app next processes them. Each upload gets a random, single-batch
+              code. We keep a fingerprint of the code for up to 48 hours to avoid
+              counting retries twice. Daily totals expire after 90 days.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              Turn off <strong>Share usage data</strong> in Settings at any time
+              to stop future sharing and clear the counts waiting on your phone.
+              We cannot identify and remove your contribution from totals already
+              combined with other counts. Website privacy choices are separate.
             </p>
           </GlassCard>
 
@@ -279,15 +301,18 @@ export default function PrivacyPolicyPage() {
                 .
               </li>
               <li>
-                <strong>Firebase Analytics</strong>: May be used to understand app
-                usage and reliability patterns. Firebase Analytics data is used
-                for product improvement and diagnostics, not for selling personal
-                information.
-              </li>
-              <li>
-                <strong>PostHog</strong>: May be used for product analytics,
-                reliability, and feature improvement. Analytics are used to
-                improve MoodMap and understand aggregate behavior.
+                <strong>Upstash.</strong> MoodMap uses Upstash to store the daily
+                totals and temporary duplicate checks for optional app usage sharing.
+                See{" "}
+                <a
+                  href="https://upstash.com/trust/privacy"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-white/40 hover:decoration-white/70"
+                >
+                  Upstash&apos;s Privacy Policy
+                </a>
+                .
               </li>
             </ul>
           </GlassCard>
@@ -337,10 +362,10 @@ export default function PrivacyPolicyPage() {
               >
                 support@moodmap-app.com
               </a>
-              . We will process your request in accordance with applicable privacy
-              laws, such as GDPR, and delete your data from our systems and those
-              of our service providers where applicable, such as RevenueCat, Expo,
-              Firebase Analytics, and PostHog, within a reasonable timeframe.
+              . We handle requests under applicable privacy laws and work with our
+              service providers to delete personal data where required. Section 1
+              explains how to clear pending usage counts and when combined totals
+              expire.
             </p>
           </GlassCard>
 
@@ -349,7 +374,7 @@ export default function PrivacyPolicyPage() {
             <IconRing>
               <HeartOff className="h-6 w-6 text-white drop-shadow" aria-hidden />
             </IconRing>
-            <h2 className="text-xl sm:text-2xl font-semibold">6. No Medical Records or Diagnostic Data</h2>
+            <h2 className="text-xl sm:text-2xl font-semibold">6. No Medical Records or Medical Test Results</h2>
             <p className="mt-2 text-sm leading-relaxed">
               MoodMap does not ask for symptom diaries, diagnoses, medical records,
               fertility treatment data, or hormone test results. MoodMap uses
@@ -447,8 +472,8 @@ export default function PrivacyPolicyPage() {
           {/* Avsluttende setning (ordrett) */}
           <GlassCard id="closing">
             <p className="text-sm leading-relaxed">
-              By using the MoodMap app, you agree to the terms of this Privacy
-              Policy.
+              Using MoodMap does not turn on optional sharing. You can review
+              your app choice in Settings and your website choices in the footer.
             </p>
           </GlassCard>
 

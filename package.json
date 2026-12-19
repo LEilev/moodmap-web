@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint .",
     "submit:indexnow": "node scripts/submit-indexnow.mjs",
-    "test": "node --experimental-vm-modules --import tsx --test tests/*.test.*",
+    "test": "node scripts/run-web-tests.mjs",
     "check": "npm run lint && npm test && npm run build && npm run seo:check",
     "seo:check": "node scripts/check-seo.mjs",
     "content:sync": "node scripts/sync-public-content.mjs",
