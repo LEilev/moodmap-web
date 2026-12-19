@@ -1,9 +1,11 @@
 // Public product facts shared by pages, structured data and the public text mirrors.
 // Update from a verified release. These summaries deliberately do not infer exact
 // feature limits or subscription gates from older marketing copy.
+const PRODUCT_NAME = "MoodMap Period Tracker for Men";
+
 export const PRODUCT = Object.freeze({
   brand: "MoodMap",
-  name: "MoodMap: Relationship Timing",
+  name: PRODUCT_NAME,
   premiumName: "MoodMap Premium",
   siteUrl: "https://moodmap-app.com",
   appleAppId: "6746102626",
@@ -25,7 +27,7 @@ export const PRODUCT = Object.freeze({
   ],
   languageNote: "Language availability can vary by app version and platform; check the current store listing.",
   summary:
-    "MoodMap is a period tracker for men. Track your partner’s cycle, understand how hormones can affect her mood, energy and desire, and get practical advice for the day.",
+    `${PRODUCT_NAME} helps boyfriends and husbands follow a partner’s menstrual cycle, understand hormone changes and plan ahead on iPhone or Android.`,
   freeSummary:
     "MoodMap Free includes the cycle calendar, an interactive chart of five hormones and a full explanation of today’s hormone pattern. See her estimated cycle day and phase, preview the Daily Brief and Risk Assessment, and get one complete Move with its WHY. Daily notifications, selected Science answers and up to three saved notes, each with an optional one-time reminder, are also free.",
   premiumSummary:
@@ -48,7 +50,7 @@ export const PRODUCT = Object.freeze({
 
 // Homepage-specific discovery metadata. Keep the official app name unchanged.
 export const HOME_METADATA = Object.freeze({
-  title: "MoodMap – Menstrual Cycle App for Men",
+  title: PRODUCT.name,
   description: "MoodMap is a free period tracker for men. Follow her estimated cycle day, explore the hormone chart and get daily guidance on mood, energy and intimacy.",
 });
 
@@ -152,7 +154,7 @@ export const CONTENT_UPDATES = Object.freeze({
 
 export const PUBLIC_PAGES = Object.freeze([
   { path: "/", title: PRODUCT.name, description: HOME_METADATA.description },
-  { path: "/about", title: "About MoodMap", description: "How MoodMap helps men track a partner’s cycle, understand daily hormone changes and remember what helps. See what’s free and how we write our guides." },
+  { path: "/about", title: `About ${PRODUCT.name}`, description: "How MoodMap helps men track a partner’s cycle, understand daily hormone changes and remember what helps. See what’s free and how we write our guides." },
   { path: "/intelligence", title: "How MoodMap estimates her cycle", description: "See how her period date and cycle length shape the calendar, read the hormone chart and use the Capacity score to plan your evening." },
   { path: "/pro", title: "MoodMap Premium vs Free", description: "See what’s free in MoodMap, from cycle tracking to daily hormone explanations. Compare Premium guidance, notifications, reminders and Science access." },
   { path: "/learn", title: "Guides", description: "Thirteen guides for partners, from reading a hormone chart to sharing the mental load, explaining PMS and choosing a period tracker." },

@@ -9,6 +9,7 @@ import MobileMenu from "../components/MobileMenu";
 import chrome from "../components/SiteChrome.module.css";
 import {
   DEFAULT_META_DESCRIPTION,
+  OFFICIAL_APP_NAME,
   OG_IMAGE_ALT,
   OG_IMAGE_SRC,
   SITE_NAME,
@@ -20,6 +21,7 @@ import {
 
 export const metadata = {
   metadataBase: new URL(SITE_URL),
+  applicationName: OFFICIAL_APP_NAME,
 
   title: {
     default: SITE_TITLE,
@@ -31,6 +33,7 @@ export const metadata = {
   robots: {
     index: true,
     follow: true,
+    "max-image-preview": "large",
   },
 
   openGraph: {
@@ -53,7 +56,7 @@ export const metadata = {
     card: "summary_large_image",
     title: SITE_TITLE,
     description: DEFAULT_META_DESCRIPTION,
-    images: [OG_IMAGE_SRC],
+    images: [{ url: OG_IMAGE_SRC, alt: OG_IMAGE_ALT }],
   },
 
   icons: {
@@ -147,7 +150,7 @@ export default function RootLayout({ children }) {
                 </div>
               </div>
               <div className={chrome.footerBottom}>
-                <p>© 2026 {SITE_NAME}</p>
+                <p>© 2026 {OFFICIAL_APP_NAME}</p>
                 <div className={chrome.legal}>
                   <Link className="mm-link" href="/privacy-policy">Privacy Policy</Link>
                   <Link className="mm-link" href="/terms">Terms</Link>

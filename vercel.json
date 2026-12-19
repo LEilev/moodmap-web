@@ -30,6 +30,10 @@
       "source": "/.well-known/llms.txt",
       "headers": [
         {
+          "key": "Link",
+          "value": "<https://moodmap-app.com/llms.txt>; rel=\"canonical\""
+        },
+        {
           "key": "Content-Type",
           "value": "text/plain; charset=utf-8"
         },

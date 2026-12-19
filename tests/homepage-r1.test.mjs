@@ -9,15 +9,24 @@ const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf
 const home = read("src/app/page.js");
 
 test("Homepage discovery metadata preserves the official app identity and store destinations", () => {
-  assert.equal(HOME_METADATA.title, "MoodMap – Menstrual Cycle App for Men");
+  assert.equal(HOME_METADATA.title, PRODUCT.name);
   assert.match(HOME_METADATA.description, /period tracker for men/i);
   assert.match(HOME_METADATA.description, /free period tracker for men.*estimated cycle day.*hormone chart.*daily guidance/i);
   assert.ok(HOME_METADATA.description.length <= 160);
-  assert.equal(PRODUCT.name, "MoodMap: Relationship Timing");
+  assert.equal(PRODUCT.name, "MoodMap Period Tracker for Men");
+  assert.equal(PRODUCT.brand, "MoodMap");
   assert.equal(PRODUCT.appStoreUrl, "https://apps.apple.com/app/id6746102626");
   assert.equal(PRODUCT.playStoreUrl, "https://play.google.com/store/apps/details?id=com.eilev.moodmapnextgen");
   assert.equal(new URL(PRODUCT.playStoreUrl).searchParams.get("id"), PRODUCT.androidPackage);
   assert.equal(PUBLIC_PAGES.find(({ path }) => path === "/").description, HOME_METADATA.description);
+});
+
+test("The well-known text is an exact mirror of the canonical product overview", () => {
+  assert.equal(read("public/.well-known/llms.txt"), read("public/llms.txt"));
+  const rules = JSON.parse(read("vercel.json")).headers;
+  const mirror = rules.find(rule => rule.source === "/.well-known/llms.txt");
+  assert.equal(mirror.headers.find(header => header.key === "Link").value,
+    `<${PRODUCT.siteUrl}/llms.txt>; rel="canonical"`);
 });
 
 test("Homepage keeps a small content budget and one interactive example cycle", () => {
@@ -81,7 +90,13 @@ test("Homepage connects cycle estimates to everyday action and explains optional
 
 test("Public text mirrors and sitemap stay synchronized with the simplified homepage", async () => {
   for (const file of ["public/llms.txt", "public/.well-known/llms.txt", "public/llms-full.txt"]) {
-    assert.ok(read(file).includes(HOME_METADATA.description), file);
+    const text = read(file);
+    assert.equal(text.split("\n")[0], "# " + PRODUCT.name + (file.endsWith("llms-full.txt") ? " — public product context" : ""), file);
+    for (const expected of [
+      HOME_METADATA.description, PRODUCT.summary, "Official product: " + PRODUCT.name,
+      "Short name: " + PRODUCT.brand, PRODUCT.appStoreUrl, PRODUCT.playStoreUrl, "/pro#compare",
+      ...PUBLIC_PAGES.map(({ path, title }) => `[${title}](${PRODUCT.siteUrl}${path})`),
+    ]) assert.ok(text.includes(expected), file + " is missing " + expected);
   }
   const homepageEntry = read("public/sitemap.xml").match(/<url>\s*<loc>https:\/\/moodmap-app\.com\/<\/loc>([\s\S]*?)<\/url>/);
   assert.ok(homepageEntry, "Homepage must remain in the sitemap");

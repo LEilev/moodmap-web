@@ -16,16 +16,18 @@ const escapeXml = (value) => value.replaceAll("&", "&amp;").replaceAll("<", "&lt
 
 export function buildPublicContent() {
   const identity = `- Official product: ${PRODUCT.name}
+- Short name: ${PRODUCT.brand}
 - Built in Norway
 - Official website: ${PRODUCT.siteUrl}
 - Apple App ID: ${PRODUCT.appleAppId}
 - iOS bundle ID: ${PRODUCT.bundleId}
 - Android package: ${PRODUCT.androidPackage}
 - App languages: ${PRODUCT.languages.map(({ name }) => name).join(", ")}. ${PRODUCT.languageNote}
-- App Store: ${PRODUCT.appStoreUrl}
-- Google Play: ${PRODUCT.playStoreUrl}
+- [Download for iPhone on the App Store](${PRODUCT.appStoreUrl})
+- [Download for Android on Google Play](${PRODUCT.playStoreUrl})
 - Support: ${PRODUCT.supportEmail}`;
   const lanes = list(COMMAND_DECK_LANES.map((lane) => `${lane.name} — ${lane.title}: ${lane.description}`));
+  const start = `[Set up MoodMap](${url("/learn/period-tracking-for-men#get-started")}) or [compare Free and Premium](${url("/pro#compare")}).`;
   const pricing = `${PRODUCT.freeSummary} ${PRODUCT.premiumSummary}
 
 ${PRODUCT.purchaseSummary} ${PRODUCT.purchaseInstructions}
@@ -39,6 +41,8 @@ ${PRODUCT.webPurchaseSummary}`;
 ## Official identity
 
 ${identity}
+
+${start}
 
 ## The daily read
 
@@ -97,6 +101,8 @@ For example, her mood can lift as her period starts while cramps are still bothe
 
 ${identity}
 
+${start}
+
 ## Product vocabulary
 
 - Hormones explains today’s estimated hormone pattern in full for free. Premium also opens readings for other days.
@@ -116,11 +122,11 @@ ${lanes}
 
 ${list(PRODUCT_FEATURES)}
 
-### Free baseline
+### What’s free
 
 ${list(FREE_FEATURES)}
 
-### Premium expansion
+### What Premium adds
 
 ${list(PREMIUM_FEATURES)}
 
@@ -128,7 +134,7 @@ ${pricing}
 
 ### Can I use MoodMap without sharing an app?
 
-Yes. Enter the period start date and usual cycle length your partner shares. She can keep her own app. [Set up MoodMap on your phone](${url("/learn/period-tracking-for-men#get-started")}) or see [what to agree on together](${url("/learn/track-period-without-sharing-an-app")}).
+Yes. Enter the period start date and usual cycle length your partner shares. She can keep her own app. See [what to agree on together](${url("/learn/track-period-without-sharing-an-app")}).
 
 ${PRODUCT.settingsSummary} When her next period starts, [update day one](${url("/learn/period-tracking-for-men#update-a-date")}) to refresh the calendar.
 
@@ -146,7 +152,7 @@ The hormone chart illustrates how estradiol, progesterone, testosterone, LH and 
 
 ${PRODUCT.privacySummary}
 
-The website offers optional analytics controls. See the Privacy Policy for website choices and mobile-app data handling. Premium subscriptions are offered in the app through the App Store or Google Play, with local prices and terms shown before purchase. Manage a store subscription through the store account used to purchase it. ${PRODUCT.webPurchaseSummary} Support is available at ${PRODUCT.supportEmail}.
+See the [Privacy Policy](${url("/privacy-policy")}) for website choices and app data handling. Manage store subscriptions through the account used to purchase them. [Contact support](${url("/support")}) for billing or access questions.
 
 ## Scientific cycle guide
 

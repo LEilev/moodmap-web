@@ -56,7 +56,10 @@ test("Homepage R3.3 keeps an interactive cycle, accurate metadata and both downl
   expect(schema.image).toBe("https://moodmap-app.com/home/little-closer.jpg");
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", schema.image);
   await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", schema.image);
-  expect(schema.name).toBe("MoodMap: Relationship Timing");
+  expect(schema.name).toBe("MoodMap Period Tracker for Men");
+  expect(schema.alternateName).toBe("MoodMap");
+  await expect(page.locator('meta[name="application-name"]')).toHaveAttribute("content", schema.name);
+  await expect(page.locator("footer")).toContainText(schema.name);
   expect(schema.operatingSystem).toBe("iOS, Android");
   expect(schema).not.toHaveProperty("aggregateRating");
   await expectPageGeometry(page);

@@ -1,6 +1,10 @@
 # MoodMap web
 
-Oppdatert 10. november 2026. Next.js-nettstedet for **MoodMap: Relationship Timing**.
+Next.js-nettstedet for **MoodMap Period Tracker for Men**.
+
+Endre fullt produktnavn i `src/lib/product.js` og behold `MoodMap` som kortnavn.
+Kjør `npm run content:sync` og deretter `npm run check`. Etter publisering kan du
+kontrollere domenet med `npm run seo:check -- --live`.
 
 ## Ta i bruk oppdateringspakken
 

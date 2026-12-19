@@ -7,23 +7,18 @@ import {
 
 export const SITE_NAME = PRODUCT.brand;
 export const SITE_URL = PRODUCT.siteUrl;
-export const SITE_TITLE = `${PRODUCT.name} for Men`;
+export const SITE_TITLE = PRODUCT.name;
 export const BRAND_MARK_SRC = "/brand/moodmap-mark.png";
 export const APP_ICON_SRC = "/icon.png";
 export const OG_IMAGE_SRC = "/home/little-closer.jpg";
-export const OG_IMAGE_ALT = "MoodMap, a period tracker for men. Two smiling oval figures hugging inside a cycle of four phases.";
+export const OG_IMAGE_ALT = `Two smiling figures hug inside the four-phase cycle illustration for ${PRODUCT.name}.`;
 export const OFFICIAL_APP_NAME = PRODUCT.name;
 export const APPLE_APP_ID = PRODUCT.appleAppId;
 export const APP_BUNDLE_ID = PRODUCT.bundleId;
 export const ANDROID_PACKAGE_ID = PRODUCT.androidPackage;
 export const SUPPORT_EMAIL = PRODUCT.supportEmail;
 export const DISAMBIGUATION_DESCRIPTION =
-  "MoodMap at moodmap-app.com is a period tracker for men with a cycle calendar, daily hormone explanations, reminders and relationship guidance for partners.";
-export const ENTITY_ALTERNATE_NAMES = [
-  PRODUCT.name,
-  "MoodMap Relationship Timing",
-  "MoodMap menstrual cycle guidance for men",
-];
+  `${PRODUCT.name} at ${SITE_URL} provides a cycle calendar, daily hormone explanations, reminders and relationship guidance for partners.`;
 export const APPSTORE_URL = PRODUCT.appStoreUrl;
 export const PLAYSTORE_URL = PRODUCT.playStoreUrl;
 export const DEFAULT_META_DESCRIPTION = PRODUCT.summary;
@@ -65,14 +60,12 @@ export function organizationJsonLd() {
     "@type": "Organization",
     "@id": `${SITE_URL}#organization`,
     name: SITE_NAME,
-    alternateName: ENTITY_ALTERNATE_NAMES,
-    disambiguatingDescription: DISAMBIGUATION_DESCRIPTION,
     url: SITE_URL,
     logo: absoluteUrl(APP_ICON_SRC),
     email: SUPPORT_EMAIL,
     areaServed: "Worldwide",
     knowsAbout: [
-      "Relationship timing",
+      "Relationship support for partners",
       "Menstrual cycle context",
       "PMS support for partners",
       "Period tracking for men",
@@ -89,6 +82,8 @@ export function websiteJsonLd() {
     "@id": `${SITE_URL}#website`,
     url: SITE_URL,
     name: SITE_NAME,
+    alternateName: PRODUCT.name,
+    about: { "@id": `${SITE_URL}#mobile-application` },
     publisher: { "@id": `${SITE_URL}#organization` },
     inLanguage: "en",
   };
@@ -100,7 +95,7 @@ export function mobileApplicationJsonLd(path = "/") {
     "@type": "MobileApplication",
     "@id": `${SITE_URL}#mobile-application`,
     name: OFFICIAL_APP_NAME,
-    alternateName: ENTITY_ALTERNATE_NAMES,
+    alternateName: PRODUCT.brand,
     disambiguatingDescription: DISAMBIGUATION_DESCRIPTION,
     url: absoluteUrl("/"),
     mainEntityOfPage: { "@type": "WebPage", "@id": absoluteUrl("/") },
@@ -224,7 +219,7 @@ export function aboutPageJsonLd(description) {
     "@context": "https://schema.org",
     "@type": "AboutPage",
     "@id": absoluteUrl(path),
-    name: "About MoodMap",
+    name: `About ${PRODUCT.name}`,
     description,
     url: absoluteUrl(path),
     inLanguage: "en",

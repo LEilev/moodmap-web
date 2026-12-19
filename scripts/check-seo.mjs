@@ -21,6 +21,9 @@ const counts = { pages: 0, articles: 0, links: 0, internal: 0, anchors: 0, schem
   citations: 0, faq: 0, previews: 0, redirects: 0 };
 const previewFiles = new Set();
 const textLinks = new Set();
+const textMirrors = new Set();
+const appPages = new Set(["/", "/about", "/pro", "/intelligence", "/learn/period-tracking-for-men"]);
+const retiredOrDuplicatedName = /MoodMap[: –-]+(?:Relationship\s+Timing|Menstrual Cycle App for Men)|for Men\s+for Men/i;
 // The reader turns a bracketed range like [18–20] into three numbered links.
 const normalize = s => s.replace(/\[([\d, –-]+)\]/g, (_, group) => {
   const numbers = group.split(",").flatMap(part => {
@@ -52,11 +55,14 @@ async function read(path, html = false) {
 for (const [file, expected] of buildPublicContent()) {
   const path = file.slice("public".length);
   if (path.endsWith(".txt")) {
+    textMirrors.add(path);
+    assert.doesNotMatch(expected, retiredOrDuplicatedName, path);
     for (const [, href] of expected.matchAll(/\]\((https:\/\/[^)]+)\)/g)) textLinks.add(href);
   }
   assert.equal((await read(path)).replaceAll("\r\n", "\n").trim() === expected.trim(), true,
     path + " differs from current public content");
 }
+assert.deepEqual(textMirrors, new Set(["/llms.txt", "/.well-known/llms.txt", "/llms-full.txt"]));
 const robots = await read("/robots.txt");
 assert.ok(robots.includes("Sitemap: " + origin + "/sitemap.xml"));
 for (const bot of ["Googlebot", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", "PerplexityBot"]) {
@@ -69,7 +75,9 @@ for (const bot of ["Googlebot", "Bingbot", "OAI-SearchBot", "Claude-SearchBot", 
 
 for (const path of paths) {
   const url = absolute(path);
-  const dom = new JSDOM(await read(path, true), { url });
+  const source = await read(path, true);
+  assert.doesNotMatch(source, retiredOrDuplicatedName, "Stale product name on " + path);
+  const dom = new JSDOM(source, { url });
   const doc = dom.window.document;
   const all = selector => [...doc.querySelectorAll(selector)];
   const meta = selector => {
@@ -80,7 +88,18 @@ for (const path of paths) {
   assert.equal(all("main h1").length, 1, path);
   assert.equal(all('link[rel="canonical"]').length, 1, path);
   assert.equal(doc.querySelector('link[rel="canonical"]').href, url, path);
-  assert.doesNotMatch(meta('meta[name="robots"]'), /noindex|nosnippet/i, path);
+  const directives = meta('meta[name="robots"]');
+  assert.doesNotMatch(directives, /noindex|nosnippet/i, path);
+  assert.match(directives, /max-image-preview:large/, path);
+  assert.equal(meta('meta[name="application-name"]'), PRODUCT.name, path);
+  assert.equal(meta('meta[property="og:site_name"]'), PRODUCT.brand, path);
+  assert.equal(meta('meta[name="twitter:title"]'), doc.title, path);
+  assert.ok(doc.querySelector("footer")?.textContent.includes(PRODUCT.name), path);
+  if (path === "/") assert.equal(doc.title, PRODUCT.name);
+  if (path === "/about") {
+    assert.equal(doc.title, "About " + PRODUCT.name);
+    assert.ok(doc.querySelector('main a[href="/llms.txt"]'), "Missing public product facts");
+  }
   const description = meta('meta[name="description"]');
   assert.ok(doc.title && !titles.has(doc.title), "Missing or duplicate title at " + path);
   assert.ok(description && !descriptions.has(description), "Missing or duplicate description at " + path);
@@ -103,6 +122,20 @@ for (const path of paths) {
   const data = all('script[type="application/ld+json"]').map(node => JSON.parse(node.textContent));
   counts.schemas += data.length;
   for (const type of ["Organization", "WebSite"]) assert.equal(data.filter(o => o["@type"] === type).length, 1, path);
+  const website = data.find(o => o["@type"] === "WebSite");
+  assert.equal(website.name, PRODUCT.brand, path);
+  assert.equal(website.alternateName, PRODUCT.name, path);
+  assert.equal(website.about?.["@id"], origin + "#mobile-application", path);
+  const apps = data.filter(o => o["@type"] === "MobileApplication");
+  if (appPages.has(path)) assert.equal(apps.length, 1, path);
+  for (const app of apps) {
+    assert.equal(app["@id"], website.about["@id"], path);
+    assert.equal(app.name, PRODUCT.name, path);
+    assert.equal(app.alternateName, PRODUCT.brand, path);
+    for (const key of ["installUrl", "sameAs"]) {
+      assert.deepEqual(new Set(app[key]), new Set([PRODUCT.appStoreUrl, PRODUCT.playStoreUrl]), path);
+    }
+  }
   if (path === "/learn") {
     const expected = paths.filter(p => p.startsWith("/learn/")).map(absolute);
     const visible = all("main a[href]").map(a => a.href).filter(href => href.startsWith(absolute("/learn/")));
@@ -146,6 +179,11 @@ function checkTarget(source, href) {
   const target = new URL(href, origin);
   if (target.origin !== origin) return;
   const { pathname, hash } = target;
+  if (textMirrors.has(pathname)) {
+    assert.ok(!hash && !target.search, source + " → " + pathname);
+    counts.internal++;
+    return;
+  }
   if (!pages.has(pathname)) {
     assert.ok(pathname === "/account" || pathname.startsWith("/illustrations/"), source + " → " + pathname);
     return;
@@ -158,9 +196,7 @@ function checkTarget(source, href) {
   counts.internal++;
 }
 for (const [path, { links }] of pages) for (const link of links) checkTarget(path, link);
-for (const href of textLinks) {
-  if (!href.endsWith("/llms-full.txt")) checkTarget("Public text", href);
-}
+for (const href of textLinks) checkTarget("Public text", href);
 for (const [path, sources] of incoming) assert.ok(sources.size > 0, "Orphaned page " + path);
 for (const { source, destination, permanent } of await nextConfig.redirects()) {
   if (!source.startsWith("/learn/") && !["/premium", "/how-moodmap-works"].includes(source)) continue;

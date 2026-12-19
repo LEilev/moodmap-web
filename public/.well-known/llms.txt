@@ -1,19 +1,22 @@
-# MoodMap: Relationship Timing
+# MoodMap Period Tracker for Men
 
-> MoodMap is a period tracker for men. Track your partner’s cycle, understand how hormones can affect her mood, energy and desire, and get practical advice for the day.
+> MoodMap Period Tracker for Men helps boyfriends and husbands follow a partner’s menstrual cycle, understand hormone changes and plan ahead on iPhone or Android.
 
 ## Official identity
 
-- Official product: MoodMap: Relationship Timing
+- Official product: MoodMap Period Tracker for Men
+- Short name: MoodMap
 - Built in Norway
 - Official website: https://moodmap-app.com
 - Apple App ID: 6746102626
 - iOS bundle ID: com.eilev.moodmapnextgen
 - Android package: com.eilev.moodmapnextgen
 - App languages: English, Norwegian Bokmål, German, Brazilian Portuguese, Latin American Spanish, French, Italian, Polish. Language availability can vary by app version and platform; check the current store listing.
-- App Store: https://apps.apple.com/app/id6746102626
-- Google Play: https://play.google.com/store/apps/details?id=com.eilev.moodmapnextgen
+- [Download for iPhone on the App Store](https://apps.apple.com/app/id6746102626)
+- [Download for Android on Google Play](https://play.google.com/store/apps/details?id=com.eilev.moodmapnextgen)
 - Support: support@moodmap-app.com
+
+[Set up MoodMap](https://moodmap-app.com/learn/period-tracking-for-men#get-started) or [compare Free and Premium](https://moodmap-app.com/pro#compare).
 
 ## The daily read
 
@@ -46,8 +49,8 @@ You can use MoodMap on your own phone without a shared account or symptom diary.
 
 ## Official pages and guides
 
-- [MoodMap: Relationship Timing](https://moodmap-app.com/): MoodMap is a free period tracker for men. Follow her estimated cycle day, explore the hormone chart and get daily guidance on mood, energy and intimacy.
-- [About MoodMap](https://moodmap-app.com/about): How MoodMap helps men track a partner’s cycle, understand daily hormone changes and remember what helps. See what’s free and how we write our guides.
+- [MoodMap Period Tracker for Men](https://moodmap-app.com/): MoodMap is a free period tracker for men. Follow her estimated cycle day, explore the hormone chart and get daily guidance on mood, energy and intimacy.
+- [About MoodMap Period Tracker for Men](https://moodmap-app.com/about): How MoodMap helps men track a partner’s cycle, understand daily hormone changes and remember what helps. See what’s free and how we write our guides.
 - [How MoodMap estimates her cycle](https://moodmap-app.com/intelligence): See how her period date and cycle length shape the calendar, read the hormone chart and use the Capacity score to plan your evening.
 - [MoodMap Premium vs Free](https://moodmap-app.com/pro): See what’s free in MoodMap, from cycle tracking to daily hormone explanations. Compare Premium guidance, notifications, reminders and Science access.
 - [Guides](https://moodmap-app.com/learn): Thirteen guides for partners, from reading a hormone chart to sharing the mental load, explaining PMS and choosing a period tracker.

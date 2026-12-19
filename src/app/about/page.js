@@ -2,18 +2,20 @@ import Link from "next/link";
 import { ArrowRight, BookOpen, CalendarHeart } from "lucide-react";
 import { InfoPage, Topic, ui } from "../../components/InfoPage";
 import StoreButtons from "../../components/StoreButtons";
+import { PRODUCT } from "../../lib/product";
 import {
   aboutPageJsonLd, breadcrumbJsonLd, mobileApplicationJsonLd, pageMetadata,
 } from "../seo";
 
 const path = "/about";
+const title = `About ${PRODUCT.name}`;
 const description = "How MoodMap helps men track a partner’s cycle, understand daily hormone changes and remember what helps. See what’s free and how we write our guides.";
-export const metadata = pageMetadata({ title: "About MoodMap", description, path });
+export const metadata = pageMetadata({ title, description, path });
 
 const schemas = [
   aboutPageJsonLd(description),
   mobileApplicationJsonLd(path),
-  breadcrumbJsonLd([{ name: "Home", href: "/" }, { name: "About MoodMap", href: path }]),
+  breadcrumbJsonLd([{ name: "Home", href: "/" }, { name: title, href: path }]),
 ];
 
 export default function AboutPage() {
@@ -26,7 +28,7 @@ export default function AboutPage() {
       <InfoPage label="About MoodMap" title={<>She told you once.{" "}<em>You remembered.</em></>}
         intro={<>
           <p className={ui.lead}>Last month she mentioned the heat patches helped. This month there’s a fresh pack in the drawer.</p>
-          <p className={ui.lead}>We built <strong>MoodMap</strong> for moments like that. It’s a period tracker for men that helps you understand what might be changing for her, plan ahead and remember what works for the two of you.</p>
+          <p className={ui.lead}>That’s why we built <strong>{PRODUCT.name}</strong>. It helps you understand what might be changing for her, plan ahead and remember what works for the two of you.</p>
           <StoreButtons placement="about-stores" context={path} />
         </>}>
         <div className={ui.columns}>
@@ -46,6 +48,7 @@ export default function AboutPage() {
         </div>
         <div className={ui.more}>
           <Link href="/intelligence">How MoodMap estimates her cycle <ArrowRight size={17} aria-hidden="true" /></Link>
+          <a href="/llms.txt">Product facts and official links (plain text) <ArrowRight size={18} aria-hidden="true" /></a>
           <Link href="/support">Get help or suggest a correction <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
       </InfoPage>
