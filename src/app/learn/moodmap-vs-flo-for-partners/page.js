@@ -73,17 +73,17 @@ const guide = {
       title: "Which app is better for men?",
       body: (
         <>
-          <p><strong>She can keep Flo.</strong> Want to follow the calendar she updates? Flo for Partners lets her share it with you. <a href="#source-1">[1]</a> Prefer to enter the dates she shares and get one free Move a day on your own phone? Try MoodMap.</p>
+          <p><strong>She can keep Flo.</strong> Want to follow the calendar she updates? Flo for Partners lets her share it with you. <a href="#source-1">[1]</a> Prefer to keep your own calendar? With MoodMap, you can track the dates she shares, read today’s full hormone explanation and get practical advice for free.</p>
           <p className={ui.disclosure}>We make MoodMap. We compared <Link href="/pro">our Free and Premium plans</Link> with Flo’s published partner features, linked below.</p>
           <Comparison
             headers={["What matters", "MoodMap", "Flo for Partners"]}
             rows={[
               ["Getting started", "Enter the period start date and usual cycle length she shares with you.", <>She invites you from Flo. You enter the pairing code in your app. <a href="#source-2">[2]</a></>],
-              ["Your calendar", "Update dates yourself. Browse estimated phases for free and read ahead with Premium.", <>Follow a read-only view of her shared cycle calendar. <a href="#source-3">[3]</a></>],
-              ["Daily guidance", "Free gives you one Move and explains why it helps. Premium opens the full Command Deck, Daily Brief and Risk Assessment.", <>Personalized daily insights during key phases, plus practical support tips. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a></>],
-              ["Notifications", "Get a daily insight or choose specific days. Premium adds a practical tip, plus optional Cycle and Risk alerts.", <>Push notifications about her cycle, including predicted fertile days when trying to conceive. <a href="#source-4">[4]</a></>],
-              ["Science", "Search 94 questions and follow the sources. Premium unlocks every answer in full.", <>Medically reviewed articles, stories, videos and quizzes for partners. <a href="#source-1">[1]</a></>],
-              ["Free access", "Today’s Hormones, one Move and its WHY, daily insights, a calendar with up to three saved notes and one-time reminders.", <>Basic cycle and pregnancy tracking for partners. Premium adds more content and tailored insights. <a href="#source-5">[5]</a></>],
+              ["Your calendar", "Update the period start date or cycle length for free. The calendar recalculates estimates for her next period, PMS, ovulation and fertile window.", <>Follow a read-only view of her shared cycle calendar. <a href="#source-3">[3]</a></>],
+              ["Daily guidance", "Read today’s full hormone explanation, preview the Daily Brief and Risk Assessment, and get one Move with its WHY for free.", <>Personalized daily insights during key phases, plus practical support tips. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a></>],
+              ["Notifications", "Get a free insight at your chosen time, every day or on days MoodMap selects. Premium adds a tip to the notification and optional Cycle and Risk alerts.", <>Push notifications about her cycle, including predicted fertile days when trying to conceive. <a href="#source-4">[4]</a></>],
+              ["Science", "Search 94 questions and follow the sources. Free includes 18 core answers and a daily pick when available. Premium unlocks all 94.", <>Medically reviewed articles, stories, videos and quizzes for partners. <a href="#source-1">[1]</a></>],
+              ["Free access", "Explore the hormone chart and calendar, track estimated phases and save up to three notes, each with an optional one-time reminder.", <>Basic cycle and pregnancy tracking for partners. Premium adds more content and tailored insights. <a href="#source-5">[5]</a></>],
             ]}
           />
         </>
@@ -131,11 +131,11 @@ const guide = {
     {
       id: "price",
       label: "Price and value",
-      title: "Your first Move is free. So is tomorrow’s.",
+      title: "What can you do without a subscription?",
       body: (
         <>
-          <p>Free includes today’s hormone overview, an optional daily notification and one Move with its WHY. You also get Science search, source links, 18 core answers and a daily pick when available.</p>
-          <p><strong>What would you pay for?</strong> More choices today, a look at tomorrow and reminders that follow her estimated cycle. Save “Restock the heat packs” once and <Link href="/pro#compare">Premium</Link> can bring it back on the same day of that phase next cycle.</p>
+          <p><strong>With MoodMap Free, you can plan for tonight.</strong> Check her estimated cycle day, see what’s changing on the hormone chart and read the full explanation. Open today’s Move to see what you could try and why it might help.</p>
+          <p><strong>What would you pay for?</strong> <Link href="/pro#compare">Premium</Link> opens the full Command Deck, Daily Brief and Risk Assessment. You can read ahead and set reminders that follow her estimated cycle. Save “Restock the heat packs” once and it can come back on the same day of that phase next cycle.</p>
           <p>Flo also offers free partner access. For Premium, compare the renewal prices you see in each app. <a href="#source-9">Flo runs promotions</a>, so the first payment can be misleading.</p>
           <PriceCheck />
         </>
@@ -166,8 +166,8 @@ const guide = {
   ],
   faq: [
     { q: "Can MoodMap help me understand how she’s feeling today?", a: "Yes. MoodMap uses her estimated cycle day to explain how she might be feeling, what you could misread and what to do next. She can be exhausted and still want to be close. Try asking, “Want ten minutes together before we go to sleep?”" },
-    { q: "Does Flo for Partners give men tips too?", a: "Yes. Flo offers support tips, cycle insights and push notifications. With MoodMap you can choose a Move from the Command Deck and read the reason behind it on your own phone." },
-    { q: "Does he get a notification every day?", a: "In MoodMap, he can schedule a daily insight or choose specific days. Premium adds a practical tip. Flo describes daily insights during key phases and partner notifications. Its public guidance doesn’t specify a push alert every day of the cycle." },
+    { q: "Does Flo for Partners give men tips too?", a: "Yes. Flo offers support tips, cycle insights and push notifications. MoodMap pairs its free daily hormone explanation with a Move you can try and the reasoning behind it. Premium lets you choose from the full Command Deck." },
+    { q: "Does he get a notification every day?", a: "He chooses the time. MoodMap sends a free insight every day or on key days the app selects. Premium adds a practical tip to the notification. Flo describes daily insights during key phases and partner notifications. Its public guidance doesn’t specify a push alert every day of the cycle." },
     { q: "Is MoodMap cheaper than Flo for Partners?", a: "Both have free options. For paid plans, compare what each app will charge when it renews, in the same currency and for the same length of time." },
   ],
   sources: [
@@ -196,7 +196,7 @@ export default function Page() {
   return (
     <PartnerGuide guide={guide} preview={<CommandDeck />} actions={
       <>
-        <GuideStoreLinks path={path} compact placement="guide-intro" subscriptionNote="One free Move every day. She doesn’t need the app." />
+        <GuideStoreLinks path={path} compact placement="guide-intro" subscriptionNote="Free calendar and daily hormone guidance. She doesn’t need the app." />
         <a href="#compare">Compare the features <ArrowDown size={17} aria-hidden="true" /></a>
       </>
     } />

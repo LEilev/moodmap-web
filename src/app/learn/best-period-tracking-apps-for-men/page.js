@@ -9,7 +9,7 @@ const guide = {
   heading: ["Best period tracking apps", "for men"],
   label: "Choosing an app",
   description: "Compare MoodMap, Flo for Partners and Clue Connect by what you can see, who needs an account and what’s free. Find out when a simple reminder is enough.",
-  lead: "Choose MoodMap to understand how she may be feeling today and get one practical way to help. For a shared view of her existing calendar, compare Flo for Partners and Clue Connect.",
+  lead: "MoodMap gives you your own cycle calendar, daily hormone explanations and practical advice for free. For a shared view of her existing calendar, compare Flo for Partners and Clue Connect.",
   readingTime: "3 min read",
   action: "Compare the options",
   art: "choice",
@@ -29,7 +29,7 @@ const guide = {
           <Comparison
             headers={["Option", "Choose it if", "What it takes"]}
             rows={[
-              ["MoodMap", "You want to understand her cycle and know what to do today.", "Enter the dates she shares. Get one free Move and its WHY each day."],
+              ["MoodMap", "You want your own calendar and guidance for today.", "Enter the dates she shares. The calendar, hormone chart and daily explanation are free."],
               ["Flo for Partners", "She wants to share her Flo calendar and you want updates.", "She sends a pairing code. Basic access is free."],
               ["Clue Connect", "You want a simple view of her cycle in Clue.", "She needs Clue Plus. You can view for free."],
               ["A phone reminder", "You have one job to remember.", "Set a time for the task. No cycle dates needed."],
@@ -40,14 +40,15 @@ const guide = {
     },
     {
       id: "daily-guidance",
-      label: "A free daily Move",
+      label: "What’s free in MoodMap",
       title: "What do you actually get for free in MoodMap?",
       body: (
         <>
-          <p><strong>You get one free Move every day and the reason it helps.</strong> To <Link href="/learn/period-tracking-for-men#get-started">set up MoodMap</Link> on your phone, enter the period start date and usual cycle length she shares. You’re the one who <Link href="/learn/period-tracking-for-men#update-a-date">updates the dates</Link>. <a href="#source-1">[1]</a></p>
-          <p>The free selection can change. Here’s one example from the first day of her period. Open the WHY to see what you might have missed.</p>
+          <p><strong>You can read the entire Hormones section for today, free every day.</strong> On the first day of her period, for example, her mood might lift just as the cramps kick in. That’s worth knowing before you make plans for tonight.</p>
+          <p>To <Link href="/learn/period-tracking-for-men#get-started">set up MoodMap</Link>, enter the period start date and usual cycle length she shares. The calendar estimates her next period, PMS window, ovulation and fertile window. If her period starts early, <Link href="/learn/period-tracking-for-men#update-a-date">update the date</Link> and the estimates shift with it. <a href="#source-1">[1]</a></p>
+          <p>Free also includes previews of the Daily Brief and Risk Assessment, plus one Move and its WHY each day. Try this Day 1 example.</p>
           <GuideMove move={dayOneRead} when="Day 1" whyLabel="Why does this help?" href="/pro#moves" linkText="Try four Day 1 Moves" />
-          <p>With Premium, you can choose from all of today’s Moves and get a tip in the <Link href="/pro#phase-period" data-mm-placement="guide-preview">daily notification</Link> too. <Link href="/pro#compare">Compare Free and Premium</Link>.</p>
+          <p>Want a heads-up before you leave for work? Set a time for a free <Link href="/pro#phase-period" data-mm-placement="guide-preview">daily notification</Link>. Premium adds a practical tip to that insight and unlocks all of today’s Moves. <Link href="/pro#compare">Compare Free and Premium</Link>.</p>
         </>
       ),
     },
@@ -88,7 +89,7 @@ const guide = {
     },
     {
       q: "What if my girlfriend wants me to remember what helped last month?",
-      a: "If she loved the soup you brought over on day one, save “Get the chicken soup from Rosa’s. Extra lemon.” You can save up to three notes and set one-time reminders for free. Want the same reminder next cycle? Premium can repeat it for you.",
+      a: "If she loved the soup you brought over on day one, save “Get the chicken soup from Rosa’s. Extra lemon.” MoodMap Free lets you save up to three calendar notes, each with an optional one-time reminder. Want the same reminder next cycle? Premium can repeat it for you.",
     },
   ],
   sources: [

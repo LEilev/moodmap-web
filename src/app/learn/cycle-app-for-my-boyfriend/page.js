@@ -9,10 +9,11 @@ const guide = {
   title: "Is There an App to Help My Boyfriend Understand My Cycle?",
   heading: ["A cycle app", "for my boyfriend?"],
   label: "Choosing an app for him",
-  description: "He can get daily cycle insights and period reminders on his own phone. See what MoodMap sends him, what stays private and how to suggest it.",
-  lead: <><strong>Yes. He can use MoodMap on his own phone.</strong> If you choose to share your period start date and usual cycle length, he can get daily insights and practical ideas. You can keep your own app.</>,
+  description: "He can get a cycle calendar, daily hormone explanations and practical ideas for free. See what MoodMap sends him and what stays private.",
+  lead: <><strong>Yes. He can use MoodMap for free on his own phone.</strong> Share the dates you’re comfortable sharing. He gets his own calendar, daily hormone explanations and practical advice. You can keep your own app.</>,
   readingTime: "2 min read",
   art: "pair",
+  downloadTitle: "He can follow your cycle on his own phone.",
   action: "See what he gets",
   example: {
     label: "The text you want to get",
@@ -23,9 +24,9 @@ const guide = {
     {
       id: "how-it-works", label: "On his phone", title: "How does he follow my cycle without linking accounts?",
       body: <>
-        <p>He installs MoodMap and enters the first day of your last period and your usual cycle length. The calendar estimates where you are in your cycle. The daily explanation connects the expected hormone pattern to things you might notice, like a change in energy.</p>
-        <p>He gets one practical suggestion each day for free. If you’ve told him what helps, he can save his own idea too. “Check the bathroom cabinet before grocery day” might do more for you than another “How are you feeling?” text.</p>
-        <p>His calendar follows the dates he enters. If your next period starts early or late, he can update the date when you tell him. <Link href="/learn/track-period-without-sharing-an-app#update-a-date">Here’s one way to keep that simple.</Link></p>
+        <p>He enters the first day of your last period and your usual cycle length. His free calendar shows your estimated cycle day and phase. The hormone chart and full daily explanation help him understand why your energy might change from one week to the next.</p>
+        <p>Each day, he gets a Move and an explanation of why it might help. He can save his own reminders, too, like “Check the bathroom cabinet before grocery day.”</p>
+        <p>He can adjust the cycle length, period length and PMS window for free. If your next period starts early or late, he can enter the new date when you tell him and the estimates update. <Link href="/learn/track-period-without-sharing-an-app#update-a-date">Here’s one way to keep that simple.</Link></p>
       </>,
     },
     {
@@ -37,9 +38,9 @@ const guide = {
         <HisPhoneExample />
         <p><a href="#send">See the message you can send him →</a></p>
         <h3>What does he get for free?</h3>
-        <p>He chooses the time and days for a daily insight on his phone. He can open MoodMap for one free Move and the reason it helps. With Premium, a practical tip appears in the daily notification too. <a href="#source-3">[3]</a> <Link href="/pro#phase-pms" data-mm-placement="guide-preview">Compare Free and Premium daily notifications during PMS →</Link></p>
+        <p>He can get an insight at a time he sets, every day or on days MoodMap selects. In the app, he can also preview the Daily Brief and Risk Assessment to see what he might misread. Premium adds a practical tip to the notification. <a href="#source-3">[3]</a> <Link href="/pro#phase-pms" data-mm-placement="guide-preview">Compare Free and Premium daily notifications during PMS →</Link></p>
         <h3>Can he set his own reminders?</h3>
-        <p>Yes. He can save up to three notes and set one-time reminders for free. If he wants the pharmacy reminder again, Premium lets him repeat it next cycle or every cycle on the same day of that phase, when it exists. <Link href="/pro#compare">See the full comparison</Link>.</p>
+        <p>Yes. He can save up to three calendar notes for free, each with an optional one-time reminder. Premium lets him repeat the pharmacy reminder next cycle or every cycle on the same day of that phase, when it exists. <Link href="/pro#compare">See the full comparison</Link>.</p>
       </>,
     },
     {

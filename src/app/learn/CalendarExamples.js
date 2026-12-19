@@ -71,7 +71,7 @@ export function PmsWindowExample() {
       <ExampleTabs id="pms-window-preview" label="Days before the expected period" options={
         [3, 5].map(days => ({ label: days + " days", content: <CalendarWeek days={days} /> }))
       } />
-      <p className={ui.hint}>He can adjust the PMS window to match the timing you describe. You decide which dates to share. The texts above don’t include dates or set up alerts.</p>
+      <p className={ui.hint}>He can adjust the PMS window for free to match the timing you describe. You decide which dates to share. The texts above don’t include dates or set up alerts.</p>
     </Example>
   );
 }
@@ -86,7 +86,7 @@ export function RepeatExample() {
       </div>
       <div className={ui.prompt}>Repeat</div>
       <ExampleTabs id="repeat-preview" label="Repeat this personal reminder" initial={2} options={[
-        { label: "Off", content: <div><strong>Free</strong> · He gets one reminder on the date he chose. He can save up to three notes.</div> },
+        { label: "Off", content: <div><strong>Free</strong> · He gets one reminder on the date he chose. He can save up to three notes, each with its own reminder.</div> },
         { label: "Next cycle", content: <div><strong>Premium</strong> · Remind him once more on the day your next period is expected to start.</div> },
         { label: "Every cycle", content: <div><strong>Premium</strong> · Bring it back on the expected first day of each period, even if that falls on a different weekday.</div> },
       ]} />
@@ -118,7 +118,7 @@ export function HisPhoneExample() {
                 <div className={ui.headline}>{REMINDER_TITLE}</div>
                 <div>Pads with wings. Her usual chocolate. Pick them up on the way home.</div>
               </div>
-              <p className={ui.hint}>He supplies the details. One-time reminders are free. With Premium he can repeat them by cycle.</p>
+              <p className={ui.hint}>He can save up to three notes for free, each with an optional one-time reminder. Premium lets him repeat reminders by cycle.</p>
             </>
           ),
         },
@@ -127,7 +127,7 @@ export function HisPhoneExample() {
           content: (
             <>
               <Alert label="Daily insight · Free" message={DAILY_EXAMPLES.period} />
-              <p className={ui.hint}>He can open the app for one free Move and its WHY. Premium adds a tip to the notification.</p>
+              <p className={ui.hint}>In the app, he gets today’s full hormone explanation and one Move with its WHY for free. Premium adds a tip to the notification.</p>
             </>
           ),
         },

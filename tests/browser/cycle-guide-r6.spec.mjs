@@ -68,7 +68,7 @@ test("Guide 1 introduces all three ways of counting and links to setup", async (
   await expect(overview.locator("dl dt span")).toHaveText(["2", "4", "6"]);
   const early = overview.locator("aside");
   await expect(early.getByRole("heading", { name: "Which window might she be in today?" })).toBeVisible();
-  await expect(early).toContainText("one free Move, including the WHY");
+  await expect(early).toContainText("Today’s full hormone explanation is free.");
   await expect(early.locator('[data-mm-placement="guide-window-overview"] a')).toHaveCount(2);
   await expect(early.locator("a[href$='#get-started']")).toHaveAttribute("href", "/learn/period-tracking-for-men#get-started");
   await expect(page.locator('#support [data-mm-placement="guide-inline"] a')).toHaveCount(2);

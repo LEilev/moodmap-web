@@ -17,7 +17,7 @@ function Daily({ premium }) {
       </div>
       <p className={ui.hint}>{premium
         ? <>One daily notification. Premium adds the <span className={styles.tip}>highlighted tip</span>.</>
-        : "The daily insight is free. Open MoodMap for one free Move and its WHY."}</p>
+        : "Free includes this insight, today’s full hormone explanation and a Move with its WHY in the app."}</p>
     </>
   );
 }

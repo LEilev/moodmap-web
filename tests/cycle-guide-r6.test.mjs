@@ -116,6 +116,6 @@ test("Guide 1 puts practical windows before deep science and retains all three s
   assert.ok(!ctas[2].includes('placement='));
   for (const cta of ctas) {
     assert.ok(cta.includes('path={SLUG}'));
-    assert.ok(cta.includes('Free to download. Optional MoodMap Premium subscription.'));
+    assert.ok(cta.includes('Free to use. Optional MoodMap Premium subscription.'));
   }
 });

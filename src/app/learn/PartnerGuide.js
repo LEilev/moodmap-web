@@ -134,7 +134,8 @@ export function PartnerGuide({ guide, preview, actions }) {
             <li key={url} id={`source-${index + 1}`}><a href={url}>{title} <ArrowUpRight size={15} aria-hidden="true" /></a></li>
           ))}</ol>
         </GuideSection>
-        <GuideStoreLinks path={path} title={guide.downloadTitle ?? "Get one practical Move every day."} />
+        <GuideStoreLinks path={path} title={guide.downloadTitle ?? "Track her cycle and understand today’s hormones."}
+          subscriptionNote="Free calendar, hormone chart and daily guidance. Optional Premium subscription." />
         <GuideRelated items={related} />
       </GuideArticle>
     </>

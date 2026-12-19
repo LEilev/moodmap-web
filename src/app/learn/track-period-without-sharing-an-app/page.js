@@ -10,6 +10,7 @@ const guide = {
   description: "Track her period on your own phone with the dates she shares. See how to update them, avoid a shared calendar and hide note text on your lock screen.",
   lead: "Yes. She can keep her app to herself. Agree on what she wants you to remember, where you’ll save it and who else might see a reminder.",
   readingTime: "2 min read",
+  downloadTitle: "Keep your own calendar on your phone.",
   action: "Check what’s private",
   art: "solo",
   example: {

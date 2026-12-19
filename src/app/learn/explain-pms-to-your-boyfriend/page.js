@@ -16,6 +16,7 @@ const guide = {
   label: "A guide for you",
   description: "What to say when he blames your period or misses the hard days before it. Choose a text to send him with a practical guide he can read on his own.",
   lead: "Tell him when it starts for you, what changes and one thing that helps. “The two nights before my period, I barely sleep. Could we keep Thursday evening free?”",
+  downloadTitle: "Help him understand the days before your period.",
   action: "Find a text to send him",
   art: "solo",
   readingTime: "3 min read",

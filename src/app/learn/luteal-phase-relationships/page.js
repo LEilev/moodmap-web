@@ -11,6 +11,7 @@ const guide = {
   description: "What changes after ovulation, how the luteal phase differs from PMS and why she may want your company even when she’s too tired to go out.",
   lead: "She can be too tired for a night out and still wish she’d had more time with you. The weeks between ovulation and her next period can feel very different from one day to the next.",
   readingTime: "2 min read",
+  downloadTitle: "See what changes after ovulation.",
   action: "See what changes",
   art: "pms",
   example: {

@@ -24,12 +24,12 @@ const schemas = [
 ];
 
 const appTerms = [
-  ["Hormones and Capacity", "Understand how hormonal changes can affect her energy. The Hormones section explains the typical pattern for that day. Capacity combines that pattern with expected bleeding days into a score you can use when making plans."],
-  ["Daily Brief and Risk Assessment", "The Brief describes how the day might feel for her. The Risk Assessment points out something you could misread, like taking a quiet evening personally."],
+  ["Hormones and Capacity", "The full Hormones section for today is free. It explains typical hormone changes and how they might affect her energy. Capacity combines that pattern with expected bleeding days into a score you can use when making plans."],
+  ["Daily Brief and Risk Assessment", "The Brief describes how the day might feel for her. The Risk Assessment points out something you could misread, like taking a quiet evening personally. You can preview both for free."],
   ["Move and WHY", "A Move suggests something you can do, like getting her heating pad ready. Its WHY explains how that could help."],
   ["Command Deck", "Find Moves by category. PLAN covers practical help, READ helps you understand the moment, BOND focuses on closeness and intimacy, and SELF helps you manage your response."],
-  ["Science", "Search for a question, read the explanation and follow the source links to the research."],
-  ["Calendar notes and reminders", "Save a note on a date and choose when to get a reminder. For example, set a reminder to pick up her favorite tea on your way home."],
+  ["Science", "You can search all 94 questions, read 18 core answers and follow links to the research for free. Premium opens all 94 answers."],
+  ["Calendar notes and reminders", "Save up to three notes for free, each with an optional one-time reminder. Premium adds unlimited notes and reminders that can repeat by cycle."],
 ];
 
 function Answer({ id, title, children }) {
@@ -73,12 +73,17 @@ export default function SupportPage() {
             </Answer>
           </Topic>
           <Topic id="app-help" icon={Smartphone} title="Using MoodMap">
+            <Answer title="What can I use without a subscription?">
+              <p>Track her cycle, log a new period and adjust the cycle, period and PMS lengths for free. The calendar shows her estimated next period, PMS window, ovulation and fertile window.</p>
+              <p>Read today’s full hormone explanation, explore the chart and get a daily Move with its WHY. You can also turn on free daily notifications, set personal reminders and read selected Science answers. <Link href="/pro#compare">Compare Free and Premium</Link></p>
+            </Answer>
             <Answer title="How do I correct a period date?">
               <p>In <strong>Calendar</strong>, tap <strong>New period started</strong>. Confirm today or tap <strong>Choose another date</strong> and select the first day of bleeding. MoodMap updates the estimates and keeps the usual cycle length.</p>
               <p><Link href="/intelligence#how-the-model-works">How the calendar works</Link></p>
             </Answer>
             <Answer title="Why am I missing notifications?">
               <p>Go to <strong>Settings → Notifications</strong>. Check <strong>All notifications</strong>, then check <strong>Daily Brief</strong> and <strong>Preferred time</strong>. If permission is blocked, tap <strong>Open device settings</strong>.</p>
+              <p>For a free insight each day, choose <strong>Every day</strong>. With <strong>Selected days</strong>, MoodMap picks the days. Automatic Cycle and Risk alerts require Premium.</p>
               <p>Under <strong>Controls and status</strong>, check <strong>Quiet hours</strong> and <strong>Pause notifications</strong>. Then open <strong>Delivery status</strong> and tap <strong>Refresh schedule</strong>.</p>
             </Answer>
             <Answer title="Can I hide notes on my lock screen?">

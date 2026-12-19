@@ -190,7 +190,7 @@ test.describe("Premium on a phone", () => {
     await page.goForward();
     await expect(ovulation).toBeChecked();
     await page.locator('label[for="preview-free"]').click();
-    await expect(page.getByText("Your free tip is in the app. Premium adds one here.")).toBeVisible();
+    await expect(page.getByText("Premium adds practical advice to this notification.")).toBeVisible();
     await expectPageGeometry(page);
   });
 });

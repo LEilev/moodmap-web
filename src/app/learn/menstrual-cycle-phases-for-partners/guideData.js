@@ -253,7 +253,7 @@ export const FAQ = [
   },
   {
     "q": "How is MoodMap different from a traditional period tracker?",
-    "a": "MoodMap is built for partners. It uses the dates she shares to estimate where she is in her cycle, explain the day’s hormone pattern and suggest one practical thing you can do for her. She can keep using her own tracker."
+    "a": "MoodMap is built for partners. On your own phone, you can track the dates she shares, read today’s full hormone explanation and see how it might fit what you’ve noticed. Each day you get a free Move with the reason it could help. She can keep using her own tracker."
   },
   {
     "q": "Does every woman have a 28-day cycle?",
@@ -269,7 +269,7 @@ export const FAQ = [
   },
   {
     "q": "How does MoodMap explain her hormones day by day?",
-    "a": "MoodMap uses her period start date and usual cycle length to estimate her cycle day. The chart shows how hormones typically rise and fall across a natural cycle. [1–3] Each day, MoodMap connects those patterns to changes she may notice in her mood or energy and gives you one practical way to help."
+    "a": "MoodMap uses her period start date and usual cycle length to estimate her cycle day. The chart shows how hormones typically rise and fall across a natural cycle. [1–3] Both the chart and today’s full explanation are free. You can read how these changes may affect her mood or energy and explore selected questions in the Science library."
   },
   {
     "q": "What is the difference between PMS and PMDD?",

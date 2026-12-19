@@ -38,15 +38,15 @@ function FaqAnswer({ item }) {
 }
 
 const features = [
-  ["Hormones", "See how estrogen and progesterone typically change around this point in the cycle."],
-  ["Daily Brief", "Read how those changes might show up in an ordinary moment, from a slow morning to a sudden burst of energy."],
-  ["Risk Assessment", "Spot an easy mistake, like taking a quiet evening personally, before you react."],
-  ["Command Deck", "Each Move suggests something you can do and explains why it helps. PLAN handles logistics, READ helps you interpret the moment, BOND covers flirting and intimacy, and SELF focuses on your response."],
-  ["Calendar", "Check estimated dates, save a note and set a reminder to pick up her usual supplies."],
-  ["Notifications", <>Choose when to get a daily insight on your phone. Premium adds a practical tip to the notification. <Link href="/pro#phase-pms" data-mm-placement="guide-preview">See a PMS example →</Link></>],
+  ["Hormones", "Follow estrogen and progesterone on the chart. Read today’s full explanation of what those changes could mean for her mood, energy or desire."],
+  ["Daily Brief", "Preview how the day might feel for her. She could be laughing again and still have cramps."],
+  ["Risk Assessment", "See what you might misread. If she wants a quiet evening, she may still want your company."],
+  ["Command Deck", "Open today’s free Move for something to say or do. Tap WHY to see why it fits the moment."],
+  ["Calendar", "Check estimated dates and save a note about her usual supplies. Add a reminder for the day you’ll be near the store."],
+  ["Notifications", <>Get a free insight at your chosen time. Premium adds a practical tip to the same notification. <Link href="/pro#phase-pms" data-mm-placement="guide-preview">See a PMS example →</Link></>],
 ];
 
-const subscriptionNote = "Free to download. Optional MoodMap Premium subscription.";
+const subscriptionNote = "Free to use. Optional MoodMap Premium subscription.";
 
 export default function PeriodTrackingForMenPage() {
   const app = mobileApplicationJsonLd(SLUG);
@@ -63,8 +63,8 @@ export default function PeriodTrackingForMenPage() {
         opening={
           <GuideOpening path={SLUG} readingTime={READING_TIME} label="MoodMap for boyfriends & husbands"
             heading={<>Period Tracker{" "}<em>for Men</em></>}
-            lead={<>Enter the date her last period began and her usual cycle length. Get <strong>one free Move every day</strong>, plus the reason it helps.</>}
-            actions={<GuideStoreLinks path={SLUG} compact placement="guide-intro" subscriptionNote="Free to start. She doesn’t need the app." />}>
+            lead={<>Track her cycle on your phone. Read <strong>today’s full hormone explanation for free</strong> and see what you can do to help.</>}
+            actions={<GuideStoreLinks path={SLUG} compact placement="guide-intro" subscriptionNote="Free to use. She doesn’t need the app." />}>
             <CycleDayExample />
           </GuideOpening>
         }>
@@ -72,15 +72,15 @@ export default function PeriodTrackingForMenPage() {
           <p><strong>Yes. MoodMap works on your own iPhone or Android phone.</strong> If she’s happy to share her cycle dates, you can get started without linking accounts or asking her to keep a daily diary.</p>
           <ol className={tracker.steps}>
             <li><div><h3>Enter the first day of her last period</h3><p>Count the day bleeding started as day one. <SourceNumbers numbers={[4]} /></p></div></li>
-            <li><div><h3>Set her usual cycle length</h3><p>Count from the start of one period to the start of the next. You can also adjust the number of bleeding days and the PMS window.</p></div></li>
-            <li><div><h3>Read today’s guidance</h3><p>Open the app for today’s explanation and a practical Move. If you’d like a reminder, choose a time for your daily notification.</p></div></li>
+            <li><div><h3>Set her usual cycle length</h3><p>Count from the start of one period to the start of the next. You can adjust cycle length, bleeding days and the PMS window for free.</p></div></li>
+            <li><div><h3>Read today’s guidance</h3><p>Check her estimated day and phase. The headline and short summary tell you what to look for. Open Hormones to understand what might be behind it.</p></div></li>
           </ol>
           <h3 id="update-a-date">What if her period starts early or late?</h3>
           <p>Open the calendar and tap <strong>New period started</strong>. Confirm today or tap <strong>Choose another date</strong> and set the day bleeding began as day one. MoodMap updates the estimates and alerts. Her usual cycle length stays the same.</p>
         </GuideSection>
 
         <GuideSection id="free-premium" title="Is There a Free Period Tracker for Men?">
-          <p>Yes. You can keep using MoodMap for free for as long as you like.</p>
+          <p>Yes. <strong>You can use MoodMap every day without a subscription.</strong> Update the calendar when her period starts and the estimates adjust automatically.</p>
           <div className={tracker.accessGrid}>
             <div><h3>Free</h3><ul>{FREE_FEATURES.map((feature) => <li key={feature}>{feature}</li>)}</ul></div>
             <div><h3>MoodMap Premium</h3><ul>{PREMIUM_FEATURES.map((feature) => <li key={feature}>{feature}</li>)}</ul></div>
@@ -98,14 +98,14 @@ export default function PeriodTrackingForMenPage() {
           <p>She told you where she wanted to go. You remembered and made the plan.</p>
         </GuideSection>
 
-        <GuideSection id="daily-guidance" title="How Do Daily Cycle Tips Work?">
-          <p>Pick a time when you can act on the tip. If you pass the store on the way home, set your daily notification for the end of work. Free gives you a cycle insight in the notification and one practical Move in the app. Premium puts a tip right in the notification too.</p>
+        <GuideSection id="daily-guidance" title="What Does MoodMap Tell Me Each Day?">
+          <p>Choose a time for free cycle insights on your phone. Get them every day or let MoodMap pick key days. If you pass the store on your way home, try the end of your workday.</p>
           <p>If she texts you about cramps, you’ve got a specific offer ready. “I’m making dinner tonight. Want me to pick up a heat pack on my way home?”</p>
           <dl className={tracker.featureGrid}>{features.map(([name, description]) => (
             <div key={name}><dt>{name}</dt><dd>{description}</dd></div>
           ))}</dl>
           <p id="save-time" className={tracker.anchor}><Link href="/pro#moves">Try four example Moves for the first day of her period</Link>.</p>
-          <GuideStoreLinks path={SLUG} placement="guide-inline" title="Try your first daily Move." subscriptionNote={subscriptionNote} />
+          <GuideStoreLinks path={SLUG} placement="guide-inline" title="Read today’s hormone explanation for free." subscriptionNote={subscriptionNote} />
         </GuideSection>
 
         <GuideSection id="why-track" title="Why Should Men Track Their Partner’s Menstrual Cycle?">
@@ -127,7 +127,7 @@ export default function PeriodTrackingForMenPage() {
         </GuideSection>
 
         <GuideSection id="choose-tracker" title="What Makes a Good Period Tracker for Men?">
-          <p id="comparison" className={tracker.anchor}>Look at what comes with the reminder. MoodMap can flag an upcoming PMS window, explain what might change and give you a practical way to help. <Link href="/learn/best-period-tracking-apps-for-men">Compare period trackers for men</Link>.</p>
+          <p id="comparison" className={tracker.anchor}>Planning a weekend away? Check the estimated PMS window in MoodMap’s free calendar. If she usually wants a quieter weekend then, leave some room in the schedule. Premium can also alert you before the window starts. <Link href="/learn/best-period-tracking-apps-for-men">Compare period trackers for men</Link>.</p>
           <p>Already using Flo? See <Link href="/learn/moodmap-vs-flo-for-partners">MoodMap vs Flo for Partners</Link> to decide who updates the dates and what you each see.</p>
         </GuideSection>
 
@@ -153,7 +153,7 @@ export default function PeriodTrackingForMenPage() {
         </GuideSection>
 
         <div id="beyond-period-tracking" className={tracker.anchor}>
-          <GuideStoreLinks path={SLUG} title="Get tomorrow’s reminder on your phone." subscriptionNote={subscriptionNote} />
+          <GuideStoreLinks path={SLUG} title="Track her cycle on your own phone." subscriptionNote={subscriptionNote} />
         </div>
         <GuideRelated items={[
           { href: "/learn/menstrual-cycle-phases-for-partners", label: "Menstrual cycle phases explained for partners" },

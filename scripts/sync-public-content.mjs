@@ -99,10 +99,10 @@ ${identity}
 
 ## Product vocabulary
 
-- Hormones explains the estimated hormone pattern for the selected day.
+- Hormones explains today’s estimated hormone pattern in full for free. Premium also opens readings for other days.
 - The Daily Brief explains what she might be feeling and how it could show up in everyday life.
 - Risk Assessment highlights possible misunderstandings and ways to respond.
-- A Move is one practical suggestion from the Command Deck. Its WHY explains the reasoning.
+- A Move is a practical suggestion from the Command Deck. Its WHY explains how it can help.
 - The calendar shows estimated cycle dates and lets you add personal notes and reminders.
 - Capacity is MoodMap’s planning score. It combines modeled hormone patterns with expected bleeding days to help you plan around changes in energy.
 - Science lets you search questions, read explanations and follow the sources.
@@ -134,7 +134,7 @@ ${PRODUCT.settingsSummary} When her next period starts, [update day one](${url("
 
 ### Can I get daily cycle tips on my phone?
 
-Choose every day or selected days. With Free, the notification gives you an insight and the app gives you one Move and its WHY. Premium includes a practical tip in the notification. ${examples}
+Choose a time for free cycle insights every day or on days MoodMap selects. Open the app for the full explanation of today’s hormone changes, a daily Move and its WHY. Premium adds practical advice to the notification. ${examples}
 
 ## How the model works
 

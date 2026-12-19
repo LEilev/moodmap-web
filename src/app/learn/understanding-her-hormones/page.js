@@ -10,6 +10,7 @@ const guide = {
   description: "How estrogen and progesterone change across her cycle, why PMS affects some women more than others and what you can do when her energy changes.",
   lead: "Changes in estrogen and progesterone can affect her mood, sleep and energy. One useful thing to learn about your partner is which of those changes she notices first.",
   readingTime: "3 min read",
+  downloadTitle: "Follow five hormones across her cycle.",
   action: "Start with two hormones",
   art: "pms",
   example: {

@@ -41,7 +41,7 @@ export default function CyclePhasesForPartnersPage() {
         opening={
           <GuideOpening path={SLUG} readingTime={READING_TIME} label="The science of her cycle"
             heading={<>Menstrual cycle phases{" "}<em>for partners</em></>}
-            lead={<><strong>What changes across her cycle?</strong> Pick a window. See what might change for her and one thing you can do today.</>}
+            lead={<><strong>What changes across her cycle?</strong> Pick a window to see how she might feel and how you can respond.</>}
             actions={<a href="#phase-overview">Two phases, four stages, six windows <ArrowDown size={18} aria-hidden="true" /></a>}>
             <WindowPicker />
           </GuideOpening>
@@ -58,9 +58,9 @@ export default function CyclePhasesForPartnersPage() {
           </dl>
           <aside className={science.earlyProduct} aria-label="Cycle tracking for partners">
             <h3>Which window might she be in today?</h3>
-            <p>With her OK, enter the date her last period began and her usual cycle length. MoodMap estimates her cycle day. You get today’s hormone explanation and one free Move, including the WHY.</p>
+            <p>With her OK, enter the date her last period began and her usual cycle length. MoodMap estimates her cycle day and phase. <strong>Today’s full hormone explanation is free.</strong> On day one, for example, you can read why cramps may kick in just as PMS eases.</p>
             <Link href="/learn/period-tracking-for-men#get-started">See the three setup steps →</Link>
-            <GuideStoreLinks path={SLUG} compact placement="guide-window-overview" subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
+            <GuideStoreLinks path={SLUG} compact placement="guide-window-overview" subscriptionNote="Free to use. Optional MoodMap Premium subscription." />
           </aside>
         </GuideSection>
 
@@ -194,8 +194,8 @@ export default function CyclePhasesForPartnersPage() {
           <p>You need to sort out the weekend. She walks in after work, drops her bag and goes straight for the couch. Before you ask her to make three decisions, work out which one actually needs an answer tonight.</p>
           <p className={science.response}>“I need to give the sitter an answer by seven. Are we still on for Saturday? I can sort out the rest tomorrow.”</p>
           <p>If you agree to talk tomorrow, bring it up yourself. For a conversation that’s already getting heated, see <Link href="/learn/support-partner-during-pms#what-to-avoid">how to take a break and come back to the issue</Link>.</p>
-          <p>MoodMap’s <strong>Daily Brief</strong> explains how the day might feel. <strong>Risk Assessment</strong> points out what you might misread, and the <strong>Command Deck</strong> gives you practical ways to respond. <Link href="/pro#compare">Compare Free and Premium</Link>.</p>
-          <GuideStoreLinks path={SLUG} placement="guide-inline" title="Bring today’s guidance with you." subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
+          <p>MoodMap Free lets you preview today’s <strong>Daily Brief</strong> and <strong>Risk Assessment</strong>. See how the day might feel for her and what you could misread. The <strong>Command Deck</strong> gives you a free Move each day with the full WHY behind it. <Link href="/pro#compare">Compare Free and Premium</Link>.</p>
+          <GuideStoreLinks path={SLUG} placement="guide-inline" title="Read today’s hormone explanation for free." subscriptionNote="Free to use. Optional MoodMap Premium subscription." />
         </GuideSection>
         <GuideSection id="questions" title="Frequently Asked Questions">
           <div className={styles.faq}>
@@ -214,7 +214,7 @@ export default function CyclePhasesForPartnersPage() {
           </ol>
           <p className={styles.finePrint}>Published by MoodMap editorial. <Link href="/about#editorial">How we write our guides.</Link></p>
         </GuideSection>
-        <GuideStoreLinks path={SLUG} title="See what today might bring." subscriptionNote="Free to download. Optional MoodMap Premium subscription." />
+        <GuideStoreLinks path={SLUG} title="See what today might bring." subscriptionNote="Free to use. Optional MoodMap Premium subscription." />
         <GuideRelated items={[
           { href: "/learn/period-tracking-for-men", label: "Period tracking for men" },
           { href: "/learn/support-partner-during-pms", label: "Supporting her during PMS" },

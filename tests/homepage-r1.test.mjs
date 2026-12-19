@@ -11,7 +11,7 @@ const home = read("src/app/page.js");
 test("Homepage discovery metadata preserves the official app identity and store destinations", () => {
   assert.equal(HOME_METADATA.title, "MoodMap – Menstrual Cycle App for Men");
   assert.match(HOME_METADATA.description, /period tracker for men/i);
-  assert.match(HOME_METADATA.description, /estimated cycle timing/i);
+  assert.match(HOME_METADATA.description, /free period tracker for men.*estimated cycle day.*hormone chart.*daily guidance/i);
   assert.ok(HOME_METADATA.description.length <= 160);
   assert.equal(PRODUCT.name, "MoodMap: Relationship Timing");
   assert.equal(PRODUCT.appStoreUrl, "https://apps.apple.com/app/id6746102626");
@@ -30,7 +30,8 @@ test("Homepage keeps a small content budget and one interactive example cycle", 
   assert.match(home, /name="cycle-example"/);
   assert.equal((home.match(/phase: "/g) ?? []).length, 4);
   assert.match(home, /Period tracker for men/);
-  assert.match(home, /one practical way to support her each day/);
+  assert.match(home, /Free cycle tracking, hormone insights and daily advice/);
+  assert.match(home, /She doesn’t need the app/);
   assert.doesNotMatch(home, /FAQPage|<iframe\b|<video\b|use client/);
 });
 
@@ -52,26 +53,29 @@ test("Homepage's long-form links resolve to published pages and real section anc
   }
 });
 
-test("Homepage distinguishes setup, daily guidance and optional Premium alerts", () => {
+test("Homepage shows the free daily explanation and notification choices outside the FAQ", () => {
   const setup = home.match(/<section id="how-it-works"[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.match(setup, /first day of her last period/i);
   assert.match(setup, /usual cycle length if you know it/i);
-  assert.match(setup, /Daily Brief/);
+  assert.match(setup, /today’s full hormone explanation for free/i);
   assert.match(setup, /estimated phase/);
-  assert.match(setup, /Pick a time for your daily notification/);
-  assert.match(setup, /Premium adds alerts for her expected PMS and ovulation windows/);
+  assert.match(setup, /Pick a time for your free daily notification/);
+  assert.match(setup, /every day or let MoodMap choose the days/);
 });
 
 test("Homepage connects cycle estimates to everyday action and explains optional Premium", () => {
   assert.match(home, /estimated phase/i);
   assert.match(home, /how she may be feeling and why/i);
   assert.match(home, /mood, energy and desire/i);
-  assert.match(home, /what to look for and how to respond/i);
+  assert.match(home, /PMS Out, Cramps In/);
   assert.match(home, /href="\/intelligence#model-fit"/);
-  assert.match(home, /Optional Premium/);
-  assert.match(home, /Daily cycle guidance and a practical tip are free/);
-  assert.match(home, /full Command Deck and extra alerts/);
-  assert.match(home, /local prices and subscription terms before purchase/);
+  const free = home.split('id="premium"')[1].split("</Answer>")[0];
+  for (const feature of ["full hormone explanation", "Move and its WHY", "Daily Brief", "Risk Assessment",
+    "fertile window", "three notes", "one-time reminder", "five hormones", "94 questions", "18 core answers", "daily notifications", "days MoodMap selects"]) {
+    assert.ok(free.includes(feature), feature);
+  }
+  assert.match(free, /Premium adds.*every Move.*other days.*optional Cycle and Risk alerts/);
+  assert.match(read("src/app/pro/page.js"), /local prices.*renewal terms before you subscribe/);
   assert.doesNotMatch(home, /aggregateRating|reviewCount|clinically proven|AI-powered|free trial|[$€£]\s*\d|\b\d+%\s*capacity/i);
 });
 

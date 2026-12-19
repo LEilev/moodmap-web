@@ -12,7 +12,7 @@ const guide = {
   lead: "Sexual desire rises a little around midcycle on average. Her own pattern may be different, and she can feel very attracted to you even on a night when all she wants is your arm around her.",
   readingTime: "3 min read",
   action: "Explore the evidence",
-  downloadTitle: "Get one free Move every day.",
+  downloadTitle: "See how hormones and desire can change across her cycle.",
   art: "ovulation",
   example: {
     label: "Across the table",

@@ -10,6 +10,7 @@ const guide = {
   description: "Why the fertile window starts before ovulation, why the dates can change and what the highlights in a cycle calendar actually mean.",
   lead: "Ovulation is the release of an egg. The fertile window includes the days before that happens, because sperm can survive for several days.",
   readingTime: "2 min read",
+  downloadTitle: "Explore the dates on your own cycle calendar.",
   action: "Read the calendar",
   art: "choice",
   example: {

@@ -28,7 +28,7 @@ const accent = localFont({
 
 const path = "/pro";
 const title = "MoodMap Premium vs Free";
-const description = "Compare MoodMap Free and Premium notifications for her period, ovulation and PMS. Try four example Moves and see what’s included in each plan.";
+const description = "See what’s free in MoodMap, from cycle tracking to daily hormone explanations. Compare Premium guidance, notifications, reminders and Science access.";
 export const metadata = pageMetadata({ title, description, path });
 
 const app = mobileApplicationJsonLd(path);
@@ -170,7 +170,7 @@ function DayPreview() {
                 <Heart size={17} fill="currentColor" aria-hidden="true" />{premiumAddition}
               </p>
             ))}
-            <p className={ui.locked}><LockKeyhole size={17} aria-hidden="true" />Your free tip is in the app. Premium adds one here.</p>
+            <p className={ui.locked}><LockKeyhole size={17} aria-hidden="true" />Premium adds practical advice to this notification.</p>
           </div>
         </div>
       </fieldset>
@@ -211,7 +211,7 @@ function Comparison() {
   return (
     <section id="compare" aria-labelledby="comparison-heading" className={ui.compare} data-reveal>
       <h2 id="comparison-heading">Free <em className={accent.className}>or Premium?</em></h2>
-      <p className={ui.intro}>Both include the cycle calendar, the hormone chart, today’s full Hormones explanation and the PMS window.</p>
+      <p className={ui.intro}><strong>You can read today’s entire Hormones section for free, every day.</strong> Explore the interactive chart, adjust her cycle settings and see when to expect her next period, PMS, ovulation and fertile window.</p>
       <table aria-labelledby="comparison-heading">
         <thead>
           <tr><th scope="col"><span>What you get</span></th><th scope="col">Free</th><th scope="col"><Sparkles size={19} aria-hidden="true" /> Premium</th></tr>
@@ -247,7 +247,7 @@ function Comparison() {
         <details>
           <summary><NotebookPen size={19} aria-hidden="true" />How do repeating reminders work?<ChevronDown size={20} aria-hidden="true" /></summary>
           <div className={ui.body}>
-            <p>Save a note like “Restock the heat packs” on the first day of her period. With Premium, set a reminder for the same day of that phase next cycle or every cycle. The reminder follows the estimated phase when that day exists.</p>
+            <p>Save “Restock the heat packs” on the first day of her period. Free lets you keep up to three notes, each with an optional one-time reminder. Premium can repeat the reminder on the same day of that phase next cycle or every cycle, when that day exists.</p>
           </div>
         </details>
       </div>
@@ -268,12 +268,12 @@ export default function ProPage() {
           <div className={ui.copy}>
             <p className={ui.eyebrow}><Heart size={17} fill="currentColor" aria-hidden="true" /> MoodMap Premium</p>
             <h1 id="premium-heading">Understand<br /> her cycle. <em className={accent.className}>Know what to do next.</em></h1>
-            <p className={ui.lead}>Get one free tip a day in the app. Premium adds a tip to your daily notification and lets you plan ahead.</p>
+            <p className={ui.lead}>Track her cycle and read today’s full hormone explanation for free. With Premium, read ahead, spot possible misunderstandings and choose from every Move.</p>
           </div>
           <DayPreview />
           <div className={ui.actions}>
             <StoreButtons placement="pro-hero" context={path} />
-            <p className={ui.note}>Free to download · Upgrade in the app</p>
+            <p className={ui.note}>Free to use · Optional Premium upgrade</p>
             <a href="#compare" className={ui.compareLink}>Compare Free and Premium <ArrowDown size={17} aria-hidden="true" /></a>
           </div>
         </section>

@@ -34,6 +34,10 @@ test("Homepage R3.3 keeps an interactive cycle, accurate metadata and both downl
   }
   await main.locator("#premium summary").click();
   await expect(main.locator("#premium a")).toHaveAttribute("href", "/pro");
+  await expect(main.locator("#premium")).toContainText("Today’s full hormone explanation is free.");
+  await expect(main.locator("#premium")).toContainText("up to three notes");
+  await expect(main.locator("#premium")).toContainText("one-time reminder");
+  await expect(main.locator("#premium")).toContainText("18 core answers");
   await main.locator("#premium summary").click();
 
   await expect(page).toHaveTitle(HOME_METADATA.title);

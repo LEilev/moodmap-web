@@ -33,7 +33,7 @@ export function GuideSection({ id, title, children }) {
   return <section id={id} className={styles.section}><h2>{title}</h2>{children}</section>;
 }
 
-export function GuideStoreLinks({ path, compact = false, placement = "guide-end", title = "Get your daily read in MoodMap", subscriptionNote = "Free to download. Optional Premium subscription." }) {
+export function GuideStoreLinks({ path, compact = false, placement = "guide-end", title = "Get your daily read in MoodMap", subscriptionNote = "Free to use. Optional Premium subscription." }) {
   return (
     <div id={placement === "guide-end" ? "download" : undefined} className={compact ? undefined : styles.download} data-mm-placement={placement} data-mm-context={path}>
       {!compact && <><span className={styles.downloadLabel}>A little more understanding. Every day.</span>

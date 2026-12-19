@@ -10,6 +10,7 @@ const guide = {
   description: "What to say when your girlfriend has PMS, how to take a job off her plate and how to handle a difficult conversation without dismissing her concerns.",
   lead: "Listen to what’s bothering her, take one job off her plate and follow through. Sometimes the most helpful thing you can do is make the room a little quieter.",
   readingTime: "3 min read",
+  downloadTitle: "Set her PMS window and plan ahead.",
   action: "See what helps",
   art: "pms",
   example: {

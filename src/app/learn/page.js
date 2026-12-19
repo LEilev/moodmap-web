@@ -29,14 +29,14 @@ const FEATURED = [
   {
     href: "/learn/menstrual-cycle-phases-for-partners",
     title: "Menstrual cycle phases",
-    description: "Explore six cycle windows and find one way to help in each.",
+    description: "Explore six cycle windows and see how her needs may change.",
     minutes: CYCLE_GUIDE_READING_TIME,
     art: "hug",
   },
   {
     href: "/learn/period-tracking-for-men",
     title: TRACKER_GUIDE_TITLE,
-    description: "Use her period date and cycle length. Preview three daily notifications.",
+    description: "Set up your free calendar and see what a day in MoodMap looks like.",
     minutes: TRACKER_GUIDE_READING_TIME,
     art: "chocolate",
   },

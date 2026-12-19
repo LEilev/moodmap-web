@@ -72,7 +72,7 @@ test("Three static example days require neither personal data nor a client scrip
 test("FAQ content matches the JSON-LD input and covers the documented searches", () => {
   assert.equal(FAQ.length, 13);
   const daily = FAQ.find(({ q }) => q.includes("daily cycle tips"));
-  assert.match(daily.a, /one practical Move in the app.*Premium puts a tip in the notification/);
+  assert.match(daily.a, /free cycle insights.*key days MoodMap selects.*free Move and its full WHY.*Premium adds a practical tip to the notification/);
   assert.equal(new Set(FAQ.map(({ q }) => q)).size, FAQ.length);
   for (const item of FAQ) {
     assert.ok(item.a.length > 30);
@@ -91,7 +91,8 @@ test("FAQ content matches the JSON-LD input and covers the documented searches",
   assert.ok(FAQ.some(({ q }) => q.includes("irregular cycles")));
   const freeAnswer = FAQ.find(({ q }) => q.includes("for free?"))?.a;
   assert.match(freeAnswer, /hormone explanation.*one practical Move.*daily notification/i);
-  assert.match(freeAnswer, /Premium.*all Moves.*Cycle and Risk alerts/i);
+  assert.match(freeAnswer, /calendar, hormone chart, selected Science answers, personal reminders/i);
+  assert.match(PREMIUM_FEATURES.join(" "), /Every Move.*Cycle and Risk alerts/i);
   for (const target of ["best-period-tracking-apps-for-men", "moodmap-vs-flo-for-partners", "track-period-without-sharing-an-app"]) {
     assert.ok(code.includes(`/learn/${target}`), target);
   }

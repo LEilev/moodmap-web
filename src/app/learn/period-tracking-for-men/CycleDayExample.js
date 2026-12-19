@@ -80,7 +80,7 @@ export default function CycleDayExample() {
         </div>
       ))}
       <div className={ui.more}>
-        Free includes the daily insight. Open MoodMap for one free Move and its WHY. Premium adds a tip to the notification.
+        The insight above is free. Open MoodMap for today’s full hormone explanation, a Move and its WHY. Premium adds the tip to your notification.
         <a href="#get-started">See the three setup steps <ArrowDown size={16} aria-hidden="true" /></a>
       </div>
     </fieldset>

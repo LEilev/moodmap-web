@@ -85,7 +85,7 @@ function Answer({ question, children, id }) {
   return (
     <details id={id} className={styles.answer}>
       <summary>{question}<Plus size={20} aria-hidden="true" /></summary>
-      <p>{children}</p>
+      <div className={styles.answerBody}>{children}</div>
     </details>
   );
 }
@@ -101,9 +101,9 @@ export default function HomePage() {
         <div className={styles.copy}>
           <p className={styles.eyebrow}><Heart size={17} fill="currentColor" aria-hidden="true" /> Period tracker for men</p>
           <h1 id="home-heading">Understand<br /> her cycle.<br /> <em className={accent.className}>Show up better.</em></h1>
-          <p className={styles.lead}>MoodMap helps you track your partner’s cycle and gives you one practical way to support her each day.</p>
+          <p className={styles.lead}>MoodMap helps you track her cycle and understand how hormones can affect her mood, energy and desire.</p>
           <StoreButtons />
-          <p className={styles.free}>Free to start <span aria-hidden="true">·</span> She doesn’t need the app.</p>
+          <p className={styles.free}><strong>Free cycle tracking, hormone insights and daily advice.</strong> She doesn’t need the app.</p>
         </div>
         <CyclePreview />
       </section>
@@ -114,30 +114,44 @@ export default function HomePage() {
           <Link href="/learn/period-tracking-for-men#get-started">Full setup guide <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
         <ol className={styles.steps}>
-          <li><h3>Set up her cycle</h3><p>Enter the first day of her last period. Add her usual cycle length if you know it.</p></li>
-          <li><h3>Get your Daily Brief</h3><p>See her estimated phase. Understand how she may be feeling and why.</p></li>
-          <li><h3>Choose your alerts</h3><p>Pick a time for your daily notification. Premium adds alerts for her expected PMS and ovulation windows.</p></li>
+          <li><h3>Set up her cycle</h3><p>Enter the first day of her last period and her usual cycle length if you know it. Log a new period and the calendar adjusts.</p></li>
+          <li><h3>Understand today</h3><p>See her estimated phase and read <strong>today’s full hormone explanation for free.</strong> Find out how she may be feeling and why.</p></li>
+          <li><h3>Get a heads-up</h3><p>Pick a time for your free daily notification. Get an insight every day or let MoodMap choose the days. Open the app for practical advice.</p></li>
         </ol>
       </section>
 
       <section id="product" className={styles.more} aria-labelledby="more-heading">
         <div className={`${styles.container} ${styles.split}`}>
           <div id="final-download">
-            <h2 id="more-heading">Try MoodMap <em className={accent.className}>free.</em></h2>
+            <h2 id="more-heading">Free, <em className={accent.className}>every day.</em></h2>
+            <p className={styles.included}>Track her cycle, explore the hormone chart and read today’s guidance for as long as you like. No subscription required.</p>
             <StoreButtons compact />
           </div>
           <div>
             <Answer question="What do I get each day?" id="command-deck">
-              A daily insight and one practical Move, with the reason behind it. If she’s exhausted but still wants to go out, try “I’ll drive. We can head home whenever you’re ready.” <Link href="/pro#moves">Explore the Command Deck</Link>
-            </Answer>
-            <Answer question="What can her cycle tell me?">
-              Her mood can lift just as the cramps kick in. MoodMap draws on research into <Link href="/learn/menstrual-cycle-phases-for-partners">menstrual cycle phases</Link> to explain how her mood, energy and desire can change. You’ll know what to look for and how to respond. <Link href="/intelligence#model-fit">How the model works</Link>
-            </Answer>
-            <Answer question="Does she need an account?">
-              No. MoodMap works on your phone alone. She can keep using her own tracker. <Link href="/learn/track-period-without-sharing-an-app">How to track without sharing an app</Link> · <Link href="/privacy-policy">Privacy policy</Link>
+              <p>Start with her estimated cycle day and phase. A headline and a short summary give you the big picture. Open <strong>Hormones</strong> for the full explanation of what may be changing and why. It’s free every day.</p>
+              <p>On Day 1, you might see <strong>“PMS Out, Cramps In.”</strong> She’s laughing at your story again, then a cramp hits. The free previews of <strong>Daily Brief</strong> and <strong>Risk</strong> help you spot what you might misread.</p>
+              <p><strong>Your Move?</strong> Pause the story, give her a minute, then pick up where you left off. You get one complete Move each day, including the reason it helps. <Link href="/pro#moves">Explore the Command Deck</Link></p>
             </Answer>
             <Answer question="What’s free?" id="premium">
-              Daily cycle guidance and a practical tip are free. Optional Premium adds more advice, the full Command Deck and extra alerts. Your app store shows local prices and subscription terms before purchase. <Link href="/pro" data-mm-placement="home-premium" data-mm-context="/">Compare Free and Premium</Link>
+              <p><strong>Today’s full hormone explanation is free.</strong> You also get a daily Move and its WHY, a Capacity score to help plan the day, and previews of the Daily Brief and Risk Assessment.</p>
+              <ul>
+                <li>See her estimated next period, PMS window, ovulation and fertile window on the <strong>cycle calendar</strong>.</li>
+                <li><strong>Log a new period</strong> or adjust cycle length, period length and the PMS window. The estimates update with your changes.</li>
+                <li>Get <strong>daily notifications</strong> at your chosen time, every day or on days MoodMap selects.</li>
+                <li>Save <strong>up to three notes</strong>, each with an optional one-time reminder.</li>
+                <li>Explore typical patterns for <strong>five hormones</strong> on an interactive chart.</li>
+                <li>Search all 94 questions in <strong>Science</strong>, read 18 core answers and follow links to the research. The daily pick is also free when available.</li>
+              </ul>
+              <p>Premium adds the full Brief and Risk Assessment, every Move, guidance for other days, the full Science library and optional Cycle and Risk alerts. <Link href="/pro" data-mm-placement="home-premium" data-mm-context="/">Compare Free and Premium</Link></p>
+            </Answer>
+            <Answer question="What can her cycle tell me?">
+              <p>She wants to leave the party early. Is she done flirting, too?</p>
+              <p>She may be tired and still want time with you. MoodMap explains how energy and desire can change across <Link href="/learn/menstrual-cycle-phases-for-partners">menstrual cycle phases</Link>. Try “Let’s head home. I’ll make us dessert.” <Link href="/intelligence#model-fit">How the model works</Link></p>
+            </Answer>
+            <Answer question="Does she need an account?">
+              <p>No. Enter the dates she shares on your own phone. She can keep her tracker, and you can set your own reminders without linking accounts.</p>
+              <p><Link href="/learn/track-period-without-sharing-an-app">How to track without sharing an app</Link> · <Link href="/privacy-policy">Privacy policy</Link></p>
             </Answer>
           </div>
         </div>

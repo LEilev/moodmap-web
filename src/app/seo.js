@@ -18,7 +18,7 @@ export const APP_BUNDLE_ID = PRODUCT.bundleId;
 export const ANDROID_PACKAGE_ID = PRODUCT.androidPackage;
 export const SUPPORT_EMAIL = PRODUCT.supportEmail;
 export const DISAMBIGUATION_DESCRIPTION =
-  "MoodMap at moodmap-app.com is a period tracker for men. It pairs a partner’s estimated cycle day with insights about mood, energy and intimacy and a practical way to support her.";
+  "MoodMap at moodmap-app.com is a period tracker for men with a cycle calendar, daily hormone explanations, reminders and relationship guidance for partners.";
 export const ENTITY_ALTERNATE_NAMES = [
   PRODUCT.name,
   "MoodMap Relationship Timing",

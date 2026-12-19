@@ -7,7 +7,7 @@ import {
 } from "../seo";
 
 const path = "/about";
-const description = "Why MoodMap is built for partners, how it turns cycle estimates into practical daily suggestions and where the science behind the guides comes from.";
+const description = "How MoodMap helps men track a partner’s cycle, understand daily hormone changes and remember what helps. See what’s free and how we write our guides.";
 export const metadata = pageMetadata({ title: "About MoodMap", description, path });
 
 const schemas = [
@@ -26,13 +26,14 @@ export default function AboutPage() {
       <InfoPage label="About MoodMap" title={<>She told you once.{" "}<em>You remembered.</em></>}
         intro={<>
           <p className={ui.lead}>Last month she mentioned the heat patches helped. This month there’s a fresh pack in the drawer.</p>
-          <p className={ui.lead}>That’s why we built <strong>MoodMap</strong>. It’s a period tracker for men that gives you one practical way to support your partner each day.</p>
+          <p className={ui.lead}>We built <strong>MoodMap</strong> for moments like that. It’s a period tracker for men that helps you understand what might be changing for her, plan ahead and remember what works for the two of you.</p>
           <StoreButtons placement="about-stores" context={path} />
         </>}>
         <div className={ui.columns}>
           <Topic id="how-it-works" icon={CalendarHeart} title="On your phone">
             <p>Ask her when her last period started and how long her cycle usually lasts. Enter those two details on your phone. She can keep using her own app or skip tracking altogether.</p>
-            <p>MoodMap estimates where she is in her cycle, explains how she might feel and suggests a Move you can try. You can save your own reminders, too.</p>
+            <p><strong>The calendar, hormone chart and full daily hormone explanation are free.</strong> See her estimated phase, read how it might affect her day and get practical advice with the reasoning behind it.</p>
+            <p>Those heat patches? Save a note and set a reminder for the day you do the shopping. You can keep up to three notes for free, each with a one-time reminder.</p>
             <Link className={ui.next} href="/learn/period-tracking-for-men#examples">See a day in MoodMap <ArrowRight size={18} aria-hidden="true" /></Link>
           </Topic>
           <div id="maker">
