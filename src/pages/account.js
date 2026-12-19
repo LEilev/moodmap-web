@@ -1,6 +1,7 @@
 // pages/account.js
 import Head from "next/head";
 import Link from "next/link";
+import BrandMark from "../components/BrandMark";
 import { useRef, useState } from "react";
 
 export async function getServerSideProps({ res }) {
@@ -44,7 +45,7 @@ export default function AccountConfirmation() {
       </Head>
       <main className="mm-handoff-main">
       <div className="mm-handoff-card">
-        <Link href="/" className="mm-handoff-brand">MoodMap</Link>
+        <Link href="/" className="mm-handoff-brand"><BrandMark />MoodMap</Link>
         <h1>Recover your web purchase</h1>
         <p>
           Bought Premium on the MoodMap website? Request a new activation link

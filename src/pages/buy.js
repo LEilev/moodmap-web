@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Head from "next/head";
 import Link from "next/link";
+import BrandMark from "../components/BrandMark";
 import { PrivacyPreferencesButton } from "../components/SitePrivacy";
 import { buyPath, checkoutHref, checkoutPlan, prepareCheckout } from "../lib/checkout-links.mjs";
 import { checkoutReferralId } from "../lib/referral-attribution.mjs";
@@ -92,7 +93,7 @@ export default function WebCheckout({ plan }) {
       </Head>
       <main className="mm-handoff-main">
         <section className="mm-handoff-card" aria-labelledby="checkout-title">
-          <Link className="mm-handoff-brand" href="/">MoodMap</Link>
+          <Link className="mm-handoff-brand" href="/"><BrandMark />MoodMap</Link>
           <h1 id="checkout-title">Premium {plan === "yearly" ? "yearly" : "monthly"}</h1>
           <p>Continue to Stripe to review the current price and subscription terms before you pay.</p>
           <p className="mm-handoff-help">

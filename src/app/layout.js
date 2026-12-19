@@ -1,14 +1,13 @@
 // src/app/layout.js
 import "./globals.css";
 import Link from "next/link";
-import { getImageProps } from "next/image";
+import BrandMark from "../components/BrandMark";
 import AppSiteClient from "../components/AppSiteClient";
 import { PrivacyPreferencesButton } from "../components/SitePrivacy";
 import DownloadLink from "../components/DownloadLink";
 import MobileMenu from "../components/MobileMenu";
 import chrome from "../components/SiteChrome.module.css";
 import {
-  BRAND_MARK_SRC,
   DEFAULT_META_DESCRIPTION,
   OG_IMAGE_ALT,
   OG_IMAGE_SRC,
@@ -68,20 +67,10 @@ export const metadata = {
   },
 };
 
-// Generate responsive URLs on the server; the menu receives plain image attrs.
-const { props: brandMarkProps } = getImageProps({
-  src: `${BRAND_MARK_SRC}?v=2`,
-  alt: "",
-  width: 44,
-  height: 44,
-});
-
-function BrandLockup({ className = "", footer = false }) {
+function BrandLockup() {
   return (
-    <Link href="/" className={["mm-brand-lockup", chrome.brand, className].filter(Boolean).join(" ")} aria-label="MoodMap home">
-      <span className="mm-brand-mark" aria-hidden="true">
-        <img {...brandMarkProps} alt="" loading={footer ? "lazy" : "eager"} />
-      </span>
+    <Link href="/" className={`mm-brand-lockup ${chrome.brand}`} aria-label="MoodMap home">
+      <BrandMark />
       <span>{SITE_NAME}</span>
     </Link>
   );
@@ -128,7 +117,7 @@ export default function RootLayout({ children }) {
                 </DownloadLink>
               </nav>
 
-              <MobileMenu brandMarkProps={brandMarkProps} className={chrome.menuShell} />
+              <MobileMenu className={chrome.menuShell} />
             </div>
           </header>
 
@@ -138,7 +127,7 @@ export default function RootLayout({ children }) {
             <div className={chrome.footerInner}>
               <div className={chrome.footerTop}>
                 <div className={chrome.footerIdentity}>
-                  <BrandLockup footer />
+                  <BrandLockup />
                   <p>Built in Norway. Made for better connection.</p>
                 </div>
 

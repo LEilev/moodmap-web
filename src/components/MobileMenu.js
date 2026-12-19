@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import BrandMark from "./BrandMark";
 import DownloadLink from "./DownloadLink";
 import Link from "next/link";
 import { Download, Menu, X } from "lucide-react";
@@ -13,9 +14,7 @@ const LINKS = [
   { href: "/pro", label: "Premium" },
 ];
 
-const BRAND_MARK_SRC = "/brand/moodmap-mark.png";
-
-export default function MobileMenu({ brandMarkProps, className = "" } = {}) {
+export default function MobileMenu({ className = "" } = {}) {
   const [open, setOpen] = useState(false);
   const closeButtonRef = useRef(null);
   const panelRef = useRef(null);
@@ -124,14 +123,7 @@ export default function MobileMenu({ brandMarkProps, className = "" } = {}) {
           <aside id="mobile-navigation" ref={panelRef} className="mm-mobile-panel">
             <div className="mm-mobile-panel__header">
               <div className="mm-brand-lockup text-base" aria-hidden="true">
-                <span className="mm-brand-mark">
-                  <img
-                    {...(brandMarkProps ?? { src: BRAND_MARK_SRC, width: 44, height: 44 })}
-                    alt=""
-                    loading="eager"
-                    decoding="async"
-                  />
-                </span>
+                <BrandMark />
                 <span>MoodMap</span>
               </div>
 
