@@ -149,10 +149,11 @@ export default function PrivacyPolicyPage() {
               <strong>Last updated:</strong> <time dateTime={CONTENT_UPDATES["/privacy-policy"]}>{displayDate(CONTENT_UPDATES["/privacy-policy"])}</time>
             </p>
             <p className="text-sm leading-relaxed">
-              MoodMap is committed to protecting your privacy. This Privacy Policy
-              explains how we collect, use, and safeguard information when you
-              use the MoodMap app, website, or support. The website
-              choices described below are separate from settings in the mobile app.
+              MoodMap ENK Skiaker (Norway, organization number 935 224 128) is
+              responsible for the personal data we process to run MoodMap, our
+              website and support. Contact us at{" "}
+              <a className="mm-link" href={`mailto:${PRODUCT.supportEmail}`}>{PRODUCT.supportEmail}</a>.
+              Website privacy choices are separate from those in the app.
             </p>
           </GlassCard>
 
@@ -166,28 +167,41 @@ export default function PrivacyPolicyPage() {
             </h2>
             <p className="mt-2 text-sm leading-relaxed">
               We collect and store limited information to provide the app, validate purchases,
-              improve reliability, and respond to support requests:
+              improve reliability, and respond to support requests.
             </p>
             <ul className="mt-2 list-disc list-inside text-sm text-blue-100 space-y-1.5">
               <li>
-                <strong>Purchases and subscriptions.</strong> RevenueCat processes
-                purchase history and identifiers to validate purchases, restore
-                Premium and manage subscriptions. Its subscription reports help us
-                understand sales and renewals. These services operate independently
-                of optional app usage sharing.
+                <strong>Subscription checks.</strong> At startup, the app contacts
+                RevenueCat to check Premium access and load subscription offers.
+                This can happen before you make a sharing choice, even if you
+                never buy anything or decline usage sharing. RevenueCat creates a
+                random customer ID, stores it on your device and can recognize it
+                on later visits. It processes technical information such as app
+                and operating system versions, contact times and the country it
+                may infer from your IP address.
               </li>
               <li>
-                <strong>App Information and Performance (Crash Logs)</strong>: We
-                collect crash logs through Expo to monitor app performance,
-                diagnose issues, and improve stability. This data is optional and
-                used solely for analytics.
+                <strong>Purchases and restores.</strong> We use RevenueCat to
+                validate store transactions, deliver Premium and restore access.
+                When you activate a web purchase, we verify your activation link
+                and can connect the customer ID to your web purchase record. We
+                also use RevenueCat reports to understand sales, renewals and
+                conversion to paid subscriptions. The app stores local status
+                markers to help resolve interrupted purchases.
+              </li>
+              <li>
+                <strong>App updates.</strong> The app can check MoodMap and
+                Google Play for newer versions. These requests and subscription
+                checks run independently of optional usage sharing.
               </li>
               <li>
                 <strong>Cycle Settings Stored on Device</strong>: MoodMap may store
                 basic cycle settings locally on your device, such as cycle start
                 date and preferences, to calculate the daily read. MoodMap does
                 not require a partner profile, public account, symptom diary, or
-                medical record to provide the core experience.
+                medical record to provide the core experience. Notes and reminders
+                are handled on your device. Notification previews can show text
+                on the lock screen, depending on your settings.
               </li>
               <li>
                 <strong>Support Information</strong>: If you contact us, we may
@@ -195,39 +209,44 @@ export default function PrivacyPolicyPage() {
                 so we can respond to your request.
               </li>
             </ul>
-            <h3 className="mt-4 text-base font-semibold">Optional app usage sharing</h3>
+            <h3 id="app-usage" className="mt-4 scroll-mt-32 text-base font-semibold">Optional app usage sharing</h3>
             <p className="mt-2 text-sm leading-relaxed">
-              Sharing is off by default. If you turn on <strong>Share usage data</strong>,
-              the app starts counting how often people open screens, use features,
-              interact with MoodMap notifications or reach each step of a purchase.
-              You can use the app and buy Premium with sharing off.
+              <strong>Sharing is off by default.</strong> With your consent,
+              MoodMap counts how people use features, return to the app, interact
+              with notifications and reach each step of a purchase. We use the
+              counts to improve the app and find problems. You can decline and
+              still use the app and buy Premium.
             </p>
             <p className="mt-2 text-sm leading-relaxed">
-              MoodMap receives counts such as how often Risk leads to a Premium offer,
-              which plan people select, whether a purchase succeeds or fails and
-              where delays or errors occur. Counts are grouped by platform, app
-              version and build, and time since installation. Our hosting service
-              may process network information such as your IP address to receive
-              the request. We exclude IP addresses from the counters.
+              Counts can indicate which screen led to an offer, the plan selected,
+              whether prices loaded, the purchase outcome or the type of error
+              or delay. They include platform, app version and build. For some
+              counts, the app reads the installation time to calculate an age range.
+              The phone can count returns on days 1, 3, 7 and 30 after opting in,
+              using UTC days. If you opt in during setup, it can also count which
+              purchase steps you reach in the next 30 minutes.
+              Exact installation, choice and activity times stay out of the counts.
             </p>
             <p className="mt-2 text-sm leading-relaxed">
-              These reports exclude user and device IDs, transaction IDs, receipts,
-              cycle data, reading IDs, profiles, personal reminders, notes,
-              search queries, questions and notification text. We do not sell your
-              data or use these reports for advertising.
+              These counts exclude IP addresses, user and device IDs, RevenueCat
+              customer IDs, transaction IDs, receipts, cycle data, reading IDs,
+              note and reminder text, search terms, questions and notification
+              text. We do not sell your data or use these reports for advertising.
             </p>
             <p className="mt-2 text-sm leading-relaxed">
-              Your phone stores your choice and remembers which milestones it has
-              counted. Unsent counts expire after 24 hours and are discarded when
-              the app next processes them. Each upload gets a random, single-batch
-              code. We keep a fingerprint of the code for up to 48 hours to avoid
-              counting retries twice. Daily totals expire after 90 days.
+              Your phone remembers your choice. With sharing on, it stores timing
+              and progress information to avoid counting milestones twice. Unsent
+              counts expire after 24 hours and are discarded when the app next
+              processes them. Each upload has a random code. Our database keeps a
+              hash of that code for up to 48 hours to detect retries and daily
+              totals for up to 90 days from receipt.
             </p>
             <p className="mt-2 text-sm leading-relaxed">
               Turn off <strong>Share usage data</strong> in Settings at any time
-              to stop future sharing and clear the counts waiting on your phone.
-              We cannot identify and remove your contribution from totals already
-              combined with other counts. Website privacy choices are separate.
+              to withdraw consent. The app stops future sharing and clears pending
+              counts and milestones. Withdrawal cannot recall data already received.
+              The totals contain no customer identifier that would let us locate
+              your contribution. Subscription checks and app updates are separate.
             </p>
           </GlassCard>
 
@@ -273,9 +292,8 @@ export default function PrivacyPolicyPage() {
             </p>
             <ul className="mt-2 list-disc list-inside text-sm text-blue-100 space-y-1.5">
               <li>
-                <strong>RevenueCat</strong>: Used to manage in-app purchases and
-                subscriptions. RevenueCat collects purchase history and device
-                identifiers. For more information, see{" "}
+                <strong>RevenueCat.</strong> We use this service for subscription
+                checks, purchase history and reporting as described above. See{" "}
                 <a
                   href="https://www.revenuecat.com/privacy"
                   target="_blank"
@@ -287,18 +305,27 @@ export default function PrivacyPolicyPage() {
                 .
               </li>
               <li>
-                <strong>Expo</strong>: Used for app development and monitoring.
-                Expo may collect crash logs and device identifiers for reliability
-                and analytics purposes. For more information, see{" "}
+                <strong>Expo.</strong> We build the app with Expo. If your version
+                uses Expo Update, update requests can include an installation ID,
+                IP address, version information and details of failed launches.
+                These requests are independent of usage sharing. See{" "}
                 <a
                   href="https://expo.dev/privacy-explained"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="underline decoration-white/40 hover:decoration-white/70"
                 >
-                  Expo&apos;s Privacy Policy
+                  Expo&apos;s privacy overview
                 </a>
                 .
+              </li>
+              <li>
+                <strong>Vercel.</strong> Our host processes requests to our site
+                and services, including optional usage uploads. Network and
+                security logs can include the time of the request, IP address
+                and estimated location. See{" "}
+                <a className="mm-link" href="https://vercel.com/legal/privacy-notice"
+                  target="_blank" rel="noopener noreferrer">Vercel&apos;s Privacy Notice</a>.
               </li>
               <li>
                 <strong>Upstash.</strong> MoodMap uses Upstash to store the daily
@@ -315,6 +342,13 @@ export default function PrivacyPolicyPage() {
                 .
               </li>
             </ul>
+            <p className="mt-3 text-sm leading-relaxed">
+              Providers may process data outside the European Economic Area,
+              including in the United States. Contact us for details of transfer
+              safeguards and how to obtain a copy. The time limits for usage counts
+              apply to our analytics database. Billing records, service logs and
+              backups have separate retention periods.
+            </p>
           </GlassCard>
 
           <GlassCard id="website">
@@ -340,9 +374,9 @@ export default function PrivacyPolicyPage() {
             </IconRing>
             <h2 className="text-xl sm:text-2xl font-semibold">4. Data Security</h2>
             <p className="mt-2 text-sm leading-relaxed">
-              All data collected is encrypted in transit using HTTPS to ensure
-              secure transmission. We take reasonable measures to protect your
-              data, but no method of transmission over the internet is completely
+              The app uses HTTPS for requests to MoodMap, including usage uploads
+              and website purchase activation. Access to our usage report requires
+              a private access token. No transmission over the internet is completely
               secure.
             </p>
           </GlassCard>
@@ -365,7 +399,8 @@ export default function PrivacyPolicyPage() {
               . We handle requests under applicable privacy laws and work with our
               service providers to delete personal data where required. Section 1
               explains how to clear pending usage counts and when combined totals
-              expire.
+              expire. Uninstalling the app does not cancel a subscription. Manage
+              a store subscription through the store account you used to buy it.
             </p>
           </GlassCard>
 
@@ -420,6 +455,13 @@ export default function PrivacyPolicyPage() {
               <li>
                 <strong>Objection</strong>: Object to certain types of data
                 processing.
+              </li>
+              <li>
+                <strong>Other rights.</strong> You may also ask for correction,
+                restriction or data portability and withdraw consent at any time.
+                You may complain to your local data protection authority or{" "}
+                <a className="mm-link" href="https://www.datatilsynet.no/en/"
+                  target="_blank" rel="noopener noreferrer">Datatilsynet in Norway</a>.
               </li>
             </ul>
             <p className="mt-3 text-sm leading-relaxed">

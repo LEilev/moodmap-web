@@ -40,14 +40,22 @@ function exactKeys(value, keys) {
 }
 
 function validBuild(platform, version, build) {
-  return (platform === "android" || platform === "ios") && version === "5.1.1" &&
+  return (platform === "android" || platform === "ios") &&
+    typeof version === "string" && /^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(version) &&
     typeof build === "string" && build.length <= 20 &&
     (build === "unknown" || /^\d{1,10}(?:\.\d{1,10}){0,2}$/.test(build));
 }
 
 function validDimensions(values) {
-  return values.length === dimensions.length && values.every((value, i) =>
-    typeof value === "string" && !value.includes("|") && allowed[i].has(value));
+  if (values.length !== dimensions.length || !values.every((value, i) =>
+    typeof value === "string" && !value.includes("|") && allowed[i].has(value))) return false;
+  const [event, source, plan, age, detail] = values;
+  const optin = (source === "onboarding" || source === "settings") && plan === "none" && age === "unknown";
+  if (event === "mm_optin_day") return optin && ["d1", "d3", "d7", "d30"].includes(detail);
+  if (event === "mm_early_funnel") return optin && source === "onboarding" &&
+    ["today", "offer", "prices", "cta_visible", "tap", "dispatch", "cancelled", "failed", "blocked", "unlock"].includes(detail);
+  if (event === "mm_analytics_enabled" && detail === "d0") return optin;
+  return true;
 }
 
 function counters(batch) {

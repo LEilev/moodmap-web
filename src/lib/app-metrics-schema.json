@@ -173,7 +173,9 @@
     "mm_day_swiped",
     "mm_language_changed",
     "mm_theme_changed",
-    "mm_high_contrast_changed"
+    "mm_high_contrast_changed",
+    "mm_optin_day",
+    "mm_early_funnel"
   ],
   "source": [
     "none",
@@ -490,6 +492,17 @@
     "n02",
     "n03",
     "n04",
-    "n05"
+    "n05",
+    "d0",
+    "d1",
+    "d3",
+    "d7",
+    "d30",
+    "offer",
+    "prices",
+    "cta_visible",
+    "tap",
+    "dispatch",
+    "unlock"
   ]
 }

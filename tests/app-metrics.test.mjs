@@ -192,3 +192,34 @@ test("release accepts old and diagnostic counters together and blocks free-form 
   }
   assert.equal(redis.writes.length, 1);
 });
+
+test("R3 accepts old records and bounded future releases, including UTC retention and early milestones", async () => {
+  const redis = stub();
+  const newRow = { ...row, source: "onboarding", age: "unknown" };
+  const rows = [
+    { ...newRow, event: "mm_analytics_enabled", detail: "d0" },
+    { ...newRow, event: "mm_early_funnel", detail: "offer" },
+    { ...newRow, event: "mm_optin_day", detail: "d30", source: "settings" },
+    { ...newRow, event: "mm_notifications_exact_alarm_settings_opened", source: "notification" },
+    { ...row, event: "mm_calendar_date_selected" },
+  ];
+  const next = { ...entry, version: "5.2.0", rows };
+  assert.equal((await ingestAppMetrics(payload(next), { redis, env, now })).status, 204);
+  const write = redis.writes[0];
+  const values = write.args.slice(4);
+  redis.results.set(write.keys[0], Object.fromEntries(rows.map((_, i) => values.slice(i * 2, i * 2 + 2))));
+  const output = await reportAppMetrics(report("?days=1"), { redis, env, now });
+  assert.equal(output.status, 200);
+  const found = (await output.json()).rows;
+  assert.equal(found.length, rows.length);
+  assert.ok(found.every(r => r.version === next.version));
+  for (const version of ["5.1", "5.1.1-other", "5.2.0|bad", "10000.0.0", null, ["5.1.1"]]) {
+    assert.equal((await ingestAppMetrics(payload({ ...next, version }), { redis, env, now })).status, 400);
+  }
+  for (const bad of [{ ...rows[0], source: "today" }, { ...rows[1], source: "settings" },
+    { ...rows[1], detail: "monthly" }, { ...rows[1], age: "d1" }, { ...rows[2], plan: "yearly" },
+    { ...rows[2], detail: "d0" }, { ...rows[2], detail: "d9" }, { ...rows[2], date: "2026-12-20" }]) {
+    assert.equal((await ingestAppMetrics(payload({ ...next, rows: [bad] }), { redis, env, now })).status, 400);
+  }
+  assert.equal(redis.writes.length, 1);
+});
