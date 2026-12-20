@@ -177,3 +177,18 @@ test("large reports fail explicitly rather than returning truncated totals", asy
   assert.equal(response.status, 413);
   assert.deepEqual(await response.json(), { error: "shorten_window" });
 });
+
+test("release accepts old and diagnostic counters together and blocks free-form failures", async () => {
+  const redis = stub();
+  const diagnostics = { ...row, event: "mm_notifications_sync_failed", source: "notification", detail: "readback_empty" };
+  const check = { ...diagnostics, event: "mm_notifications_check_result", detail: "n03" };
+  const request = (extra) => payload({ ...entry, rows: [row, diagnostics, check, extra] });
+  const accepted = await ingestAppMetrics(request({ ...row, event: "mm_science_question_opened", source: "science", detail: "featured" }), { redis, env, now });
+  assert.equal(accepted.status, 204);
+  assert.equal(redis.writes.length, 1);
+  for (const extra of [{ ...diagnostics, detail: "raw-error" }, { ...check, message: "sensitive" }]) {
+    const rejected = await ingestAppMetrics(request(extra), { redis, env, now });
+    assert.equal(rejected.status, 400);
+  }
+  assert.equal(redis.writes.length, 1);
+});
