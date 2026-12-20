@@ -66,15 +66,17 @@ test("Homepage shows the free daily explanation and notification choices outside
   const setup = home.match(/<section id="how-it-works"[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.match(setup, /first day of her last period/i);
   assert.match(setup, /usual cycle length if you know it/i);
-  assert.match(setup, /today’s full hormone explanation for free/i);
-  assert.match(setup, /estimated phase/);
-  assert.match(setup, /Pick a time for your free daily notification/);
-  assert.match(setup, /every day or let MoodMap choose the days/);
+  assert.match(setup, /the calendar adjusts automatically/i);
+  assert.match(setup, /full hormone breakdown for free, every day/i);
+  assert.match(setup, /Choose when you want to be notified/);
+  assert.match(setup, /daily insight or let MoodMap pick the days that matter most/);
+  assert.match(setup, /practical advice and the reason behind it/);
+  assert.match(setup, /Under a minute to set up\. She doesn’t need the app\./);
 });
 
 test("Homepage connects cycle estimates to everyday action and explains optional Premium", () => {
-  assert.match(home, /estimated phase/i);
-  assert.match(home, /how she may be feeling and why/i);
+  assert.match(home, /estimated cycle day and phase/i);
+  assert.match(home, /where she is in her cycle, how her hormones may affect her and what that means for you/i);
   assert.match(home, /mood, energy and desire/i);
   assert.match(home, /PMS Out, Cramps In/);
   assert.match(home, /href="\/intelligence#model-fit"/);

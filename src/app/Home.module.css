@@ -229,18 +229,38 @@
 .titleRow a:hover, .answer a:hover { color: var(--accent); }
 .setup::before { content: ""; display: block; height: 1px; background: var(--line); margin-bottom: clamp(36px, 4.6vw, 64px); }
 .setup { padding-bottom: clamp(48px, 6vw, 88px); }
+.walkthrough {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(154px, 16vw, 208px);
+  align-items: center;
+  gap: 32px 3%;
+  margin-top: 42px;
+}
+.guide {
+  grid-area: 1 / 2;
+  width: 100%;
+  height: auto;
+}
+.setupNote {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.setupNote svg { flex: none; color: var(--accent); }
 .steps {
   list-style: none;
   counter-reset: step;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6%;
-  margin-top: 42px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4%;
 }
 .steps li { counter-increment: step; }
 .steps h3 { display: flex; align-items: center; gap: 12px; font-size: 1.28rem; font-weight: 650; letter-spacing: -.03em; }
 .steps h3::before {
-  content: counter(step);
+  content: counter(step, decimal-leading-zero);
   display: grid;
   place-items: center;
   background: #f6ded1;
@@ -271,7 +291,9 @@
   .hero { gap: 3%; }
   .page :global(.mm-store-row) :global(.store-btn) { padding-inline: 14px; }
   .note { width: 99%; margin-top: -4%; padding: 14px 18px; font-size: .94rem; }
-  .steps { gap: 4%; }
+  .walkthrough { grid-template-columns: minmax(0, 1fr) 136px; row-gap: 18px; }
+  .steps { grid-column: 1 / -1; }
+  .guide { grid-area: 2 / 2; }
   .split { gap: 4%; }
 }
 @media (min-width: 1001px) and (max-width: 1200px) {
@@ -296,7 +318,9 @@
   .free { margin-top: 12px; font-size: .84rem; }
   .preview { width: min(87%, 390px); }
   .steps, .split { grid-template-columns: minmax(0, 1fr); gap: 26px; }
-  .steps { margin-top: 28px; }
+  .walkthrough { margin-top: 28px; grid-template-columns: minmax(0, 1fr) clamp(90px, 30vw, 132px); gap: 24px 12px; }
+  .setupNote { font-size: 1.35rem; }
+  .setupNote svg { display: none; }
   .steps p { margin: 6px 0 0 44px; font-size: 1rem; }
   .split > :first-child { text-align: center; }
   .included { margin: 12px auto 0; font-size: 1rem; }

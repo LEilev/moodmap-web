@@ -113,11 +113,28 @@ export default function HomePage() {
           <h2 id="setup-heading">How it works</h2>
           <Link href="/learn/period-tracking-for-men#get-started">Full setup guide <ArrowRight size={17} aria-hidden="true" /></Link>
         </div>
-        <ol className={styles.steps}>
-          <li><h3>Set up her cycle</h3><p>Enter the first day of her last period and her usual cycle length if you know it. Log a new period and the calendar adjusts.</p></li>
-          <li><h3>Understand today</h3><p>See her estimated phase and read <strong>today’s full hormone explanation for free.</strong> Find out how she may be feeling and why.</p></li>
-          <li><h3>Get a heads-up</h3><p>Pick a time for your free daily notification. Get an insight every day or let MoodMap choose the days. Open the app for practical advice.</p></li>
-        </ol>
+        <div className={styles.walkthrough}>
+          <ol className={styles.steps} role="list">
+            <li>
+              <h3>Set up her cycle</h3>
+              <p>Enter the first day of her last period and her usual cycle length if you know it. Log a new period and the calendar adjusts automatically.</p>
+            </li>
+            <li>
+              <h3>Understand today</h3>
+              <p>See where she is in her cycle, how her hormones may affect her and what that means for you. <strong>Get the full hormone breakdown for free, every day.</strong></p>
+            </li>
+            <li>
+              <h3>Get a heads-up</h3>
+              <p>Choose when you want to be notified. Get a daily insight or let MoodMap pick the days that matter most. Open the app for practical advice and the reason behind it.</p>
+            </li>
+          </ol>
+          <p className={`${styles.setupNote} ${accent.className}`}>
+            <Heart size={18} fill="currentColor" aria-hidden="true" />
+            <span>Under a minute to set up. She doesn’t need the app.</span>
+          </p>
+          <Image className={styles.guide} src="/home/cycle-guide.webp" alt=""
+            width={600} height={628} unoptimized />
+        </div>
       </section>
 
       <section id="product" className={styles.more} aria-labelledby="more-heading">
