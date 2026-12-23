@@ -273,6 +273,8 @@
 }
 .steps p, .included, .answerBody { margin-top: 12px; color: var(--muted); line-height: 1.6; font-size: 1.0625rem; text-wrap: pretty; }
 .included { max-width: 39ch; margin-top: 18px; }
+.tryPms { display: inline-flex; align-items: center; gap: .45rem; max-width: 100%; min-height: 44px; margin-top: .7rem; line-height: 1.45; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.tryPms svg { flex: none; }
 .more { background: #eceae0; padding-block: clamp(48px, 6vw, 82px); }
 .split { display: grid; grid-template-columns: 1fr 1.12fr; gap: 7%; }
 .answer { border-bottom: 1px solid #cdcec3; }

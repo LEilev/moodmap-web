@@ -75,6 +75,26 @@
 .guide ol.sources { font-size: .92rem; list-style: decimal; }
 .sources li:target { background: var(--period); }
 .sources svg { display: inline-block; vertical-align: middle; }
+.earlyDownload {
+  margin-block: 1.5rem;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+  row-gap: .65rem;
+}
+.guide [data-guide-body] .earlyDownload [data-mm-placement] { margin: 0; padding: 0; background: transparent; }
+.guide [data-guide-body] .earlyDownload [data-mm-placement] a { color: white; background: var(--guide-ink); border: 0; }
+.guide [data-guide-body] .earlyDownload [data-mm-placement] a:hover { background: #2e4448; }
+.guide [data-guide-body] .earlyDownload [data-mm-placement] a:focus-visible { outline-color: var(--guide-accent); }
+.guide [data-guide-body] .earlyDownload [data-mm-placement] > p:first-of-type {
+  margin: .45rem 0 0;
+  font: inherit;
+  font-size: .85rem;
+  letter-spacing: normal;
+  line-height: 1.5;
+  color: var(--guide-muted);
+}
 .table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: .94em; line-height: 1.5; }
 .table td, .table th { text-align: left; border-bottom: 1px solid var(--guide-line); padding: 1rem; vertical-align: top; }
 .table th { font-weight: 690; line-height: 1.32; }

@@ -20,7 +20,7 @@ test("Guide 2 R4 preserves the canonical URL and targets the actual product quer
   assert.match(code, /pageMetadata\(\{ title: .*description: DESCRIPTION, path: SLUG \}\)/);
   assert.match(code, /<GuideArticle path=\{SLUG\} title=\{TITLE\}/);
   assert.match(READING_TIME, /^\d+ min read$/);
-  assert.equal(CONTENT_UPDATES[SLUG], "2026-12-19");
+  assert.equal(CONTENT_UPDATES[SLUG], "2026-12-23");
 });
 
 test("Search-intent sections and legacy deep links all have unique targets", () => {
@@ -64,7 +64,11 @@ test("Three static example days require neither personal data nor a client scrip
   assert.match(example, /Premium tip/);
   assert.doesNotMatch(example, /["']use client["']|<form\b|<input(?!\s+type="radio")|<textarea\b|\bon(?:Change|Click|Input)=/);
   assert.doesNotMatch(example, /\b(?:fetch|localStorage|sessionStorage|XMLHttpRequest|gtag|dataLayer|sendBeacon|indexedDB|document\.cookie)\b/);
-  assert.match(code, /day eight/i);
+  assert.match(code, /id="examples"[\s\S]*?Day 8[\s\S]*?Day 27/i);
+  assert.match(code, /Did you take the picture down/);
+  assert.match(code, /Remember for next time/);
+  assert.match(example, /Daily · Free/);
+  assert.ok(code.indexOf('id="examples"') < code.indexOf('id="free-premium"'));
   assert.match(code, /MoodMap shows typical hormone patterns for her estimated cycle day/);
   assert.match(code, /estimates when ovulation may occur/);
 });
@@ -92,6 +96,7 @@ test("FAQ content matches the JSON-LD input and covers the documented searches",
   const freeAnswer = FAQ.find(({ q }) => q.includes("for free?"))?.a;
   assert.match(freeAnswer, /calendar.*five hormone curves.*full explanation.*Capacity.*Daily Brief.*Risk Assessment.*daily Move.*WHY/i);
   assert.match(freeAnswer, /daily notification.*three notes.*one-time reminder.*94 Science questions.*18 core answers/i);
+  assert.match(freeAnswer, /PMS note returns in the app.*phone alert.*requires Premium/i);
   assert.match(PREMIUM_FEATURES.join(" "), /Every Move.*Cycle and Risk alerts/i);
   for (const target of ["best-period-tracking-apps-for-men", "moodmap-vs-duosync", "moodmap-vs-flo-for-partners", "track-period-without-sharing-an-app"]) {
     assert.ok(code.includes(`/learn/${target}`), target);
@@ -117,7 +122,7 @@ test("Three attributed store-link sections and confirmed subscription facts are 
 test("Public product mirrors and the guides index agree with the revised page", async () => {
   assert.equal(PUBLIC_PAGES.length, 22);
   assert.equal(PUBLIC_PAGES.find(({ path }) => path === SLUG).title, TITLE);
-  assert.equal(CONTENT_UPDATES["/learn/menstrual-cycle-phases-for-partners"], "2026-12-19");
+  assert.equal(CONTENT_UPDATES["/learn/menstrual-cycle-phases-for-partners"], "2026-12-23");
   assert.match(read("src/app/learn/page.js"), /title: TRACKER_GUIDE_TITLE/);
   assert.match(read("src/app/learn/page.js"), /minutes: TRACKER_GUIDE_READING_TIME/);
   for (const file of ["public/llms.txt", "public/llms-full.txt", "public/.well-known/llms.txt"]) {

@@ -10,14 +10,14 @@ import ui from "./WindowPicker.module.css";
 const choices = [
   {
     id: "menstruation", name: "Period", Icon: Droplet, Gesture: Coffee, ink: "#a73922",
-    day: 1, title: "PMS Out, Cramps In",
+    day: 1, title: "Day One. Better Mood. Worse Pain?",
     subtitle: "As bleeding begins, PMS may ease just as cramps or menstrual headaches arrive.",
     tip: "If heat helps, find the heating pad and plug it in before you sit down.",
   },
   {
     id: "follicular", name: "Follicular", Icon: Sprout, Gesture: Flower2, ink: "#38613a",
     day: 6, title: "She's Getting Her Day Back",
-    subtitle: "As bleeding and cramps ease, everyday choices can feel easier again.",
+    subtitle: "As cramps ease, “Do I feel up to it?” can turn into “What time?”",
     tip: "She mentioned getting out again? “The night market opens at six. Want to grab dinner there?”",
   },
   {
@@ -28,15 +28,15 @@ const choices = [
   },
   {
     id: "post-ovulation", name: "Post-ovulation", Icon: Sunset, Gesture: HeartHandshake, ink: "#255568",
-    day: 16, title: "A Change of Pace",
-    subtitle: "The intensity may ease while her interest and affection stay strong.",
+    day: 16, title: "Progesterone’s Other Job Is in Her Brain",
+    subtitle: "Her body can turn it into a calming chemical. She can still be wild about you.",
     tip: "Had a great night together? Tell her what you’re still smiling about over breakfast.",
   },
   {
     id: "luteal", name: "Luteal", Icon: Moon, Gesture: MoonStar, ink: "#614272",
-    day: 19, title: "The People Who Matter",
-    subtitle: "It's not just how social she feels. It's who she wants around.",
-    tip: "She wants to see you but dreads the crowd. Offer to bring dinner over.",
+    day: 19, title: "Can Holding Your Hand Calm Her Brain?",
+    subtitle: "Under stress, her brain may respond differently to your hand than to a stranger’s.",
+    tip: "Waiting for her name to be called? Put your phone away and offer her your hand.",
   },
   {
     id: "pms", name: "PMS", Icon: CloudMoon, Gesture: CloudLightning, ink: "#930f24",
@@ -77,6 +77,7 @@ export default function WindowPicker() {
           </div>
         ))}
         <small>28-day example · 5 period days · 5-day PMS window</small>
+        <span className={ui.study}>The <a href="https://pubmed.ncbi.nlm.nih.gov/17201784/">hand-holding study</a> looked at stress. Day 19 is when MoodMap tells this story.</span>
       </figcaption>
     </figure>
   );

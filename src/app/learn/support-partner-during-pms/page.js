@@ -1,3 +1,4 @@
+import PmsExamples from "../../../components/PmsExamples";
 import Link from "next/link";
 import PmsNotification from "./PmsNotification";
 import { PartnerGuide, guideMetadata } from "../PartnerGuide";
@@ -9,7 +10,7 @@ const guide = {
   label: "Everyday support",
   description: "What to say when your girlfriend has PMS, how to take a job off her plate and how to handle a difficult conversation without dismissing her concerns.",
   lead: "Listen to what’s bothering her, take one job off her plate and follow through. Sometimes the most helpful thing you can do is make the room a little quieter.",
-  readingTime: "3 min read",
+  readingTime: "4 min read",
   downloadTitle: "Set her PMS window and plan ahead.",
   action: "See what helps",
   art: "pms",
@@ -30,6 +31,8 @@ const guide = {
           <p>Turn the sound down first. If she starts telling you about her day, put the remote down too.</p>
           <p>Imagine getting this before you even switched on the game.</p>
           <PmsNotification />
+          <PmsExamples id="pms-examples" />
+          <p>In MoodMap 5.2.0 and later, tap “Remember for next PMS” to open a note for the first day of the next estimated PMS window. Check the date and save it. On Free, the note can reappear once in the app. It counts toward your three saved notes and won’t trigger a phone notification.</p>
         </>
       ),
     },
@@ -78,7 +81,7 @@ const guide = {
         <>
           <p>Ask on an easy day. “When we left early on Saturday, did that help? Would you want to do that again?” One answer about a real evening gives you something specific to remember.</p>
           <h3 id="pms-tracker">How can a PMS tracker help me plan ahead?</h3>
-          <p><Link href="/learn/period-tracking-for-men#get-started">Set up MoodMap on your phone</Link> with the period start date and usual cycle length she shares. Adjust the PMS window in Settings to match how many days before her period she usually notices symptoms.</p>
+          <p><Link href="/learn/period-tracking-for-men#get-started">Set up MoodMap on your phone</Link> with a date she shares. Use the day her last period started or the day she expects her next one. In Settings, adjust the PMS window to match how many days before her period she usually notices symptoms.</p>
           <p>Say she felt better knowing you could leave early. Set yourself a reminder to offer to drive before anyone starts arranging carpools. Now she can say yes to the party without having to negotiate a ride home.</p>
         </>
       ),

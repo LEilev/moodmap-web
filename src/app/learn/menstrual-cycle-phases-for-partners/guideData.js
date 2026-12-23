@@ -269,7 +269,7 @@ export const FAQ = [
   },
   {
     "q": "How does MoodMap explain her hormones day by day?",
-    "a": "MoodMap uses her period start date and usual cycle length to estimate her cycle day. The chart shows how hormones typically rise and fall across a natural cycle. [1–3] Both the chart and today’s full explanation are free. You can read how these changes may affect her mood or energy and explore selected questions in the Science library."
+    "a": "Start with the date her last period began or the date she expects the next one. MoodMap uses that date and the cycle length setting to estimate her cycle day. The chart shows how hormones typically rise and fall across a natural cycle. [1–3] Both the chart and today’s full explanation are free. You can read how these changes may affect her mood or energy and explore selected questions in the Science library."
   },
   {
     "q": "What is the difference between PMS and PMDD?",

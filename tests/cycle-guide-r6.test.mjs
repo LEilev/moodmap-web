@@ -14,7 +14,7 @@ test("R6 preserves the indexed route, original headline and public update regist
   assert.equal(TITLE, "Menstrual cycle phases for partners");
   assert.match(code, /pageMetadata\(\{ title: .*description: DESCRIPTION, path: SLUG \}\)/);
   assert.match(code, /title: "Menstrual Cycle Phases Guide for Partners"/);
-  assert.equal(CONTENT_UPDATES[SLUG], "2026-12-19");
+  assert.equal(CONTENT_UPDATES[SLUG], "2026-12-23");
   assert.match(PUBLIC_PAGES.find(({ path }) => path === SLUG).description, /six MoodMap windows.*28-day example.*31 scientific references/);
   assert.match(READING_TIME, /^\d+ min read$/);
   for (const anchor of ["phase-overview", "everyday-examples", "cycle-variation", "support", "questions"]) {

@@ -46,7 +46,7 @@ function Chart({ day }) {
 
 function Day({ example }) {
   const { day, windowDay, capacity, title, subtitle, hormones, refs, brief, risk, move, science } = example;
-  const notification = DAILY_EXAMPLES[example.notificationKey] ?? example.notification;
+  const notification = DAILY_EXAMPLES[example.notificationKey];
   return (
     <>
       <div className={s.notice}>
@@ -126,6 +126,7 @@ export function Guides() {
       </Sheet>
       <Sheet id="pms-guide" title="PMS window">
         <p>{pms.intro}</p>
+        <p>Explore the eight topics below or <Link href="/learn/support-partner-during-pms#pms-examples">try six situations from different PMS days</Link> in MoodMap 5.2.0.</p>
         {pms.sections.map(topic => (
           <details name="pms-topic" key={topic.id} open={topic.id === "stress"}>
             <summary>{topic.title}</summary>

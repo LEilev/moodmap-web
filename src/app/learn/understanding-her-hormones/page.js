@@ -65,13 +65,14 @@ const guide = {
           <p>Find out what she still wants to do. If she’s excited about the hike and dreading the group, you’ve already got a date.</p>
           <blockquote>“I’ll tell the guys we’re doing our own thing. Want to take the trail past the bakery?”</blockquote>
           <p>Later, ask what made the difference. Maybe it was the quiet. Maybe it was getting a whole morning with you. Remember that part when you plan the next one.</p>
-          <p>With the dates she shares, <Link href="/learn/period-tracking-for-men">MoodMap estimates her cycle phase</Link> and explains the day’s hormone pattern. Save “Bakery walk, just us” in MoodMap and set a reminder for Friday.</p>
+          <p>Save “Bakery walk, just us” in MoodMap and set a reminder for Friday.</p>
+          <p>With a date she shares, <Link href="/learn/period-tracking-for-men">MoodMap estimates her cycle phase</Link>. In version 5.2.0 and later, tap “Give me the science” to read today’s full hormone explanation for free. On select days, Premium unlocks “A closer look” for more detail.</p>
         </>
       ),
     },
   ],
   faq: [
-    { q: "Can I track my wife’s hormones on my phone?", a: "You can follow the typical rise and fall of hormones across her estimated cycle. MoodMap uses the period start date and usual cycle length she shares with you to show the expected hormone pattern for each day." },
+    { q: "Can I track my wife’s hormones on my phone?", a: "MoodMap shows typical hormone patterns. It can’t measure her hormone levels. Start with the first day of her last period or the day she expects her next one. Add her usual cycle length if she shares it." },
     { q: "Should I keep a mood chart for my girlfriend?", a: "If she wants to chart her mood, let her choose what to record and share. For your own reminders, write down what helped. “Take the quiet trail together” gives you a plan you can use." },
     { q: "Why does she feel better when her period starts?", a: "PMS symptoms often ease within the first few days of bleeding. She can feel lighter emotionally while cramps are still making it hard to get comfortable. [5, 6]" },
     { q: "Does ovulation change how attracted she feels to me?", a: "Some women feel more sexual desire for their partner around ovulation. If she’s been flirting with you all morning, flirt back. [7]" },

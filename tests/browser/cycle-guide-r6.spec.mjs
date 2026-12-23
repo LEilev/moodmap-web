@@ -87,11 +87,11 @@ test.describe("Cycle windows without scripts", () => {
     await expect(tip).toContainText("heating pad");
     await expect(picker.locator("figcaption small")).toHaveText("28-day example · 5 period days · 5-day PMS window");
     const summaries = {
-      menstruation: [1, "PMS Out, Cramps In"],
+      menstruation: [1, "Day One. Better Mood. Worse Pain?"],
       follicular: [6, "She's Getting Her Day Back"],
       ovulation: [14, "More Than Good Company"],
-      "post-ovulation": [16, "A Change of Pace"],
-      luteal: [19, "The People Who Matter"],
+      "post-ovulation": [16, "Progesterone’s Other Job Is in Her Brain"],
+      luteal: [19, "Can Holding Your Hand Calm Her Brain?"],
       pms: [27, "Less Noise. Still You."],
     };
     await page.emulateMedia({ reducedMotion: "reduce" });

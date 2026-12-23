@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { dayOneRead } from "../../../lib/move-examples.mjs";
 import GuideMove from "../GuideMove";
-import { Comparison, PartnerGuide, guideMetadata } from "../PartnerGuide";
+import { Comparison, EarlyStoreLinks, PartnerGuide, guideMetadata } from "../PartnerGuide";
 
+const path = "/learn/best-period-tracking-apps-for-men";
 const guide = {
-  path: "/learn/best-period-tracking-apps-for-men",
+  path,
   title: "Best Period Tracking Apps for Men",
   heading: ["Best period tracking apps", "for men"],
   label: "Choosing an app",
@@ -36,8 +37,9 @@ const guide = {
               ["A phone reminder", "You have one job to remember.", "Set a time for the task. No cycle dates needed."],
             ]}
           />
+          <EarlyStoreLinks path={path} placement="best-after-table" />
           <h3>How do MoodMap and DuoSync compare?</h3>
-          <p>Both work on your phone without a second app on hers. DuoSync can remind you a week before your anniversary. <a href="#source-7">[7]</a> <a href="#source-8">[8]</a> MoodMap Premium can repeat a reminder on the first day of her period. If it starts three days late, update the date and your reminder to restock the heat packs can move with it. <a href="#source-9">[9]</a></p>
+          <p>Both work on your phone without a second app on hers. DuoSync can remind you a week before your anniversary. <a href="#source-7">[7]</a> <a href="#source-8">[8]</a> MoodMap Premium can remind you to restock the heat packs on the first day of each period. When you update a start date, future reminders follow the new estimate. <a href="#source-9">[9]</a></p>
           <p>In DuoSync’s Day 26 example, you send her a sweet voice message. <a href="#source-10">[10]</a> MoodMap asks whether you owe her an apology for snapping before dinner. See the two examples and try three days of advice in <Link href="/learn/moodmap-vs-duosync#day-26">MoodMap vs DuoSync</Link>.</p>
         </>
       ),
@@ -48,12 +50,13 @@ const guide = {
       title: "What do you actually get for free in MoodMap?",
       body: (
         <>
-          <p><strong>You can read the entire Hormones section for today, free every day.</strong> On the first day of her period, for example, her mood might lift just as the cramps kick in. That’s worth knowing before you make plans for tonight.</p>
-          <p>To <Link href="/learn/period-tracking-for-men#get-started">set up MoodMap</Link>, enter the period start date she shares. You can keep using these features without a subscription. <a href="#source-1">[1]</a> <a href="#source-9">[9]</a></p>
+          <p><strong>Today’s full hormone explanation is free.</strong> On the first day of her period, you can read why her mood might lift just as the cramps kick in. On select days, open “A closer look” with Premium for more detail.</p>
+          <p>To <Link href="/learn/period-tracking-for-men#get-started">set up MoodMap</Link>, enter one date she shares. Use the day her last period started or the day she expects her next one. Here’s what you can keep using for free. <a href="#source-1">[1]</a> <a href="#source-9">[9]</a></p>
           <ul>
+            <li><strong>PMS support.</strong> <Link href="/learn/support-partner-during-pms#pms-examples">Try six PMS situations</Link> from a collection of 60. In version 5.2.0, you get six for each day in the PMS window you set.</li>
             <li><strong>Plan ahead.</strong> See her estimated next period, PMS, ovulation and fertile window. Adjust cycle length, bleeding days and the PMS window. If her period starts early, <Link href="/learn/period-tracking-for-men#update-a-date">update the date</Link> and the estimates shift with it.</li>
             <li><strong>Understand today.</strong> Check her estimated day and phase. Explore five hormone curves and use <Link href="/intelligence">Capacity</Link>, a planning score based on modeled hormone changes and expected bleeding days.</li>
-            <li><strong>Get a heads-up.</strong> Choose a time for a <Link href="/pro#phase-period" data-mm-placement="guide-preview">daily notification</Link> every day or on days MoodMap selects. Save up to three notes, each with an optional one-time reminder.</li>
+            <li><strong>Get a heads-up.</strong> Choose a time for a <Link href="/pro#phase-period" data-mm-placement="guide-preview">daily notification</Link> every day or on days MoodMap selects. Save up to three calendar notes, each with an optional one-time reminder.</li>
             <li><strong>Check the science.</strong> Search 94 questions, open the original sources and read 18 core answers. The daily pick is also free when available and may be one of those 18.</li>
             <li><strong>Know what to do.</strong> Explore eight topics in the PMS guide. Preview the Daily Brief and Risk Assessment and get a daily Move with its full WHY.</li>
           </ul>
@@ -72,7 +75,7 @@ const guide = {
           <h3>Flo for Partners</h3>
           <p>Flo gives you a read-only view of her shared calendar. She can turn off sharing at any time. <a href="#source-2">[2]</a> <a href="#source-3">[3]</a> Basic cycle and pregnancy tracking are free for partners. <a href="#source-4">[4]</a> Compare daily tips and alerts in <Link href="/learn/moodmap-vs-flo-for-partners#compare">MoodMap vs Flo for Partners</Link>.</p>
           <h3>Clue Connect</h3>
-          <p>Clue is a good fit if she wants to share timing while keeping her symptom entries to herself. You see period days and estimates for PMS, ovulation and fertile days. Her logged pain, energy and mood stay out of your view. You both need Clue accounts, and only the person sharing needs Clue Plus. <a href="#source-5">[5]</a></p>
+          <p>You can see period days and estimates for PMS, ovulation and fertile days. She can also choose to share flow intensity and cramps. She decides whether to include the past three cycles. You both need Clue accounts. She needs Clue Plus to share. Viewing is free. <a href="#source-5">[5]</a></p>
         </>
       ),
     },

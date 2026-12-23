@@ -25,6 +25,11 @@ export const DAILY_EXAMPLES = {
     "hook": "DON'T BREATHE.",
     "body": "Before her period, ordinary sounds like chewing can become harder to tolerate. Breathe responsibly.",
     "premiumAddition": "If she's overloaded, kill the noise, not the conversation."
+  },
+  "periodEve": {
+    "hook": "PMS WORKS OVERTIME",
+    "body": "Premenstrual symptoms can peak as bleeding starts and last a few days.",
+    "premiumAddition": "Keep tomorrow flexible; her period isn't an all-clear."
   }
 };
 

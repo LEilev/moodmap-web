@@ -110,3 +110,7 @@
   .ideas div:first-child { visibility: visible; }
 }
 @media (forced-colors: active) { .window:has(:checked) { border: 4px double Highlight; } }
+
+.picker .ideas .study { display: none; margin-top: .4rem; color: var(--guide-muted); font-size: .8rem; }
+.picker:has([value="luteal"]:checked) .ideas .study { display: block; }
+.picker .study a { display: inline; font-size: inherit; line-height: inherit; color: var(--guide-accent); text-decoration: underline; }

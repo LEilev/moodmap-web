@@ -32,6 +32,7 @@ const samples = {
     ovulation: message(daily["daily.ovulation.2"]),
     chocolate: message(daily["daily.pms.8"]),
     pms: message(daily["daily.pms.9"]),
+    periodEve: message(daily["daily.pms.10"]),
   },
   PMS_ALERT: alert({ ...event.premium, hook: event.runtime.datedHook.replace("{{date}}", "Jun 24") }),
   RISK_ALERT: alert(risk),

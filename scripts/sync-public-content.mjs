@@ -46,7 +46,7 @@ ${start}
 
 ## The daily read
 
-Enter the date her period started and her usual cycle length on your phone. She can keep using her own app.
+Start with one date she shares, either the day her last period began or the day she expects the next one. No account needed. She can keep her own app.
 
 ${PRODUCT.dailyGuidance}
 
@@ -105,7 +105,7 @@ ${start}
 
 ## Product vocabulary
 
-- Hormones explains today’s estimated hormone pattern in full for free. Premium also opens readings for other days.
+- Hormones explains today’s estimated hormone pattern in full for free. Premium adds “A closer look” on selected days and opens readings for other days.
 - The Daily Brief explains what she might be feeling and how it could show up in everyday life.
 - Risk Assessment highlights possible misunderstandings and ways to respond.
 - A Move is a practical suggestion from the Command Deck. Its WHY explains how it can help.
@@ -134,7 +134,7 @@ ${pricing}
 
 ### Can I use MoodMap without sharing an app?
 
-Yes. Enter the period start date and usual cycle length your partner shares. She can keep her own app. See [what to agree on together](${url("/learn/track-period-without-sharing-an-app")}).
+Yes. Enter the day her last period started or the day she expects her next one. Add her usual cycle length if you know it. She can keep her own app. See [what to agree on together](${url("/learn/track-period-without-sharing-an-app")}).
 
 ${PRODUCT.settingsSummary} When her next period starts, [update day one](${url("/learn/period-tracking-for-men#update-a-date")}) to refresh the calendar.
 

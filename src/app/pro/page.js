@@ -69,7 +69,7 @@ const moves = [
 ];
 
 const icons = {
-  "Command Deck": Layers, "Brief and Risk": BookOpen, "Other days": CalendarDays,
+  Hormones: Droplet, "Command Deck": Layers, "Brief and Risk": BookOpen, "Other days": CalendarDays,
   Science: Lightbulb, "Daily notifications": Bell, "Cycle and Risk alerts": BellRing,
   "Calendar notes": NotebookPen,
 };
@@ -184,9 +184,9 @@ function CommandDeck() {
     <section className={ui.deck} id="moves" aria-labelledby="deck-heading" data-reveal>
       <div>
         <p className={ui.eyebrow}><Layers size={17} aria-hidden="true" /> Command Deck</p>
-        <h2 id="deck-heading">One day. <em className={accent.className}>Eight Moves.</em></h2>
-        <p className={ui.intro}>Each Move gives you something to try and explains why it helps. In this Day 1 example, one Move is free. Premium adds seven more.</p>
-        <p className={ui.hint}>Try four of the eight Moves <ArrowUpRight size={18} aria-hidden="true" /></p>
+        <h2 id="deck-heading">One day. <em className={accent.className}>Four ways to help.</em></h2>
+        <p className={ui.intro}>One complete Move is free each day. Premium opens every Move across PLAN, READ, BOND and SELF. Tap a card to see why it helps.</p>
+        <p className={ui.hint}>Try four Day 1 examples <ArrowUpRight size={18} aria-hidden="true" /></p>
       </div>
       <div className={ui.moves}>
         {moves.map(({ lane, Icon, title, action, why, free }) => (
@@ -211,7 +211,8 @@ function Comparison() {
   return (
     <section id="compare" aria-labelledby="comparison-heading" className={ui.compare} data-reveal>
       <h2 id="comparison-heading">Free <em className={accent.className}>or Premium?</em></h2>
-      <p className={ui.intro}><strong>You can read today’s entire Hormones section for free, every day.</strong> Explore the interactive chart, adjust her cycle settings and see when to expect her next period, PMS, ovulation and fertile window.</p>
+      <p className={ui.intro}>Read today’s full hormone explanation for free. Premium adds “A closer look” on selected days.</p>
+      <p className={ui.tryPms}><Link href="/learn/support-partner-during-pms#pms-examples">Try six free PMS situations in MoodMap 5.2.0</Link></p>
       <table aria-labelledby="comparison-heading">
         <thead>
           <tr><th scope="col"><span>What you get</span></th><th scope="col">Free</th><th scope="col"><Sparkles size={19} aria-hidden="true" /> Premium</th></tr>
@@ -228,6 +229,14 @@ function Comparison() {
           })}
         </tbody>
       </table>
+      <aside className={ui.memory} aria-labelledby="song-heading">
+        <NotebookPen size={26} aria-hidden="true" />
+        <div>
+          <h3 id="song-heading">Which song did she ask you to play twice?</h3>
+          <p>You brought the date home. Now save the song. Open the “Bring the date home” Move in Today, tap “Remember for next time” and add the title. Your note can come back in the app at the start of the next estimated PMS window.</p>
+          <small>Available on selected Moves with Premium in MoodMap 5.2.0.</small>
+        </div>
+      </aside>
       <div className={ui.more}>
         <details>
           <summary><BellRing size={19} aria-hidden="true" />How do Cycle and Risk alerts work?<ChevronDown size={20} aria-hidden="true" /></summary>
@@ -247,7 +256,7 @@ function Comparison() {
         <details>
           <summary><NotebookPen size={19} aria-hidden="true" />How do repeating reminders work?<ChevronDown size={20} aria-hidden="true" /></summary>
           <div className={ui.body}>
-            <p>Save “Restock the heat packs” on the first day of her period. Free lets you keep up to three notes, each with an optional one-time reminder. Premium can repeat the reminder on the same day of that phase next cycle or every cycle, when that day exists.</p>
+            <p>Save “Restock the heat packs” on the first day of her period. Free lets you keep up to three calendar notes, each with an optional one-time reminder. Premium can repeat the reminder on the same day of that phase next cycle or every cycle, when that day exists.</p>
           </div>
         </details>
       </div>

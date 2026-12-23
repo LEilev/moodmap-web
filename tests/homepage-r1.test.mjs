@@ -76,9 +76,11 @@ test("Homepage shows the free daily explanation and notification choices outside
 
 test("Homepage connects cycle estimates to everyday action and explains optional Premium", () => {
   assert.match(home, /estimated cycle day and phase/i);
-  assert.match(home, /where she is in her cycle, how her hormones may affect her and what that means for you/i);
+  assert.match(home, /estimated cycle day and how hormone changes might affect her/i);
+  assert.match(home, /id="final-download"[^]*?\/learn\/support-partner-during-pms#pms-examples[^]*?<\/Link>\s*<\/div>/);
   assert.match(home, /mood, energy and desire/i);
-  assert.match(home, /PMS Out, Cramps In/);
+  assert.match(home, /Day One\. Better Mood\. Worse Pain\?/);
+  assert.match(home, /day she expects the next one/);
   assert.match(home, /href="\/intelligence#model-fit"/);
   const free = home.split('id="premium"')[1].split("</Answer>")[0];
   for (const feature of ["full hormone explanation", "Move and its WHY", "Daily Brief", "Risk Assessment",

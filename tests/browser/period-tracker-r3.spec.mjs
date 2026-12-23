@@ -22,7 +22,7 @@ test("Guide 2 R4 renders the query-focused article and its matching structured d
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Period Tracker for Men");
   await expect(page).toHaveTitle(/Period Tracker for Men.*Boyfriends & Husbands.*MoodMap/);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://moodmap-app.com${path}`);
-  await expect(main.locator("header time")).toHaveAttribute("datetime", "2026-12-19");
+  await expect(main.locator("header time")).toHaveAttribute("datetime", "2026-12-23");
   await expectIntroLinks(page);
   await expect(main.locator("#get-started ol li")).toHaveCount(3);
   for (const target of ["best-period-tracking-apps-for-men", "moodmap-vs-flo-for-partners"]) {
@@ -42,7 +42,7 @@ test("Guide 2 R4 renders the query-focused article and its matching structured d
   const schemas = await page.locator('script[type="application/ld+json"]').evaluateAll((elements) => elements.map((element) => JSON.parse(element.textContent)));
   const article = schemas.find((schema) => schema["@type"] === "Article" && schema.url.endsWith(path));
   expect(article.headline).toBe("Period Tracker for Men");
-  expect(article.dateModified).toBe("2026-12-19");
+  expect(article.dateModified).toBe("2026-12-23");
   expect(article.citation.map((ref) => ref.url)).toEqual(await references.evaluateAll((links) => links.map((link) => link.href)));
   const faq = schemas.find((schema) => schema["@type"] === "FAQPage");
   expect(faq.mainEntity).toHaveLength(13);

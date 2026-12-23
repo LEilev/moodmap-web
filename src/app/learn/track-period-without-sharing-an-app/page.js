@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { LockScreenExample } from "../CalendarExamples";
-import { PartnerGuide, guideMetadata } from "../PartnerGuide";
+import { EarlyStoreLinks, PartnerGuide, guideMetadata } from "../PartnerGuide";
 
+const path = "/learn/track-period-without-sharing-an-app";
 const guide = {
-  path: "/learn/track-period-without-sharing-an-app",
+  path,
   title: "Can You Track Her Period Without Sharing an App?",
   heading: ["Can you track her period", "without sharing an app?"],
   label: "Privacy and setup",
@@ -24,7 +25,8 @@ const guide = {
       body: (
         <>
           <p>Start with the job you want to do. If she wants a spare box of tampons at your place, buy her brand and restock when the box runs low. You can do that without saving a single date.</p>
-          <p>If you’d both like a heads-up before her next period, you can <Link href="/learn/period-tracking-for-men#get-started">set up MoodMap on your phone</Link> with her period start date and usual cycle length. She can keep her calendar, symptom history and login private.</p>
+          <p>If you both want to plan ahead, <Link href="/learn/period-tracking-for-men#get-started">set up MoodMap on your phone</Link> with one date she shares. Use the first day of her last period or the day she expects her next one. Her calendar, symptom history and login stay separate.</p>
+          <EarlyStoreLinks path={path} placement="solo-after-setup" />
           <p>Saving a reminder in your phone’s calendar? Check the calendar name before you tap Save. “Pick up tampons for Friday” could show up on every phone linked to the family calendar.</p>
         </>
       ),
@@ -59,7 +61,7 @@ const guide = {
   faq: [
     {
       q: "How do I keep MoodMap up to date if she uses another app?",
-      a: "You enter the dates she shares directly on your phone. She keeps her own tracker, login and symptom history private.",
+      a: "Her app doesn’t sync with MoodMap. When she tells you her period has started, enter that date on your phone.",
     },
     {
       q: "What if she wants me to stop tracking?",

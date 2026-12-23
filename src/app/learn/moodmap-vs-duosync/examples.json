@@ -5,11 +5,11 @@
       "windowDay": 3,
       "capacity": 34,
       "title": "Dinner Before Disaster",
-      "subtitle": "Rough day? Don't add hunger to the list.",
+      "subtitle": "“Anything’s fine” was forty minutes ago. You’re both still scrolling.",
       "hormones": [
-        "Estrogen and progesterone are falling as menstruation approaches. For women with PMS, these final days can bring a substantial symptom burden: irritability or emotional sensitivity alongside fatigue, poor sleep, headaches, or physical discomfort.",
-        "Appetite can join that combination. Estrogen plays a role in appetite regulation. Across the luteal phase, women consume around 170 more calories per day on average than during the follicular phase. The body may also use slightly more energy at rest.",
-        "Cravings for sweet, salty, or particularly satisfying foods can become more pronounced as her period approaches. Feeling bloated doesn't necessarily mean she isn't hungry.",
+        "Estrogen and progesterone are falling as her period approaches. If she's already dealing with poor sleep, headaches, fatigue, or irritability, hunger can add another layer to an exhausting day. And yes, she can feel bloated and still be hungry.",
+        "Estrogen plays a role in appetite regulation. Across the luteal phase, women consume around 170 more calories per day on average than during the follicular phase. The body may also use slightly more energy at rest.",
+        "Cravings for sweet, salty, or particularly satisfying foods can become more pronounced as her period approaches.",
         "Poor sleep can add another influence on hunger and food reward. Hunger itself has also been associated with greater irritability, anger, and reduced feelings of pleasure.",
         "That gives you one practical thing to notice: going too long without eating may be making an already demanding evening harder.",
         "It won't explain every emotion. It is still one avoidable strain you can help remove."
@@ -19,8 +19,8 @@
         9,
         13
       ],
-      "brief": "If either of you is tired and hungry by dinnertime, skip the world's least productive conversation: “What do you want to eat?”",
-      "risk": "Food can remove one source of friction without solving the actual problem. If she's hungry and hurt by something you did, both may be true.",
+      "brief": "If you’re both tired and hungry, make one good dinner suggestion early. She can be full and still want that particular dessert. Remember which one.",
+      "risk": "When does cooking her dinner turn into policing her plate?",
       "move": {
         "lane": "SELF",
         "title": "You ate. Did you apologize?",
@@ -50,20 +50,21 @@
       "subtitle": "A quieter evening doesn't have to be a colder one.",
       "hormones": [
         "Estrogen and progesterone are approaching their lowest levels of the cycle.",
-        "Throughout the luteal phase, some progesterone has been converted into allopregnanolone, a powerful neurosteroid. It enhances the action of GABA, the brain's main inhibitory messenger, through GABA-A receptors.",
-        "Think of GABA as part of the brain's braking system. It helps regulate neural activity and is involved in anxiety, stress responses, and sleep.",
-        "But this system isn't static. Its receptors can adapt to changing neurosteroid levels, altering how the nervous system responds.",
-        "As progesterone falls, allopregnanolone generally falls with it. In particularly sensitive women, responses to this changing environment may contribute to anxiety, irritability, emotional sensitivity, or feeling overwhelmed.",
-        "Some of the most specific evidence comes from PMDD: a substance that normally strengthens inhibitory signaling can be associated with a very different emotional experience. The exact mechanisms are still being investigated.",
-        "This helps explain why women with significant symptoms can have hormone levels similar to those of women with very few symptoms. The amount of hormone is only part of the picture.",
+        "Throughout the luteal phase, her body has been converting some progesterone into allopregnanolone, a powerful neurosteroid that influences how her brain regulates activity.",
+        "Allopregnanolone strengthens the effects of GABA, the brain's main inhibitory messenger, through GABA-A receptors.",
+        "Think of GABA as part of the brain's braking system. It helps regulate neural activity and plays a role in sleep, anxiety, and stress responses.",
+        "As progesterone falls, allopregnanolone generally falls with it. The receptors involved in this system can also change how they respond.",
+        "For women particularly sensitive to these fluctuations, the adjustment can contribute to anxiety, irritability, emotional sensitivity, or feeling overwhelmed.",
+        "In PMDD, the brain can respond differently to hormonal changes that other women tolerate with relatively few symptoms.",
+        "Two women can have remarkably similar hormone levels and experience completely different days.",
         "Her hormones don't have to be abnormal for her experience to be difficult."
       ],
       "refs": [
         9,
         14
       ],
-      "brief": "She may have had enough of the noise, the demands, and the endless list of things that need doing. That doesn't mean she's had enough of you.",
-      "risk": "Don't use the hormone curve as a lie detector. If she raises a genuine concern, take it seriously.",
+      "brief": "She may have had enough of people for one day and still be counting the minutes until you get home. Give her a date for two at the quietest table in town. Yours.",
+      "risk": "She’s laughing again. Why might now be the perfect time to call it a night?",
       "move": {
         "lane": "PLAN",
         "title": "Bring the date home.",
@@ -90,13 +91,8 @@
       "day": 28,
       "windowDay": 5,
       "capacity": 24,
-      "notification": {
-        "hook": "PMS WORKS OVERTIME",
-        "body": "Premenstrual symptoms can peak as bleeding starts and last a few days.",
-        "premiumAddition": "Keep tomorrow flexible; her period isn't an all-clear."
-      },
       "title": "No Midnight Miracle",
-      "subtitle": "Get ready for her period. Make today count.",
+      "subtitle": "Her period can start right on time and still leave her waiting for relief.",
       "hormones": [
         "Estrogen and progesterone are expected to be near their lowest levels as her next period approaches.",
         "When pregnancy has not occurred, the corpus luteum regresses. The withdrawal of progesterone triggers local inflammation within the endometrium, the lining of her uterus.",
@@ -112,7 +108,7 @@
         10,
         15
       ],
-      "brief": "Don't wait for the first drop of blood to prepare what usually helps. Make sure she has the menstrual products she prefers, have dinner sorted out, and find the heating pad before she needs it.",
+      "brief": "What did she wish she’d had on hand last month? If you made a midnight run for her favorite pads, pick them up on the way home this time. You’ve got better things to do together tonight.",
       "risk": "Don't count down to her period as a guaranteed end to the symptoms. Severe, worsening, or disabling menstrual pain deserves medical attention, even if it happens regularly. Symptoms that seriously interfere with her life also deserve care; she shouldn't have to simply endure them every month.",
       "move": {
         "lane": "PLAN",
@@ -132,7 +128,8 @@
           "These women were healthy. Someone with PMDD can have a very different pattern."
         ],
         "ref": 16
-      }
+      },
+      "notificationKey": "periodEve"
     }
   ],
   "curves": {

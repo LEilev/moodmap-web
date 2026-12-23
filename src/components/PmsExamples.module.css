@@ -1,0 +1,47 @@
+.demo {
+  container-type: inline-size;
+  display: flow-root;
+  color: #15252c;
+  background: #f5f2e9;
+  margin: 2rem auto;
+  padding: clamp(16px, 4vw, 44px);
+  max-width: 1160px;
+  border-radius: 28px;
+  scroll-margin-top: 6rem;
+  overflow-wrap: anywhere;
+}
+.demo .intro > span, .list summary span {
+  display: block;
+  font-size: .8rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: #a73c26;
+}
+.demo .intro h3 { margin: .6rem 0 1rem; font-size: clamp(1.8rem, 5cqi, 3rem); line-height: 1.08; letter-spacing: -.045em; }
+.demo .intro p, .demo .answer p { font-size: 1rem; line-height: 1.55; margin: .65rem 0; color: #344442; }
+.list { margin-top: 1.4rem; }
+.list details { background: #fffdf7; border: 1px solid #dedbcf; border-radius: 16px; margin-bottom: .55rem; }
+.list details[open] { border-color: #cc6149; }
+.list summary {
+  cursor: pointer;
+  position: relative;
+  display: block;
+  list-style: none;
+  padding: 1rem 3rem 1rem 1rem;
+  line-height: 1.4;
+  font-size: 1.08rem;
+  font-weight: 650;
+}
+.list summary::-webkit-details-marker { display: none; }
+.list summary::after { content: "+"; position: absolute; top: 50%; right: 1rem; transform: translateY(-50%); color: #a73c26; font-size: 1.6rem; }
+.list details[open] summary::after { content: "−"; }
+.list summary:focus-visible { outline: 3px solid #a73c26; outline-offset: 3px; border-radius: 16px; }
+.answer { padding: 0 1rem .4rem; }
+.demo .answer p:first-child { margin-top: 0; }
+.demo .answer p:last-child { background: #ffe4d9; padding: .8rem; border-radius: 10px; }
+.demo .answer strong { display: block; color: #15252c; }
+@container (min-width: 760px) {
+  .intro { float: left; width: 38%; }
+  .list { margin: 0 0 0 44%; }
+}

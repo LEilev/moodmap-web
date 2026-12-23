@@ -56,7 +56,7 @@
       "label": "PMS guidance",
       "features": [
         {
-          "text": "Free PMS guide with practical advice on eight topics, including noise, sleep, cravings and intimacy. You choose how many days before her period it appears.",
+          "text": "Free PMS guide with eight topics. Version 5.2.0 includes six situations per day in your chosen PMS window. Save what helped as one of your three free notes.",
           "refs": []
         },
         {
@@ -106,7 +106,7 @@
       "label": "Notes & reminders",
       "features": [
         {
-          "text": "Save up to three notes for free, each with an optional one-time reminder. Premium adds unlimited notes and reminders that can repeat with her cycle.",
+          "text": "Save up to three calendar notes for free, each with an optional one-time reminder. Premium adds unlimited notes and reminders that can repeat with her cycle.",
           "refs": [
             3
           ]
@@ -219,7 +219,7 @@
     },
     {
       "q": "Can I use MoodMap for free without starting a trial?",
-      "a": "Yes. Keep using the full calendar, adjustable PMS window, daily hormone explanations, five hormone curves and Capacity score. You also get daily notifications, the PMS guide, previews of Brief and Risk, a daily Move with its WHY, and up to three notes with optional one-time reminders. Search all 94 Science questions, open the original sources and read 18 core answers. The daily pick is free when available."
+      "a": "Yes. Keep using the full calendar, adjustable PMS window, daily hormone explanations, five hormone curves and Capacity score. You also get daily notifications, the PMS guide, previews of Brief and Risk, a daily Move with its WHY, and up to three calendar notes with optional one-time reminders. Search all 94 Science questions, open the original sources and read 18 core answers. The daily pick is free when available."
     },
     {
       "q": "Can I keep using DuoSync for free?",

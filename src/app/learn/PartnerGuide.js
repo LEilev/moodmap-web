@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import GuideArticle, { GuideFAQ, GuideRelated, GuideSection, GuideStoreLinks } from "../../components/GuideArticle";
+import { GUIDE_STORE_PLACEMENT } from "../../lib/guide-store-placement.mjs";
 import IllustrationMotion, { floatClass } from "../../components/IllustrationMotion";
 import { articleJsonLd, breadcrumbJsonLd, faqJsonLd, pageMetadata } from "../seo";
 import GuideOpening, { featureClass } from "./GuideOpening";
@@ -85,6 +86,16 @@ export function Comparison({ headers, rows }) {
         </tr>
       ))}</tbody>
     </table>
+  );
+}
+
+export function EarlyStoreLinks({ path, placement }) {
+  if (!GUIDE_STORE_PLACEMENT || placement !== GUIDE_STORE_PLACEMENT) return null;
+  return (
+    <div className={styles.earlyDownload}>
+      <strong>Get MoodMap free</strong>
+      <GuideStoreLinks path={path} compact placement={placement} subscriptionNote="Optional Premium subscription." />
+    </div>
   );
 }
 

@@ -412,6 +412,15 @@
 }
 
 /* Plan comparison */
+.tryPms { text-align: center; margin: .6rem auto 0; }
+.tryPms a { display: inline-block; padding-block: .65rem; text-decoration: underline; text-underline-offset: .2em; font-weight: 600; line-height: 1.45; }
+.memory { display: flex; gap: clamp(.75rem, 2vw, 1.5rem); padding: clamp(1rem, 3vw, 2rem); background: #f8e6da; color: #312528; border-radius: 1.3rem; margin-bottom: 2rem; }
+.memory svg { flex: none; color: #903820; margin-top: .1rem; }
+.memory h3 { font-size: clamp(1.15rem, 2.5vw, 1.45rem); line-height: 1.25; letter-spacing: -.025em; font-weight: 650; text-wrap: balance; }
+.memory p { line-height: 1.6; margin: .7rem 0; max-width: 72ch; }
+.memory small { font-size: .9rem; line-height: 1.45; display: block; color: #704636; }
+@media (max-width: 420px) { .memory { display: block; } .memory svg { margin-bottom: .5rem; } }
+
 .compare { width: min(100%, 67rem); margin: auto; padding-block: clamp(3.6rem, 6vw, 5.5rem); }
 .compare h2, .close h2 { text-align: center; }
 .compare .intro { text-align: center; text-wrap: balance; max-width: 65ch; margin-inline: auto; }

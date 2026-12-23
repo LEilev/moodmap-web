@@ -17,12 +17,12 @@ export const REFERENCES = [
 
 // The same answer text is used in the visible FAQ and the JSON-LD.
 export const FAQ = [
-  { q: "Is there a period tracker for husbands and boyfriends?", a: "Yes. Enter the period start date and usual cycle length your partner shares. MoodMap estimates her cycle day and phase, explains what may be changing for her and suggests how you can help. It works on your phone even if she uses a different app." },
+  { q: "Is there a period tracker for husbands and boyfriends?", a: "Yes. Start with the date her last period began or the date she expects the next one. Add her usual cycle length if you know it. MoodMap estimates her cycle day and phase, explains what may be changing for her and suggests how you can help. It works on your phone even if she uses a different app." },
   { q: "Can I get daily cycle tips on my phone?", a: "Yes. Choose a time for free cycle insights every day or on key days MoodMap selects. Open the app for today’s free Move and its full WHY. Premium adds a practical tip to the notification itself." },
-  { q: "Can I get reminders on specific days?", a: "Yes. Save “Pick up the overnight pads” and choose a date and time. You can save up to three notes for free, each with an optional one-time reminder. Premium lets you repeat a reminder next cycle or every cycle." },
+  { q: "Can I get reminders on specific days?", a: "Yes. Save “Pick up the overnight pads” and choose a date and time. You can save up to three calendar notes for free, each with an optional one-time reminder. Premium lets you repeat a reminder next cycle or every cycle." },
   { q: "Does my girlfriend need to download MoodMap?", a: "No. You use MoodMap on your phone. She can keep her own tracker or skip the apps entirely." },
   { q: "Do I need to update the app every day?", a: "No. Update the start date when her next period begins. Neither of you needs to keep a daily symptom diary." },
-  { q: "What do I get with MoodMap for free?", a: "Use the full calendar and adjust cycle length, bleeding days and the PMS window. Check her estimated day and phase, explore five hormone curves and read today’s full explanation. Use Capacity to plan your evening. You can open the PMS guide, preview the Daily Brief and Risk Assessment and get a daily Move with its full WHY. Set a time for your daily notification and save up to three notes, each with an optional one-time reminder. Search 94 Science questions, open the original sources and read 18 core answers plus the daily pick when available." },
+  { q: "What do I get with MoodMap for free?", a: "Use the full calendar and adjust cycle length, bleeding days and the PMS window. Check her estimated day and phase, explore five hormone curves and read today’s full explanation. Use Capacity to plan your evening. In version 5.2.0 you can explore six situations per day in the PMS window and save what helped for next time. You can preview the Daily Brief and Risk Assessment and get a daily Move with its full WHY. Set a time for your daily notification. Save up to three notes. You can add a one-time reminder to an ordinary calendar note. A PMS note returns in the app. Adding a phone alert to it requires Premium. Search 94 Science questions, open the original sources and read 18 core answers plus the daily pick when available." },
   { q: "How does MoodMap compare with a menstrual cycle mood chart for men?", a: "A mood chart records how someone felt. MoodMap explains how hormonal changes can affect her mood and energy today and gives you a Move to try. She’s laughing again but still has cramps? Keep the jokes coming and the heating pad close." },
   { q: "Can a period tracker help me understand my wife’s hormones?", a: "Yes. The free chart shows how hormone levels typically change across a cycle. Open Hormones for a full explanation of today’s pattern. Read how hormones can affect her mood and energy.", link: { text: "how hormones can affect her mood and energy", href: "/learn/understanding-her-hormones" } },
   { q: "Can I use MoodMap to understand PMS?", a: "Yes. You can adjust the PMS window to match the pattern she describes. For ideas on what to say and do, see our guide to supporting your partner during PMS.", link: { text: "supporting your partner during PMS", href: "/learn/support-partner-during-pms" } },
@@ -37,19 +37,19 @@ export const FREE_FEATURES = [
   "Adjustable cycle length, bleeding days and PMS window",
   "Today’s estimated cycle day and phase, plus a Capacity score for planning",
   "Today’s full Hormones explanation and five interactive hormone curves",
-  "A PMS guide with practical advice on eight topics",
+  "Eight PMS topics and six situations per day in your PMS window (5.2.0)",
   "Previews of today’s Daily Brief and Risk Assessment",
   "One complete Move each day with its full WHY",
-  "Up to three saved notes, each with an optional one-time reminder",
+  "Up to three notes in total. Add a one-time reminder to an ordinary calendar note.",
   "A daily notification at your chosen time, every day or on days MoodMap selects",
   "Search all 94 Science questions, open sources and read 18 core answers plus the daily pick when available",
 ];
 
 export const PREMIUM_FEATURES = [
-  "The full Daily Brief and Risk Assessment",
+  "The full Daily Brief and Risk Assessment, plus “A closer look” on selected days",
   "Every Move and WHY across PLAN, READ, BOND and SELF",
   "Full guidance for past and upcoming days",
-  "Unlimited notes and reminders that can repeat each cycle",
+  "Unlimited notes, repeating reminders and a shortcut to save notes from selected Moves in Today (5.2.0)",
   "A practical tip in the daily notification",
   "Automatic Cycle and Risk alerts you can turn on",
   "The complete Science library",

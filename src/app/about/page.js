@@ -33,9 +33,10 @@ export default function AboutPage() {
         </>}>
         <div className={ui.columns}>
           <Topic id="how-it-works" icon={CalendarHeart} title="On your phone">
-            <p>Ask her when her last period started and how long her cycle usually lasts. Enter those two details on your phone. She can keep using her own app or skip tracking altogether.</p>
+            <p>Start with a date she chooses to share. Enter the day her last period started or the day she expects her next one. She can keep using her own app or skip tracking altogether.</p>
             <p><strong>The calendar, hormone chart and full daily hormone explanation are free.</strong> See her estimated phase, read how it might affect her day and get practical advice with the reasoning behind it.</p>
-            <p>Those heat patches? Save a note and set a reminder for the day you do the shopping. You can keep up to three notes for free, each with a one-time reminder.</p>
+            <p><Link href="/learn/support-partner-during-pms#pms-examples">Try six PMS situations</Link> from the free PMS window. Each comes with advice and a note you can adapt.</p>
+            <p>Those heat patches? Save a note and set a reminder for the day you do the shopping. You can keep up to three calendar notes for free, each with a one-time reminder.</p>
             <Link className={ui.next} href="/learn/period-tracking-for-men#examples">See a day in MoodMap <ArrowRight size={18} aria-hidden="true" /></Link>
           </Topic>
           <div id="maker">

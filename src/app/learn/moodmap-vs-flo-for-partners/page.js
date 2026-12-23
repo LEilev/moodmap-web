@@ -63,7 +63,7 @@ const guide = {
   heading: ["MoodMap vs", "Flo for Partners"],
   label: "Period trackers for men",
   description: "MoodMap vs Flo for Partners. See how she might feel today, what you could misread and what to do next. Try four Moves and compare features and prices.",
-  lead: <><span className={ui.positioning}>Flo is built around her reproductive health. <strong>MoodMap is built around what you do next.</strong></span></>,
+  lead: <><span className={ui.positioning}>Follow the calendar she shares in Flo. <strong>Or keep your own with MoodMap.</strong></span></>,
   readingTime: "5 min read",
   art: "pair",
   sections: [
@@ -73,17 +73,17 @@ const guide = {
       title: "Which app is better for men?",
       body: (
         <>
-          <p><strong>She can keep Flo.</strong> Want to follow the calendar she updates? Flo for Partners lets her share it with you. <a href="#source-1">[1]</a> Prefer to keep your own calendar? With MoodMap, you can track the dates she shares, read today’s full hormone explanation and get practical advice for free.</p>
+          <p><strong>She can keep Flo either way.</strong> With Flo for Partners, you see the dates she updates in her shared calendar. <a href="#source-1">[1]</a> With MoodMap, you enter the dates she shares with you. Both apps offer practical tips.</p>
           <p className={ui.disclosure}>We make MoodMap. We compared <Link href="/pro">our Free and Premium plans</Link> with Flo’s published partner features, linked below.</p>
           <Comparison
             headers={["What matters", "MoodMap", "Flo for Partners"]}
             rows={[
-              ["Getting started", "Enter the period start date and usual cycle length she shares with you.", <>She invites you from Flo. You enter the pairing code in your app. <a href="#source-2">[2]</a></>],
+              ["Getting started", "Start with the day her last period began or the day she expects her next one. No account required.", <>She invites you from Flo. You enter the pairing code in your app. <a href="#source-2">[2]</a></>],
               ["Your calendar", "Update the period start date or cycle length for free. The calendar recalculates estimates for her next period, PMS, ovulation and fertile window.", <>Follow a read-only view of her shared cycle calendar. <a href="#source-3">[3]</a></>],
-              ["Daily guidance", "Read today’s full hormone explanation, preview the Daily Brief and Risk Assessment, and get one Move with its WHY for free.", <>Personalized daily insights during key phases, plus practical support tips. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a></>],
+              ["Daily guidance", "Read today’s full hormone explanation for free. Preview the Daily Brief and Risk Assessment and get one Move with its WHY. In version 5.2.0, explore six situations per day in the PMS window.", <>Personalized daily insights during key phases, plus practical support tips. <a href="#source-1">[1]</a> <a href="#source-3">[3]</a></>],
               ["Notifications", "Get a free insight at your chosen time, every day or on days MoodMap selects. Premium adds a tip to the notification and optional Cycle and Risk alerts.", <>Push notifications about her cycle, including predicted fertile days when trying to conceive. <a href="#source-4">[4]</a></>],
               ["Science", "Search 94 questions and follow the sources. Free includes 18 core answers and a daily pick when available. Premium unlocks all 94.", <>Medically reviewed articles, stories, videos and quizzes for partners. <a href="#source-1">[1]</a></>],
-              ["Free access", "Explore the hormone chart and calendar, track estimated phases and save up to three notes, each with an optional one-time reminder.", <>Basic cycle and pregnancy tracking for partners. Premium adds more content and tailored insights. <a href="#source-5">[5]</a></>],
+              ["Free access", "Explore the hormone chart and calendar, track estimated phases and save up to three calendar notes, each with an optional one-time reminder.", <>Basic cycle and pregnancy tracking for partners. Premium adds more content and tailored insights. <a href="#source-5">[5]</a></>],
             ]}
           />
         </>
@@ -105,7 +105,7 @@ const guide = {
           <p><strong>Risk Assessment.</strong> You’re about to cancel the whole date.</p>
           <p><strong>Your Move.</strong> Call the restaurant. Ask if you can get her favorite dish to go. Then text her.</p>
           <blockquote>“I can get your favorite ravioli to go. Still want to dress up for dinner in our kitchen?”</blockquote>
-          <p>That’s one <strong>PLAN</strong> Move. Open the Command Deck for <strong>READ</strong>, <strong>BOND</strong> and <strong>SELF</strong> too. Try all four <a href="#command-deck">at the top of this page</a>.</p>
+          <p>That’s one way to use <strong>PLAN</strong>. Premium opens the full Command Deck. Try <strong>READ</strong>, <strong>BOND</strong> and <strong>SELF</strong> <a href="#command-deck">at the top of this page</a>.</p>
           <h3>What changes on Day 1?</h3>
           <p>Take <Link href="/learn/menstrual-cycle-phases-for-partners#window-menstruation">the first day of her period</Link>. Her mood can lift just as the cramps kick in. She’s laughing at your story, then she doubles over halfway through the punch line.</p>
           <blockquote>{dayOneRead.title}</blockquote>
@@ -135,7 +135,8 @@ const guide = {
       body: (
         <>
           <p><strong>With MoodMap Free, you can plan for tonight.</strong> Check her estimated cycle day, see what’s changing on the hormone chart and read the full explanation. Open today’s Move to see what you could try and why it might help.</p>
-          <p><strong>What would you pay for?</strong> <Link href="/pro#compare">Premium</Link> opens the full Command Deck, Daily Brief and Risk Assessment. You can read ahead and set reminders that follow her estimated cycle. Save “Restock the heat packs” once and it can come back on the same day of that phase next cycle.</p>
+          <p><strong>What would you pay for?</strong> <Link href="/pro#compare">Premium</Link> opens the full Command Deck, Daily Brief and Risk Assessment. You can read ahead and set reminders that follow her estimated cycle.</p>
+          <p>Say the two of you loved that date at home. In MoodMap 5.2.0, Premium lets you tap “Remember for next time” on selected Moves in Today. Save the name of the place that got her order right. That note can come back in the app at the start of the next estimated PMS window.</p>
           <p>Flo also offers free partner access. For Premium, compare the renewal prices you see in each app. <a href="#source-9">Flo runs promotions</a>, so the first payment can be misleading.</p>
           <PriceCheck />
         </>

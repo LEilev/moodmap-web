@@ -58,7 +58,8 @@ export default function CyclePhasesForPartnersPage() {
           </dl>
           <aside className={science.earlyProduct} aria-label="Cycle tracking for partners">
             <h3>Which window might she be in today?</h3>
-            <p>With her OK, enter the date her last period began and her usual cycle length. MoodMap estimates her cycle day and phase. <strong>Today’s full hormone explanation is free.</strong> On day one, for example, you can read why cramps may kick in just as PMS eases.</p>
+            <p>Count the first day of bleeding as Day 1. If her period started seven days ago, today is Day 8. In our 28-day example, that’s the follicular window.</p>
+            <p>Only know when she expects her next period? You can use that date too, if she wants to share it. <strong>Today’s full hormone explanation is free.</strong></p>
             <Link href="/learn/period-tracking-for-men#get-started">See the three setup steps →</Link>
             <GuideStoreLinks path={SLUG} compact placement="guide-window-overview" subscriptionNote="Free to use. Optional MoodMap Premium subscription." />
           </aside>
@@ -120,7 +121,7 @@ export default function CyclePhasesForPartnersPage() {
           <p className={science.response}><strong>What this means for you:</strong> Take initiative. Sort out dinner, reduce unnecessary noise and stay in command of your own emotions. If a disagreement arises, listen to the concern, take responsibility for your part and say what you need to say without making one problem into three.
             <Link className={science.preview} data-mm-placement="guide-preview" href="/pro#phase-pms">Preview the PMS notification <span aria-hidden="true">→</span></Link>
           </p>
-          <p><strong>Be the mountain, not another storm.</strong></p>
+          <p><Link href="/learn/support-partner-during-pms#pms-examples">Try six situations from the PMS window</Link>, from a noisy living room to a dinner reservation that suddenly feels too late.</p>
           <p>If premenstrual symptoms repeatedly disrupt daily life, professional assessment can help identify PMS, PMDD or another condition.{" "}<SourceNumbers value={"29"} /> Severe or disruptive menstrual pain and bleeding also deserve assessment.{" "}<SourceNumbers value={"11, 31"} /></p>
         </GuideSection>
         <GuideSection id="cycle-variation" title="Why the dates move">

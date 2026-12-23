@@ -66,7 +66,7 @@ export default function CycleDayExample() {
           <div className={ui.alert}>
             <div className={ui.brand}>
               <Image src="/favicon-96x96.png" unoptimized width={22} height={22} className="rounded-[5px]" alt="" />
-              MoodMap <span><Bell size={14} aria-hidden="true" /> Daily · Premium example</span>
+              MoodMap <span><Bell size={14} aria-hidden="true" /> Daily · Free</span>
             </div>
             <p className={ui.when}>{when}</p>
             <h2>{hook}</h2>
@@ -80,7 +80,7 @@ export default function CycleDayExample() {
         </div>
       ))}
       <div className={ui.more}>
-        The insight above is free. Open MoodMap for today’s full hormone explanation, a Move and its WHY. Premium adds the tip to your notification.
+        Open MoodMap for one free Move and its WHY. Premium adds the tip to the notification itself.
         <a href="#get-started">See the three setup steps <ArrowDown size={16} aria-hidden="true" /></a>
       </div>
     </fieldset>

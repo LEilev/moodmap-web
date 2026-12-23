@@ -117,11 +117,11 @@ export default function HomePage() {
           <ol className={styles.steps} role="list">
             <li>
               <h3>Set up her cycle</h3>
-              <p>Enter the first day of her last period and her usual cycle length if you know it. Log a new period and the calendar adjusts automatically.</p>
+              <p>Start with a date she shares. Enter the first day of her last period or the day she expects the next one. Add her usual cycle length if you know it. Log a new period and the calendar adjusts automatically.</p>
             </li>
             <li>
               <h3>Understand today</h3>
-              <p>See where she is in her cycle, how her hormones may affect her and what that means for you. <strong>Get the full hormone breakdown for free, every day.</strong></p>
+              <p>See her estimated cycle day and how hormone changes might affect her. <strong>Get the full hormone breakdown for free, every day.</strong></p>
             </li>
             <li>
               <h3>Get a heads-up</h3>
@@ -143,11 +143,14 @@ export default function HomePage() {
             <h2 id="more-heading">Free, <em className={accent.className}>every day.</em></h2>
             <p className={styles.included}>Track her cycle, explore the hormone chart and read today’s guidance for as long as you like. No subscription required.</p>
             <StoreButtons compact />
+            <Link className={styles.tryPms} href="/learn/support-partner-during-pms#pms-examples">
+              Try six PMS situations <ArrowRight size={17} aria-hidden="true" />
+            </Link>
           </div>
           <div>
             <Answer question="What do I get each day?" id="command-deck">
               <p>Start with her estimated cycle day and phase. A headline and a short summary give you the big picture. Open <strong>Hormones</strong> for the full explanation of what may be changing and why. It’s free every day.</p>
-              <p>On Day 1, you might see <strong>“PMS Out, Cramps In.”</strong> She’s laughing at your story again, then a cramp hits. The free previews of <strong>Daily Brief</strong> and <strong>Risk</strong> help you spot what you might misread.</p>
+              <p>On Day 1, you might see <strong>“Day One. Better Mood. Worse Pain?”</strong> She’s laughing at your story again, then a cramp hits. The free previews of <strong>Daily Brief</strong> and <strong>Risk</strong> help you spot what you might misread.</p>
               <p><strong>Your Move?</strong> Pause the story, give her a minute, then pick up where you left off. You get one complete Move each day, including the reason it helps. <Link href="/pro#moves">Explore the Command Deck</Link></p>
             </Answer>
             <Answer question="What’s free?" id="premium">
@@ -156,18 +159,18 @@ export default function HomePage() {
                 <li>See her estimated next period, PMS window, ovulation and fertile window on the <strong>cycle calendar</strong>.</li>
                 <li><strong>Log a new period</strong> or adjust cycle length, period length and the PMS window. The estimates update with your changes.</li>
                 <li>Get <strong>daily notifications</strong> at your chosen time, every day or on days MoodMap selects.</li>
-                <li>Save <strong>up to three notes</strong>, each with an optional one-time reminder.</li>
+                <li>Save <strong>up to three notes</strong>. Add a one-time reminder to an ordinary calendar note.</li>
                 <li>Explore typical patterns for <strong>five hormones</strong> on an interactive chart.</li>
                 <li>Search all 94 questions in <strong>Science</strong>, read 18 core answers and follow links to the research. The daily pick is also free when available.</li>
               </ul>
-              <p>Premium adds the full Brief and Risk Assessment, every Move, guidance for other days, the full Science library and optional Cycle and Risk alerts. <Link href="/pro" data-mm-placement="home-premium" data-mm-context="/">Compare Free and Premium</Link></p>
+              <p>Premium adds “A closer look” on selected days in Hormones, the full Brief and Risk Assessment, every Move, guidance for other days, the full Science library and optional Cycle and Risk alerts. <Link href="/pro" data-mm-placement="home-premium" data-mm-context="/">Compare Free and Premium</Link></p>
             </Answer>
             <Answer question="What can her cycle tell me?">
               <p>She wants to leave the party early. Is she done flirting, too?</p>
               <p>She may be tired and still want time with you. MoodMap explains how energy and desire can change across <Link href="/learn/menstrual-cycle-phases-for-partners">menstrual cycle phases</Link>. Try “Let’s head home. I’ll make us dessert.” <Link href="/intelligence#model-fit">How the model works</Link></p>
             </Answer>
             <Answer question="Does she need an account?">
-              <p>No. Enter the dates she shares on your own phone. She can keep her tracker, and you can set your own reminders without linking accounts.</p>
+              <p>No. Neither of you needs an account. Enter the dates she shares on your own phone. She can keep her tracker, and you can set your own reminders without linking accounts.</p>
               <p><Link href="/learn/best-period-tracking-apps-for-men">Compare period trackers for men</Link> to see which apps use a shared calendar.</p>
               <p><Link href="/learn/track-period-without-sharing-an-app">How to track without sharing an app</Link> · <Link href="/privacy-policy">Privacy policy</Link></p>
             </Answer>

@@ -15,6 +15,8 @@ import s from "./Comparison.module.css";
 const path = "/learn/moodmap-vs-duosync";
 const { title, description } = PUBLIC_PAGES.find(item => item.path === path);
 const date = CONTENT_UPDATES[path];
+const priceCheckedOn = "2026-12-23";
+const comparisonCheckedOn = "2026-12-19";
 const name = "MoodMap vs DuoSync";
 export const metadata = pageMetadata({ title, description, path });
 
@@ -55,10 +57,11 @@ function Opening() {
         <div className={s.free}>
           <h2>MoodMap Free · No time limit</h2>
           <ul>
+            <li><strong>PMS support.</strong> <Link href="/learn/support-partner-during-pms#pms-examples">Try six PMS situations</Link> from MoodMap’s collection of 60. In version 5.2.0, each day in the free PMS window includes six.</li>
             <li><strong>Plan ahead.</strong> See her estimated next period, PMS, ovulation and fertile window. Update the start date, cycle length, bleeding days and PMS window.</li>
             <li><strong>Understand today.</strong> See her estimated day and phase. Read the full hormone explanation, <DemoLink chart>explore five curves</DemoLink> and use <button popoverTarget="capacity">Capacity</button> to plan your evening.</li>
             <li><strong>Know what to do.</strong> Preview the Daily Brief and Risk Assessment. Get a daily Move with its full WHY and explore eight topics in the <button popoverTarget="pms-guide">PMS guide</button>.</li>
-            <li><strong>Get a heads-up.</strong> Pick a time for daily insights. Save up to three notes, each with an optional one-time reminder.</li>
+            <li><strong>Get a heads-up.</strong> Pick a time for daily insights. Save up to three calendar notes, each with an optional one-time reminder.</li>
             <li><strong>Check the science.</strong> Search 94 questions, open the original sources and read 18 core answers plus the daily pick when available.</li>
           </ul>
         </div>
@@ -89,11 +92,11 @@ function FeatureTable() {
       <div className={s.table} data-guide-milestone="comparison">
         <Comparison headers={["Feature", "MoodMap", "DuoSync"]} rows={rows} />
       </div>
-      <p className={s.note}>US iPhone prices checked {displayDate(date)}. Check your store for local pricing and current offers. Both apps are also available on Android.</p>
+      <p className={s.note}>US iPhone prices checked {displayDate(priceCheckedOn)}. Check your store for local pricing and current offers. Both apps are also available on Android.</p>
       <p><DemoLink day={26}>Try three days of MoodMap Free</DemoLink> or <a href="#download">get the app</a>.</p>
       <h3>What does MoodMap Premium add?</h3>
       <p>On Friday, you can look ahead to Saturday’s date. Read the full Daily Brief and Risk Assessment, then pick the kind of help you want. PLAN handles the logistics. READ helps you catch a misunderstanding. BOND gives you a way to get closer. SELF puts the focus on your own reaction.</p>
-      <p>Premium also unlocks all 94 Science answers, unlimited notes, reminders that can follow her cycle, a tip in your daily notification and optional Cycle and Risk alerts. <References ids={[3]} /></p>
+      <p>In version 5.2.0, Premium lets you save a note directly from selected Moves in Today. Premium also unlocks all 94 Science answers, unlimited notes, reminders that can follow her cycle, a tip in your daily notification and optional Cycle and Risk alerts. <References ids={[3]} /></p>
     </GuideSection>
   );
 }
@@ -101,7 +104,7 @@ function FeatureTable() {
 function Sources() {
   return (
     <GuideSection id="sources" title="How we compared the apps">
-      <p>We checked US iPhone prices, publisher descriptions, release notes and store examples on {displayDate(date)}. We used MoodMap’s English app text and cycle model for the three days. The layout and charts are adapted for this guide. Each curve uses its own modeled peak as a reference.</p>
+      <p>We checked publisher descriptions, release notes and store examples on {displayDate(comparisonCheckedOn)}. We rechecked US iPhone prices on {displayDate(priceCheckedOn)}. We used MoodMap’s English app text and cycle model for the three days. The layout and charts are adapted for this guide. Each curve uses its own modeled peak as a reference.</p>
       <p>DuoSync’s Day 26 suggestion comes from its Google Play screenshots. Our DuoSync comparison uses public material. We haven’t tested its paid plan on a phone.</p>
       <p>The appetite notification rounds a study average of 168 extra calories a day in the luteal phase compared with the follicular phase. Appetite and PMS symptoms vary. Some symptoms can linger into the first days of bleeding. <References ids={[8, 9, 10]} /></p>
       <ol className={s.sources} data-mm-placement="guide-sources">
