@@ -26,13 +26,13 @@ const examples = [
     "note": "I’ll get the toys out of the tub before I offer her a bath."
   },
   {
-    "label": "Long text",
+    "label": "Broken promise",
     "art": "phone",
-    "place": "On your phone",
-    "headline": "Six paragraphs from her. One thumb from you.",
-    "advice": "If you meant “I’ll come to the appointment. I’ll pick you up at nine,” give your thumb a second shift.",
-    "reason": "She may be nervous about going and still unsure if you’re coming. Your little yellow hand could mean a lot of things.",
-    "note": "I’ll spell out exactly what I’m saying yes to."
+    "place": "In the kitchen",
+    "headline": "You brought roses. The tap still leaks.",
+    "advice": "Put the roses in water. Call the plumber you said you’d call on Monday.",
+    "reason": "She can love the flowers and still be fed up with asking. A booking gives her one less thing to chase when she’s worn out.",
+    "note": "Make the call I promised and tell her when they’re coming."
   },
   {
     "label": "Late dinner",
@@ -63,6 +63,28 @@ const examples = [
   }
 ];
 
+// A keeps the earlier example. Both app scenes use the same phone drawing.
+// B is the server default. One radio controls both the card and the later note.
+const longText = {
+  "label": "Long text",
+  "art": "phone",
+  "place": "On your phone",
+  "headline": "Six paragraphs from her. One thumb from you.",
+  "advice": "If you meant “I’ll come to the appointment. I’ll pick you up at nine,” give your thumb a second shift.",
+  "reason": "She may be nervous about going and still unsure if you’re coming. Your little yellow hand could mean a lot of things.",
+  "note": "I’ll spell out exactly what I’m saying yes to."
+};
+
+function SceneText({ scene, field }) {
+  if (scene.art !== longText.art) return scene[field];
+  return (
+    <>
+      <span className={styles.promise}>{scene[field]}</span>
+      <span className={styles.longText}>{longText[field]}</span>
+    </>
+  );
+}
+
 export default function PmsExamples({ id, path }) {
   return (
     <section className={styles.demo} id={id} aria-labelledby="pms-title">
@@ -73,34 +95,34 @@ export default function PmsExamples({ id, path }) {
       <fieldset className={styles.picker}>
         <legend className="sr-only">Choose a PMS situation</legend>
         <div className={styles.options} data-mm-exposure="guide-examples">
-          {examples.map(({ label, art }, index) => (
-            <label key={art}>
-              <input type="radio" name="pms-situation" value={art} defaultChecked={index === 0}
-                aria-controls={`pms-scene-${art}`} />
-              <Image src={`/pms/${art}.svg`} alt="" width={72} height={72} unoptimized loading="eager" />
-              {label}
+          {examples.map((scene, index) => (
+            <label key={scene.art}>
+              <input type="radio" name="pms-situation" value={scene.art} defaultChecked={index === 0}
+                aria-controls={`pms-scene-${scene.art}`} />
+              <Image src={`/pms/${scene.art}.svg`} alt="" width={72} height={72} unoptimized loading="eager" />
+              <SceneText scene={scene} field="label" />
             </label>
           ))}
         </div>
         <div className={styles.scenes} aria-live="polite">
-          {examples.map(({ art, place, headline, advice, reason, note }, index) => (
-            <div key={art} id={`pms-scene-${art}`} className={styles.scene} data-scene={art}>
+          {examples.map((scene, index) => (
+            <div key={scene.art} id={`pms-scene-${scene.art}`} className={styles.scene} data-scene={scene.art}>
               <div className={styles.line}>
-                <span className={styles.eyebrow}>{place}</span>
+                <span className={styles.eyebrow}><SceneText scene={scene} field="place" /></span>
                 <span aria-hidden="true">{String(index + 1).padStart(2, "0")} / 06</span>
               </div>
-              <h3>{headline}</h3>
+              <h3><SceneText scene={scene} field="headline" /></h3>
               <div className={styles.tip}>
                 <span className={styles.eyebrow}>Try this</span>
-                <p>{advice}</p>
+                <p><SceneText scene={scene} field="advice" /></p>
               </div>
-              <p className={styles.why}><strong>Why it helps</strong> {reason}</p>
+              <p className={styles.why}><strong>Why it helps</strong> <SceneText scene={scene} field="reason" /></p>
               <details className={styles.details}>
                 <summary><NotebookPen size={17} aria-hidden="true" /> Note for next PMS</summary>
-                <p>“{note}”</p>
+                <p>“<SceneText scene={scene} field="note" />”</p>
                 <p className={styles.small}>Free brings your saved note back in the app at the start of the next estimated PMS window. Premium adds an optional phone alert. <a href="#timing">How reminders work</a></p>
               </details>
-              {art === "food" && (
+              {scene.art === "food" && (
                 <Link className={styles.dateNight} href="/pro#date-night" data-mm-placement="guide-examples" data-mm-context={path}>
                   Plan tomorrow’s date with Premium <ArrowRight size={16} aria-hidden="true" />
                 </Link>
@@ -123,7 +145,7 @@ export function PmsMemory() {
     <div className={styles.memory} id="pms-tracker">
       <div className={styles.eyebrow}><CloudMoon size={18} aria-hidden="true" /> Free · Remember for next PMS</div>
       <h3 className={styles.recall}>
-        {examples.map(({ art, note }) => <span key={art} data-scene={art}>“{note}”</span>)}
+        {examples.map(scene => <span key={scene.art} data-scene={scene.art}>“<SceneText scene={scene} field="note" />”</span>)}
       </h3>
       <p>Save it in MoodMap. Your note can show up in the app when the next estimated PMS window starts.</p>
       <div className={styles.alert} data-mm-exposure="guide-reminders">

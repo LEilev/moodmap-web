@@ -15,6 +15,7 @@ const comparison = "app/learn/moodmap-vs-duosync";
 const { days, curves } = JSON.parse(read(`${comparison}/examples.json`));
 const { sources } = JSON.parse(read(`${comparison}/comparison.json`));
 const scenes = JSON.parse(pms.match(/const examples\s*=\s*(\[[\s\S]*?\])\s*;/)[1]);
+const control = JSON.parse(pms.match(/const longText\s*=\s*(\{[\s\S]*?\})\s*;/)[1]);
 
 function checkText(value, field) {
   assert.equal(typeof value, "string", field);
@@ -24,6 +25,11 @@ function checkText(value, field) {
 
 test("The six PMS examples offer distinct situations, explanations and note drafts without collecting input", () => {
   assert.equal(scenes.length, 6);
+  assert.equal(scenes[2].label, "Broken promise");
+  assert.equal(control.label, "Long text");
+  assert.equal(control.art, scenes[2].art);
+  assert.match(guide("support-partner-during-pms"), /pick her up at six/);
+  assert.doesNotMatch(guide("support-partner-during-pms"), /landlord|broken shower/i);
   for (const key of ["label", "art", "place", "headline", "advice", "reason", "note"]) {
     scenes.forEach((scene, i) => checkText(scene[key], `PMS example ${i + 1}, ${key}`));
     assert.equal(new Set(scenes.map(scene => scene[key])).size, scenes.length, key);
@@ -99,7 +105,7 @@ test("Website excerpts agree with the English app for the 28/5/5 example", {
   const bank = source("components/cycle/pmsActionCopy.json").en.situations;
   const art = source("components/cycle/pmsScenes.json");
   const sampledDays = new Set();
-  for (const scene of scenes) {
+  for (const scene of [...scenes, control]) {
     const day = bank.findIndex(group => group.some(entry => entry.headline === scene.headline));
     assert.ok(day >= 0, scene.headline);
     sampledDays.add(day);

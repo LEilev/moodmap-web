@@ -90,6 +90,7 @@ test("Premium compares plans and links to both official stores", async ({ page }
   await expect(main).toContainText(/\b94\b/, { useInnerText: true });
   await expect(main).toContainText(/\bScience\b/i, { useInnerText: true });
   await expect(main.locator("#download")).toBeVisible();
+  await expect(table.locator('#pms-support a[href="#start-heading"]')).toBeHidden();
   for (const placement of ["pro-hero", "pro-end"]) {
     const stores = main.locator(`[data-mm-placement="${placement}"]`);
     await expect(stores).toHaveAttribute("data-mm-context", "/pro");
@@ -102,6 +103,29 @@ test("Premium compares plans and links to both official stores", async ({ page }
 
 test.describe("Premium without JavaScript", () => {
   test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+
+  test("the phone hero offers both stores and a keyboard shortcut to tomorrow’s example", async ({ page }) => {
+    await page.goto("/pro");
+    await waitForGuideFonts(page);
+    const hero = page.locator('section[aria-labelledby="premium-heading"]');
+    const preview = hero.getByRole("link", { name: "See a date night example" });
+    await expect(hero.getByRole("link", { name: "Compare plans" })).toHaveAttribute("href", "#compare");
+    await expect(hero.locator('[data-mm-placement="pro-hero"]')).toBeInViewport({ ratio: 0.99 });
+    await expect(preview).toBeInViewport({ ratio: 0.99 });
+    await preview.press("Enter");
+    await expect(page).toHaveURL("/pro#date-night");
+    await expect(page.locator("#date-night-heading")).toBeInViewport();
+  });
+
+  test("the targeted reminder row leads to both stores with native keyboard navigation", async ({ page }) => {
+    await page.goto("/pro#pms-support");
+    const getApp = page.locator("#pms-support").getByRole("link", { name: "Get MoodMap" });
+    await expect(getApp).toBeInViewport({ ratio: 0.99 });
+    await getApp.press("Enter");
+    await expect(page).toHaveURL("/pro#start-heading");
+    await expect(page.locator("#start-heading")).toBeInViewport();
+    await expect(page.locator('[data-mm-placement="pro-end"]')).toBeInViewport({ ratio: 0.99 });
+  });
 
   test("phase links still reach the native picker so visitors can choose a notification manually", async ({ page }) => {
     await page.goto(TOP_GUIDES[0]);
@@ -171,7 +195,14 @@ test("PMS reminder deep links show both plan labels and the relevant row below t
   expect(labels).toEqual(["Free", "Premium"]);
   await expect(row).toContainText("six situations", { ignoreCase: true });
   await expect(row).toContainText("phone reminder");
+  const cells = row.getByRole("cell");
+  await expect(cells.first().getByRole("link")).toHaveAttribute("href", "/learn/support-partner-during-pms#pms-examples");
+  const download = cells.last().getByRole("link", { name: "Get MoodMap" });
+  await expect(download).toBeInViewport({ ratio: 0.99 });
   await expectPageGeometry(page);
+  await download.click();
+  await expect(page).toHaveURL("/pro#start-heading");
+  await expect(page.locator('[data-mm-placement="pro-end"]')).toBeInViewport({ ratio: 0.99 });
 });
 
 test("cycle guide links open the matching notification without sending the phase in analytics", async ({ page, analyticsCalls }) => {

@@ -70,7 +70,10 @@ test("Homepage's long-form links resolve to published pages and real section anc
 
 test("Homepage shows the free daily explanation and notification choices outside the FAQ", () => {
   const setup = home.match(/<section id="how-it-works"[\s\S]*?<\/section>/)?.[0] ?? "";
-  assert.match(setup, /first day of her last period/i);
+  assert.match(setup, /Ask if she’d like you to track her cycle.*If she does.*first day of her last period/i);
+  const trust = home.split('question="Does she need an account?"')[1].split("</Answer>")[0];
+  assert.match(trust, /Neither of you needs an account.*keep her own tracker/);
+  assert.match(trust, /Ask her if she’d like you to follow her cycle.*a date she shares.*let her tell you how she feels/);
   assert.match(setup, /usual cycle length if you know it/i);
   assert.match(setup, /the calendar adjusts automatically/i);
   assert.match(setup, /full hormone breakdown for free, every day/i);

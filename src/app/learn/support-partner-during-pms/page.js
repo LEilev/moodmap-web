@@ -49,9 +49,9 @@ const guide = {
           <blockquote>“You did the whole presentation and he took the credit? I’d be furious too.”</blockquote>
           <p>Give her time to tell you the rest. Your plan for confronting her manager can wait.</p>
           <h3>She’s upset with me.</h3>
-          <p>You promised to call the landlord on Monday. Asking whether her period is coming leaves her with the same broken shower and a second reason to be annoyed.</p>
-          <blockquote>“You’re right. I forgot. I’ll call when they open tomorrow and let you know what they say.”</blockquote>
-          <p>Set the reminder now.</p>
+          <p>You said you’d pick her up at six. It’s 6:15 and she’s still outside. Asking if her period is coming won’t get her home.</p>
+          <blockquote>“I’m sorry. I forgot. I can be there in fifteen minutes. Would you rather I book you a ride?”</blockquote>
+          <p>Get her home. Put the next pickup in your calendar, with a reminder for when you need to leave.</p>
           <details className={styles.details}>
             <summary>What if I already blamed her period?</summary>
             <p>“I brushed you off. I’m sorry. You asked me to do something and I didn’t follow through.”</p>
@@ -76,7 +76,7 @@ const guide = {
         <>
           <p>If something made her evening easier, ask whether she’d like you to do it again. Save the detail you’ll want to remember.</p>
           <PmsMemory />
-          <p><Link href="/learn/period-tracking-for-men#get-started">Set up MoodMap on your phone</Link> with a date she shares. In Settings, choose how many days before her period she usually notices symptoms.</p>
+          <p>If she’d like you to follow her cycle, <Link href="/learn/period-tracking-for-men#get-started">set up MoodMap on your phone</Link> with a date she shares. In Settings, choose how many days before her period she usually notices symptoms.</p>
           <a href="#pms-examples">Back to the six situations</a>
         </>
       ),

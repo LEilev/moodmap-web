@@ -1,4 +1,4 @@
-import { PREVIEW_TEST, guideVariant, clearGuideVariant } from "./guide-preview-test.mjs";
+import { PREVIEW_TEST, SCENE_TEST, guideVariant, clearGuideVariant } from "./guide-preview-test.mjs";
 import { hasConsent } from "./site-consent.mjs";
 
 export const SITE_ORIGIN = "https://moodmap-app.com";
@@ -160,9 +160,9 @@ export function createAnalyticsController(win, measurementId, previewTest = PREV
     const safe = sanitizeAnalyticsEvent(name, params);
     if (name === "section_view" && SECTION_PATHS.get(safe?.placement) !== win.location.pathname) return false;
     if (!safe || !enable()) return false;
-    if (previewTest) {
-      const arm = guideVariant(win, safePagePath(win.location.pathname), name);
-      if (arm) safe.guide_variant = arm;
+    if (previewTest || SCENE_TEST) {
+      const arm = guideVariant(win, safePagePath(win.location.pathname), name, previewTest);
+      if (arm) safe[previewTest ? "guide_variant" : "pms_variant"] = arm;
     }
     win.gtag("event", name, { ...safe, ...context(), send_to: id, transport_type: "beacon" });
     return true;
@@ -178,7 +178,7 @@ export function createAnalyticsController(win, measurementId, previewTest = PREV
   }
 
   function disable() {
-    if (previewTest && !hasConsent(win, "analytics")) clearGuideVariant(win);
+    if (!hasConsent(win, "analytics")) clearGuideVariant(win);
     if (id) win[`ga-disable-${id}`] = true;
     lastPath = null;
   }

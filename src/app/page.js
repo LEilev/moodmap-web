@@ -133,7 +133,7 @@ export default function HomePage() {
           <ol className={styles.steps} role="list">
             <li>
               <h3>Set up her cycle</h3>
-              <p>Start with a date she shares. Enter the first day of her last period or the day she expects the next one. Add her usual cycle length if you know it. Log a new period and the calendar adjusts automatically.</p>
+              <p>Ask if she’d like you to track her cycle. If she does, enter the first day of her last period or the day she expects the next one. Add her usual cycle length if you know it. Log a new period and the calendar adjusts automatically.</p>
             </li>
             <li>
               <h3>Understand today</h3>
@@ -207,7 +207,8 @@ export default function HomePage() {
               <p>She may be tired and still want time with you. MoodMap explains how energy and desire can change across <Link href="/learn/menstrual-cycle-phases-for-partners">menstrual cycle phases</Link>. Try “Let’s head home. I’ll make us dessert.” <Link href="/intelligence#model-fit">How the model works</Link></p>
             </Answer>
             <Answer question="Does she need an account?">
-              <p>No. Neither of you needs an account. Enter the dates she shares on your own phone. She can keep her tracker, and you can set your own reminders without linking accounts.</p>
+              <p>No. Neither of you needs an account. She can keep her own tracker.</p>
+              <p>Ask her if she’d like you to follow her cycle. If she does, start with a date she shares. Use it to plan what you’ll do, and let her tell you how she feels.</p>
               <p><Link href="/learn/best-period-tracking-apps-for-men">Compare period trackers for men</Link> to see which apps use a shared calendar.</p>
               <p><Link href="/learn/track-period-without-sharing-an-app">How to track without sharing an app</Link> · <Link href="/privacy-policy">Privacy policy</Link></p>
             </Answer>

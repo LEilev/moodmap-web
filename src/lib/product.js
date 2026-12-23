@@ -165,7 +165,7 @@ export const CONTENT_UPDATES = Object.freeze({
   "/learn/help-without-asking": "2026-12-19",
   "/learn/cycle-app-for-my-boyfriend": "2026-12-23",
   "/support": "2026-12-23",
-  "/privacy-policy": "2026-12-20",
+  "/privacy-policy": "2026-12-23",
   "/terms": "2026-12-18",
 });
 

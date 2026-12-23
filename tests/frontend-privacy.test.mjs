@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
+import { SCENE_TEST } from "../src/lib/guide-preview-test.mjs";
 import { CONSENT_KEY, LEGACY_CONSENT_KEY, CONSENT_VERSION, CONSENT_MAX_AGE_MS, migrateLegacyConsent, parseConsent, readConsent, saveConsent } from "../src/lib/site-consent.mjs";
 import { analyticsPageAllowed, clickEventForLink, createAnalyticsController, safePagePath, sanitizeAnalyticsEvent } from "../src/lib/site-analytics.mjs";
 import { clearReferral } from "../src/lib/referral-attribution.mjs";
@@ -280,6 +281,8 @@ test("optional inline demo trial assigns only consenting guide visits and keeps 
     saveConsent(win, { analytics: true, referral: false });
     assert.ok(controller.pageView());
     assert.equal(events(win)[0][2].guide_variant, arm);
+    assert.equal(events(win)[0][2].pms_variant, undefined);
+    assert.equal(win.sessionStorage.getItem("mm_pms_example_v1"), null);
     assert.equal(root.dataset.mmPreview, arm);
     controller.track("premium_click", { guide_variant: "ignore", text: "secret" });
     win.history.replaceState({}, "", "/pro#phase-pms");
@@ -296,6 +299,44 @@ test("optional inline demo trial assigns only consenting guide visits and keeps 
     assert.equal(win.sessionStorage.getItem("mm_guide_preview_v1"), null);
     assert.equal(root.dataset.mmPreview, undefined);
     dom.window.close();
+  }
+});
+
+test("the PMS situation variant is opt-in, stays in the tab and is removed on withdrawal", () => {
+  for (const [byte, arm] of [[127, "A"], [128, "B"]]) {
+    const { window: win } = browser("/learn/support-partner-during-pms#pms-examples");
+    Object.defineProperty(win.crypto, "getRandomValues", { value: array => array.fill(byte) });
+    const controller = createAnalyticsController(win, "G-TEST1234", false);
+    assert.equal(controller.pageView(), false);
+    assert.equal(win.sessionStorage.length, 0);
+    saveConsent(win, { analytics: true, referral: false });
+    assert.ok(controller.pageView());
+    const expected = SCENE_TEST ? arm : undefined;
+    assert.equal(win.document.documentElement.dataset.mmPmsExample, expected);
+    controller.track("section_view", { placement: "guide-examples", pms_variant: "ignore", note: "private text" });
+    win.history.replaceState({}, "", "/pro#pms-support");
+    controller.pageView();
+    controller.track("store_click", { platform: "ios" });
+    assert.deepEqual(events(win).map(e => e[2].pms_variant), Array(4).fill(expected));
+    assert.doesNotMatch(JSON.stringify(events(win)), /ignore|private text|guide_variant/);
+    saveConsent(win, { analytics: false, referral: false });
+    controller.disable();
+    assert.equal(win.document.documentElement.dataset.mmPmsExample, undefined);
+    assert.equal(win.sessionStorage.length, 0);
+    win.close();
+  }
+});
+
+test("blocked storage, direct Premium and an already open situation keep the default copy unassigned", () => {
+  for (const mode of ["blocked", "pro", "reading"]) {
+    const { window: win } = browser(mode === "pro" ? "/pro" : "/learn/support-partner-during-pms");
+    if (mode === "reading") win.document.body.innerHTML = '<div id="pms-examples"><input type="radio" value="phone" checked></div>';
+    if (mode === "blocked") Object.defineProperty(win, "sessionStorage", { get() { throw new Error("blocked"); } });
+    saveConsent(win, { analytics: true, referral: false });
+    assert.ok(createAnalyticsController(win, "G-TEST1234", false).pageView());
+    assert.equal(events(win)[0][2].pms_variant, undefined);
+    assert.equal(win.document.documentElement.dataset.mmPmsExample, undefined);
+    win.close();
   }
 });
 

@@ -181,7 +181,7 @@ export default function SitePrivacy({ path }) {
           <label>
             <input type="checkbox" checked={draft.analytics}
               onChange={(event) => setDraft((value) => ({ ...value, analytics: event.target.checked }))} />
-            <span><strong>Analytics</strong><small>See which pages and sections people view and which links they use.</small></span>
+            <span><strong>Analytics</strong><small>Compare guide versions and see which pages, sections and links people use.</small></span>
           </label>
           <label>
             <input type="checkbox" checked={draft.referral}

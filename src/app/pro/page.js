@@ -311,7 +311,9 @@ function Comparison() {
                 <td>{free}{pms && (
                   <Link className={ui.tryPms} href="/learn/support-partner-during-pms#pms-examples">Try six free PMS situations</Link>
                 )}</td>
-                <td>{premium}</td>
+                <td>{premium}{pms && (
+                  <a className={ui.getPms} href="#start-heading">Get MoodMap <ArrowDown size={16} aria-hidden="true" /></a>
+                )}</td>
               </tr>
             );
           })}
@@ -365,21 +367,24 @@ export default function ProPage() {
           <div className={ui.copy}>
             <p className={ui.eyebrow}><Heart size={17} fill="currentColor" aria-hidden="true" /> MoodMap Premium</p>
             <h1 id="premium-heading">Understand<br /> her cycle. <em className={accent.className}>Know what to do next.</em></h1>
-            <p className={ui.lead}>Track her cycle and read today’s full hormone explanation for free. With Premium, read ahead, spot possible misunderstandings and choose from every Move.</p>
+            <p className={ui.lead}>Today’s full hormone explanation is free. With Premium, read tomorrow’s guidance and choose from every Move.</p>
           </div>
-          <DayPreview />
           <div className={ui.actions}>
             <StoreButtons placement="pro-hero" context={path} />
             <p className={ui.note}>Free to use · Optional Premium upgrade</p>
-            <a href="#compare" className={ui.compareLink}>Compare Free and Premium <ArrowDown size={17} aria-hidden="true" /></a>
+            <div className={ui.shortcuts}>
+              <a href="#date-night">See a date night example <ArrowDown size={16} aria-hidden="true" /></a>
+              <a href="#compare">Compare plans</a>
+            </div>
           </div>
+          <DayPreview />
         </section>
         <DateNight />
         <CommandDeck />
         <Comparison />
         <section className={ui.close} aria-labelledby="start-heading" data-reveal>
           <Sun size={32} aria-hidden="true" />
-          <h2 id="start-heading">Start free. <em className={accent.className}>Go at your pace.</em></h2>
+          <h2 id="start-heading" tabIndex={-1}>Start free. <em className={accent.className}>Go at your pace.</em></h2>
           <p>Keep using Free for as long as you like. Open Premium in the app to see local prices, billing periods and renewal terms before you subscribe.</p>
           <StoreButtons compact placement="pro-end" context={path} />
           <p className={ui.fine}>Manage or cancel a store subscription where you bought it. <Link href="/support">Get help</Link></p>

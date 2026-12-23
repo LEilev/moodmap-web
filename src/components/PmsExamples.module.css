@@ -70,6 +70,10 @@
   letter-spacing: -.015em;
 }
 .options input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.longText { display: none; }
+:global(html[data-mm-pms-example="A"]) .promise { display: none; }
+:global(html[data-mm-pms-example="A"]) .longText { display: inline; }
+.options .promise { font-size: clamp(.70rem, 3.12vw, .94rem); letter-spacing: -.025em; }
 .options label:hover { border-color: var(--guide-accent); }
 .options label:has(:checked) {
   background: #fee9dc;
@@ -100,7 +104,7 @@
 }
 @supports not selector(:has(*)) {
   .options { display: none; }
-  .recall span { display: block; margin-bottom: .65rem; }
+  .recall > span { display: block; margin-bottom: .65rem; }
 }
 .line { font-size: .81rem; font-variant-numeric: tabular-nums; letter-spacing: .07em; color: #53645e; font-weight: 600; }
 .eyebrow {
@@ -185,13 +189,13 @@
   .options { gap: .45rem; grid-template-columns: repeat(3,minmax(0,1fr)); }
   .options label { padding: .375rem .05rem .55rem; gap: .2rem; font-size: clamp(.75rem,3.45vw,.94rem); border-radius: .85rem; }
   .options img { width: 3rem; }
-  .scene { padding: 1.05rem 1.15rem .25rem; margin-top: .75rem; }
+  .scene { padding: .875rem 1.15rem .125rem; margin-top: .75rem; }
   .eyebrow { font-size: .69rem; }
   .tip { margin: .85rem 0 .75rem; padding-left: .8rem; }
   .why { font-size: 1rem; }
   .details { margin-top: .85rem; }
   .details summary { font-size: .94rem; }
-  .download { flex-direction: column; gap: .85rem; text-align: center; padding: .95rem .5rem; margin-top: 1.2rem; }
+  .download { flex-direction: column; gap: .625rem; text-align: center; padding: .7rem .5rem; margin-top: .75rem; }
   .download > div:first-child strong { font-size: 1.125rem; }
   .download p { font-size: .9375rem; }
   .download p span { display: block; }

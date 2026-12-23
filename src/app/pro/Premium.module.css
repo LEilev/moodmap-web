@@ -105,21 +105,29 @@
   font-size: clamp(1.06rem, 1.4vw, 1.22rem);
 }
 .note, .caption, .close .fine { margin-top: .85rem; color: var(--muted); font-size: .91rem; line-height: 1.5; }
-.compareLink {
-  display: inline-flex;
-  align-items: center;
-  gap: .58rem;
-  font-weight: 700;
-  font-size: 1.01rem;
-  line-height: 1.45;
-  margin-top: 1.85rem;
-  color: var(--ink);
+.shortcuts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-top: 1rem;
 }
-.compareLink svg { color: var(--accent); flex: none; }
+.shortcuts a, .compare tr:target .getPms {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: .23em;
+}
+.shortcuts a:first-child, .getPms { color: #963923; }
+.shortcuts a:hover, .getPms:hover { text-decoration-thickness: 2px; }
+.shortcuts svg, .getPms svg { flex: none; }
 .page summary svg, .bonus svg, .compare th svg, .context svg, .eyebrow svg { flex: none; }
 /* WebKit can drop :focus-visible when the arrow keys change the active radio. */
 .switcher input:focus + label { outline: 3px solid var(--ink); outline-offset: 3px; }
-.compareLink:hover, .fine a { text-decoration: underline; text-underline-offset: .23em; }
+.fine a { text-decoration: underline; text-underline-offset: .23em; }
 
 /* Keep both choices independent and reserve the tallest text for each row.
    Hidden variants take no focus and don't enter the accessibility tree. */
@@ -524,6 +532,7 @@
 
 /* Plan comparison */
 .tryPms { display: block; margin-top: .5rem; text-decoration: underline; text-underline-offset: .2em; font-weight: 600; }
+.getPms { display: none; }
 .memory { display: flex; gap: clamp(.75rem, 2vw, 1.5rem); padding: clamp(1rem, 3vw, 2rem); background: #f8e6da; color: #312528; border-radius: 1.3rem; margin-bottom: 2rem; }
 .memory svg { flex: none; color: #903820; margin-top: .1rem; }
 .memory h3 { font-size: clamp(1.15rem, 2.5vw, 1.45rem); line-height: 1.25; letter-spacing: -.025em; font-weight: 650; text-wrap: balance; }
@@ -614,8 +623,11 @@
   .hero h1 br { display: none; }
   .hero em { font-size: 1.03em; }
   .lead { margin: 1rem auto 0; font-size: 1.06rem; text-wrap: balance; }
-  .compareLink { margin-top: 1.22rem; }
+  .shortcuts { justify-content: center; margin-top: .45rem; }
   .demo { text-align: left; }
+  /* A phase link leads with the requested example, even if the browser
+     leaves the page at the top because the picker is already visible. */
+  .demo:has(.picker input:target) { grid-row: 2; }
   .art { width: min(74%, 19rem); }
   .deck em { display: inline; }
   .deck .intro { max-width: none; }
@@ -645,6 +657,7 @@
   .lead, .intro { font-size: 1rem; }
   .intro { margin-top: 1rem; }
   .hero .note { font-size: .82rem; margin-top: .72rem; }
+  .shortcuts { gap: 0 1rem; font-size: .92rem; margin-top: .2rem; }
   .notification { margin-top: -.5rem; border-radius: 1.2rem; font-size: .96rem; padding-block: .65rem; line-height: 1.42; }
   .hook { margin-top: .5rem; }
   .bonus { margin-top: .63rem; padding-top: .63rem; }
@@ -683,6 +696,7 @@
   .page :global(.mm-store-row) :global(.store-btn) { padding: .55rem .75rem; }
 }
 @media (max-width: 23rem) {
+  .shortcuts { gap: 0 .75rem; font-size: .86rem; }
   .hook { font-size: 1.2rem; }
   .switcher label { padding-inline: .47rem; }
   .switcher label svg { display: none; }

@@ -125,7 +125,7 @@ test("section views require consent, dwell time and a unique public placement pe
   expect(seen()).toEqual(["home-free-premium", "pro-date-night"]);
   await show("pro-pms-support");
   await expect.poll(seen).toContain("pro-pms-support");
-  await page.locator("#pms-support a").click();
+  await page.locator('#pms-support a[href$="#pms-examples"]').click();
   await expect.poll(seen).toContain("guide-examples");
   await page.getByRole("radio", { name: "Late dinner" }).check();
   await show("guide-reminders");

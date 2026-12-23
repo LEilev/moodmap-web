@@ -23,6 +23,10 @@ test("Homepage opens all six choices, the first complete tip and both stores on 
   }
   await expect(demo.locator("[data-scene]:visible")).toContainText("You can still be her pillow.");
   await expect(page.locator('[data-guide-progress] a[aria-current="location"]')).toHaveAttribute("href", "#pms-examples");
+  await demo.getByRole("radio", { name: "Broken promise", exact: true }).check();
+  for (const store of await demo.locator("[data-mm-placement] a").all()) {
+    await expect(store).toBeInViewport({ ratio: 0.99 });
+  }
   await expectPageGeometry(page);
 });
 
@@ -59,7 +63,7 @@ test.describe("PMS support on a small touch screen", () => {
       await expect(note).toBeHidden();
       await panel.locator("summary").tap();
       await expect(note).toBeVisible();
-      await expect(page.locator("#timing [data-scene]:visible")).toHaveText(await note.innerText());
+      await expect(page.locator("#timing [data-scene]:visible")).toHaveText(await note.innerText(), { useInnerText: true });
       await panel.locator("summary").tap();
     }
     await demo.locator("[data-scene]:visible summary").tap();
