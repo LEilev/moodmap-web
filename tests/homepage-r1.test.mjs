@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { HOME_METADATA, PRODUCT, PUBLIC_PAGES, CONTENT_UPDATES } from "../src/lib/product.js";
 import { syncPublicContent } from "../scripts/sync-public-content.mjs";
 
-// Keep this filename so R3.1 replaces the earlier acceptance tests.
+// Keep the existing filename so homepage releases replace the earlier acceptance tests.
 const read = (file) => readFileSync(new URL("../" + file, import.meta.url), "utf8");
 const home = read("src/app/page.js");
 
@@ -42,7 +42,10 @@ test("Homepage keeps a small content budget and one interactive example cycle", 
   const hero = home.match(/<section\b[^>]*aria-labelledby="home-heading"[\s\S]*?<\/section>/)?.[0] ?? "";
   assert.match(hero.replace(/<[^>]+>/g, " ").replace(/\s+/g, " "), /Her cycle\. Your next move\./);
   assert.match(hero, /Understand how hormones can affect her mood, energy and desire\./);
-  assert.match(hero, /Free cycle tracking and one practical Move a day\.<\/strong> She doesn’t need the app\./);
+  assert.match(hero, /Free cycle tracking and daily hormone insights\./);
+  assert.match(hero, /Get one Move a day and see why it helps\./);
+  assert.match(hero, /She doesn’t need the app\./);
+  assert.doesNotMatch(hero, /Premium/);
   assert.match(home, /day: 1,.*She’s laughing again\. The cramps may still be there\. “How’s the pain\?”/);
   assert.doesNotMatch(home, /FAQPage|<iframe\b|<video\b|use client/);
 });
@@ -75,6 +78,19 @@ test("Homepage shows the free daily explanation and notification choices outside
   assert.match(setup, /daily insight or let MoodMap pick the days that matter most/);
   assert.match(setup, /practical advice and the reason behind it/);
   assert.match(setup, /Under a minute to set up\. She doesn’t need the app\./);
+});
+
+test("Homepage makes the Free limits visible and links to the plan comparison after downloads", () => {
+  const product = home.slice(home.indexOf('<section id="product"'), home.indexOf('<Answer question='));
+  const benefits = home.split("const FREE_BENEFITS = [")[1].split("];")[0];
+  assert.equal((benefits.match(/Icon:/g) ?? []).length, 6);
+  for (const phrase of ["estimated period, PMS and ovulation", "five hormone curves", "today’s full explanation",
+    "one practical Move every day", "at a time you choose", "six real-life situations for each day",
+    "Search 94 questions and read 18 core answers"]) {
+    assert.ok(benefits.includes(phrase), phrase);
+  }
+  assert.match(product, /FREE_BENEFITS\.map[^]*Free for as long as you like\.<\/strong> No account required\.[^]*<StoreButtons compact \/>[^]*Want to know what’s coming\?[^]*href="\/pro#compare"/);
+  assert.match(product, /data-mm-placement="home-free-premium" data-mm-context="\/"/);
 });
 
 test("Homepage connects cycle estimates to everyday action and explains optional Premium", () => {

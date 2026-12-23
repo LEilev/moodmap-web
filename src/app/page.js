@@ -1,7 +1,10 @@
 import Link from "next/link";
 import Image from "next/image";
 import localFont from "next/font/local";
-import { ArrowRight, Droplet, Sprout, Sun, Moon, Plus, Heart, Pause, Play } from "lucide-react";
+import {
+  Activity, ArrowRight, Bell, BookOpen, CalendarDays, CloudMoon, Droplet,
+  Heart, Lightbulb, Moon, Pause, Play, Plus, Sprout, Sun,
+} from "lucide-react";
 import StoreButtons from "../components/StoreButtons";
 import { HOME_METADATA, PRODUCT } from "../lib/product";
 import { mobileApplicationJsonLd, OG_IMAGE_ALT, OG_IMAGE_SRC } from "./seo";
@@ -36,6 +39,15 @@ const EXAMPLES = [
   { phase: "Follicular phase", day: 9, Icon: Sprout, tip: "Energy back? Plan that date you’ve both been talking about." },
   { phase: "Ovulation window", day: 14, Icon: Sun, tip: "She’s flirting? Put the phone down. Hold her gaze a little longer." },
   { phase: "Luteal phase", day: 25, Icon: Moon, tip: "Long day? Handle dinner. And yes, that includes the dishes." },
+];
+
+const FREE_BENEFITS = [
+  { Icon: CalendarDays, title: "Cycle calendar", text: "See estimated period, PMS and ovulation dates." },
+  { Icon: Activity, title: "Hormones", text: "Explore five hormone curves and get today’s full explanation." },
+  { Icon: Lightbulb, title: "Your daily Move", text: "Get one practical Move every day and see why it helps." },
+  { Icon: Bell, title: "Daily notifications", text: "Get a cycle insight at a time you choose." },
+  { Icon: CloudMoon, title: "PMS guidance", text: "Explore six real-life situations for each day of the PMS window." },
+  { Icon: BookOpen, title: "Science", text: "Search 94 questions and read 18 core answers." },
 ];
 
 // Native controls let visitors explore a sample cycle even before hydration.
@@ -103,7 +115,11 @@ export default function HomePage() {
           <h1 id="home-heading">Her cycle.<br /> <em className={accent.className}>Your next move.</em></h1>
           <p className={styles.lead}>Understand how hormones can affect her mood, energy and desire.</p>
           <StoreButtons />
-          <p className={styles.free}><strong>Free cycle tracking and one practical Move a day.</strong> She doesn’t need the app.</p>
+          <p className={styles.free}>
+            <strong>Free cycle tracking and daily hormone insights.</strong>{" "}
+            <strong>Get one Move a day and see why it helps.</strong>{" "}
+            She doesn’t need the app.
+          </p>
         </div>
         <CyclePreview />
       </section>
@@ -138,14 +154,36 @@ export default function HomePage() {
       </section>
 
       <section id="product" className={styles.more} aria-labelledby="more-heading">
+        <div className={styles.container}>
+          <h2 id="more-heading">Free, <em className={accent.className}>every day.</em></h2>
+          <ul className={styles.benefits} role="list" aria-labelledby="more-heading">
+            {FREE_BENEFITS.map(({ Icon, title, text }) => (
+              <li key={title}>
+                <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
         <div className={`${styles.container} ${styles.split}`}>
-          <div id="final-download">
-            <h2 id="more-heading">Free, <em className={accent.className}>every day.</em></h2>
-            <p className={styles.included}>Track her cycle, explore the hormone chart and read today’s guidance for as long as you like. No subscription required.</p>
-            <StoreButtons compact />
-            <Link className={styles.tryPms} href="/learn/support-partner-during-pms#pms-examples">
-              Try six PMS situations <ArrowRight size={17} aria-hidden="true" />
-            </Link>
+          <div>
+            <div id="final-download">
+              <p className={styles.included}><strong>Free for as long as you like.</strong> No account required.</p>
+              <StoreButtons compact />
+              <Link className={styles.moreLink} href="/learn/support-partner-during-pms#pms-examples">
+                Try six PMS situations <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            </div>
+            <div className={styles.upgrade}>
+              <h3>Want to know what’s coming?</h3>
+              <p>Read ahead, unlock every Move and get the full picture with Premium.</p>
+              <Link className={styles.moreLink} href="/pro#compare" data-mm-placement="home-free-premium" data-mm-context="/">
+                Compare Free and Premium <ArrowRight size={17} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
           <div>
             <Answer question="What do I get each day?" id="command-deck">
