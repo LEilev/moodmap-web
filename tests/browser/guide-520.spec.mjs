@@ -1,11 +1,28 @@
 import { readFileSync } from "node:fs";
-import { test, expect, dismissPrivacy, expectPageGeometry, waitForGuideFonts } from "./fixtures.mjs";
+import { test, expect, dismissPrivacy, expectPageGeometry, expectRadioFocus, waitForGuideFonts } from "./fixtures.mjs";
 import { DAILY_EXAMPLES } from "../../src/lib/notification-examples.mjs";
 
 const pmsPath = "/learn/support-partner-during-pms#pms-examples";
 const { days } = JSON.parse(readFileSync(new URL("../../src/app/learn/moodmap-vs-duosync/examples.json", import.meta.url)));
 
 test.use({ reducedMotion: "reduce", viewport: { width: 390, height: 844 } });
+
+test("Homepage opens all six choices, the first complete tip and both stores on mobile", async ({ page }) => {
+  await page.goto("/");
+  await dismissPrivacy(page);
+  await page.getByRole("link", { name: "Try six PMS situations", exact: true }).click();
+  await expect(page).toHaveURL(pmsPath);
+  await waitForGuideFonts(page);
+  const demo = page.locator("#pms-examples");
+  await expect(demo.locator("label")).toHaveCount(6);
+  await expect(demo.locator('a[href*="apps.apple.com"], a[href*="play.google.com"]')).toHaveCount(2);
+  for (const item of await demo.locator("label, [data-scene]:visible p:visible, [data-mm-placement] a").all()) {
+    await expect(item).toBeInViewport({ ratio: 0.99 });
+  }
+  await expect(demo.locator("[data-scene]:visible")).toContainText("You can still be her pillow.");
+  await expect(page.locator('[data-guide-progress] a[aria-current="location"]')).toHaveAttribute("href", "#pms-examples");
+  await expectPageGeometry(page);
+});
 
 test.describe("PMS support on a small touch screen", () => {
   test.use({ hasTouch: true, viewport: { width: 320, height: 800 } });
@@ -20,23 +37,31 @@ test.describe("PMS support on a small touch screen", () => {
     await expect(demo).toHaveAccessibleName(/\S/);
     await expect(demo).toBeInViewport();
     await expect(demo).toContainText(/Free/i);
-    await expect(demo.locator("input, textarea, [contenteditable=true]")).toHaveCount(0);
-    const cards = demo.locator("details");
-    await expect(cards).toHaveCount(6);
-    await expect(demo.locator("details[open]")).toHaveCount(1);
-    for (const card of await cards.all()) {
-      const summary = card.locator("summary");
-      if (await card.getAttribute("open") === null) await summary.tap();
-      const lines = card.locator("p");
-      await expect(lines).toHaveCount(3);
-      for (const line of await lines.all()) {
-        await expect(line).toBeVisible();
-        const label = await line.locator("strong").innerText();
-        expect((await line.innerText()).trim().length).toBeGreaterThan(label.trim().length);
-      }
-      await summary.tap();
-      await expect(lines.first()).toBeHidden();
+    await expect(demo.locator('input:not([type="radio"]), textarea, [contenteditable=true]')).toHaveCount(0);
+    const options = demo.getByRole("radio");
+    await expect(options).toHaveCount(6);
+    await expect(demo.locator("details[open]")).toHaveCount(0);
+    for (const radio of await options.all()) {
+      await radio.tap();
+      await expect(radio).toBeChecked();
+      const panel = demo.locator("[data-scene]:visible");
+      await expect(panel).toHaveCount(1);
+      await expect(panel).toHaveAttribute("id", await radio.getAttribute("aria-controls"));
+      await expect(panel.locator("h3")).toBeVisible();
+      await expect(panel.locator("p:visible")).toHaveCount(2);
+      await expect(panel.locator("p:visible").last()).toContainText("Why it helps");
+      const note = panel.locator("details p").first();
+      await expect(note).toBeHidden();
+      await panel.locator("summary").tap();
+      await expect(note).toBeVisible();
+      await expect(page.locator("#timing [data-scene]:visible")).toHaveText(await note.innerText());
+      await panel.locator("summary").tap();
     }
+    await demo.locator("[data-scene]:visible summary").tap();
+    await demo.getByRole("link", { name: "How reminders work" }).tap();
+    await expect(page.locator("#timing h2")).toBeInViewport();
+    await expect(page.locator("#pms-tracker h3")).toContainText("bathroom");
+    await expect(page.locator("#pms-tracker a")).toHaveAttribute("href", "/pro#compare");
     await expectPageGeometry(page);
   });
 });
@@ -46,7 +71,14 @@ test.describe("The examples work from the server HTML", () => {
 
   test("PMS disclosures respond to the keyboard with scripts disabled", async ({ page }) => {
     await page.goto(pmsPath);
-    const card = page.locator("#pms-examples details").last();
+    const radio = page.getByRole("radio", { name: "Too much noise", exact: true });
+    await radio.focus();
+    await radio.press("ArrowRight");
+    const bath = page.getByRole("radio", { name: "Bath time", exact: true });
+    await expect(bath).toBeChecked();
+    await expectRadioFocus(bath);
+    await expect(page.locator("#pms-scene-bath h3")).toContainText("Lego");
+    const card = page.locator("#pms-scene-bath details");
     const control = card.locator("summary");
     const note = card.locator("p").last();
     await expect(note).toBeHidden();

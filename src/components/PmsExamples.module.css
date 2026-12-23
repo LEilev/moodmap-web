@@ -1,47 +1,200 @@
-.demo {
-  container-type: inline-size;
-  display: flow-root;
-  color: #15252c;
-  background: #f5f2e9;
-  margin: 2rem auto;
-  padding: clamp(16px, 4vw, 44px);
-  max-width: 1160px;
-  border-radius: 28px;
-  scroll-margin-top: 6rem;
-  overflow-wrap: anywhere;
+/* The six examples come before the long-form guide and its table of contents. */
+.guide > article { max-width: 62rem; }
+.guide [data-guide-body] { max-width: 40rem; }
+.guide [data-guide-body] section h2 { text-wrap: balance; }
+.guide [data-guide-body] h2 em, .lead h1 em {
+  color: #b33f29;
+  font: italic 400 1.12em/.98 var(--guide-serif), Georgia, serif;
+  letter-spacing: -.04em;
 }
-.demo .intro > span, .list summary span {
-  display: block;
-  font-size: .8rem;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  font-weight: 700;
-  color: #a73c26;
+.guide [data-guide-body] section > h3 { margin-bottom: .4rem; }
+.guide [data-guide-body] section > h3 + p { margin-top: 0; }
+.guide [data-guide-body] section > blockquote {
+  margin: .9rem 0;
+  padding: .3rem 1.1rem;
+  border-left: 3px solid var(--guide-accent);
+  border-radius: 0;
+  background: none;
+  font-size: 1.08em;
 }
-.demo .intro h3 { margin: .6rem 0 1rem; font-size: clamp(1.8rem, 5cqi, 3rem); line-height: 1.08; letter-spacing: -.045em; }
-.demo .intro p, .demo .answer p { font-size: 1rem; line-height: 1.55; margin: .65rem 0; color: #344442; }
-.list { margin-top: 1.4rem; }
-.list details { background: #fffdf7; border: 1px solid #dedbcf; border-radius: 16px; margin-bottom: .55rem; }
-.list details[open] { border-color: #cc6149; }
-.list summary {
-  cursor: pointer;
+.lead { text-align: center; margin-top: clamp(1.4rem, 3vw, 2.5rem); }
+.lead h1 {
+  font-size: clamp(2.1rem, 5vw, 3.9rem);
+  font-weight: 675;
+  line-height: 1.05;
+  text-wrap: balance;
+  letter-spacing: -.06em;
+}
+.lead p {
+  margin: .75rem auto 0;
+  max-width: 56ch;
+  text-wrap: balance;
+  font-size: clamp(1rem, 1.8vw, 1.18rem);
+  color: var(--guide-muted);
+}
+.byline {
+  margin: 1rem auto 2rem;
+  color: var(--guide-muted);
+  text-align: center;
+  font-size: .82rem;
+}
+.byline a, .details a { text-decoration: underline; text-underline-offset: .2em; }
+.demo { max-width: 56.25rem; margin: 1.1rem auto 0; padding-top: 1rem; }
+.heading, .heading span, .line, .eyebrow, .details summary, .download,
+.download [data-mm-placement], .alert strong, .alert a {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+.heading, .line, .download { justify-content: space-between; }
+.heading { margin-bottom: .9rem; }
+.heading h2 { font-size: clamp(1.25rem, 2.5vw, 1.56rem); font-weight: 675; line-height: 1.2; letter-spacing: -.035em; }
+.heading span { color: #a63822; font-size: .9rem; font-weight: 650; }
+.picker { min-inline-size: 0; border: 0; padding: 0; }
+.options { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .6rem; }
+.options label {
+  display: flex;
+  flex-direction: column;
   position: relative;
-  display: block;
-  list-style: none;
-  padding: 1rem 3rem 1rem 1rem;
-  line-height: 1.4;
-  font-size: 1.08rem;
-  font-weight: 650;
+  align-items: center;
+  justify-content: center;
+  gap: .45rem;
+  border: 1px solid var(--guide-line);
+  border-radius: 1rem;
+  background: #fbfaf4;
+  padding: .625rem .1rem .875rem;
+  text-align: center;
+  font-size: clamp(.83rem, 1.6vw, .94rem);
+  font-weight: 670;
+  line-height: 1.22;
+  letter-spacing: -.015em;
 }
-.list summary::-webkit-details-marker { display: none; }
-.list summary::after { content: "+"; position: absolute; top: 50%; right: 1rem; transform: translateY(-50%); color: #a73c26; font-size: 1.6rem; }
-.list details[open] summary::after { content: "−"; }
-.list summary:focus-visible { outline: 3px solid #a73c26; outline-offset: 3px; border-radius: 16px; }
-.answer { padding: 0 1rem .4rem; }
-.demo .answer p:first-child { margin-top: 0; }
-.demo .answer p:last-child { background: #ffe4d9; padding: .8rem; border-radius: 10px; }
-.demo .answer strong { display: block; color: #15252c; }
-@container (min-width: 760px) {
-  .intro { float: left; width: 38%; }
-  .list { margin: 0 0 0 44%; }
+.options input { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.options label:hover { border-color: var(--guide-accent); }
+.options label:has(:checked) {
+  background: #fee9dc;
+  color: #8d2d1d;
+  border-color: #b33f29;
+  box-shadow: inset 0 0 0 1px #b33f29;
+}
+.options label:focus-within { outline: 3px solid #13687c; outline-offset: 3px; }
+.options img { display: block; width: clamp(3.6rem, 6vw, 4.5rem); height: auto; aspect-ratio: 1; }
+.scene, .memory {
+  background: var(--ivory);
+  border-radius: 1.3rem;
+  box-shadow: 0 8px 28px #39290908;
+  border: 1px solid #e0dcd1;
+  margin-top: 1.12rem;
+  padding: clamp(1.2rem, 2.5vw, 1.75rem) clamp(1.2rem, 4vw, 2.5rem) .55rem;
+}
+/* The same radio selects the answer and its matching sample note further down.
+   Browsers without :has display the complete list as plain, readable examples. */
+@supports selector(:has(*)) {
+  .guide [data-scene] { display: none; }
+  .guide:has(.picker [value="audio"]:checked) [data-scene="audio"],
+  .guide:has(.picker [value="bath"]:checked) [data-scene="bath"],
+  .guide:has(.picker [value="phone"]:checked) [data-scene="phone"],
+  .guide:has(.picker [value="food"]:checked) [data-scene="food"],
+  .guide:has(.picker [value="heart"]:checked) [data-scene="heart"],
+  .guide:has(.picker [value="bag"]:checked) [data-scene="bag"] { display: block; }
+}
+@supports not selector(:has(*)) {
+  .options { display: none; }
+  .recall span { display: block; margin-bottom: .65rem; }
+}
+.line { font-size: .81rem; font-variant-numeric: tabular-nums; letter-spacing: .07em; color: #53645e; font-weight: 600; }
+.eyebrow {
+  font-size: .75rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 770;
+  line-height: 1.3;
+  color: #a93a24;
+}
+.scene h3 { margin-top: .3rem; font-size: clamp(1.44rem,3.3vw,2.07rem); line-height: 1.14; letter-spacing: -.043em; font-weight: 675; text-wrap: balance; }
+.tip { margin: 1.2rem 0 1rem; padding-left: 1rem; border-left: 3px solid #ca5037; }
+.tip p { margin-top: .25rem; font-weight: 670; line-height: 1.35; font-size: clamp(1.125rem,2.25vw,1.375rem); letter-spacing: -.02em; text-wrap: pretty; }
+.why { font-size: 1.06rem; color: var(--guide-muted); max-width: 69ch; line-height: 1.5; text-wrap: pretty; }
+.why strong { color: var(--guide-ink); margin-right: .25rem; }
+.details { margin-top: 1.1rem; border-top: 1px solid var(--guide-line); }
+.details summary {
+  position: relative;
+  font-weight: 660;
+  line-height: 1.35;
+  cursor: pointer;
+  font-size: 1rem;
+  list-style: none;
+  padding: .9rem 1.8rem .9rem 0;
+}
+.details summary::-webkit-details-marker { display: none; }
+.details summary::after { content: "+"; font-size: 1.4rem; font-weight: 450; position: absolute; right: .2rem; top: 50%; transform: translateY(-52%); }
+.details[open] summary::after { content: "−"; }
+.details[open] summary, .details summary:hover { color: #a83b25; }
+.details p { margin-bottom: .85rem; }
+.small, .caption { font-size: .875rem; line-height: 1.5; color: var(--guide-muted); }
+.download { gap: 1.25rem; margin-top: 1.65rem; background: #e6ebdf; border-radius: 1.12rem; padding: 1.35rem 1.75rem; }
+.download > div:first-child strong { font-size: 1.22rem; letter-spacing: -.03em; }
+.download p { color: var(--guide-muted); font-size: 1rem; line-height: 1.45; }
+.download [data-mm-placement] { flex: none; flex-wrap: wrap; justify-content: center; }
+.download a {
+  color: white;
+  background: var(--guide-ink);
+  border: none;
+  border-radius: .7rem;
+  padding: .65rem 1rem;
+  min-height: 3.15rem;
+  min-width: 0;
+  gap: .55rem;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.download a:hover { background: #2e444d; }
+.download :global(.store-btn__icon) { background: transparent; border: none; width: 1.3rem; height: 1.3rem; }
+.download svg { width: 100%; height: 100%; }
+.download small { font-size: 1rem; color: white; letter-spacing: -.015em; }
+.download a strong { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); white-space: nowrap; overflow: hidden; }
+.caption { text-align: center; margin-top: .65rem; }
+.memory { padding-inline: clamp(1.1rem, 3vw, 1.75rem); }
+.guide [data-guide-body] .memory h3 { margin-top: .8rem; font-size: 1.25rem; line-height: 1.3; }
+.alert { border-top: 1px solid var(--guide-line); margin-top: 1rem; padding-top: 1rem; }
+.alert svg { color: #a83b25; flex: none; }
+.guide [data-guide-body] .alert a { width: fit-content; color: #9d341e; font-weight: 680; font-size: 1rem; }
+@media (max-width: 58rem) {
+  .guide [data-guide-body], .guide [data-guide-progress] { width: min(100%,40rem); margin-inline: auto; }
+  .download { padding: 1.15rem; }
+}
+@media (max-width: 47.5rem) {
+  .guide { padding-inline: 1rem; }
+  .lead { margin-top: .9rem; }
+  .lead h1 { font-size: clamp(2rem,8.6vw,2.7rem); }
+  .lead h1 em { display: block; margin-top: .15rem; }
+  .lead p { font-size: .96rem; line-height: 1.43; margin-top: .65rem; }
+  .demo { margin-top: .6rem; padding-top: .9rem; }
+  .heading { margin-bottom: .75rem; }
+  .heading span { display: none; }
+  .options { gap: .45rem; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .options label { padding: .375rem .05rem .55rem; gap: .2rem; font-size: clamp(.75rem,3.45vw,.94rem); border-radius: .85rem; }
+  .options img { width: 3rem; }
+  .scene { padding: 1.05rem 1.15rem .25rem; margin-top: .75rem; }
+  .eyebrow { font-size: .69rem; }
+  .tip { margin: .85rem 0 .75rem; padding-left: .8rem; }
+  .why { font-size: 1rem; }
+  .details { margin-top: .85rem; }
+  .details summary { font-size: .94rem; }
+  .download { flex-direction: column; gap: .85rem; text-align: center; padding: .95rem .5rem; margin-top: 1.2rem; }
+  .download > div:first-child strong { font-size: 1.125rem; }
+  .download p { font-size: .9375rem; }
+  .download a { min-height: 2.9rem; padding-inline: .8rem; gap: .4rem; }
+  .download small { font-size: .875rem; }
+}
+@media (max-width: 23rem) {
+  .scene { padding-inline: .875rem; }
+  .download a { padding-inline: .55rem; }
+  .download :global(.store-btn__icon) { width: 1.05rem; height: 1.05rem; }
+  .download small { font-size: .81rem; }
+}
+@media (forced-colors: active) {
+  .options label:has(:checked) { outline: 4px double Highlight; outline-offset: -5px; }
+  .options label:focus-within { outline: 3px solid CanvasText; outline-offset: 2px; }
+  .scene, .download, .memory { border: 1px solid CanvasText; }
 }

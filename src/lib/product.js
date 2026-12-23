@@ -29,9 +29,9 @@ export const PRODUCT = Object.freeze({
   summary:
     `${PRODUCT_NAME} helps boyfriends and husbands follow a partner’s menstrual cycle, understand hormone changes and plan ahead on iPhone or Android.`,
   freeSummary:
-    "MoodMap Free includes the cycle calendar, an interactive chart of five hormones and a full explanation of today’s hormone pattern. In version 5.2.0, each day in your PMS window has six practical situations. You can save a note to see in the app at the start of the next estimated PMS window. See her estimated cycle day and phase, preview the Daily Brief and Risk Assessment, and get one complete Move with its WHY. Daily notifications, selected Science answers and up to three saved notes are free. You can add a one-time phone reminder to an ordinary calendar note. Phone alerts for PMS notes require Premium.",
+    "MoodMap Free includes the cycle calendar, an interactive chart of five hormones and a full explanation of today’s hormone pattern. In version 5.2.0, each day in your PMS window has six practical situations. You can save a note to see in the app at the start of the next estimated PMS window. See her estimated cycle day and phase. Get a short Daily Brief, one thing you might misread in Risk Assessment and one complete Move with its WHY. Daily notifications, selected Science answers and up to three saved notes are free. You can add a one-time phone reminder to an ordinary calendar note. Phone alerts for PMS notes require Premium.",
   premiumSummary:
-    "MoodMap Premium adds “A closer look” on selected days in Hormones, the full Daily Brief and Risk Assessment, every Command Deck Move and WHY, guidance for other days and the complete Science library. It adds practical advice to daily notifications, optional Cycle and Risk alerts, unlimited notes and repeating reminders. In version 5.2.0 you can save a note directly from selected Moves in Today.",
+    "MoodMap Premium adds “A closer look” on selected days in Hormones, the full Daily Brief with an everyday scene, clues and examples in Risk Assessment, every Command Deck Move and WHY, full guidance for past and upcoming days and the complete Science library. It adds practical advice to daily notifications, optional Cycle and Risk alerts, unlimited notes and repeating reminders. In version 5.2.0 you can save a note directly from selected Moves in Today.",
   purchaseSummary:
     "Free to use. Optional Premium subscription in the app. Your app store shows local prices and subscription terms before purchase.",
   webPurchaseSummary:
@@ -72,17 +72,27 @@ export const PLAN_COMPARISON = Object.freeze([
   {
     name: "Hormones",
     free: "Interactive chart and today’s full biological explanation",
-    premium: "“A closer look” on selected days",
+    premium: "“A closer look” goes deeper into the biology on selected days",
   },
   {
-    name: "Brief and Risk",
-    free: "Previews of today’s Daily Brief and Risk Assessment",
-    premium: "The full Brief and Risk Assessment",
+    name: "Daily Brief",
+    free: "A complete short reading with one way to approach today",
+    premium: "The full Brief and a scene that shows an opportunity you might miss",
+  },
+  {
+    name: "Risk Assessment",
+    free: "One mistake you might make when reading the moment",
+    premium: "Clues that help you tell different explanations apart, with examples",
   },
   {
     name: "Other days",
     free: "Browse dates and estimated phases",
     premium: "Read the full guidance for past and upcoming days",
+  },
+  {
+    name: "PMS support",
+    free: "Six situations per day in your PMS window. Save a note to see in the app next time.",
+    premium: "Set an optional phone reminder for that PMS note",
   },
   {
     name: "Science",
@@ -102,13 +112,12 @@ export const PLAN_COMPARISON = Object.freeze([
   {
     name: "Calendar notes",
     free: "Up to 3 notes in total. One-time reminders for ordinary calendar notes. PMS notes return in the app.",
-    premium: "Unlimited notes, reminders that can repeat by cycle and optional phone alerts for PMS notes",
+    premium: "Unlimited notes and reminders that can repeat with her cycle",
   },
 ]);
 
 export const FREE_FEATURES = Object.freeze([
   "Estimated cycle day and phase, daily headline and summary, and a Capacity score for planning",
-  "Six situations per day in your chosen PMS window, drawn from 60 across ten possible days (5.2.0)",
   "Calendar estimates for the next period, PMS, ovulation and the fertile window",
   "Log a new period and adjust cycle length, period length and the PMS window",
   ...PLAN_COMPARISON.map(row => row.name + " — " + row.free),
@@ -169,7 +178,7 @@ export const PUBLIC_PAGES = Object.freeze([
   { path: "/learn/menstrual-cycle-phases-for-partners", title: "Menstrual cycle phases for partners", description: "Explore two ovarian phases, four commonly named stages and six MoodMap windows. Follow a 28-day example, compare hormone profiles and check 31 scientific references." },
   { path: "/learn/period-tracking-for-men", title: "Period Tracker for Men", description: "MoodMap is a free period tracker for men. See her estimated cycle day, read today’s full hormone explanation and get practical advice on your own phone." },
   { path: "/learn/luteal-phase-relationships", title: "The Luteal Phase in Relationships", description: "After ovulation, she may want to leave a party early and still want time with you. See how to check which part of the plan she wants to change." },
-  { path: "/learn/support-partner-during-pms", title: "How to Support Your Girlfriend During PMS", description: "What to say when your girlfriend has PMS, how to take a job off her plate and how to handle a difficult conversation without dismissing her concerns." },
+  { path: "/learn/support-partner-during-pms", title: "How to Support Your Girlfriend During PMS", description: "Try six PMS situations. See what to say to your girlfriend, what to do tonight and how to handle a difficult conversation without dismissing her concerns." },
   { path: "/learn/hormones-attraction-and-intimacy", title: "How Hormones Affect Attraction and Intimacy", description: "What studies say about desire around ovulation, why attraction and sex drive can differ, and what to do when she wants closeness without sex." },
   { path: "/learn/moodmap-vs-flo-for-partners", title: "MoodMap vs Flo for Partners", description: "Compare entering dates yourself with following her shared Flo calendar. Explore four ways to save a date when the restaurant sounds exhausting." },
   { path: "/learn/best-period-tracking-apps-for-men", title: "Best Period Tracker for Men? 4 Apps Compared", description: "Compare MoodMap, DuoSync, Flo for Partners and Clue Connect. See which apps give you a free calendar, daily guidance and reminders on your own phone." },

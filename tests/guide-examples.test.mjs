@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { COMMAND_DECK_LANES, PLAN_COMPARISON, PRODUCT } from "../src/lib/product.js";
+import { dateNightMoves, dateNightReadings } from "../src/app/pro/dateNightExamples.js";
 import { DAILY_EXAMPLES } from "../src/lib/notification-examples.mjs";
 import { FREE_FEATURES, PREMIUM_FEATURES } from "../src/app/learn/period-tracking-for-men/guideData.js";
 
@@ -23,11 +24,16 @@ function checkText(value, field) {
 
 test("The six PMS examples offer distinct situations, explanations and note drafts without collecting input", () => {
   assert.equal(scenes.length, 6);
-  for (const key of ["place", "headline", "advice", "reason", "note"]) {
+  for (const key of ["label", "art", "place", "headline", "advice", "reason", "note"]) {
     scenes.forEach((scene, i) => checkText(scene[key], `PMS example ${i + 1}, ${key}`));
     assert.equal(new Set(scenes.map(scene => scene[key])).size, scenes.length, key);
   }
-  assert.doesNotMatch(pms, /["']use client["']|<(?:form|textarea|input)\b|\bon(?:Click|Toggle|Input)=|\b(?:localStorage|sessionStorage|fetch|sendBeacon|dataLayer|gtag)\b/);
+  assert.doesNotMatch(pms, /["']use client["']|<(?:form|textarea)\b|<input(?! type="radio")|\bon(?:Click|Toggle|Input)=|\b(?:localStorage|sessionStorage|fetch|sendBeacon|dataLayer|gtag)\b/);
+  for (const { art } of scenes) {
+    const svg = readFileSync(new URL(`../public/pms/${art}.svg`, import.meta.url), "utf8");
+    assert.match(svg, /^<svg .*viewBox="0 0 132 144"/);
+    assert.doesNotMatch(svg, /<script|href=|onload=/i);
+  }
   assert.match(guide("support-partner-during-pms"), /<PmsExamples\b[^>]*id="pms-examples"/);
   for (const page of [read("app/page.js"), read("app/pro/page.js"), guide("period-tracking-for-men"), guide("menstrual-cycle-phases-for-partners")]) {
     assert.ok(page.includes("/learn/support-partner-during-pms#pms-examples"));
@@ -36,6 +42,12 @@ test("The six PMS examples offer distinct situations, explanations and note draf
 
 test("The public plan and tracker guide distinguish free biology and PMS notes from premium follow-up", () => {
   const plan = name => PLAN_COMPARISON.find(row => row.name === name);
+  assert.match(plan("Daily Brief").free, /short reading/i);
+  assert.match(plan("Daily Brief").premium, /scene/i);
+  assert.match(plan("Risk Assessment").free, /mistake/i);
+  assert.match(plan("Risk Assessment").premium, /clues.*examples/i);
+  assert.match(plan("PMS support").free, /six situations per day/i);
+  assert.match(plan("PMS support").premium, /phone reminder/i);
   assert.match(plan("Hormones").free, /full.*explanation/i);
   assert.match(plan("Hormones").premium, /a closer look/i);
   assert.match(plan("Calendar notes").free, /(?:3|three) notes.*PMS.*in the app/i);
@@ -85,13 +97,15 @@ test("Website excerpts agree with the English app for the 28/5/5 example", {
 }, () => {
   const source = file => JSON.parse(readFileSync(resolve(appRoot, "src", file), "utf8"));
   const bank = source("components/cycle/pmsActionCopy.json").en.situations;
+  const art = source("components/cycle/pmsScenes.json");
   const sampledDays = new Set();
   for (const scene of scenes) {
     const day = bank.findIndex(group => group.some(entry => entry.headline === scene.headline));
     assert.ok(day >= 0, scene.headline);
     sampledDays.add(day);
     const match = bank[day].find(entry => entry.headline === scene.headline);
-    for (const key of Object.keys(scene)) assert.equal(scene[key], match[key], `P${day + 1} ${key}`);
+    for (const key of Object.keys(match)) assert.equal(scene[key], match[key], `P${day + 1} ${key}`);
+    assert.equal(scene.art, art[day].items[bank[day].indexOf(match)].art);
   }
   assert.ok(sampledDays.size > 1);
 
@@ -113,7 +127,23 @@ test("Website excerpts agree with the English app for the 28/5/5 example", {
 
   // Free Risk on day 28 uses a protected opening rather than the shorter hook.
   const top = "components/main-screen/TopSection";
-  const readings = source(`${top}/fjord54.json`).en.profiles;
+  const { profiles: readings, details } = source(`${top}/fjord54.json`).en;
+  const p9 = readings["daily.pms.9"];
+  const more = details["daily.pms.9"];
+  const [risk, brief, hormones] = dateNightReadings;
+  assert.equal(risk.excerpt + " " + risk.emphasis, more.risk[0].body);
+  assert.equal(brief.free, p9.b);
+  assert.ok(p9.B1.startsWith(brief.excerpt));
+  assert.equal(brief.emphasis, more.brief);
+  assert.equal(hormones.free, p9.h);
+  assert.equal(hormones.excerpt, more.science);
+  for (const [i, lane] of ["left", "mid", "right", "self"].entries()) {
+    const card = source(`locales/bold/en/cards/${lane}/content/pms.json`)[`${lane}cards.pms.27.100`];
+    const move = dateNightMoves[i];
+    assert.equal(move.title, card.text);
+    assert.equal(move.action, card.action);
+    assert.equal(move.why.join("\n\n"), card.why);
+  }
   const safety = source(`${top}/boundedPreviewSafety.json`);
   const hooks = source("locales/system/en/common.json").readPreview.daily.pms;
   const alerts = source("notifications/dci/daily.en.json");

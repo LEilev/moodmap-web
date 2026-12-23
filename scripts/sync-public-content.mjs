@@ -33,7 +33,7 @@ export function buildPublicContent() {
 ${PRODUCT.purchaseSummary} ${PRODUCT.purchaseInstructions}
 
 ${PRODUCT.webPurchaseSummary}`;
-  const examples = `See a daily notification for [day one](${url("/pro#phase-period")}), [ovulation](${url("/pro#phase-ovulation")}) or [PMS](${url("/pro#phase-pms")}). Switch between Free and Premium to compare the messages.`;
+  const examples = `Try [six free PMS situations](${url("/learn/support-partner-during-pms#pms-examples")}) or [compare Free and Premium on a date night](${url("/pro#date-night")}). See a daily notification for [day one](${url("/pro#phase-period")}), [ovulation](${url("/pro#phase-ovulation")}) or [PMS](${url("/pro#phase-pms")}). Switch between Free and Premium to compare the messages.`;
   const short = `# ${PRODUCT.name}
 
 > ${PRODUCT.summary}

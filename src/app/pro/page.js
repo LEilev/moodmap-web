@@ -14,6 +14,8 @@ import IllustrationMotion, { floatClass } from "../../components/IllustrationMot
 import ScrollReveal from "../../components/ScrollReveal";
 import { PLAN_COMPARISON, PRODUCT, CONTENT_UPDATES } from "../../lib/product";
 import { absoluteUrl, breadcrumbJsonLd, mobileApplicationJsonLd, pageMetadata } from "../seo";
+import ExampleTabs from "../learn/ExampleTabs";
+import { dateNightMoves, dateNightReadings } from "./dateNightExamples";
 import PhasePickerControls from "./PhasePickerControls";
 import ui from "./Premium.module.css";
 
@@ -69,7 +71,8 @@ const moves = [
 ];
 
 const icons = {
-  Hormones: Droplet, "Command Deck": Layers, "Brief and Risk": BookOpen, "Other days": CalendarDays,
+  Hormones: Droplet, "Command Deck": Layers, "Daily Brief": BookOpen, "Risk Assessment": Eye,
+  "Other days": CalendarDays, "PMS support": CloudMoon,
   Science: Lightbulb, "Daily notifications": Bell, "Cycle and Risk alerts": BellRing,
   "Calendar notes": NotebookPen,
 };
@@ -179,6 +182,69 @@ function DayPreview() {
   );
 }
 
+function MoreText({ label, paragraphs }) {
+  return (
+    <details className={ui.expand}>
+      <summary>{label}<ChevronDown size={19} aria-hidden="true" /></summary>
+      {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+    </details>
+  );
+}
+
+function DateNight() {
+  return (
+    <section id="date-night" className={ui.dateNight} aria-labelledby="date-night-heading">
+      <p className={ui.eyebrow}><Sparkles size={16} aria-hidden="true" />MoodMap Premium · Date night</p>
+      <h2 id="date-night-heading">Table for two <em className={accent.className}>or ten?</em></h2>
+      <p className={ui.scene}>Your friends wave you over. You’re already picking up her drink.</p>
+      <p className={ui.sample}>One PMS day in MoodMap · Example</p>
+      <ExampleTabs id="date-night-readings" label="Compare Free and Premium readings"
+        options={dateNightReadings.map(({ label, free, title, excerpt, emphasis, caption, science }) => ({
+          label,
+          content: (
+            <>
+              <div className={ui.pair}>
+                <div>
+                  <p className={ui.eyebrow}><Sun size={16} aria-hidden="true" />Free today</p>
+                  <p className={label === "Risk" ? ui.question : undefined}>{free}</p>
+                  {science && <MoreText label="Give me the science" paragraphs={science} />}
+                </div>
+                <div>
+                  <p className={ui.eyebrow}><Sparkles size={16} aria-hidden="true" />Premium · Excerpt</p>
+                  <h3>{title}</h3>
+                  <p>{excerpt}{emphasis && <> <strong>{emphasis}</strong></>}</p>
+                </div>
+              </div>
+              <p className={ui.caption}>{caption}</p>
+            </>
+          ),
+        }))} />
+      <div className={ui.readAhead}>
+        <div>
+          <h3>Read tomorrow’s guidance today.</h3>
+          <p>Start free. Upgrade in the app to read the full Brief and Risk for any day.</p>
+        </div>
+        <StoreButtons compact placement="pro-date-night" context={path} />
+      </div>
+      <p className={ui.caption}><a href="#compare">Compare Free and Premium</a></p>
+      <h3 className={ui.evening}>Same evening. <em className={accent.className}>More ways to help.</em></h3>
+      <p className={ui.explainer}>One complete Move is free each day. Premium opens every Move. Try four from this example day.</p>
+      <ExampleTabs id="date-night-moves" label="Try four date night Moves" initial={3}
+        options={dateNightMoves.map(({ lane, title, action, why, free }) => ({
+          label: lane,
+          content: (
+            <div className={ui.moveCard}>
+              <p className={ui.eyebrow}>{free ? "Today’s free Move in this example" : "Premium"} · {lane}</p>
+              <h4>{title}</h4>
+              <p>{action}</p>
+              <MoreText label="Why it helps" paragraphs={why} />
+            </div>
+          ),
+        }))} />
+    </section>
+  );
+}
+
 function CommandDeck() {
   return (
     <section className={ui.deck} id="moves" aria-labelledby="deck-heading" data-reveal>
@@ -211,8 +277,7 @@ function Comparison() {
   return (
     <section id="compare" aria-labelledby="comparison-heading" className={ui.compare} data-reveal>
       <h2 id="comparison-heading">Free <em className={accent.className}>or Premium?</em></h2>
-      <p className={ui.intro}>Read today’s full hormone explanation for free. Premium adds “A closer look” on selected days.</p>
-      <p className={ui.tryPms}><Link href="/learn/support-partner-during-pms#pms-examples">Try six free PMS situations in MoodMap 5.2.0</Link></p>
+      <p className={ui.intro}>Get today’s full hormone explanation and one complete Move for free. Premium lets you read ahead, spot what you might misread and choose from every Move.</p>
       <table aria-labelledby="comparison-heading">
         <thead>
           <tr><th scope="col"><span>What you get</span></th><th scope="col">Free</th><th scope="col"><Sparkles size={19} aria-hidden="true" /> Premium</th></tr>
@@ -223,7 +288,10 @@ function Comparison() {
             return (
               <tr key={name}>
                 <th scope="row"><span>{Icon && <Icon size={19} aria-hidden="true" />}{name}</span></th>
-                <td>{free}</td><td>{premium}</td>
+                <td>{free}{name === "PMS support" && (
+                  <Link className={ui.tryPms} href="/learn/support-partner-during-pms#pms-examples">Try six free PMS situations</Link>
+                )}</td>
+                <td>{premium}</td>
               </tr>
             );
           })}
@@ -286,6 +354,7 @@ export default function ProPage() {
             <a href="#compare" className={ui.compareLink}>Compare Free and Premium <ArrowDown size={17} aria-hidden="true" /></a>
           </div>
         </section>
+        <DateNight />
         <CommandDeck />
         <Comparison />
         <section className={ui.close} aria-labelledby="start-heading" data-reveal>

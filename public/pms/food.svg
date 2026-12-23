@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 132 144" preserveAspectRatio="xMidYMid meet" aria-hidden="true" pointer-events="none" focusable="false">
+<defs>
+<radialGradient id="pmsfoodpool" cx="50%" cy="50%" fx="50%" fy="50%" r="50%">
+<stop offset="0%" stop-color="#ffb371" stop-opacity="0.69">
+</stop>
+<stop offset="100%" stop-color="#ffb371" stop-opacity="0">
+</stop>
+</radialGradient>
+<linearGradient id="pmsfoodteal" x1="0%" y1="0%" x2="25%" y2="100%">
+<stop offset="0%" stop-color="#5bb6ae">
+</stop>
+<stop offset="100%" stop-color="#19445d">
+</stop>
+</linearGradient>
+<linearGradient id="pmsfoodshine" x1="0%" y1="0%" x2="80%" y2="75%">
+<stop offset="0%" stop-color="#fff0b2">
+</stop>
+<stop offset="100%" stop-color="#ef9863">
+</stop>
+</linearGradient>
+</defs>
+<ellipse cx="67" cy="128" rx="57" ry="6" fill="#080e22" opacity="0.35">
+</ellipse>
+<g>
+<circle cx="66" cy="54" r="63" fill="url(#pmsfoodpool)">
+</circle>
+<g fill="none" stroke-linecap="round" stroke="#ffe2c3" stroke-width="3">
+<path d="M42 49c6-6-9-11-1-21M60 41c8-9-10-13-1-25M78 42c8-9-6-10 0-18">
+</path>
+</g>
+<path d="M86 66l24-45m-18 46 26-35" fill="none" stroke="#fdc08a" stroke-width="4.3" stroke-linecap="round">
+</path>
+<rect x="43" y="114" width="46" height="14" rx="5" ry="5" fill="#498b91">
+</rect>
+<ellipse cx="66" cy="76" rx="54" ry="13" fill="#e5d9ae">
+</ellipse>
+<ellipse cx="66" cy="76" rx="50" ry="10" fill="#813c37">
+</ellipse>
+<path d="M19 76q3-14 16-13 1-9 9-11 10-3 16 1 8-10 18-4 8 4 10 10 12-2 14 9 8-1 10 8Z" fill="#c95b3f">
+</path>
+<g fill="none" stroke-linecap="round" stroke-width="3.2" stroke="#ffd58a">
+<path d="M26 73q9-11 21-4t17-5 17 0T96 66M37 74q10-1 16 2t15-5 19-1 14 2M42 62q2-8 15-4t17-4M76 55q5 0 7 5">
+</path>
+</g>
+<path d="M54 61q-15 2-19-12 13-3 19 12M54 61q-2-12 12-15 3 10-12 15" fill="#7fd59f">
+</path>
+<path d="M12 76Q16 117 56 121h20Q116 117 120 76Z" fill="url(#pmsfoodteal)" stroke="#89cac1" stroke-width="0.8">
+</path>
+<path d="M12 76h108" stroke="#b1efdc" stroke-width="4" stroke-linecap="round">
+</path>
+<path d="M17 91h98" stroke="#ffa383" stroke-width="5">
+</path>
+<path d="M23 82q4 19 21 27" stroke="#d3ffed" stroke-width="3" stroke-linecap="round" opacity="0.4" fill="none">
+</path>
+</g>
+<path d="m29 21 1.5 6 5 1.5-5 1.5-1.5 6-1.5-6-5-1.5 5-1.5ZM118 54l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="#ffdeae">
+</path>
+</svg>

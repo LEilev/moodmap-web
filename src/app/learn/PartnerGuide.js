@@ -109,7 +109,7 @@ function Example({ example }) {
   );
 }
 
-export function PartnerGuide({ guide, preview, actions }) {
+export function PartnerGuide({ guide, preview, actions, opening, className }) {
   const { title, path, description, sections, heading, label, lead, readingTime, action, art, example, faq, sources, related } = guide;
   const schemas = [
     { ...articleJsonLd({ path, headline: title, description }), citation: sources.map(({ title, url }) => ({ "@type": "CreativeWork", name: title, url })) },
@@ -117,6 +117,7 @@ export function PartnerGuide({ guide, preview, actions }) {
     faqJsonLd(faq),
   ];
   const contents = [
+    ...(opening ? [{ href: opening.href, label: opening.label }] : []),
     ...sections.map(({ id, label }) => ({ href: "#" + id, label })),
     { href: "#questions", label: "Common questions" },
     { href: "#sources", label: "Sources" },
@@ -126,8 +127,8 @@ export function PartnerGuide({ guide, preview, actions }) {
       {schemas.map(item => (
         <script key={item["@type"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(item).replace(/</g, "\\u003c") }} />
       ))}
-      <GuideArticle path={path} title={title} pageClassName={featureClass + " " + styles.guide} contents={contents}
-        opening={
+      <GuideArticle path={path} title={title} pageClassName={[featureClass, styles.guide, className].filter(Boolean).join(" ")} contents={contents}
+        opening={opening?.content ??
           <GuideOpening path={path} label={label} readingTime={readingTime} heading={<>{heading[0]}{" "}<em>{heading[1]}</em></>}
             lead={lead} actions={actions ?? <a href={contents[0].href}>{action} <ArrowDown size={17} aria-hidden="true" /></a>}>
             <div className={styles.visual} data-art={art}>

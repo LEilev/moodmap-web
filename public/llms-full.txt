@@ -59,13 +59,14 @@ For example, her mood can lift as her period starts while cramps are still bothe
 ### What’s free
 
 - Estimated cycle day and phase, daily headline and summary, and a Capacity score for planning
-- Six situations per day in your chosen PMS window, drawn from 60 across ten possible days (5.2.0)
 - Calendar estimates for the next period, PMS, ovulation and the fertile window
 - Log a new period and adjust cycle length, period length and the PMS window
 - Command Deck — One complete Move each day and the WHY behind it
 - Hormones — Interactive chart and today’s full biological explanation
-- Brief and Risk — Previews of today’s Daily Brief and Risk Assessment
+- Daily Brief — A complete short reading with one way to approach today
+- Risk Assessment — One mistake you might make when reading the moment
 - Other days — Browse dates and estimated phases
+- PMS support — Six situations per day in your PMS window. Save a note to see in the app next time.
 - Science — Search, source links, 18 core answers and a daily selection when available
 - Daily notifications — A cycle insight at your chosen time, every day or on days MoodMap selects
 - Cycle and Risk alerts — Daily notifications and personal reminders only
@@ -75,15 +76,17 @@ For example, her mood can lift as her period starts while cramps are still bothe
 
 - Everything included in Free
 - Command Deck — Every Move and WHY across PLAN, READ, BOND and SELF. Save notes from selected Moves in Today (5.2.0).
-- Hormones — “A closer look” on selected days
-- Brief and Risk — The full Brief and Risk Assessment
+- Hormones — “A closer look” goes deeper into the biology on selected days
+- Daily Brief — The full Brief and a scene that shows an opportunity you might miss
+- Risk Assessment — Clues that help you tell different explanations apart, with examples
 - Other days — Read the full guidance for past and upcoming days
+- PMS support — Set an optional phone reminder for that PMS note
 - Science — All 94 answers, with research findings and source links
 - Daily notifications — The same insight with practical advice in the notification
 - Cycle and Risk alerts — Optional cycle alerts and up to two Risk alerts per cycle
-- Calendar notes — Unlimited notes, reminders that can repeat by cycle and optional phone alerts for PMS notes
+- Calendar notes — Unlimited notes and reminders that can repeat with her cycle
 
-MoodMap Free includes the cycle calendar, an interactive chart of five hormones and a full explanation of today’s hormone pattern. In version 5.2.0, each day in your PMS window has six practical situations. You can save a note to see in the app at the start of the next estimated PMS window. See her estimated cycle day and phase, preview the Daily Brief and Risk Assessment, and get one complete Move with its WHY. Daily notifications, selected Science answers and up to three saved notes are free. You can add a one-time phone reminder to an ordinary calendar note. Phone alerts for PMS notes require Premium. MoodMap Premium adds “A closer look” on selected days in Hormones, the full Daily Brief and Risk Assessment, every Command Deck Move and WHY, guidance for other days and the complete Science library. It adds practical advice to daily notifications, optional Cycle and Risk alerts, unlimited notes and repeating reminders. In version 5.2.0 you can save a note directly from selected Moves in Today.
+MoodMap Free includes the cycle calendar, an interactive chart of five hormones and a full explanation of today’s hormone pattern. In version 5.2.0, each day in your PMS window has six practical situations. You can save a note to see in the app at the start of the next estimated PMS window. See her estimated cycle day and phase. Get a short Daily Brief, one thing you might misread in Risk Assessment and one complete Move with its WHY. Daily notifications, selected Science answers and up to three saved notes are free. You can add a one-time phone reminder to an ordinary calendar note. Phone alerts for PMS notes require Premium. MoodMap Premium adds “A closer look” on selected days in Hormones, the full Daily Brief with an everyday scene, clues and examples in Risk Assessment, every Command Deck Move and WHY, full guidance for past and upcoming days and the complete Science library. It adds practical advice to daily notifications, optional Cycle and Risk alerts, unlimited notes and repeating reminders. In version 5.2.0 you can save a note directly from selected Moves in Today.
 
 Free to use. Optional Premium subscription in the app. Your app store shows local prices and subscription terms before purchase. Download MoodMap from the App Store or Google Play, then open the app to view Premium options.
 
@@ -97,7 +100,7 @@ You can adjust cycle length, period length and the PMS window for free. Log a ne
 
 ### Can I get daily cycle tips on my phone?
 
-Choose a time for free cycle insights every day or on days MoodMap selects. Open the app for the full explanation of today’s hormone changes, a daily Move and its WHY. Premium adds practical advice to the notification. See a daily notification for [day one](https://moodmap-app.com/pro#phase-period), [ovulation](https://moodmap-app.com/pro#phase-ovulation) or [PMS](https://moodmap-app.com/pro#phase-pms). Switch between Free and Premium to compare the messages.
+Choose a time for free cycle insights every day or on days MoodMap selects. Open the app for the full explanation of today’s hormone changes, a daily Move and its WHY. Premium adds practical advice to the notification. Try [six free PMS situations](https://moodmap-app.com/learn/support-partner-during-pms#pms-examples) or [compare Free and Premium on a date night](https://moodmap-app.com/pro#date-night). See a daily notification for [day one](https://moodmap-app.com/pro#phase-period), [ovulation](https://moodmap-app.com/pro#phase-ovulation) or [PMS](https://moodmap-app.com/pro#phase-pms). Switch between Free and Premium to compare the messages.
 
 ## How the model works
 
@@ -136,7 +139,7 @@ MoodMap guides link to studies, scientific reviews and public health resources. 
 - [Menstrual cycle phases for partners](https://moodmap-app.com/learn/menstrual-cycle-phases-for-partners): Explore two ovarian phases, four commonly named stages and six MoodMap windows. Follow a 28-day example, compare hormone profiles and check 31 scientific references.
 - [Period Tracker for Men](https://moodmap-app.com/learn/period-tracking-for-men): MoodMap is a free period tracker for men. See her estimated cycle day, read today’s full hormone explanation and get practical advice on your own phone.
 - [The Luteal Phase in Relationships](https://moodmap-app.com/learn/luteal-phase-relationships): After ovulation, she may want to leave a party early and still want time with you. See how to check which part of the plan she wants to change.
-- [How to Support Your Girlfriend During PMS](https://moodmap-app.com/learn/support-partner-during-pms): What to say when your girlfriend has PMS, how to take a job off her plate and how to handle a difficult conversation without dismissing her concerns.
+- [How to Support Your Girlfriend During PMS](https://moodmap-app.com/learn/support-partner-during-pms): Try six PMS situations. See what to say to your girlfriend, what to do tonight and how to handle a difficult conversation without dismissing her concerns.
 - [How Hormones Affect Attraction and Intimacy](https://moodmap-app.com/learn/hormones-attraction-and-intimacy): What studies say about desire around ovulation, why attraction and sex drive can differ, and what to do when she wants closeness without sex.
 - [MoodMap vs Flo for Partners](https://moodmap-app.com/learn/moodmap-vs-flo-for-partners): Compare entering dates yourself with following her shared Flo calendar. Explore four ways to save a date when the restaurant sounds exhausting.
 - [Best Period Tracker for Men? 4 Apps Compared](https://moodmap-app.com/learn/best-period-tracking-apps-for-men): Compare MoodMap, DuoSync, Flo for Partners and Clue Connect. See which apps give you a free calendar, daily guidance and reminders on your own phone.

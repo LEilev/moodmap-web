@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 132 144" preserveAspectRatio="xMidYMid meet" aria-hidden="true" pointer-events="none" focusable="false">
+<defs>
+<radialGradient id="pmsbathpool" cx="50%" cy="50%" fx="50%" fy="50%" r="50%">
+<stop offset="0%" stop-color="#ffb371" stop-opacity="0.69">
+</stop>
+<stop offset="100%" stop-color="#ffb371" stop-opacity="0">
+</stop>
+</radialGradient>
+<linearGradient id="pmsbathteal" x1="0%" y1="0%" x2="25%" y2="100%">
+<stop offset="0%" stop-color="#5bb6ae">
+</stop>
+<stop offset="100%" stop-color="#19445d">
+</stop>
+</linearGradient>
+<linearGradient id="pmsbathshine" x1="0%" y1="0%" x2="80%" y2="75%">
+<stop offset="0%" stop-color="#fff0b2">
+</stop>
+<stop offset="100%" stop-color="#ef9863">
+</stop>
+</linearGradient>
+</defs>
+<ellipse cx="67" cy="128" rx="57" ry="6" fill="#080e22" opacity="0.35">
+</ellipse>
+<g>
+<circle cx="74" cy="53" r="63" fill="url(#pmsbathpool)">
+</circle>
+<g fill="none" stroke-linecap="round">
+<path d="M24 71V37A12 12 0 0 1 48 37v3" stroke="#cc7954" stroke-width="8">
+</path>
+<path d="M22 71V37A12 12 0 0 1 46 37v3" stroke="url(#pmsbathshine)" stroke-width="6">
+</path>
+<path d="M42 39h10" stroke="#ffebaf" stroke-width="6">
+</path>
+<path d="M47 48v7m-1 5v3" stroke="#adf0ed" stroke-width="3">
+</path>
+</g>
+<path d="M37 112l-5 13m63-13 5 13" stroke="#f09c70" stroke-width="8" stroke-linecap="round">
+</path>
+<ellipse cx="66" cy="78" rx="56" ry="12" fill="#ffedca">
+</ellipse>
+<ellipse cx="66" cy="79" rx="52" ry="9" fill="#57b3b7">
+</ellipse>
+<g transform="rotate(-15 42 72)">
+<rect x="32" y="55" width="7" height="6" rx="1.5" ry="1.5" fill="#ffe197">
+</rect>
+<rect x="43" y="55" width="7" height="6" rx="1.5" ry="1.5" fill="#ffe197">
+</rect>
+<rect x="29" y="60" width="25" height="20" rx="3" ry="3" fill="url(#pmsbathshine)">
+</rect>
+<path d="M32 64h17" stroke="#fff7c2" stroke-width="2" stroke-linecap="round">
+</path>
+</g>
+<g transform="rotate(12 82 67)">
+<path d="M72 55v-6h8v6m6 0v-6h8v6" fill="#ffb7a4">
+</path>
+<rect x="68" y="54" width="30" height="23" rx="3" ry="3" fill="#f77570">
+</rect>
+<path d="M72 58h20" stroke="#ffbaa2" stroke-width="2.4" stroke-linecap="round">
+</path>
+</g>
+<path d="M19 82q13-11 28-3t26-1q13-7 28 1l12 4v8H19Z" fill="#9cedeb">
+</path>
+<g fill="#d3ffff">
+<circle cx="21" cy="75" r="7">
+</circle>
+<circle cx="29" cy="77" r="5">
+</circle>
+<circle cx="63" cy="78" r="6">
+</circle>
+<circle cx="105" cy="73" r="10">
+</circle>
+<circle cx="94" cy="77" r="6">
+</circle>
+</g>
+<g fill="#9ae7e5" stroke="#c0fff4">
+<circle cx="97" cy="40" r="6">
+</circle>
+<circle cx="66" cy="32" r="3">
+</circle>
+<circle cx="109" cy="54" r="4">
+</circle>
+</g>
+<path d="M12 80q4 40 37 40h34q33 0 37-40Z" fill="url(#pmsbathteal)" stroke="#85d6cd">
+</path>
+<path d="M11 79h110" stroke="#a8f0de" stroke-width="9" stroke-linecap="round">
+</path>
+<path d="M23 89q4 15 17 20" stroke="#b3fff9" opacity="0.54" stroke-width="3.5" stroke-linecap="round" fill="none">
+</path>
+</g>
+<path d="m29 21 1.5 6 5 1.5-5 1.5-1.5 6-1.5-6-5-1.5 5-1.5ZM118 54l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="#ffdeae">
+</path>
+</svg>

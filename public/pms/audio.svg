@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 132 144" preserveAspectRatio="xMidYMid meet" aria-hidden="true" pointer-events="none" focusable="false">
+<defs>
+<radialGradient id="pmsaudiopool" cx="50%" cy="50%" fx="50%" fy="50%" r="50%">
+<stop offset="0%" stop-color="#ffb371" stop-opacity="0.69">
+</stop>
+<stop offset="100%" stop-color="#ffb371" stop-opacity="0">
+</stop>
+</radialGradient>
+<linearGradient id="pmsaudioteal" x1="0%" y1="0%" x2="25%" y2="100%">
+<stop offset="0%" stop-color="#5bb6ae">
+</stop>
+<stop offset="100%" stop-color="#19445d">
+</stop>
+</linearGradient>
+<linearGradient id="pmsaudioshine" x1="0%" y1="0%" x2="80%" y2="75%">
+<stop offset="0%" stop-color="#fff0b2">
+</stop>
+<stop offset="100%" stop-color="#ef9863">
+</stop>
+</linearGradient>
+</defs>
+<ellipse cx="67" cy="128" rx="57" ry="6" fill="#080e22" opacity="0.35">
+</ellipse>
+<g>
+<circle cx="67" cy="61" r="65" fill="url(#pmsaudiopool)">
+</circle>
+<g transform="rotate(14 64 78)">
+<path d="M20 93V62C20 1 110 1 110 62v31" stroke="#101c36" stroke-width="16" fill="none">
+</path>
+<path d="M20 91V62C20 1 110 1 110 62v29" stroke="url(#pmsaudioshine)" stroke-width="11" fill="none">
+</path>
+<path d="M26 43C41 10 86 10 104 43" fill="none" stroke="#ffe8bf" stroke-width="4">
+</path>
+<g>
+<rect x="9" y="77" width="28" height="38" rx="12" ry="12" fill="#ffb37f">
+</rect>
+<rect x="20" y="69" width="20" height="53" rx="9" ry="9" fill="url(#pmsaudioteal)" stroke="#97efe5">
+</rect>
+<rect x="32" y="69" width="12" height="53" rx="6" ry="6" fill="#102a44">
+</rect>
+<rect x="14" y="84" width="3" height="14" rx="2" ry="2" fill="#fff4be">
+</rect>
+</g>
+<g transform="translate(130 0) scale(-1 1)">
+<rect x="9" y="77" width="28" height="38" rx="12" ry="12" fill="#ffb37f">
+</rect>
+<rect x="20" y="69" width="20" height="53" rx="9" ry="9" fill="url(#pmsaudioteal)" stroke="#97efe5">
+</rect>
+<rect x="32" y="69" width="12" height="53" rx="6" ry="6" fill="#102a44">
+</rect>
+<rect x="14" y="84" width="3" height="14" rx="2" ry="2" fill="#fff4be">
+</rect>
+</g>
+<path d="M57 80v12m8-23v33m8-26v20" fill="none" stroke="#ffd6ac" stroke-linecap="round" stroke-width="3.8">
+</path>
+</g>
+</g>
+<path d="m29 21 1.5 6 5 1.5-5 1.5-1.5 6-1.5-6-5-1.5 5-1.5ZM118 54l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="#ffdeae">
+</path>
+</svg>

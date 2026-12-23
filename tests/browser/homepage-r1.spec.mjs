@@ -14,7 +14,7 @@ test("Homepage explains the daily Move and keeps the interactive cycle, metadata
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Her cycle. Your next move.");
   await expect(main.locator('[aria-labelledby="home-heading"]')).toContainText("Free cycle tracking and daily hormone insights. Get one Move a day and see why it helps. She doesn’t need the app.");
   expect(await main.locator("section").count()).toBeLessThanOrEqual(6);
-  await expect(main.locator("details")).toHaveCount(4);
+  await expect(main.locator("details")).toHaveCount(5);
   await expect(main.locator("details[open]")).toHaveCount(0);
   await expect(main.locator("#how-it-works ol > li")).toHaveCount(3);
   const example = main.locator('[data-home-preview="illustrative"]');
@@ -33,8 +33,9 @@ test("Homepage explains the daily Move and keeps the interactive cycle, metadata
     await expect(example.locator("figcaption > div:visible")).toContainText(text);
   }
   await main.locator("#premium summary").click();
-  await expect(main.locator("#premium a")).toHaveAttribute("href", "/pro");
   await expect(main.locator("#premium")).toContainText("Today’s full hormone explanation is free.");
+  await expect(main.locator("#premium")).toContainText("short Daily Brief");
+  await expect(main.locator("#premium")).toContainText("one thing to watch for in the Risk Assessment");
   await expect(main.locator("#premium")).toContainText("up to three notes");
   await expect(main.locator("#premium")).toContainText("one-time reminder");
   await expect(main.locator("#premium")).toContainText("18 core answers");
@@ -139,22 +140,28 @@ test("Homepage final store click preserves consented placement and platform attr
   expect(events(analyticsCalls, "store_click")[0][2]).toMatchObject({ platform: "android", placement: "home-end", content_path: "/", page_path: "/" });
 });
 
-test("Visible Premium link leads to the comparison with its own consented placement", async ({ page, analyticsCalls }) => {
-  await page.goto("/");
-  await page.getByRole("button", { name: "Allow analytics", exact: true }).click();
-  await expect.poll(() => events(analyticsCalls, "page_view").length).toBe(1);
-  const link = page.locator('#product [data-mm-placement="home-free-premium"]');
-  await expect(link).toBeVisible();
-  await expect(link).toHaveAttribute("href", "/pro#compare");
-  await link.click();
-  await expect(page).toHaveURL(/\/pro#compare$/);
-  await expect(page.locator("#compare h2")).toBeInViewport();
-  await expect.poll(() => events(analyticsCalls, "premium_click").length).toBe(1);
-  expect(events(analyticsCalls, "premium_click")[0][2]).toMatchObject({
-    placement: "home-free-premium", content_path: "/", page_path: "/",
+for (const { placement, anchor, name, faq } of [
+  { placement: "home-free-premium", anchor: "#date-night", name: "See a date night example" },
+  { placement: "home-premium", anchor: "#compare", name: "Compare Free and Premium", faq: true },
+]) {
+  test("Homepage Premium link records its placement and reaches " + anchor, async ({ page, analyticsCalls }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Allow analytics", exact: true }).click();
+    await expect.poll(() => events(analyticsCalls, "page_view").length).toBe(1);
+    if (faq) await page.locator("#upgrade summary").click();
+    const link = page.locator("#product").getByRole("link", { name, exact: true });
+    await expect(link).toBeVisible();
+    await expect(link).toHaveAttribute("href", "/pro" + anchor);
+    await link.click();
+    await expect(page).toHaveURL("/pro" + anchor);
+    await expect(page.locator(anchor + " h2").first()).toBeInViewport();
+    await expect.poll(() => events(analyticsCalls, "premium_click").length).toBe(1);
+    expect(events(analyticsCalls, "premium_click")[0][2]).toMatchObject({
+      placement, content_path: "/", page_path: "/",
+    });
+    expect(events(analyticsCalls, "store_click")).toHaveLength(0);
   });
-  expect(events(analyticsCalls, "store_click")).toHaveLength(0);
-});
+}
 
 test("Cycle examples and answers work without JavaScript", async ({ browser }) => {
   const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 360, height: 740 } });
@@ -171,6 +178,9 @@ test("Cycle examples and answers work without JavaScript", async ({ browser }) =
     await expect(benefits.locator("p:visible")).toHaveCount(6);
     await expect(benefits.last()).toContainText("Search 94 questions and read 18 core answers.");
     await expect(product.locator("#final-download")).toContainText("Free for as long as you like. No account required.");
+    await expect(product.getByRole("heading", { name: "Date night tomorrow?" })).toBeVisible();
+    await expect(product.locator('a[href="/pro#date-night"]')).toBeVisible();
+    await product.locator("#upgrade summary").click();
     await expect(product.locator('a[href="/pro#compare"]')).toBeVisible();
     await page.locator("#command-deck summary").click();
     await expect(page.locator("#command-deck a")).toBeVisible();

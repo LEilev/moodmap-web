@@ -194,3 +194,36 @@ test.describe("Premium on a phone", () => {
     await expectPageGeometry(page);
   });
 });
+
+test.describe("Date night from the server HTML", () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+
+  test("the example distinguishes today's free insight, paid depth and four different Moves", async ({ page }) => {
+    await page.goto("/pro#date-night");
+    const section = page.locator("#date-night");
+    await expect(section.locator("h2")).toBeInViewport();
+    const readings = section.getByRole("group", { name: "Compare Free and Premium readings" });
+    const pane = readings.locator(":scope > div:visible");
+    await expect(pane).toHaveCount(1);
+    await expect(pane).toContainText("Why might now be the perfect time");
+    await expect(pane).toContainText("The quiet might be why");
+    await readings.getByRole("radio", { name: "Risk" }).press("ArrowRight");
+    await expect(pane).toContainText("quietest table in town");
+    await expect(pane).toContainText("Try the slow dance");
+    await readings.getByRole("radio", { name: "Hormones" }).check();
+    await expect(pane).toContainText("A closer look");
+    await pane.locator("summary").press("Enter");
+    await expect(pane.locator("details p").last()).toBeVisible();
+    const moves = section.getByRole("group", { name: "Try four date night Moves" });
+    for (const lane of ["PLAN", "READ", "BOND", "SELF"]) {
+      await moves.getByRole("radio", { name: lane }).check();
+      const move = moves.locator(":scope > div:visible");
+      await expect(move).toHaveCount(1);
+      await expect(move).toContainText(lane === "PLAN" ? "free Move" : "Premium");
+      await move.locator("summary").press("Enter");
+      await expect(move.locator("details p").first()).toBeVisible();
+    }
+    await expect(section.locator('[data-mm-placement="pro-date-night"] a')).toHaveCount(2);
+    await expectPageGeometry(page);
+  });
+});

@@ -80,7 +80,7 @@ test("Homepage shows the free daily explanation and notification choices outside
   assert.match(setup, /Under a minute to set up\. She doesn’t need the app\./);
 });
 
-test("Homepage makes the Free limits visible and links to the plan comparison after downloads", () => {
+test("Homepage shows Free benefits and leads from the downloads to a date night example", () => {
   const product = home.slice(home.indexOf('<section id="product"'), home.indexOf('<Answer question='));
   const benefits = home.split("const FREE_BENEFITS = [")[1].split("];")[0];
   assert.equal((benefits.match(/Icon:/g) ?? []).length, 6);
@@ -89,8 +89,9 @@ test("Homepage makes the Free limits visible and links to the plan comparison af
     "Search 94 questions and read 18 core answers"]) {
     assert.ok(benefits.includes(phrase), phrase);
   }
-  assert.match(product, /FREE_BENEFITS\.map[^]*Free for as long as you like\.<\/strong> No account required\.[^]*<StoreButtons compact \/>[^]*Want to know what’s coming\?[^]*href="\/pro#compare"/);
-  assert.match(product, /data-mm-placement="home-free-premium" data-mm-context="\/"/);
+  assert.match(product, /FREE_BENEFITS\.map[^]*Free for as long as you like\.<\/strong> No account required\.[^]*<StoreButtons compact \/>[^]*MoodMap Premium[^]*Date night [^]*tomorrow\?/);
+  assert.match(product, /Before you book, read tomorrow’s guidance\. Spot what you might misread and choose from every Move\./);
+  assert.match(product, /href="\/pro#date-night" data-mm-placement="home-free-premium" data-mm-context="\/"[^]*See a date night example/);
 });
 
 test("Homepage connects cycle estimates to everyday action and explains optional Premium", () => {
@@ -106,7 +107,13 @@ test("Homepage connects cycle estimates to everyday action and explains optional
     "fertile window", "three notes", "one-time reminder", "five hormones", "94 questions", "18 core answers", "daily notifications", "days MoodMap selects"]) {
     assert.ok(free.includes(feature), feature);
   }
-  assert.match(free, /Premium adds.*every Move.*other days.*optional Cycle and Risk alerts/);
+  assert.match(free, /short Daily Brief.*one thing to watch for in the Risk Assessment/);
+  assert.match(free, /six situations.*per PMS day/);
+  assert.doesNotMatch(free, /previews|Premium adds/);
+  const upgrade = home.split('id="upgrade"')[1].split("</Answer>")[0];
+  assert.match(upgrade, /Read ahead.*full Daily Brief and Risk Assessment.*every Move.*past days/);
+  assert.match(upgrade, /Premium adds.*“A closer look”.*94 Science answers.*optional Cycle and Risk alerts/);
+  assert.match(upgrade, /href="\/pro#compare" data-mm-placement="home-premium" data-mm-context="\/"/);
   assert.match(read("src/app/pro/page.js"), /local prices.*renewal terms before you subscribe/);
   assert.doesNotMatch(home, /aggregateRating|reviewCount|clinically proven|AI-powered|free trial|[$€£]\s*\d|\b\d+%\s*capacity/i);
 });
