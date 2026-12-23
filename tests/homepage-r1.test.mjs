@@ -90,7 +90,7 @@ test("Homepage shows Free benefits and leads from the downloads to a date night 
     assert.ok(benefits.includes(phrase), phrase);
   }
   assert.match(product, /FREE_BENEFITS\.map[^]*Free for as long as you like\.<\/strong> No account required\.[^]*<StoreButtons compact \/>[^]*MoodMap Premium[^]*Date night [^]*tomorrow\?/);
-  assert.match(product, /Before you book, read tomorrow’s guidance\. Spot what you might misread and choose from every Move\./);
+  assert.match(product, /data-mm-exposure="home-free-premium"[^]*A quiet table for two or dinner with friends\? Read tomorrow’s guidance before you book\./);
   assert.match(product, /href="\/pro#date-night" data-mm-placement="home-free-premium" data-mm-context="\/"[^]*See a date night example/);
 });
 

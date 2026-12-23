@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import localFont from "next/font/local";
 import {
-  ArrowDown, ArrowUpRight, Bell, BellRing, BookOpen, CalendarDays,
+  ArrowDown, Bell, BellRing, BookOpen, CalendarDays,
   ChevronDown, CloudMoon, Droplet, Heart, Layers, LockKeyhole, NotebookPen,
   Sparkles, Lightbulb, Sun, Eye, Coffee, Feather,
 } from "lucide-react";
@@ -17,6 +17,7 @@ import { absoluteUrl, breadcrumbJsonLd, mobileApplicationJsonLd, pageMetadata } 
 import ExampleTabs from "../learn/ExampleTabs";
 import { dateNightMoves, dateNightReadings } from "./dateNightExamples";
 import PhasePickerControls from "./PhasePickerControls";
+import DayOneDisclosure from "./DayOneDisclosure";
 import ui from "./Premium.module.css";
 
 const sans = localFont({
@@ -196,33 +197,45 @@ function DateNight() {
     <section id="date-night" className={ui.dateNight} aria-labelledby="date-night-heading">
       <p className={ui.eyebrow}><Sparkles size={16} aria-hidden="true" />MoodMap Premium · Date night</p>
       <h2 id="date-night-heading">Table for two <em className={accent.className}>or ten?</em></h2>
-      <p className={ui.scene}>Your friends wave you over. You’re already picking up her drink.</p>
+      <p className={ui.scene}>You’re booking dinner for tomorrow. Eight friends want to join you.</p>
       <p className={ui.sample}>One PMS day in MoodMap · Example</p>
-      <ExampleTabs id="date-night-readings" label="Compare Free and Premium readings"
-        options={dateNightReadings.map(({ label, free, title, excerpt, emphasis, caption, science }) => ({
-          label,
-          content: (
-            <>
-              <div className={ui.pair}>
-                <div>
-                  <p className={ui.eyebrow}><Sun size={16} aria-hidden="true" />Free today</p>
-                  <p className={label === "Risk" ? ui.question : undefined}>{free}</p>
-                  {science && <MoreText label="Give me the science" paragraphs={science} />}
+      <div data-mm-exposure="pro-date-night">
+        <ExampleTabs id="date-night-readings" label="Compare Free and Premium readings"
+          options={dateNightReadings.map(({ label, free, title, excerpt, emphasis, caption, science }) => ({
+            label,
+            content: (
+              <>
+                <div className={ui.pair}>
+                  <div>
+                    <p className={ui.eyebrow}><Sun size={16} aria-hidden="true" />Free on the day</p>
+                    <p className={label === "Risk" ? ui.question : undefined}>{free}</p>
+                    {science && <MoreText label="Give me the science" paragraphs={science} />}
+                  </div>
+                  <div>
+                    <p className={ui.eyebrow}><Sparkles size={16} aria-hidden="true" />Premium · {science ? title : "Excerpt"}</p>
+                    {science ? (
+                      <>
+                        <h3>Why can the same noise feel different tonight?</h3>
+                        <p>See how changing hormones can affect the brain’s braking system.</p>
+                        <MoreText label="Explore the science" paragraphs={[excerpt]} />
+                      </>
+                    ) : (
+                      <>
+                        <h3>{title}</h3>
+                        <p>{excerpt}{emphasis && <> <strong>{emphasis}</strong></>}</p>
+                      </>
+                    )}
+                  </div>
                 </div>
-                <div>
-                  <p className={ui.eyebrow}><Sparkles size={16} aria-hidden="true" />Premium · Excerpt</p>
-                  <h3>{title}</h3>
-                  <p>{excerpt}{emphasis && <> <strong>{emphasis}</strong></>}</p>
-                </div>
-              </div>
-              <p className={ui.caption}>{caption}</p>
-            </>
-          ),
-        }))} />
+                <p className={ui.caption}>{caption}</p>
+              </>
+            ),
+          }))} />
+      </div>
       <div className={ui.readAhead}>
         <div>
           <h3>Read tomorrow’s guidance today.</h3>
-          <p>Start free. Upgrade in the app to read the full Brief and Risk for any day.</p>
+          <p>Start free. Upgrade in the app to plan ahead.</p>
         </div>
         <StoreButtons compact placement="pro-date-night" context={path} />
       </div>
@@ -247,29 +260,35 @@ function DateNight() {
 
 function CommandDeck() {
   return (
-    <section className={ui.deck} id="moves" aria-labelledby="deck-heading" data-reveal>
-      <div>
-        <p className={ui.eyebrow}><Layers size={17} aria-hidden="true" /> Command Deck</p>
-        <h2 id="deck-heading">One day. <em className={accent.className}>Four ways to help.</em></h2>
-        <p className={ui.intro}>One complete Move is free each day. Premium opens every Move across PLAN, READ, BOND and SELF. Tap a card to see why it helps.</p>
-        <p className={ui.hint}>Try four Day 1 examples <ArrowUpRight size={18} aria-hidden="true" /></p>
-      </div>
-      <div className={ui.moves}>
-        {moves.map(({ lane, Icon, title, action, why, free }) => (
-          <details key={lane} name="day-one-moves" data-lane={lane} open={Boolean(free)}>
-            <summary>
-              <span className={ui.laneIcon}><Icon size={23} aria-hidden="true" /></span>
-              <span><span className={ui.lane}>{lane}<span>{free ? "Free" : "Premium"}</span></span>{title}</span>
-              <ChevronDown size={21} aria-hidden="true" />
-            </summary>
-            <div className={ui.body}>
-              <p>{action}</p>
-              <p><strong>WHY</strong> {why}</p>
-            </div>
-          </details>
-        ))}
-      </div>
-    </section>
+    <DayOneDisclosure className={ui.dayOne}>
+      <summary>
+        <Droplet size={20} aria-hidden="true" />
+        Four Moves for the first day of her period
+        <ChevronDown size={20} aria-hidden="true" />
+      </summary>
+      <section className={ui.deck} id="moves" aria-labelledby="deck-heading">
+        <div>
+          <p className={ui.eyebrow}><Layers size={17} aria-hidden="true" /> Command Deck · Day 1</p>
+          <h2 id="deck-heading">One day. <em className={accent.className}>Four ways to help.</em></h2>
+          <p className={ui.intro}>On the first day of her period, she laughs at your joke. Then a cramp hits. What do you do?</p>
+        </div>
+        <div className={ui.moves}>
+          {moves.map(({ lane, Icon, title, action, why, free }) => (
+            <details key={lane} name="day-one-moves" data-lane={lane} open={Boolean(free)}>
+              <summary>
+                <span className={ui.laneIcon}><Icon size={23} aria-hidden="true" /></span>
+                <span><span className={ui.lane}>{lane}<span>{free ? "Free" : "Premium"}</span></span>{title}</span>
+                <ChevronDown size={21} aria-hidden="true" />
+              </summary>
+              <div className={ui.body}>
+                <p>{action}</p>
+                <p><strong>WHY</strong> {why}</p>
+              </div>
+            </details>
+          ))}
+        </div>
+      </section>
+    </DayOneDisclosure>
   );
 }
 
@@ -285,10 +304,11 @@ function Comparison() {
         <tbody>
           {PLAN_COMPARISON.map(({ name, free, premium }) => {
             const Icon = icons[name];
+            const pms = name === "PMS support";
             return (
-              <tr key={name}>
+              <tr key={name} id={pms ? "pms-support" : undefined} data-mm-exposure={pms ? "pro-pms-support" : undefined}>
                 <th scope="row"><span>{Icon && <Icon size={19} aria-hidden="true" />}{name}</span></th>
-                <td>{free}{name === "PMS support" && (
+                <td>{free}{pms && (
                   <Link className={ui.tryPms} href="/learn/support-partner-during-pms#pms-examples">Try six free PMS situations</Link>
                 )}</td>
                 <td>{premium}</td>

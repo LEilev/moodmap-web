@@ -51,6 +51,35 @@ test("opt-in creates one GA script, exactly one initial pageview, and no raw URL
   dom.window.close();
 });
 
+test("section views are limited to defined public placements on the right page", () => {
+  const { window: win } = browser("/?email=private@example.com#example");
+  const controller = createAnalyticsController(win, "G-TEST1234");
+  const view = placement => controller.track("section_view", {
+    placement, choice: "food", note: "private", day: 27, section: "user input",
+  });
+  assert.equal(view("home-free-premium"), false);
+  assert.equal(win.dataLayer, undefined);
+  saveConsent(win, { analytics: true, referral: false });
+  assert.equal(view("home-free-premium"), true);
+  assert.equal(view("pro-date-night"), false);
+  for (const invalid of ["", "food", "example", "plan", "constructor", "note", undefined]) {
+    assert.equal(view(invalid), false);
+  }
+  win.history.replaceState({}, "", "/learn/support-partner-during-pms#timing");
+  assert.equal(view("guide-examples"), true);
+  assert.equal(view("guide-reminders"), true);
+  win.history.replaceState({}, "", "/pro#pms-support");
+  assert.equal(view("pro-date-night"), true);
+  assert.equal(view("pro-pms-support"), true);
+  saveConsent(win, { analytics: false, referral: false });
+  assert.equal(view("pro-pms-support"), false);
+  assert.deepEqual(events(win).map(row => row[2].placement), [
+    "home-free-premium", "guide-examples", "guide-reminders", "pro-date-night", "pro-pms-support",
+  ]);
+  assert.doesNotMatch(JSON.stringify(events(win)), /#|private|user input|"note"|"choice"|"day"|food/);
+  win.close();
+});
+
 test("the DuoSync guide reports only public sections after analytics consent", () => {
   const path = "/learn/moodmap-vs-duosync";
   const { window: win } = browser(path + "?private=secret#day-26");

@@ -5,7 +5,7 @@ import {
   CONSENT_KEY, LEGACY_CONSENT_KEY, PRIVACY_CHANGE_EVENT, PRIVACY_OPEN_EVENT,
   browserRequestsPrivacy, migrateLegacyConsent, readConsent, saveConsent,
 } from "../lib/site-consent.mjs";
-import { analyticsPageAllowed, clickEventForLink, createAnalyticsController } from "../lib/site-analytics.mjs";
+import { analyticsPageAllowed, clickEventForLink, createAnalyticsController, observeSectionViews } from "../lib/site-analytics.mjs";
 import { clearReferral, ensureReferralScript, referralPageAllowed } from "../lib/referral-attribution.mjs";
 
 const MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
@@ -141,6 +141,11 @@ export default function SitePrivacy({ path }) {
   }, [ready, choice, path]);
 
   useEffect(() => {
+    if (!ready || !choice?.analytics || !MEASUREMENT_ID || !analyticsPageAllowed(window.location.pathname)) return;
+    return observeSectionViews(window);
+  }, [ready, choice?.analytics, path]);
+
+  useEffect(() => {
     if (ready && choice?.referral) ensureReferralScript(window);
   }, [ready, choice, path]);
 
@@ -176,7 +181,7 @@ export default function SitePrivacy({ path }) {
           <label>
             <input type="checkbox" checked={draft.analytics}
               onChange={(event) => setDraft((value) => ({ ...value, analytics: event.target.checked }))} />
-            <span><strong>Analytics</strong><small>Understand which pages and download links are useful.</small></span>
+            <span><strong>Analytics</strong><small>See which pages and sections people view and which links they use.</small></span>
           </label>
           <label>
             <input type="checkbox" checked={draft.referral}

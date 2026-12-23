@@ -76,7 +76,7 @@
 
 .page { color-scheme: light; }
 .container { padding-bottom: clamp(3rem, 6vw, 6rem); }
-.hero, .deck {
+.hero {
   grid-template-columns: 1.1fr 1fr;
   gap: 4%;
   padding-block: clamp(3.2rem, 5.1vw, 4.8rem) clamp(3.8rem, 6vw, 5.7rem);
@@ -105,7 +105,7 @@
   font-size: clamp(1.06rem, 1.4vw, 1.22rem);
 }
 .note, .caption, .close .fine { margin-top: .85rem; color: var(--muted); font-size: .91rem; line-height: 1.5; }
-.compareLink, .hint {
+.compareLink {
   display: inline-flex;
   align-items: center;
   gap: .58rem;
@@ -115,7 +115,7 @@
   margin-top: 1.85rem;
   color: var(--ink);
 }
-.compareLink svg, .hint svg { color: var(--accent); flex: none; }
+.compareLink svg { color: var(--accent); flex: none; }
 .page summary svg, .bonus svg, .compare th svg, .context svg, .eyebrow svg { flex: none; }
 /* WebKit can drop :focus-visible when the arrow keys change the active radio. */
 .switcher input:focus + label { outline: 3px solid var(--ink); outline-offset: 3px; }
@@ -349,7 +349,7 @@
   --guide-accent: var(--accent);
   max-width: 56.25rem;
   margin-inline: auto;
-  padding-block: clamp(1.6rem, 4.8vw, 3.8rem) clamp(2rem, 4.8vw, 3.8rem);
+  padding-block: clamp(1.6rem, 4.8vw, 3.8rem) 1.25rem;
   color: var(--muted);
   font-size: clamp(1rem, 1.5vw, 1.0625rem);
   line-height: 1.55;
@@ -447,7 +447,15 @@
 }
 
 /* Command Deck */
-.deck { display: grid; align-items: start; grid-template-columns: .85fr 1.15fr; gap: 7%; }
+.page .dayOne {
+  max-width: 56.25rem;
+  margin-inline: auto;
+  border-block: 1px solid var(--line);
+}
+.dayOne > summary { padding: 1.1rem .4rem; line-height: 1.4; font-size: 1.04rem; }
+.dayOne > summary svg { color: var(--accent); }
+.deck { display: grid; align-items: start; grid-template-columns: .85fr 1.15fr; gap: 5%; padding-block: 1.2rem 1.7rem; }
+.deck h2 { font-size: clamp(2.24rem, 3.65vw, 3.3rem); }
 .deck .intro { max-width: 39ch; }
 .compare { container-type: inline-size; }
 .deck em { display: block; }
@@ -462,7 +470,7 @@
 }
 .page summary::-webkit-details-marker { display: none; }
 .page summary > svg:last-child { margin-left: auto; }
-.page details[open] summary > svg:last-child { transform: rotate(180deg); }
+.page details[open] > summary > svg:last-child { transform: rotate(180deg); }
 .page details { border-bottom: 1px solid var(--line); }
 .page summary:hover { color: var(--accent); }
 .moves summary {
@@ -552,6 +560,22 @@
 .compare tr > :last-child { background: #f8e5da; border-color: #e5ccbf; }
 .compare tbody tr:last-child td:last-child { border-radius: 0 0 1.15rem 1.15rem; }
 .compare td { color: #394b4a; }
+/* Deep links into the table can leave both plan headings offscreen. */
+.compare tbody tr:target {
+  scroll-margin-top: .85rem !important;
+  outline: 2px solid var(--accent);
+  outline-offset: .28rem;
+  border-radius: .7rem;
+}
+.compare tr:target th { color: #963923; }
+.compare tr:target td::before {
+  display: block;
+  margin-bottom: .3rem;
+  font-weight: 750;
+  color: #2c6653;
+  content: "Free";
+}
+.compare tr:target td:last-child::before { color: #963923; content: "Premium"; }
 .more summary { padding: 1.15rem 0; font-size: 1.1rem; letter-spacing: -.022em; }
 .more summary > svg:first-child { color: var(--accent); }
 .more .body { padding-left: 2.2rem; }
@@ -581,8 +605,8 @@
 }
 @media (max-width: 53rem) {
   .container { max-width: 42rem; }
-  .hero, .deck { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-block: 2.6rem; }
-  .hero { text-align: center; }
+  .hero, .deck { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .hero { text-align: center; padding-block: 2.6rem; }
   .page .actions :global(.mm-store-row) { margin-top: 0; }
   .eyebrow { margin-bottom: .92rem; }
   .hero .eyebrow, .page :global(.mm-store-row) { justify-content: center; }
@@ -594,8 +618,6 @@
   .demo { text-align: left; }
   .art { width: min(74%, 19rem); }
   .deck em { display: inline; }
-  .hint { margin-top: 1.1rem; }
-  .hint svg { transform: rotate(90deg); }
   .deck .intro { max-width: none; }
   .compare table { margin: 1.8rem 0; }
   .compare th, .compare td { font-size: .96rem; }
@@ -608,6 +630,13 @@
 }
 @media (max-width: 40rem) {
   .hero { gap: .82rem; padding-top: 1.15rem; }
+  .dateNight { padding-top: 1.15rem; }
+  .dateNight .eyebrow, .sample { margin-bottom: .5rem; }
+  .sample { margin-top: 1rem; }
+  .scene { margin-top: .55rem; }
+  .pair { --inset: .95rem; }
+  .pair .question { font-size: 1.32rem; }
+  .readAhead { gap: .65rem; padding: .8rem .6rem; margin-top: 1rem; }
   .hero .eyebrow { margin-bottom: .64rem; }
   .lead { margin-top: .72rem; line-height: 1.42; }
   .hero h1 { text-wrap: balance; font-size: clamp(2.25rem, 11vw, 3.7rem); }

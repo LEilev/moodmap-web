@@ -41,7 +41,7 @@
 .byline a, .details a { text-decoration: underline; text-underline-offset: .2em; }
 .demo { max-width: 56.25rem; margin: 1.1rem auto 0; padding-top: 1rem; }
 .heading, .heading span, .line, .eyebrow, .details summary, .download,
-.download [data-mm-placement], .alert strong, .alert a {
+.download [data-mm-placement], .alert strong, .alert a, .dateNight {
   display: flex;
   align-items: center;
   gap: .5rem;
@@ -131,10 +131,20 @@
 .details[open] summary::after { content: "−"; }
 .details[open] summary, .details summary:hover { color: #a83b25; }
 .details p { margin-bottom: .85rem; }
+.dateNight {
+  width: fit-content;
+  min-height: 2.75rem;
+  color: #9d341e;
+  font-size: .92rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.dateNight svg { flex: none; }
 .small, .caption { font-size: .875rem; line-height: 1.5; color: var(--guide-muted); }
 .download { gap: 1.25rem; margin-top: 1.65rem; background: #e6ebdf; border-radius: 1.12rem; padding: 1.35rem 1.75rem; }
 .download > div:first-child strong { font-size: 1.22rem; letter-spacing: -.03em; }
-.download p { color: var(--guide-muted); font-size: 1rem; line-height: 1.45; }
+.download p { color: var(--guide-muted); font-size: 1rem; line-height: 1.45; text-wrap: balance; }
 .download [data-mm-placement] { flex: none; flex-wrap: wrap; justify-content: center; }
 .download a {
   color: white;
@@ -184,6 +194,7 @@
   .download { flex-direction: column; gap: .85rem; text-align: center; padding: .95rem .5rem; margin-top: 1.2rem; }
   .download > div:first-child strong { font-size: 1.125rem; }
   .download p { font-size: .9375rem; }
+  .download p span { display: block; }
   .download a { min-height: 2.9rem; padding-inline: .8rem; gap: .4rem; }
   .download small { font-size: .875rem; }
 }

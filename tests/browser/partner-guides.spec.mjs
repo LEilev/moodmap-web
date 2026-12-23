@@ -58,6 +58,7 @@ test.describe("Partner illustrations without JavaScript", () => {
 
   test("all four example Moves include a WHY and open one at a time", async ({ page }) => {
     await page.goto("/pro");
+    await page.locator("summary").filter({ hasText: "Four Moves for the first day" }).click();
     const moves = page.locator("#moves details");
     await expect(moves).toHaveCount(4);
     await expect(moves.first()).toHaveAttribute("open", "");

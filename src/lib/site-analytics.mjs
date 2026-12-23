@@ -13,7 +13,15 @@ const KNOWN_PATHS = new Set([
     "fertile-window-explained", "luteal-phase-relationships",
   ].map((slug) => `/learn/${slug}`),
 ]);
-const EVENT_NAMES = new Set(["guide_copy", "guide_share", "guide_section_view", "page_view", "store_click", "premium_click", "checkout_click", "begin_checkout", "thanks_opened"]);
+const EVENT_NAMES = new Set(["guide_copy", "guide_share", "guide_section_view", "section_view", "page_view", "store_click", "premium_click", "checkout_click", "begin_checkout", "thanks_opened"]);
+// Public placements only. Never use a selected example, reading or note as a label.
+const SECTION_PATHS = new Map([
+  ["home-free-premium", "/"],
+  ["guide-examples", "/learn/support-partner-during-pms"],
+  ["guide-reminders", "/learn/support-partner-during-pms"],
+  ["pro-date-night", "/pro"],
+  ["pro-pms-support", "/pro"],
+]);
 const ENTRIES = new Set(["web", "homepage", "guide", "article", "pro", "paywall", "unknown", "stripe_redirect"]);
 
 export function analyticsPageAllowed(pathname) {
@@ -48,6 +56,10 @@ export function sanitizeAnalyticsEvent(name, params = {}) {
   if (!EVENT_NAMES.has(name)) return null;
   if (!params || typeof params !== "object") params = {};
   const safe = {};
+  if (name === "section_view") {
+    if (!SECTION_PATHS.has(params.placement)) return null;
+    safe.placement = params.placement;
+  }
   if (name === "guide_section_view") {
     // Only public article milestones. Never collect example choices or free text.
     if (!["demo", "comparison", "download"].includes(params.section)) return null;
@@ -146,6 +158,7 @@ export function createAnalyticsController(win, measurementId, previewTest = PREV
 
   function track(name, params) {
     const safe = sanitizeAnalyticsEvent(name, params);
+    if (name === "section_view" && SECTION_PATHS.get(safe?.placement) !== win.location.pathname) return false;
     if (!safe || !enable()) return false;
     if (previewTest) {
       const arm = guideVariant(win, safePagePath(win.location.pathname), name);
@@ -175,4 +188,54 @@ export function createAnalyticsController(win, measurementId, previewTest = PREV
 export function trackWebEvent(name, params) {
   if (typeof window === "undefined") return false;
   return window.mmGaEvent?.(name, params) ?? false;
+}
+
+// Mounted once per opted-in page visit. A quick scroll past a section or a
+// fragment jump through it should not count as reading the section.
+export function observeSectionViews(win) {
+  if (!win.IntersectionObserver || !hasConsent(win, "analytics")) return;
+  const doc = win.document;
+  const path = win.location.pathname;
+  const targets = Array.from(doc.querySelectorAll("[data-mm-exposure]"))
+    .filter(el => SECTION_PATHS.get(el.dataset.mmExposure) === path);
+  if (!targets.length) return;
+
+  const pending = new Map();
+  const seen = new Set();
+  const observer = new win.IntersectionObserver(entries => {
+    for (const { target, isIntersecting, intersectionRatio } of entries) {
+      const placement = target.dataset.mmExposure;
+      if (!isIntersecting || intersectionRatio < 0.5 || doc.hidden) {
+        win.clearTimeout(pending.get(target));
+        pending.delete(target);
+      } else if (!pending.has(target) && !seen.has(placement)) {
+        pending.set(target, win.setTimeout(() => {
+          pending.delete(target);
+          if (doc.hidden || !target.isConnected || path !== win.location.pathname || seen.has(placement)) return;
+          if (win.__mmWebAnalytics?.track("section_view", { placement })) {
+            seen.add(placement);
+            observer.unobserve(target);
+          }
+        }, 1000));
+      }
+    }
+  }, { threshold: 0.5 });
+  const stop = () => {
+    observer.disconnect();
+    for (const timer of pending.values()) win.clearTimeout(timer);
+    pending.clear();
+  };
+  const sync = () => {
+    stop();
+    if (doc.hidden || !hasConsent(win, "analytics")) return;
+    for (const target of targets) {
+      if (!seen.has(target.dataset.mmExposure)) observer.observe(target);
+    }
+  };
+  sync();
+  doc.addEventListener("visibilitychange", sync);
+  return () => {
+    doc.removeEventListener("visibilitychange", sync);
+    stop();
+  };
 }

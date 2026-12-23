@@ -13,7 +13,7 @@ export const dateNightReadings = [
     title: "One more round",
     excerpt: "She’s laughing again in the quiet booth. You suggest joining the loud table across the room.",
     emphasis: "The quiet might be why she’s laughing again.",
-    caption: "Before you move, ask where she wants to finish her drink.",
+    caption: "Ask her, “Just us or the whole gang?”",
   },
   {
     label: "Daily Brief",

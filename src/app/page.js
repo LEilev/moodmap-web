@@ -177,10 +177,10 @@ export default function HomePage() {
                 Try six PMS situations <ArrowRight size={17} aria-hidden="true" />
               </Link>
             </div>
-            <section className={styles.upgrade} aria-labelledby="upgrade-heading">
+            <section className={styles.upgrade} aria-labelledby="upgrade-heading" data-mm-exposure="home-free-premium">
               <span className={styles.eyebrow}><Sparkles size={15} aria-hidden="true" /> MoodMap Premium</span>
               <h2 id="upgrade-heading">Date night <em className={accent.className}>tomorrow?</em></h2>
-              <p>Before you book, read tomorrow’s guidance. Spot what you might misread and choose from every Move.</p>
+              <p>A quiet table for two or dinner with friends? Read tomorrow’s guidance before you book.</p>
               <Link className={styles.moreLink} href="/pro#date-night" data-mm-placement="home-free-premium" data-mm-context="/">
                 See a date night example <ArrowRight size={17} aria-hidden="true" />
               </Link>

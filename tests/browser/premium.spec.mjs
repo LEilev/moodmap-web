@@ -116,6 +116,10 @@ test.describe("Premium without JavaScript", () => {
     await page.goto("/pro");
     await checkPreview(page);
 
+    const teaser = page.locator("summary").filter({ hasText: "Four Moves for the first day" });
+    await expect(page.locator("#moves h2")).toBeHidden();
+    await teaser.press("Enter");
+    await expect(page.locator("#moves h2")).toBeVisible();
     const moves = page.locator("section#moves details");
     await expect(moves).toHaveCount(4);
     for (const move of await moves.all()) {
@@ -125,8 +129,49 @@ test.describe("Premium without JavaScript", () => {
       await summary.press("Enter");
       await expect(move).not.toHaveAttribute("open", "");
     }
+    await teaser.press("Enter");
+    await expect(page.locator("#moves h2")).toBeHidden();
     await expectPageGeometry(page);
   });
+
+  test("direct links still open Day 1 with native fragment navigation", async ({ page }) => {
+    await page.goto("/pro#moves");
+    await expect(page.locator("#moves h2")).toBeInViewport();
+    await expect(page.locator("#moves details[open]")).toHaveCount(1);
+    await expectPageGeometry(page);
+  });
+});
+
+test("The home FAQ opens Day 1 in the Command Deck through client navigation", async ({ page }) => {
+  await page.goto("/");
+  await dismissPrivacy(page);
+  await page.locator("#command-deck summary").click();
+  await page.getByRole("link", { name: "Explore the Command Deck" }).click();
+  await expect(page).toHaveURL("/pro#moves");
+  await expect(page.locator("#moves h2")).toBeInViewport();
+  await expect(page.locator("#moves details[open]")).toHaveCount(1);
+});
+
+test("PMS reminder deep links show both plan labels and the relevant row below the site header", async ({ page }) => {
+  await page.goto("/pro#pms-support");
+  await dismissPrivacy(page);
+  await waitForGuideFonts(page);
+  const row = page.locator("#pms-support:target");
+  await expect(row).toHaveAttribute("data-mm-exposure", "pro-pms-support");
+  await expect(row).toHaveCSS("outline-style", "solid");
+  await expect(row).toBeInViewport({ ratio: 0.98 });
+  await expect.poll(async () => {
+    const top = (await row.boundingBox()).y;
+    const header = await page.locator("#site-shell > header").boundingBox();
+    return top - header.y - header.height;
+  }).toBeGreaterThanOrEqual(-1);
+  const labels = await row.locator("td").evaluateAll(cells =>
+    cells.map(cell => getComputedStyle(cell, "::before").content.replaceAll('"', ""))
+  );
+  expect(labels).toEqual(["Free", "Premium"]);
+  await expect(row).toContainText("six situations", { ignoreCase: true });
+  await expect(row).toContainText("phone reminder");
+  await expectPageGeometry(page);
 });
 
 test("cycle guide links open the matching notification without sending the phase in analytics", async ({ page, analyticsCalls }) => {
@@ -202,6 +247,8 @@ test.describe("Date night from the server HTML", () => {
     await page.goto("/pro#date-night");
     const section = page.locator("#date-night");
     await expect(section.locator("h2")).toBeInViewport();
+    await expect(section).toContainText("booking dinner for tomorrow");
+    await expect(section.locator('[data-mm-exposure="pro-date-night"]')).toBeInViewport({ ratio: 0.5 });
     const readings = section.getByRole("group", { name: "Compare Free and Premium readings" });
     const pane = readings.locator(":scope > div:visible");
     await expect(pane).toHaveCount(1);
@@ -212,8 +259,14 @@ test.describe("Date night from the server HTML", () => {
     await expect(pane).toContainText("Try the slow dance");
     await readings.getByRole("radio", { name: "Hormones" }).check();
     await expect(pane).toContainText("A closer look");
-    await pane.locator("summary").press("Enter");
-    await expect(pane.locator("details p").last()).toBeVisible();
+    await expect(pane).toContainText("Why can the same noise feel different tonight?");
+    const paidExcerpt = pane.getByText(/GABA-A receptors at synapses/);
+    await expect(paidExcerpt).toBeHidden();
+    await pane.getByText("Give me the science", { exact: true }).press("Enter");
+    await expect(pane.locator("details").first().locator("p").last()).toBeVisible();
+    await expect(paidExcerpt).toBeHidden();
+    await pane.getByText("Explore the science", { exact: true }).press("Enter");
+    await expect(paidExcerpt).toBeVisible();
     const moves = section.getByRole("group", { name: "Try four date night Moves" });
     for (const lane of ["PLAN", "READ", "BOND", "SELF"]) {
       await moves.getByRole("radio", { name: lane }).check();

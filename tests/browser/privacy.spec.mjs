@@ -100,3 +100,36 @@ test("private account route never initializes analytics after an earlier opt-in"
   expect(events(analyticsCalls, "page_view")).toHaveLength(1);
   expect(JSON.stringify(analyticsCalls)).not.toContain("browser-private");
 });
+
+test("section views require consent, dwell time and a unique public placement per visit", async ({ page, analyticsCalls }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const seen = () => events(analyticsCalls, "section_view").map(call => call[2].placement);
+  const show = placement => page.locator(`[data-mm-exposure="${placement}"]`).evaluate(
+    el => el.scrollIntoView({ block: "center", behavior: "instant" })
+  );
+  await page.goto("/?email=browser-private%40example.invalid");
+  await show("home-free-premium");
+  await page.waitForTimeout(1150);
+  expect(seen()).toEqual([]);
+  await page.getByRole("button", { name: "Allow analytics", exact: true }).click();
+  await show("home-free-premium");
+  await expect.poll(seen).toEqual(["home-free-premium"]);
+  await page.locator('a[data-mm-placement="home-free-premium"]').click();
+  await expect(page).toHaveURL("/pro#date-night");
+  await expect.poll(seen).toContain("pro-date-night");
+
+  await show("pro-pms-support");
+  await page.waitForTimeout(150);
+  await show("pro-date-night");
+  await page.waitForTimeout(1150);
+  expect(seen()).toEqual(["home-free-premium", "pro-date-night"]);
+  await show("pro-pms-support");
+  await expect.poll(seen).toContain("pro-pms-support");
+  await page.locator("#pms-support a").click();
+  await expect.poll(seen).toContain("guide-examples");
+  await page.getByRole("radio", { name: "Late dinner" }).check();
+  await show("guide-reminders");
+  await expect.poll(seen).toContain("guide-reminders");
+  expect(seen()).toEqual(["home-free-premium", "pro-date-night", "pro-pms-support", "guide-examples", "guide-reminders"]);
+  expect(JSON.stringify(events(analyticsCalls, "section_view"))).not.toMatch(/browser-private|late dinner|food|email=|#/i);
+});

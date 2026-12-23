@@ -72,7 +72,7 @@ export default function PmsExamples({ id, path }) {
       </div>
       <fieldset className={styles.picker}>
         <legend className="sr-only">Choose a PMS situation</legend>
-        <div className={styles.options}>
+        <div className={styles.options} data-mm-exposure="guide-examples">
           {examples.map(({ label, art }, index) => (
             <label key={art}>
               <input type="radio" name="pms-situation" value={art} defaultChecked={index === 0}
@@ -100,12 +100,17 @@ export default function PmsExamples({ id, path }) {
                 <p>“{note}”</p>
                 <p className={styles.small}>Free brings your saved note back in the app at the start of the next estimated PMS window. Premium adds an optional phone alert. <a href="#timing">How reminders work</a></p>
               </details>
+              {art === "food" && (
+                <Link className={styles.dateNight} href="/pro#date-night" data-mm-placement="guide-examples" data-mm-context={path}>
+                  Plan tomorrow’s date with Premium <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              )}
             </div>
           ))}
         </div>
       </fieldset>
       <div className={styles.download}>
-        <div><strong>Free in MoodMap</strong><p>Six situations for each day of your PMS window.</p></div>
+        <div><strong>Free in MoodMap</strong><p>Six situations every PMS day. <span>Plus your daily Move.</span></p></div>
         <StoreButtons compact placement="guide-examples" context={path} />
       </div>
       <p className={styles.caption}>These six examples come from different days.</p>
@@ -121,10 +126,10 @@ export function PmsMemory() {
         {examples.map(({ art, note }) => <span key={art} data-scene={art}>“{note}”</span>)}
       </h3>
       <p>Save it in MoodMap. Your note can show up in the app when the next estimated PMS window starts.</p>
-      <div className={styles.alert}>
+      <div className={styles.alert} data-mm-exposure="guide-reminders">
         <strong><Bell size={17} aria-hidden="true" /> Want a reminder on your phone?</strong>
         <p>With Premium, you can set a phone alert for that PMS note.</p>
-        <Link href="/pro#compare" data-mm-placement="guide-reminders">Compare Free and Premium <ArrowRight size={17} aria-hidden="true" /></Link>
+        <a href="/pro#pms-support" data-mm-placement="guide-reminders">Compare PMS reminders <ArrowRight size={17} aria-hidden="true" /></a>
       </div>
       <details className={styles.details}>
         <summary>How do I save a PMS note?</summary>
