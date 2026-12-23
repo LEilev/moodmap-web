@@ -57,22 +57,24 @@ test.describe("The examples work from the server HTML", () => {
     await expect(note).toBeHidden();
   });
 
-  test("the stress study follows the luteal example alone during keyboard navigation", async ({ page }) => {
+  test("the general stress study remains outside the phase examples during keyboard navigation", async ({ page }) => {
     await page.goto("/learn/menstrual-cycle-phases-for-partners");
     const picker = page.locator("main header figure");
-    const source = picker.locator('a[href="https://pubmed.ncbi.nlm.nih.gov/17201784/"]');
+    const source = page.locator('#support a[href="https://pubmed.ncbi.nlm.nih.gov/17201784/"]');
     await expect(source).toHaveCount(1);
+    await expect(picker.locator('a[href*="17201784"]')).toHaveCount(0);
     const previous = picker.locator('input[value="post-ovulation"]');
     await previous.check();
-    await expect(source).toBeHidden();
+    await expect(source).toBeVisible();
     await previous.press("ArrowRight");
     await expect(picker.locator('input[value="luteal"]')).toBeChecked();
     await expect(source).toBeVisible();
     await expect(picker.locator("#idea-luteal")).toContainText(/Day 19/);
+    await expect(picker.locator("#idea-luteal")).toContainText("sleep less well");
     await expectPageGeometry(page);
     await page.keyboard.press("ArrowRight");
     await expect(picker.locator('input[value="pms"]')).toBeChecked();
-    await expect(source).toBeHidden();
+    await expect(source).toBeVisible();
   });
 
   test("each comparison day shows the right Free excerpts and separates the paid tip", async ({ page }) => {

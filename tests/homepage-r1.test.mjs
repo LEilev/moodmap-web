@@ -39,8 +39,11 @@ test("Homepage keeps a small content budget and one interactive example cycle", 
   assert.match(home, /name="cycle-example"/);
   assert.equal((home.match(/phase: "/g) ?? []).length, 4);
   assert.match(home, /Period tracker for men/);
-  assert.match(home, /Free cycle tracking, hormone insights and daily advice/);
-  assert.match(home, /She doesn’t need the app/);
+  const hero = home.match(/<section\b[^>]*aria-labelledby="home-heading"[\s\S]*?<\/section>/)?.[0] ?? "";
+  assert.match(hero.replace(/<[^>]+>/g, " ").replace(/\s+/g, " "), /Her cycle\. Your next move\./);
+  assert.match(hero, /Understand how hormones can affect her mood, energy and desire\./);
+  assert.match(hero, /Free cycle tracking and one practical Move a day\.<\/strong> She doesn’t need the app\./);
+  assert.match(home, /day: 1,.*She’s laughing again\. The cramps may still be there\. “How’s the pain\?”/);
   assert.doesNotMatch(home, /FAQPage|<iframe\b|<video\b|use client/);
 });
 

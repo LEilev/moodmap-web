@@ -47,8 +47,12 @@ test("The public plan and tracker guide distinguish free biology and PMS notes f
 });
 
 test("The hand-holding reference separates research about stress from the illustrative cycle day", () => {
-  assert.match(picker, /href="https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/17201784\/"/);
-  assert.match(picker, /17201784\/[\s\S]*?stress[\s\S]*?Day 19/i);
+  const article = guide("menstrual-cycle-phases-for-partners");
+  assert.doesNotMatch(picker, /17201784/);
+  const support = article.split('id="support"')[1].split("</GuideSection>")[0];
+  assert.match(support, /17201784.*stress.*didn’t test whether the effect changes across the cycle/);
+  assert.match(picker, /progesterone rises.*allopregnanolone/i);
+  assert.match(picker, /Some women sleep less well as their period approaches/i);
 });
 
 test("The comparison uses the right notification and complete Free readings for each of the final three days", () => {
@@ -99,7 +103,10 @@ test("Website excerpts agree with the English app for the 28/5/5 example", {
   ]);
   for (const [day, profile] of windows) {
     const block = picker.split(`day: ${day},`)[1]?.split("},")[0];
-    for (const key of ["title", "subtitle"]) {
+    // The guide adapts day 16’s ambiguous pronoun and replaces the
+    // day 19 hand-holding example with phase-specific sleep advice.
+    const excerpts = day === 19 ? [] : day === 16 ? ["title"] : ["title", "subtitle"];
+    for (const key of excerpts) {
       assert.ok(block?.includes(`${key}: ${JSON.stringify(profile[key])}`), `Day ${day} ${key}`);
     }
   }

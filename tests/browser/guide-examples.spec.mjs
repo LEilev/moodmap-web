@@ -144,12 +144,13 @@ test("the tracker shows Daily and the Premium tip with the exact app copy on all
   for (const [index, message] of [DAILY_EXAMPLES.chocolate, DAILY_EXAMPLES.period, DAILY_EXAMPLES.follicular].entries()) {
     await group.getByRole("radio").nth(index).check();
     const card = group.locator("[data-preview]:visible");
-    expect(await card.locator("h2").textContent()).toBe(message.hook);
-    expect(await card.locator("h2 + p").textContent()).toBe(message.body);
-    expect(await card.locator("strong + p").textContent()).toBe(message.premiumAddition);
+    expect(await card.locator("strong").first().textContent()).toBe(message.hook);
+    expect(await card.locator("strong + p").first().textContent()).toBe(message.body);
+    expect(await card.locator("strong + p").last().textContent()).toBe(message.premiumAddition);
     await expectPageGeometry(page);
   }
-  await expect(group.locator('a[href="#get-started"]')).toBeVisible();
+  await expect(page.locator('#examples a[href="#get-started"]')).toBeVisible();
+  await expect(page.locator('#daily-guidance [data-mm-placement="guide-inline"] a')).toHaveCount(2);
 });
 
 test("Flo comparison shows the exact app notification and the corrected READ beside PLAN", async ({ page }) => {

@@ -1,0 +1,119 @@
+.finder {
+  text-align: left;
+  font-size: 1rem;
+  line-height: 1.46;
+  color: var(--guide-ink);
+}
+.finder h2, .result h3 {
+  margin: 0;
+  font-weight: 710;
+  letter-spacing: -.035em;
+  font-size: clamp(1.18rem, 1.6vw, 1.38rem);
+  line-height: 1.18;
+}
+.intro, .idea p, .noDate { margin-top: .48rem; color: var(--guide-muted); text-wrap: pretty; }
+.finder strong { color: var(--guide-ink); font-weight: 680; }
+.controls, .result {
+  background: var(--ivory);
+  border: 1px solid var(--guide-line);
+  border-radius: 1.15rem;
+  padding: clamp(.88rem, 1.7vw, 1.25rem);
+  margin-block-start: 1rem;
+}
+.controls { padding-block-end: .5rem; }
+@media (scripting: none) { .controls { display: none; } }
+.finder [hidden] { display: none; }
+.finder button, .links a {
+  max-width: 100%;
+  min-height: 44px;
+  font-size: .88rem;
+  font-weight: 660;
+  color: #96331e;
+  cursor: pointer;
+  text-underline-offset: .2em;
+}
+.finder :is(button, select, input):focus-visible { outline: 3px solid var(--guide-accent); outline-offset: 3px; }
+.finder button:not(.primary):hover, .links a:hover, .limit a { text-decoration: underline; }
+.label { display: block; text-wrap: balance; font-weight: 680; font-size: 1rem; letter-spacing: -.02em; }
+.row, .options, .adjust, .links, .settings label {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .35rem .55rem;
+}
+.row { margin-top: .6rem; }
+.row input, .settings select {
+  font: inherit;
+  font-size: 1rem;
+  background: #fff;
+  border-radius: .7rem;
+  border: 1px solid #7c8987;
+  padding: .5rem .64rem;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 46px;
+  color: var(--guide-ink);
+}
+.row input { flex: 1 1 4.5rem; width: 100%; }
+.row input[type="date"] { flex-basis: 9.6rem; }
+.row .primary {
+  flex: 1 0 auto;
+  border-radius: .7rem;
+  padding: .62rem .88rem;
+  min-height: 46px;
+  font-size: .96rem;
+  background: var(--guide-ink);
+  color: white;
+}
+.primary:hover { background: #2e4448; }
+.options, .privacy, .adjust span, .limit, .basis { font-size: .84rem; color: var(--guide-muted); }
+.options { column-gap: .45rem; }
+.adjust {
+  width: 100%;
+  text-align: start;
+  border-block: 1px solid var(--guide-line);
+}
+.adjust span { font-weight: 500; }
+.adjust strong, .links :is(a,button) { display: inline-flex; align-items: center; gap: .3rem; }
+.adjust[aria-expanded="true"] svg { transform: rotate(180deg); }
+.settings label { font-size: .92rem; margin-top: .65rem; }
+.settings { padding-bottom: .2rem; }
+.error { color: #972322; font-weight: 600; font-size: .93rem; margin-top: .6rem; }
+.privacy { margin-top: .55rem; }
+.finder .unknown { text-align: start; }
+.result { scroll-margin: .75rem 0; padding-bottom: .6rem; }
+.result:focus { outline: none; }
+.result:focus-visible { box-shadow: 0 0 0 2px var(--guide-accent); }
+.noDate { margin: 0 0 1rem; }
+.idea .ideaAction { padding: .8rem; border-radius: .8rem; background: #edf3e9; color: var(--guide-ink); }
+.ideaAction strong { display: block; font-size: .8rem; margin-bottom: .25rem; letter-spacing: .01em; color: #365842; }
+.bridge { font-weight: 660; font-size: .94rem; margin: .85rem 0 .55rem; }
+.links { margin-top: .3rem; }
+.limit { margin-top: .8rem; }
+.limit a { color: var(--guide-ink); font-weight: 620; }
+@media (max-width: 47rem) {
+  .finder { font-size: .965rem; line-height: 1.42; }
+  .finder h2 { font-size: 1.17rem; }
+  .controls, .result { margin-top: .75rem; }
+  .adjust span, .options, .options button { font-size: .81rem; }
+  .label { font-size: .95rem; }
+  .finder .adjust { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .45rem; padding-block: .34rem; }
+  .adjust span { font-size: .79rem; }
+  .adjust strong { font-size: .81rem; }
+  .bridge, .result [data-mm-placement] { text-align: center; }
+  .result [data-mm-placement] a { flex: 1 0 auto; max-width: 100%; }
+}
+@media (max-width: 25rem) {
+  .options, .adjust, .links { row-gap: 0; }
+  .controls, .result { padding-inline: .76rem; }
+  .row .primary { padding-inline: .64rem; }
+  .row input[type="date"] { flex-basis: 100%; }
+  .finder .result [data-mm-placement] a { padding-inline: .48rem; font-size: .94rem; }
+}
+@media (max-width: 23rem) {
+  .finder .adjust { display: flex; gap: .25rem; }
+}
+@media (forced-colors: active) {
+  .row .primary { border: 1px solid ButtonText; }
+}

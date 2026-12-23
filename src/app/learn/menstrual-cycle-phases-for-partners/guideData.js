@@ -1,7 +1,8 @@
-// Article-specific public metadata, FAQ and bibliography for the approved R6.
+// Article-specific public metadata, FAQ and bibliography for the partner guide.
 export const SLUG = "/learn/menstrual-cycle-phases-for-partners";
 export const TITLE = "Menstrual cycle phases for partners";
-export const DESCRIPTION = "Explore menstrual cycle phases for partners. See how two ovarian phases relate to four familiar stages and six MoodMap windows, with practical tips and 31 sources.";
+export const SEO_TITLE = "Menstrual Cycle Phases for Partners | Find Her Phase";
+export const DESCRIPTION = "When did her last period start? Estimate her cycle day and phase, see a 28-day example and get one practical idea for today. No sign-up.";
 export const READING_TIME = "11 min read";
 export const REFERENCES = [
   {
@@ -233,7 +234,7 @@ export const FAQ = [
   },
   {
     "q": "Why does MoodMap use six cycle windows?",
-    "a": "The hormonal environment changes within the two main phases. MoodMap distinguishes menstruation, follicular, ovulation, post-ovulation, luteal and PMS to explain those changes in more detail."
+    "a": "The hormonal environment changes within the two main phases. MoodMap distinguishes menstruation, follicular, ovulation, post-ovulation, luteal and PMS so you can see how things might change within a phase. You can adjust the PMS window or turn it off."
   },
   {
     "q": "How do estrogen and progesterone affect the way a woman feels?",
@@ -253,7 +254,7 @@ export const FAQ = [
   },
   {
     "q": "How is MoodMap different from a traditional period tracker?",
-    "a": "MoodMap is built for partners. On your own phone, you can track the dates she shares, read today’s full hormone explanation and see how it might fit what you’ve noticed. Each day you get a free Move with the reason it could help. She can keep using her own tracker."
+    "a": "MoodMap is a free period tracker for men that uses dates a partner chooses to share to estimate her cycle and offers one practical Move with an explanation every day. She doesn’t need the app or an account. You use MoodMap on your own phone."
   },
   {
     "q": "Does every woman have a 28-day cycle?",
@@ -277,6 +278,6 @@ export const FAQ = [
   },
   {
     "q": "Should I track my partner’s cycle?",
-    "a": "Ask her if she’d like you to keep track and what would help most. If she wants a heads-up before her period, use the dates she shares to set a reminder on your phone."
+    "a": "Ask her if she’d like you to keep track and what would help most. If she wants a heads-up before her period, use a date she shares to set a one-time reminder on your phone. Automatic Cycle alerts require Premium."
   }
 ];

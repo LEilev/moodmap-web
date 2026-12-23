@@ -1,18 +1,18 @@
 import { test, expect, expectRadioFocus, dismissPrivacy, expectPageGeometry, events } from "./fixtures.mjs";
 import { HOME_METADATA } from "../../src/lib/product.js";
 
-// Keep this filename so R3.3 replaces the earlier browser checks.
 const heroPlacement = '[data-mm-placement="home-hero"].mm-store-row';
 const endPlacement = '[data-mm-placement="home-end"].mm-store-row';
 const appleDestination = "https://apps.apple.com/app/id6746102626";
 const androidDestination = "https://play.google.com/store/apps/details?id=com.eilev.moodmapnextgen";
 
-test("Homepage R3.3 keeps an interactive cycle, accurate metadata and both download paths", async ({ page }) => {
+test("Homepage explains the daily Move and keeps the interactive cycle, metadata and both download paths", async ({ page }) => {
   await page.goto("/");
   await dismissPrivacy(page);
   const main = page.getByRole("main");
   await expect(main.getByRole("heading", { level: 1 })).toHaveCount(1);
-  await expect(main.getByRole("heading", { level: 1 })).toContainText(/Understand\s*her cycle\.\s*Show up better\./);
+  await expect(main.getByRole("heading", { level: 1 })).toHaveText("Her cycle. Your next move.");
+  await expect(main.locator('[aria-labelledby="home-heading"]')).toContainText("Free cycle tracking and one practical Move a day. She doesn’t need the app.");
   expect(await main.locator("section").count()).toBeLessThanOrEqual(6);
   await expect(main.locator("details")).toHaveCount(4);
   await expect(main.locator("details[open]")).toHaveCount(0);
@@ -27,7 +27,7 @@ test("Homepage R3.3 keeps an interactive cycle, accurate metadata and both downl
   const choices = example.getByRole("radio");
   await expect(choices).toHaveCount(4);
   await expect(choices.first()).toBeChecked();
-  for (const [index, text] of ["heating pad", "Plan that date", "Hold her gaze", "dishes"].entries()) {
+  for (const [index, text] of ["The cramps may still be there", "Plan that date", "Hold her gaze", "dishes"].entries()) {
     await choices.nth(index).check();
     await expect(example.locator("figcaption > div:visible")).toHaveCount(1);
     await expect(example.locator("figcaption > div:visible")).toContainText(text);
@@ -71,7 +71,7 @@ test("Phone download controls remain above privacy choices and work with keyboar
   const privacyHeading = page.getByRole("heading", { name: "Your privacy choices", exact: true });
   await expect(privacyHeading).toBeVisible();
   const storeControls = page.locator(heroPlacement).getByRole("link");
-  const definition = page.getByRole("main").locator("p").filter({ hasText: /^MoodMap helps you track/ });
+  const definition = page.getByText("Understand how hormones can affect her mood, energy and desire.", { exact: true });
   for (const viewport of [{ width: 320, height: 568 }, { width: 390, height: 844 }]) {
     await page.setViewportSize(viewport);
     for (const element of [definition, ...await storeControls.all()]) {
@@ -85,6 +85,11 @@ test("Phone download controls remain above privacy choices and work with keyboar
     });
     expect(unobscured, "the full product explanation and both downloads must fit above privacy choices at " + viewport.width + " × " + viewport.height).toBe(true);
   }
+  const example = page.locator("[data-home-preview] figcaption");
+  await expect(example).toContainText("How’s the pain?");
+  const sampleBottom = await example.evaluate((node) => node.getBoundingClientRect().bottom);
+  expect(sampleBottom).toBeLessThanOrEqual(660);
+  expect(sampleBottom).toBeLessThanOrEqual(await page.locator(".mm-privacy-panel").evaluate((node) => node.getBoundingClientRect().top));
 
   await page.getByRole("button", { name: "Choose", exact: true }).click();
   const privacyPanel = page.getByRole("region", { name: "Your privacy choices", exact: true });

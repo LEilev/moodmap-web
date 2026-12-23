@@ -1,19 +1,22 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { SLUG, TITLE, REFERENCES, FAQ, READING_TIME } from "../src/app/learn/menstrual-cycle-phases-for-partners/guideData.js";
+import { SLUG, TITLE, SEO_TITLE, DESCRIPTION, REFERENCES, FAQ, READING_TIME } from "../src/app/learn/menstrual-cycle-phases-for-partners/guideData.js";
 import { FIGURES, COCKTAIL_DATA } from "../src/app/learn/menstrual-cycle-phases-for-partners/figureData.js";
 import { CONTENT_UPDATES, PUBLIC_PAGES } from "../src/lib/product.js";
 import { syncPublicContent } from "../scripts/sync-public-content.mjs";
 
 const route = new URL("../src/app/learn/menstrual-cycle-phases-for-partners/page.js", import.meta.url);
 const code = readFileSync(route, "utf8");
+const finder = readFileSync(new URL("./PhaseFinder.js", route), "utf8");
 
 test("R6 preserves the indexed route, original headline and public update registry", () => {
   assert.equal(SLUG, "/learn/menstrual-cycle-phases-for-partners");
   assert.equal(TITLE, "Menstrual cycle phases for partners");
   assert.match(code, /pageMetadata\(\{ title: .*description: DESCRIPTION, path: SLUG \}\)/);
-  assert.match(code, /title: "Menstrual Cycle Phases Guide for Partners"/);
+  assert.equal(SEO_TITLE, "Menstrual Cycle Phases for Partners | Find Her Phase");
+  assert.match(DESCRIPTION, /Estimate her cycle day and phase/);
+  assert.match(code, /title: \{ absolute: SEO_TITLE \}/);
   assert.equal(CONTENT_UPDATES[SLUG], "2026-12-23");
   assert.match(PUBLIC_PAGES.find(({ path }) => path === SLUG).description, /six MoodMap windows.*28-day example.*31 scientific references/);
   assert.match(READING_TIME, /^\d+ min read$/);
@@ -74,7 +77,7 @@ test("R6.1 retains sources and adds phase navigation, a cited FAQ and early prod
   }
   assert.match(figures, /href=\{`#window-\$\{id\}`\}/);
   assert.match(code, /referenceNumber/);
-  assert.match(code, /placement="guide-window-overview"/);
+  assert.match(finder, /placement="guide-window-overview"/);
   assert.equal(FAQ[0].q, "What are the two main phases of the menstrual cycle?");
   assert.equal(new Set(FAQ.map(({ q }) => q)).size, FAQ.length);
   assert.equal(FAQ.length, 14);
@@ -106,16 +109,20 @@ test("The hormonal cocktail cites cortisol, melatonin and ghrelin separately", (
 test("Guide 1 puts practical windows before deep science and retains all three store-link placements", () => {
   assert.ok(code.indexOf('id="everyday-examples"') < code.indexOf('id="hormonal-cocktail"'));
   assert.match(code, /<WindowPicker \/>/);
-  assert.match(code, /Which window might she be in today/);
+  assert.match(finder, /What phase is my partner in today/);
+  assert.match(code, /<PhaseFinder \/>/);
+  assert.ok(code.indexOf("<PhaseFinder") < code.indexOf("<WindowPicker"));
+  assert.ok(code.indexOf('id="cycle-variation"') < code.indexOf('id="everyday-examples"'));
+  assert.ok(code.indexOf('id="support"') < code.indexOf('id="biological-rhythm"'));
   assert.match(code, /period-tracking-for-men#get-started/);
   assert.match(code, /pro#compare/);
-  const ctas = [...code.matchAll(/<GuideStoreLinks\b[^>]*\/>/g)].map(match => match[0]);
+  const ctas = [...(finder + code).matchAll(/<GuideStoreLinks\b[^>]*\/>/g)].map(match => match[0]);
   assert.equal(ctas.length, 3);
   assert.ok(ctas[0].includes('placement="guide-window-overview"'));
   assert.ok(ctas[1].includes('placement="guide-inline"'));
   assert.ok(!ctas[2].includes('placement='));
-  for (const cta of ctas) {
-    assert.ok(cta.includes('path={SLUG}'));
-    assert.ok(cta.includes('Free to use. Optional MoodMap Premium subscription.'));
-  }
+  for (const cta of ctas) assert.ok(cta.includes("path={SLUG}"));
+  assert.match(ctas[0], /one free Move a day/i);
+  assert.match(ctas[1], /One free Move today/);
+  assert.match(ctas[2], /Free to use. Optional Premium subscription/);
 });

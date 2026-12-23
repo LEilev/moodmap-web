@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import Image from "next/image";
 import {
   ArrowDown, Droplet, Sprout, Sun, Sunset, Moon, CloudMoon,
@@ -5,38 +8,38 @@ import {
 } from "lucide-react";
 import ui from "./WindowPicker.module.css";
 
-// Today headlines and subtitles from the English app for a 28/5/5 example.
-// Each idea is written for the guide, not a promise of a particular free Move.
+// A separate 28/5/5 example cycle. These editorial tips and the adaptations
+// on days 16 and 19 belong to the guide, independent of a visitor’s estimate.
 const choices = [
   {
     id: "menstruation", name: "Period", Icon: Droplet, Gesture: Coffee, ink: "#a73922",
     day: 1, title: "Day One. Better Mood. Worse Pain?",
     subtitle: "As bleeding begins, PMS may ease just as cramps or menstrual headaches arrive.",
-    tip: "If heat helps, find the heating pad and plug it in before you sit down.",
+    tip: "Cramps in the middle of the movie? Get the heating pad and rewind the part she missed.",
   },
   {
     id: "follicular", name: "Follicular", Icon: Sprout, Gesture: Flower2, ink: "#38613a",
     day: 6, title: "She's Getting Her Day Back",
     subtitle: "As cramps ease, “Do I feel up to it?” can turn into “What time?”",
-    tip: "She mentioned getting out again? “The night market opens at six. Want to grab dinner there?”",
+    tip: "She’s ready to get outside again? “Coffee by the water? I’ll grab our jackets.”",
   },
   {
     id: "ovulation", name: "Ovulation", Icon: Sun, Gesture: Sparkles, ink: "#965401",
     day: 14, title: "More Than Good Company",
     subtitle: "She may want more company, more flirting, and more of you.",
-    tip: "She’s holding your gaze across the table. Put your phone down and flirt back.",
+    tip: "She keeps stealing your shirt? Tell her exactly why you like it better on her.",
   },
   {
     id: "post-ovulation", name: "Post-ovulation", Icon: Sunset, Gesture: HeartHandshake, ink: "#255568",
     day: 16, title: "Progesterone’s Other Job Is in Her Brain",
-    subtitle: "Her body can turn it into a calming chemical. She can still be wild about you.",
-    tip: "Had a great night together? Tell her what you’re still smiling about over breakfast.",
+    subtitle: "After ovulation, progesterone rises. Her body can convert some of it into allopregnanolone.",
+    tip: "Still thinking about that kiss in the kitchen? Text her. “I walked past the fridge and grinned.”",
   },
   {
     id: "luteal", name: "Luteal", Icon: Moon, Gesture: MoonStar, ink: "#614272",
-    day: 19, title: "Can Holding Your Hand Calm Her Brain?",
-    subtitle: "Under stress, her brain may respond differently to your hand than to a stranger’s.",
-    tip: "Waiting for her name to be called? Put your phone away and offer her your hand.",
+    day: 19, title: "A Rough Night Can Follow Her Into Today",
+    subtitle: "Some women sleep less well as their period approaches. A packed evening may feel like one job too many.",
+    tip: "She barely slept and you’ve got dinner plans? “Let’s go early. I’ll move the reservation.”",
   },
   {
     id: "pms", name: "PMS", Icon: CloudMoon, Gesture: CloudLightning, ink: "#930f24",
@@ -47,8 +50,25 @@ const choices = [
 ];
 
 export default function WindowPicker() {
+  const picker = useRef(null);
+
+  // An incoming #idea-* bookmark can point to a different radio than the
+  // one picked earlier. Native controls and CSS also work before hydration.
+  useEffect(() => {
+    function followExampleLink() {
+      const radio = Array.from(picker.current.querySelectorAll("input")).find(
+        (input) => "#" + input.getAttribute("aria-describedby") === window.location.hash
+      );
+      if (radio) radio.checked = true;
+    }
+    followExampleLink();
+    window.addEventListener("hashchange", followExampleLink);
+    return () => window.removeEventListener("hashchange", followExampleLink);
+  }, []);
+
   return (
-    <figure className={ui.picker} aria-label="Six cycle windows and ideas for partners">
+    <figure ref={picker} className={ui.picker} aria-label="Six cycle windows and ideas for partners">
+      <span className={ui.prompt}>Explore an example</span>
       <fieldset className={ui.orbit}>
         <legend className="sr-only">Pick a window for an example</legend>
         <div className={ui.center}>
@@ -59,9 +79,9 @@ export default function WindowPicker() {
             </span>
           ))}
         </div>
-        {choices.map(({ id, name, Icon }, index) => (
+        {choices.map(({ id, name, Icon }) => (
           <label key={id} className={ui.window}>
-            <input type="radio" name="cycle-window" value={id} defaultChecked={!index} aria-describedby={"idea-" + id} />
+            <input type="radio" name="cycle-window" value={id} autoComplete="off" aria-describedby={"idea-" + id} />
             <Icon size={17} aria-hidden="true" />{name}
           </label>
         ))}
@@ -69,15 +89,14 @@ export default function WindowPicker() {
       <figcaption className={ui.ideas}>
         {choices.map(({ id, name, day, title, subtitle, tip, ink }) => (
           <div key={id} id={"idea-" + id} style={{ "--ink": ink }}>
-            <span className={ui.day}>MoodMap · Day {day} · {name}</span>
+            <span className={ui.day}>Example · Day {day} · {name}</span>
             <strong className={ui.title}>{title}</strong>
             <p>{subtitle}</p>
-            <p className={ui.tip}><b>One idea for today</b>{tip}</p>
+            <p className={ui.tip}><b>One idea to try</b>{tip}</p>
             <a href={"#window-" + id}>Explore {name === "Period" ? "menstruation" : name === "PMS" ? name : name.toLowerCase()} <ArrowDown size={16} aria-hidden="true" /></a>
           </div>
         ))}
         <small>28-day example · 5 period days · 5-day PMS window</small>
-        <span className={ui.study}>The <a href="https://pubmed.ncbi.nlm.nih.gov/17201784/">hand-holding study</a> looked at stress. Day 19 is when MoodMap tells this story.</span>
       </figcaption>
     </figure>
   );

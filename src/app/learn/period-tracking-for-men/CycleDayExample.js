@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowDown, Bell, Heart } from "lucide-react";
+import { Bell, Heart } from "lucide-react";
 import { DAILY_EXAMPLES } from "../../../lib/notification-examples.mjs";
 import ui from "./TrackerGuide.module.css";
 
@@ -69,9 +69,9 @@ export default function CycleDayExample() {
               MoodMap <span><Bell size={14} aria-hidden="true" /> Daily · Free</span>
             </div>
             <p className={ui.when}>{when}</p>
-            <h2>{hook}</h2>
+            <strong className={ui.hook}>{hook}</strong>
             <p>{body}</p>
-            {art === "chocolate" && <small className={ui.study}>Compared with the follicular phase. <a href="#ref-7" aria-label="Scientific reference 7">[7]</a></small>}
+            {art === "chocolate" && <small className={ui.study}>Average intake was about 170 calories a day higher in the luteal phase than in the follicular phase. <a href="#ref-7" aria-label="Scientific reference 7">[7]</a></small>}
             <div className={ui.move}>
               <strong>Premium tip</strong>
               <p>{premiumAddition}</p>
@@ -79,10 +79,6 @@ export default function CycleDayExample() {
           </div>
         </div>
       ))}
-      <div className={ui.more}>
-        Open MoodMap for one free Move and its WHY. Premium adds the tip to the notification itself.
-        <a href="#get-started">See the three setup steps <ArrowDown size={16} aria-hidden="true" /></a>
-      </div>
     </fieldset>
   );
 }

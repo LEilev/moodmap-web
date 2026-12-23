@@ -32,7 +32,7 @@ const accent = localFont({
 });
 
 const EXAMPLES = [
-  { phase: "Period", day: 1, Icon: Droplet, tip: "Cramps? Get the heating pad ready before she asks." },
+  { phase: "Period", day: 1, Icon: Droplet, tip: "She’s laughing again. The cramps may still be there. “How’s the pain?”" },
   { phase: "Follicular phase", day: 9, Icon: Sprout, tip: "Energy back? Plan that date you’ve both been talking about." },
   { phase: "Ovulation window", day: 14, Icon: Sun, tip: "She’s flirting? Put the phone down. Hold her gaze a little longer." },
   { phase: "Luteal phase", day: 25, Icon: Moon, tip: "Long day? Handle dinner. And yes, that includes the dishes." },
@@ -100,10 +100,10 @@ export default function HomePage() {
       <section className={`${styles.hero} ${styles.container}`} aria-labelledby="home-heading">
         <div className={styles.copy}>
           <p className={styles.eyebrow}><Heart size={17} fill="currentColor" aria-hidden="true" /> Period tracker for men</p>
-          <h1 id="home-heading">Understand<br /> her cycle.<br /> <em className={accent.className}>Show up better.</em></h1>
-          <p className={styles.lead}>MoodMap helps you track her cycle and understand how hormones can affect her mood, energy and desire.</p>
+          <h1 id="home-heading">Her cycle.<br /> <em className={accent.className}>Your next move.</em></h1>
+          <p className={styles.lead}>Understand how hormones can affect her mood, energy and desire.</p>
           <StoreButtons />
-          <p className={styles.free}><strong>Free cycle tracking, hormone insights and daily advice.</strong> She doesn’t need the app.</p>
+          <p className={styles.free}><strong>Free cycle tracking and one practical Move a day.</strong> She doesn’t need the app.</p>
         </div>
         <CyclePreview />
       </section>

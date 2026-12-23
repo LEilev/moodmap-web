@@ -3,6 +3,13 @@
   display: grid; gap: 1rem; margin: 0;
   --wash: var(--period);
 }
+.prompt {
+  display: block; text-align: center; font-weight: 670;
+  letter-spacing: -.028em; font-size: 1.15rem;
+}
+@media (min-width: 47.01rem) {
+  .picker { align-self: start; margin-top: clamp(1.75rem, 4vw, 4rem); }
+}
 .picker:has([value="follicular"]:checked) { --wash: var(--follicular); }
 .picker:has([value="ovulation"]:checked) { --wash: var(--ovulation); }
 .picker:has([value="post-ovulation"]:checked) { --wash: var(--post); }
@@ -80,6 +87,10 @@
   font-size: .92rem; font-weight: 720; color: var(--ink); margin-top: auto;
 }
 .ideas a:hover { text-decoration: underline; text-underline-offset: .22em; }
+/* No second day card next to the estimate until a visitor explores a window.
+   Direct links also work with scripts disabled. */
+.picker:not(:has(:checked, :target)) .ideas { display: none; }
+.picker:not(:has(:checked)) .ideas div:target,
 .picker:has([value="menstruation"]:checked) .ideas div:nth-child(1),
 .picker:has([value="follicular"]:checked) .ideas div:nth-child(2),
 .picker:has([value="ovulation"]:checked) .ideas div:nth-child(3),
@@ -110,7 +121,3 @@
   .ideas div:first-child { visibility: visible; }
 }
 @media (forced-colors: active) { .window:has(:checked) { border: 4px double Highlight; } }
-
-.picker .ideas .study { display: none; margin-top: .4rem; color: var(--guide-muted); font-size: .8rem; }
-.picker:has([value="luteal"]:checked) .ideas .study { display: block; }
-.picker .study a { display: inline; font-size: inherit; line-height: inherit; color: var(--guide-accent); text-decoration: underline; }

@@ -13,9 +13,9 @@ const example = read(`${directory}/CycleDayExample.js`);
 test("Guide 2 R4 preserves the canonical URL and targets the actual product query", () => {
   assert.equal(SLUG, "/learn/period-tracking-for-men");
   assert.equal(TITLE, "Period Tracker for Men");
-  assert.ok(SEO_TITLE.startsWith(TITLE));
-  assert.match(SEO_TITLE, /Boyfriends & Husbands/);
-  assert.match(DESCRIPTION, /period tracker for men/i);
+  assert.equal(SEO_TITLE, "Free Period Tracker for Men");
+  assert.match(code, /MoodMap for boyfriends &amp; husbands/);
+  assert.match(DESCRIPTION, /Track her cycle on your phone with one date she shares.*free Move every day.*doesn’t need the app/i);
   assert.match(code, /title: SEO_TITLE/);
   assert.match(code, /pageMetadata\(\{ title: .*description: DESCRIPTION, path: SLUG \}\)/);
   assert.match(code, /<GuideArticle path=\{SLUG\} title=\{TITLE\}/);
@@ -25,16 +25,19 @@ test("Guide 2 R4 preserves the canonical URL and targets the actual product quer
 
 test("Search-intent sections and legacy deep links all have unique targets", () => {
   for (const heading of [
-    "Can I Track My Girlfriend’s or Wife’s Period on My Phone?",
-    "How Do I Know Which Phase of Her Menstrual Cycle She's In?",
-    "What Makes a Good Period Tracker for Men?",
-    "Is There a Free Period Tracker for Men?",
-    "Can I Help My Boyfriend Understand My Menstrual Cycle?",
+    "How can I track my girlfriend’s or wife’s period on my phone?",
+    "How can I estimate her cycle phase?",
+    "What should I look for in a period tracker for men?",
+    "What’s free in MoodMap and what does Premium add?",
+    "How can I help my boyfriend understand my cycle?",
   ]) assert.ok(code.includes(`title="${heading}"`), heading);
   const ids = [...code.matchAll(/\bid="([\w-]+)"/g)].map((match) => match[1]);
   assert.equal(new Set(ids).size, ids.length);
   for (const [, anchor] of code.matchAll(/href: "#([\w-]+)"/g)) assert.ok(ids.includes(anchor), anchor);
-  for (const anchor of ["why-track", "get-started", "daily-guidance", "calendar-guidance", "free-premium", "examples", "save-time", "comparison", "choose-tracker", "for-partners", "privacy", "model-fit", "questions", "scientific-references", "beyond-period-tracking"]) assert.ok(ids.includes(anchor), anchor);
+  for (const anchor of ["date-at-home", "why-track", "get-started", "daily-guidance", "calendar-guidance", "free-premium", "examples", "save-time", "comparison", "choose-tracker", "for-partners", "privacy", "model-fit", "questions", "scientific-references", "beyond-period-tracking"]) assert.ok(ids.includes(anchor), anchor);
+  const sections = [...code.matchAll(/<(?:GuideOpening|GuideSection) id="([\w-]+)"/g)].map(match => match[1]);
+  const contents = [...code.matchAll(/href: "#([\w-]+)"/g)].map(match => match[1]);
+  assert.deepEqual(contents, sections);
   for (const [, href] of code.matchAll(/href[=:]\s*"(\/[^"]*)"/g)) {
     assert.ok(PUBLIC_PAGES.some(({ path }) => path === href.split("#")[0]), href);
   }
@@ -64,19 +67,28 @@ test("Three static example days require neither personal data nor a client scrip
   assert.match(example, /Premium tip/);
   assert.doesNotMatch(example, /["']use client["']|<form\b|<input(?!\s+type="radio")|<textarea\b|\bon(?:Change|Click|Input)=/);
   assert.doesNotMatch(example, /\b(?:fetch|localStorage|sessionStorage|XMLHttpRequest|gtag|dataLayer|sendBeacon|indexedDB|document\.cookie)\b/);
-  assert.match(code, /id="examples"[\s\S]*?Day 8[\s\S]*?Day 27/i);
-  assert.match(code, /Did you take the picture down/);
+  assert.match(code, /id="examples"[\s\S]*?Day 27[\s\S]*?Day 8/i);
+  assert.match(code, /Is the photo still up/);
+  assert.match(code, /Remember for next PMS/);
   assert.match(code, /Remember for next time/);
   assert.match(example, /Daily · Free/);
   assert.ok(code.indexOf('id="examples"') < code.indexOf('id="free-premium"'));
-  assert.match(code, /MoodMap shows typical hormone patterns for her estimated cycle day/);
-  assert.match(code, /estimates when ovulation may occur/);
+  assert.match(code, /The model shows typical hormone patterns for a natural menstrual cycle/);
+  assert.match(code, /can’t measure hormone levels, confirm ovulation or tell you how your partner feels/);
+  assert.match(code, /Estimate her phase from the first day of her period/);
+  assert.match(code, /What’s in a free daily notification/);
+  assert.doesNotMatch(example, /<h2/);
+  const opening = code.slice(code.indexOf("<GuideOpening "), code.indexOf("</GuideOpening>"));
+  assert.doesNotMatch(opening, /Premium/);
+  assert.match(opening, /Free Move · Bring the date home[\s\S]+?WHY[\s\S]+?guide-intro[\s\S]+?Free daily insight[\s\S]+?Day 8/);
+  assert.ok(code.indexOf('id="daily-guidance"') < code.indexOf("<CycleDayExample"));
+  assert.ok(code.indexOf("<CycleDayExample") < code.indexOf('placement="guide-inline"'));
 });
 
 test("FAQ content matches the JSON-LD input and covers the documented searches", () => {
   assert.equal(FAQ.length, 13);
-  const daily = FAQ.find(({ q }) => q.includes("daily cycle tips"));
-  assert.match(daily.a, /free cycle insights.*key days MoodMap selects.*free Move and its full WHY.*Premium adds a practical tip to the notification/);
+  const daily = FAQ.find(({ q }) => q.includes("practical advice for free"));
+  assert.match(daily.a, /one complete Move and its WHY every day.*free daily notification.*insight.*Premium adds a practical tip.*key days MoodMap selects/);
   assert.equal(new Set(FAQ.map(({ q }) => q)).size, FAQ.length);
   for (const item of FAQ) {
     assert.ok(item.a.length > 30);
@@ -93,10 +105,10 @@ test("FAQ content matches the JSON-LD input and covers the documented searches",
   assert.match(code, /mobileApplicationJsonLd\(SLUG\)/);
   assert.ok(FAQ.some(({ q }) => q.includes("mood chart for men")));
   assert.ok(FAQ.some(({ q }) => q.includes("irregular cycles")));
-  const freeAnswer = FAQ.find(({ q }) => q.includes("for free?"))?.a;
+  const freeAnswer = FAQ.find(({ q }) => q.includes("What do I get with MoodMap for free?"))?.a;
   assert.match(freeAnswer, /calendar.*five hormone curves.*full explanation.*Capacity.*Daily Brief.*Risk Assessment.*daily Move.*WHY/i);
   assert.match(freeAnswer, /daily notification.*three notes.*one-time reminder.*94 Science questions.*18 core answers/i);
-  assert.match(freeAnswer, /PMS note returns in the app.*phone alert.*requires Premium/i);
+  assert.match(freeAnswer, /PMS note counts toward your three notes.*return once in the app.*phone alert.*requires Premium/i);
   assert.match(PREMIUM_FEATURES.join(" "), /Every Move.*Cycle and Risk alerts/i);
   for (const target of ["best-period-tracking-apps-for-men", "moodmap-vs-duosync", "moodmap-vs-flo-for-partners", "track-period-without-sharing-an-app"]) {
     assert.ok(code.includes(`/learn/${target}`), target);
@@ -111,8 +123,11 @@ test("Three attributed store-link sections and confirmed subscription facts are 
   assert.ok(ctas[1].includes('placement="guide-inline"'));
   assert.ok(!ctas[2].includes("placement="));
   for (const cta of ctas) assert.ok(cta.includes("path={SLUG}"));
-  assert.match(code, /FREE_FEATURES\.map/);
-  assert.match(code, /PREMIUM_FEATURES\.map/);
+  assert.match(code, /items\(FREE_FEATURES\)\.map/);
+  assert.match(code, /items\(PREMIUM_FEATURES\)\.map/);
+  assert.match(code, /<details[\s\S]+?<PlanFeatures more \/>/);
+  assert.match(code, /Saving from selected Moves in Today requires Premium and version 5\.2\.0 or later/);
+  assert.match(code, /Your app store shows local prices and renewal terms before you subscribe/);
   for (const pattern of [/Hormones/i, /one complete Move/i, /daily notification/i]) assert.match(FREE_FEATURES.join(" "), pattern);
   for (const pattern of [/Brief and Risk/i, /PLAN, READ, BOND and SELF/, /past and upcoming days/, /Cycle and Risk alerts/]) assert.match(PREMIUM_FEATURES.join(" "), pattern);
   assert.match(PRODUCT.appStoreUrl, /id6746102626$/);

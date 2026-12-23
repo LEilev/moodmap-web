@@ -15,15 +15,15 @@ const italic = localFont({
 
 export const featureClass = [feature.page, sans.className, italic.variable].join(" ");
 
-export default function GuideOpening({ path, readingTime, label, heading, lead, actions, children }) {
+export default function GuideOpening({ id, path, readingTime, label, heading, lead, actions, children }) {
   const date = CONTENT_UPDATES[path];
   return (
-    <header className={feature.hero}>
+    <header className={feature.hero} id={id}>
       <div className={feature.copy}>
-        <p className={feature.label}><Heart size={16} aria-hidden="true" fill="currentColor" />{label}</p>
+        {label && <p className={feature.label}><Heart size={16} aria-hidden="true" fill="currentColor" />{label}</p>}
         <h1>{heading}</h1>
-        <p className={feature.lead}>{lead}</p>
-        <div className={feature.actions}>{actions}</div>
+        {lead && <p className={feature.lead}>{lead}</p>}
+        {actions && <div className={feature.actions}>{actions}</div>}
       </div>
       {children}
       <p className={feature.byline}>

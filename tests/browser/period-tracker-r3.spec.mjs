@@ -20,7 +20,7 @@ test("Guide 2 R4 renders the query-focused article and its matching structured d
   await dismissPrivacy(page);
   const main = page.locator("main");
   await expect(main.getByRole("heading", { level: 1 })).toHaveText("Period Tracker for Men");
-  await expect(page).toHaveTitle(/Period Tracker for Men.*Boyfriends & Husbands.*MoodMap/);
+  await expect(page).toHaveTitle("Free Period Tracker for Men | MoodMap");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", `https://moodmap-app.com${path}`);
   await expect(main.locator("header time")).toHaveAttribute("datetime", "2026-12-23");
   await expectIntroLinks(page);
@@ -30,9 +30,18 @@ test("Guide 2 R4 renders the query-focused article and its matching structured d
   }
   await expect(main.locator("#update-a-date")).toBeVisible();
   await expect(main.locator("#free-premium ul").first()).toContainText("Hormones");
-  await expect(main.locator("#free-premium ul").last()).toContainText("Cycle and Risk alerts");
-  await expect(main.locator("#examples h2")).toContainText("Day 8");
-  await expect(main.locator("#examples strong")).toHaveText(["Hormones", "Daily Brief", "Your Move"]);
+  const comparison = main.locator("#free-premium details");
+  await comparison.locator("summary").click();
+  await expect(comparison.locator("ul").last()).toBeVisible();
+  await expect(comparison.locator("ul").last()).toContainText("Cycle and Risk alerts");
+  await expect(main.locator("#examples h2")).toHaveText("What does a free daily Move look like?");
+  await expect(main.locator("#examples h3")).toHaveText(["Day 27 · A quieter date", "Day 8 · The photo she wanted down"]);
+  await expect(main.locator("#date-at-home")).toContainText("Free Move · Bring the date home.");
+  await expect(main.locator("#date-at-home")).toContainText("WHY");
+  await expect(main.locator("#examples")).not.toContainText("Premium");
+  await expect(main.locator("#daily-guidance fieldset")).toHaveCount(1);
+  await expect(main.locator("#free-premium")).toContainText("Remember for next PMS");
+  await expect(main.locator("#free-premium")).toContainText("Remember for next time");
   await expect(main.locator('#examples a[href="#ref-7"]')).toHaveCount(0);
   await expect(main.locator('#sample-chocolate a[href="#ref-7"]')).toHaveCount(1);
   await expect(main.locator("#ref-7")).toContainText("Tucker");
@@ -69,6 +78,11 @@ test("Preview switches by keyboard without sharing or saving the selection", asy
   await page.getByRole("button", { name: "Allow analytics", exact: true }).click();
   await expect.poll(() => events(analyticsCalls, "page_view").length).toBe(1);
   await expectIntroLinks(page);
+  const dateBounds = await page.locator("#date-at-home").boundingBox();
+  const firstStore = await page.locator(intro + " a").first().boundingBox();
+  expect(dateBounds.y + dateBounds.height).toBeLessThanOrEqual(560);
+  expect(firstStore.y).toBeGreaterThan(dateBounds.y + dateBounds.height);
+  expect(firstStore.y + firstStore.height).toBeLessThanOrEqual(660);
   const preview = page.getByRole("group", { name: "Explore three example days in MoodMap" });
   const controls = preview.getByRole("radio");
   await expect(controls).toHaveCount(3);
@@ -77,6 +91,7 @@ test("Preview switches by keyboard without sharing or saving the selection", asy
     url: location.href, local: { ...localStorage }, session: { ...sessionStorage }, cookies: document.cookie,
     events: window.dataLayer.filter((item) => item[0] === "event").map((item) => item[1]),
   }));
+  await preview.scrollIntoViewIfNeeded();
   const before = await snapshot();
   const requests = [];
   page.on("request", (request) => {

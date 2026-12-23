@@ -139,7 +139,9 @@
 }
 
 
-.sciencePage .counts { margin-block: 1.5rem; }
+.sciencePage .counts { margin-block: 1rem; }
+.sciencePage .exampleLabel { font-size: .93rem; line-height: 1.5; font-weight: 650; }
+.sciencePage > article > header { align-items: start; }
 .counts > div { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem; align-items: baseline; padding: 1.1rem 0; border-top: 1px solid var(--guide-line); }
 .counts dt { display: flex; gap: .7rem; align-items: center; font-weight: 700; font-size: 1rem; line-height: 1.2; }
 .counts dt span {
@@ -150,15 +152,6 @@
 .counts div:nth-child(2) dt span { background: var(--follicular); }
 .counts div:last-child dt span { background: var(--luteal); }
 .counts dd { margin: 0; color: var(--guide-muted); font-size: 1rem; line-height: 1.6; }
-.sciencePage .earlyProduct { border-radius: 18px; background: var(--ivory); padding: clamp(1rem, 3vw, 1.8rem); border: 1px solid var(--guide-line); }
-.sciencePage .earlyProduct h3 { font-size: 1.35rem; letter-spacing: -.04em; }
-.sciencePage .earlyProduct p { font-size: 1rem; line-height: 1.55; margin: .5rem 0; }
-.sciencePage .earlyProduct > a { font-size: .96rem; font-weight: 670; }
-.sciencePage [data-guide-body] .earlyProduct [data-mm-placement] { background: transparent; margin: 1rem 0 0; padding: 0; }
-.sciencePage [data-guide-body] .earlyProduct [data-mm-placement] a { background: var(--guide-ink); color: white; border: none; }
-.sciencePage [data-guide-body] .earlyProduct [data-mm-placement] a:hover { background: #2e4448; }
-.sciencePage [data-guide-body] .earlyProduct [data-mm-placement] a:focus-visible { outline-color: var(--guide-accent); }
-.sciencePage [data-guide-body] .earlyProduct [data-mm-placement] p { font-family: inherit; font-style: normal; font-size: .82rem; letter-spacing: 0; line-height: 1.5; margin: .6rem 0 0; max-width: none; }
 .sciencePage .windowCard, .sciencePage .figure { border-radius: 14px; }
 .sciencePage .windowHeading { text-wrap: balance; letter-spacing: -.04em; }
 .sciencePage .windowHeading:target { text-decoration: underline; text-decoration-color: #dc7159; text-underline-offset: .18em; }
@@ -179,5 +172,22 @@
 .sciencePage .response .preview:hover { text-decoration: underline; }
 .sciencePage .dataDetails summary { color: #98351e; cursor: pointer; }
 @media (max-width: 42rem) {
-  .counts > div { grid-template-columns: minmax(0,1fr); gap: .6rem; }
+  .sciencePage > article > header { gap: 1rem; padding-bottom: .9rem; }
+  .sciencePage > article > header + div { padding-top: 1rem; gap: 1rem; }
+  .sciencePage [data-guide-progress] { padding-bottom: .7rem; }
+  .sciencePage [data-guide-progress] a { padding-block: .25rem; line-height: 1.2; }
+  .sciencePage [data-guide-progress] > p { margin-bottom: .3rem; }
+  .sciencePage [data-guide-body] section:first-child { margin-block: 0 1rem; }
+  .sciencePage [data-guide-body] section:nth-child(2) { margin-top: 1rem; padding-top: 1rem; }
+  .sciencePage .counts { margin-block: .7rem 0; }
+  .sciencePage [data-guide-body] .exampleLabel { margin-block: .56rem; }
+  .sciencePage .timeline { margin-top: .56rem; }
+  .counts > div { display: block; padding-block: .6rem; line-height: 1.4; font-size: .95rem; }
+  .counts dt { display: inline; }
+  .counts dt span { float: left; margin-right: .6rem; }
+  .counts dd { display: inline; font-size: .95rem; line-height: 1.5; }
+  .counts dd::before { content: " · "; }
+}
+@media (min-width: 23rem) and (max-width: 42rem) {
+  .sciencePage [data-guide-progress] ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
