@@ -1,11 +1,13 @@
-import Image from "next/image";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import Link from "next/link";
 import { ArrowRight, Bell, CloudMoon, NotebookPen } from "lucide-react";
+import PmsChoice from "./PmsChoice";
 import StoreButtons from "./StoreButtons";
 import styles from "./PmsExamples.module.css";
 
 // English excerpts from pmsActionCopy.en.situations across several PMS days.
-// Illustrations are static exports of the matching PmsSceneArt drawings.
+// Each illustration is the corresponding PmsSceneArt drawing.
 const examples = [
   {
     "label": "Too much noise",
@@ -85,6 +87,13 @@ function SceneText({ scene, field }) {
   );
 }
 
+// Inline only the six checked-in drawings at build time so their parts can move
+// independently. The paths come from the static examples above, never user input.
+function SceneArt({ art }) {
+  const svg = readFileSync(join(process.cwd(), "public/pms", art + ".svg"), "utf8");
+  return <span className={styles.art} aria-hidden="true" dangerouslySetInnerHTML={{ __html: svg }} />;
+}
+
 export default function PmsExamples({ id, path }) {
   return (
     <section className={styles.demo} id={id} aria-labelledby="pms-title">
@@ -96,12 +105,9 @@ export default function PmsExamples({ id, path }) {
         <legend className="sr-only">Choose a PMS situation</legend>
         <div className={styles.options} data-mm-exposure="guide-examples">
           {examples.map((scene, index) => (
-            <label key={scene.art}>
-              <input type="radio" name="pms-situation" value={scene.art} defaultChecked={index === 0}
-                aria-controls={`pms-scene-${scene.art}`} />
-              <Image src={`/pms/${scene.art}.svg`} alt="" width={72} height={72} unoptimized loading="eager" />
+            <PmsChoice key={scene.art} art={scene.art} initial={index === 0} icon={<SceneArt art={scene.art} />}>
               <SceneText scene={scene} field="label" />
-            </label>
+            </PmsChoice>
           ))}
         </div>
         <div className={styles.scenes} aria-live="polite">

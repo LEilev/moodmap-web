@@ -24,13 +24,16 @@
 <g>
 <circle cx="72" cy="59" r="62" fill="url(#pmsbagpool)">
 </circle>
+<g data-part="bag">
 <g transform="rotate(8 66 90)">
 <path d="M25 56 56 45l36 6 17 67-84-4Z" fill="#1f5666">
 </path>
+<g data-part="packs">
 <rect x="63" y="27" width="44" height="58" rx="6" ry="6" fill="#ff9b8b" transform="rotate(12 84 58)">
 </rect>
 <rect x="40" y="35" width="40" height="53" rx="6" ry="6" fill="#eb6a86" transform="rotate(-9 60 62)">
 </rect>
+</g>
 <path d="M26 56h68l-4 72H21Z" fill="url(#pmsbagshine)">
 </path>
 <path d="M94 56l9-5 10 70-23 7Z" fill="#c57654">
@@ -41,6 +44,7 @@
 </path>
 <path d="M58 110c-18-9-6-17 0-10 6-7 18 1 0 10" fill="#d45359">
 </path>
+</g>
 </g>
 </g>
 <path d="m29 21 1.5 6 5 1.5-5 1.5-1.5 6-1.5-6-5-1.5 5-1.5ZM118 54l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="#ffdeae">

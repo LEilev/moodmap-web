@@ -24,6 +24,7 @@
 <g>
 <circle cx="67" cy="61" r="65" fill="url(#pmsaudiopool)">
 </circle>
+<g data-part="headphones">
 <g transform="rotate(14 64 78)">
 <path d="M20 93V62C20 1 110 1 110 62v31" stroke="#101c36" stroke-width="16" fill="none">
 </path>
@@ -51,8 +52,9 @@
 <rect x="14" y="84" width="3" height="14" rx="2" ry="2" fill="#fff4be">
 </rect>
 </g>
-<path d="M57 80v12m8-23v33m8-26v20" fill="none" stroke="#ffd6ac" stroke-linecap="round" stroke-width="3.8">
+<path data-part="sound" d="M57 80v12m8-23v33m8-26v20" fill="none" stroke="#ffd6ac" stroke-linecap="round" stroke-width="3.8">
 </path>
+</g>
 </g>
 </g>
 <path d="m29 21 1.5 6 5 1.5-5 1.5-1.5 6-1.5-6-5-1.5 5-1.5ZM118 54l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="#ffdeae">

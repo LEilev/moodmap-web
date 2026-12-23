@@ -82,7 +82,95 @@
   box-shadow: inset 0 0 0 1px #b33f29;
 }
 .options label:focus-within { outline: 3px solid #13687c; outline-offset: 3px; }
-.options img { display: block; width: clamp(3.6rem, 6vw, 4.5rem); height: auto; aspect-ratio: 1; }
+.art { display: block; width: clamp(3.6rem, 6vw, 4.5rem); aspect-ratio: 1; pointer-events: none; }
+.art svg { display: block; width: 100%; height: 100%; }
+
+/* All distances inside the drawings use the 132 × 144 SVG viewBox.
+   Keep the shadows, labels and the radio hit areas still. */
+@media (prefers-reduced-motion: no-preference) {
+  .art { transition: transform 100ms ease-out; }
+  .options label:active .art { transform: scale(.94); }
+  .options [data-play] input:checked + .art {
+    & [data-part] {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation-duration: 540ms;
+      animation-timing-function: ease-in-out;
+    }
+    & [data-part="headphones"] { animation-name: groove; }
+    & [data-part="sound"] { animation-name: levels; }
+    & [data-part="tub"] { animation-name: settle; transform-origin: bottom; }
+    & [data-part="toys"] { animation-name: bob; }
+    & [data-part="bubble"] { animation-name: bubble; }
+    & [data-part="bubble"]:nth-child(2) { animation-delay: 55ms; }
+    & [data-part="bubble"]:nth-child(3) { animation-delay: 95ms; }
+    & [data-part="phone"] { animation-name: buzz; animation-duration: 360ms; }
+    & [data-part="message"] { animation-name: pop; transform-origin: 22% 85%; }
+    & [data-part="bowl"] { animation-name: settle; transform-origin: bottom; }
+    & [data-part="chopsticks"] { animation-name: stir; transform-origin: bottom left; }
+    & [data-part="steam"] { animation-name: steam; }
+    & [data-part="heart"] { animation-name: heartbeat; animation-duration: 620ms; }
+    & [data-part="bag"] { animation-name: swing; transform-origin: 50% 32%; }
+    & [data-part="packs"] { animation-name: bob; animation-delay: 55ms; }
+  }
+}
+
+@keyframes groove {
+  22% { transform: translateY(-8px) rotate(-16deg); }
+  47% { transform: translateY(-3px) rotate(8deg); }
+  72% { transform: translateY(-4px) rotate(-5deg); }
+}
+@keyframes levels {
+  15%, 55% { transform: scaleY(.4); }
+  34%, 74% { transform: scaleY(1.35); }
+}
+@keyframes settle {
+  18% { transform: scale(1.04,.94); }
+  46% { transform: translateY(-5px) scale(.98,1.035); }
+  72% { transform: scale(1.02,.98); }
+}
+@keyframes bob {
+  32% { transform: translateY(-12px) rotate(5deg); }
+  65% { transform: translateY(3px) rotate(-2deg); }
+}
+@keyframes bubble {
+  0% { transform: translateY(15px) scale(.5); }
+  55% { transform: translate(-4px,-18px) scale(1.35); opacity: 1; }
+  69% { transform: translate(-3px,-23px) scale(1.65); opacity: 0; }
+  70% { transform: translateY(8px) scale(.4); opacity: 0; }
+}
+@keyframes buzz {
+  14%, 49% { transform: translateX(-3px) rotate(-5deg); }
+  30%, 65% { transform: translateX(3px) rotate(6deg); }
+  82% { transform: rotate(-2deg); }
+}
+@keyframes pop {
+  14% { transform: scale(.72); }
+  43% { transform: translateY(-7px) scale(1.21); }
+  70% { transform: scale(.96); }
+}
+@keyframes stir {
+  32% { transform: rotate(-24deg); }
+  64% { transform: rotate(6deg); }
+}
+@keyframes steam {
+  0% { transform: translateY(10px); }
+  25% { opacity: 1; }
+  68% { transform: translate(4px,-15px); opacity: 0; }
+  69% { transform: translateY(6px); opacity: 0; }
+}
+@keyframes heartbeat {
+  19% { transform: translateY(-4px) scale(1.17); }
+  38% { transform: scale(.96); }
+  56% { transform: translateY(-2px) scale(1.11); }
+  79% { transform: scale(.99); }
+}
+@keyframes swing {
+  25% { transform: translateY(-11px) rotate(-14deg); }
+  52% { transform: translateY(-5px) rotate(7deg); }
+  76% { transform: rotate(-3deg); }
+}
+
 .scene, .memory {
   background: var(--ivory);
   border-radius: 1.3rem;
@@ -188,7 +276,7 @@
   .heading span { display: none; }
   .options { gap: .45rem; grid-template-columns: repeat(3,minmax(0,1fr)); }
   .options label { padding: .375rem .05rem .55rem; gap: .2rem; font-size: clamp(.75rem,3.45vw,.94rem); border-radius: .85rem; }
-  .options img { width: 3rem; }
+  .art { width: 3rem; }
   .scene { padding: .875rem 1.15rem .125rem; margin-top: .75rem; }
   .eyebrow { font-size: .69rem; }
   .tip { margin: .85rem 0 .75rem; padding-left: .8rem; }

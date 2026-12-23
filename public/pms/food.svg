@@ -24,11 +24,12 @@
 <g>
 <circle cx="66" cy="54" r="63" fill="url(#pmsfoodpool)">
 </circle>
-<g fill="none" stroke-linecap="round" stroke="#ffe2c3" stroke-width="3">
+<g data-part="steam" fill="none" stroke-linecap="round" stroke="#ffe2c3" stroke-width="3">
 <path d="M42 49c6-6-9-11-1-21M60 41c8-9-10-13-1-25M78 42c8-9-6-10 0-18">
 </path>
 </g>
-<path d="M86 66l24-45m-18 46 26-35" fill="none" stroke="#fdc08a" stroke-width="4.3" stroke-linecap="round">
+<g data-part="bowl">
+<path data-part="chopsticks" d="M86 66l24-45m-18 46 26-35" fill="none" stroke="#fdc08a" stroke-width="4.3" stroke-linecap="round">
 </path>
 <rect x="43" y="114" width="46" height="14" rx="5" ry="5" fill="#498b91">
 </rect>
@@ -52,6 +53,7 @@
 </path>
 <path d="M23 82q4 19 21 27" stroke="#d3ffed" stroke-width="3" stroke-linecap="round" opacity="0.4" fill="none">
 </path>
+</g>
 </g>
 <path d="m29 21 1.5 6 5 1.5-5 1.5-1.5 6-1.5-6-5-1.5 5-1.5ZM118 54l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="#ffdeae">
 </path>

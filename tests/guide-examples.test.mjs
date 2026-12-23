@@ -35,10 +35,14 @@ test("The six PMS examples offer distinct situations, explanations and note draf
     assert.equal(new Set(scenes.map(scene => scene[key])).size, scenes.length, key);
   }
   assert.doesNotMatch(pms, /["']use client["']|<(?:form|textarea)\b|<input(?! type="radio")|\bon(?:Click|Toggle|Input)=|\b(?:localStorage|sessionStorage|fetch|sendBeacon|dataLayer|gtag)\b/);
+  const choice = read("components/PmsChoice.js");
+  assert.match(choice, /<input type="radio" name="pms-situation"/);
+  assert.doesNotMatch(choice, /\b(?:localStorage|sessionStorage|fetch|sendBeacon|dataLayer|gtag)\b/);
   for (const { art } of scenes) {
     const svg = readFileSync(new URL(`../public/pms/${art}.svg`, import.meta.url), "utf8");
     assert.match(svg, /^<svg .*viewBox="0 0 132 144"/);
-    assert.doesNotMatch(svg, /<script|href=|onload=/i);
+    assert.match(svg, /data-part=/);
+    assert.doesNotMatch(svg, /<(?:script|style|foreignObject|image|use|animate\w*|set)\b|\b(?:href|on\w+)\s*=|url\((?!#)/i);
   }
   assert.match(guide("support-partner-during-pms"), /<PmsExamples\b[^>]*id="pms-examples"/);
   for (const page of [read("app/page.js"), read("app/pro/page.js"), guide("period-tracking-for-men"), guide("menstrual-cycle-phases-for-partners")]) {

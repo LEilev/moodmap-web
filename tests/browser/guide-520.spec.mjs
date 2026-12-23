@@ -30,6 +30,46 @@ test("Homepage opens all six choices, the first complete tip and both stores on 
   await expectPageGeometry(page);
 });
 
+test("each PMS icon animates on activation, replays and respects reduced motion", async ({ page }, testInfo) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.addInitScript(() => {
+    window.pmsStarts = new Set();
+    document.addEventListener("animationstart", event => {
+      const svg = event.target.closest("#pms-examples label svg");
+      if (svg) window.pmsStarts.add(svg.closest("label").control.value);
+    });
+  });
+  await page.goto(pmsPath);
+  await dismissPrivacy(page);
+  const demo = page.locator("#pms-examples");
+  const radios = demo.getByRole("radio");
+  const starts = () => page.evaluate(() => [...window.pmsStarts]);
+  const running = () => demo.locator("label svg").evaluateAll(icons =>
+    icons.flatMap(icon => icon.getAnimations({ subtree: true })).filter(animation => animation.playState === "running").length
+  );
+  await expect(demo.locator("label svg")).toHaveCount(6);
+  expect(await starts()).toEqual([]);
+  const activate = radio => testInfo.project.use.hasTouch ? radio.tap() : radio.click();
+  for (const radio of await radios.all()) {
+    await activate(radio);
+    await expect(demo.locator("[data-scene]:visible")).toHaveAttribute("id", await radio.getAttribute("aria-controls"));
+    await expect.poll(starts).toContain(await radio.getAttribute("value"));
+  }
+  await expect.poll(running).toBe(0);
+  await page.evaluate(() => window.pmsStarts.clear());
+  await activate(radios.last());
+  await expect.poll(starts).toEqual(["bag"]);
+  await radios.last().press("ArrowLeft");
+  await expect(radios.nth(4)).toBeChecked();
+  await expect.poll(starts).toContain("heart");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await activate(radios.first());
+  await expect(radios.first()).toBeChecked();
+  expect(await starts()).not.toContain("audio");
+  expect(await running()).toBe(0);
+});
+
 test.describe("PMS support on a small touch screen", () => {
   test.use({ hasTouch: true, viewport: { width: 320, height: 800 } });
 

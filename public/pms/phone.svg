@@ -24,6 +24,7 @@
 <g>
 <circle cx="76" cy="44" r="63" fill="url(#pmsphonepool)">
 </circle>
+<g data-part="phone">
 <g transform="rotate(-10 64 72)">
 <rect x="33" y="17" width="63" height="111" rx="13" ry="13" fill="#0a2036">
 </rect>
@@ -42,6 +43,8 @@
 <path d="M42 81h30m-30 7h19" stroke="#d5fff4" stroke-width="3" opacity="0.6" stroke-linecap="round">
 </path>
 </g>
+</g>
+<g data-part="message">
 <g transform="rotate(6 90 51)">
 <path fill="#b95a57" d="M68 33h34q11 0 11 11v20q0 10-10 10H82L68 84V74q-11 0-11-11V44q0-11 11-11Z">
 </path>
@@ -49,6 +52,7 @@
 </path>
 <path d="M85 63C80 59 71 53 71 46c0-7 9-11 14-4 5-7 14-3 14 4 0 7-9 13-14 17" fill="#de525b">
 </path>
+</g>
 </g>
 </g>
 <path d="m29 21 1.5 6 5 1.5-5 1.5-1.5 6-1.5-6-5-1.5 5-1.5ZM118 54l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z" fill="#ffdeae">
