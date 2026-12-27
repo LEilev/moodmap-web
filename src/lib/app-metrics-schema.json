@@ -175,7 +175,11 @@
     "mm_theme_changed",
     "mm_high_contrast_changed",
     "mm_optin_day",
-    "mm_early_funnel"
+    "mm_early_funnel",
+    "mm_paywall_price_result",
+    "mm_first_paywall_price_result",
+    "mm_first_paywall_cta_result",
+    "mm_billing_wait_extended"
   ],
   "source": [
     "none",
@@ -207,7 +211,10 @@
     "foreground",
     "checkout",
     "manual",
-    "other"
+    "other",
+    "automatic",
+    "reconnect",
+    "account"
   ],
   "plan": [
     "none",
@@ -503,6 +510,17 @@
     "cta_visible",
     "tap",
     "dispatch",
-    "unlock"
+    "unlock",
+    "offer_timeout",
+    "offer_mapping",
+    "preflight",
+    "direct",
+    "auto_recovered",
+    "late_recovered",
+    "manual_recovered",
+    "reconnect_recovered",
+    "foreground_recovered",
+    "closed_loading",
+    "closed_unpriced"
   ]
 }
