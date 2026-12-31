@@ -97,6 +97,9 @@ test("unexpected fields, identifiers, dates, content, invalid counts and out-of-
       null, [], { extra: false }, { n: 0 }, { n: "1" }, { n: 1.5 }, { n: -2 }, { n: 51 },
       { n: true }, { user_id: "test" }, { request_id: "abc" }, { content_id: "daily.pms.9" },
       { text: "test" }, { cycle_day: 3 }, { date: "2026-01-01" }, { source: "__proto__" },
+      { event: "mm_analytics_declined" }, { event: "mm_analytics_disabled" },
+      { screen_text: "private" }, { note: "private" }, { question_id: "private" },
+      { x: 34, y: 192 }, { timestamp: 123456 }, { session_id: "example" },
       { event: "unregistered" }, { source: "risk|another" }, { detail: "arbitrary-text" },
       { plan: { id: "yearly" } }, { age: "2026-12-19" },
     ].map(change => ({ ...entry, rows: [row, !change || Array.isArray(change) ? change : { ...row, ...change }] })),
@@ -222,4 +225,59 @@ test("R3 accepts old records and bounded future releases, including UTC retentio
     assert.equal((await ingestAppMetrics(payload({ ...next, rows: [bad] }), { redis, env, now })).status, 400);
   }
   assert.equal(redis.writes.length, 1);
+});
+
+test("reports keep legacy counts alongside bounded interactions across app versions", async () => {
+  const redis = stub();
+  const controls = [
+    ["mm_navigation_tab_tapped", "today"],
+    ["mm_command_deck_tab_reselected", "deck"],
+    ["mm_deck_jump_tapped", "deck"],
+    ["mm_locked_surface_pressed", "deck"],
+    ["mm_why_visible", "why"],
+    ["mm_why_scrolled", "why"],
+    ["mm_why_end_reached", "why"],
+    ["mm_why_closed", "why", "end_reached"],
+    ["mm_why_duration", "why", "less_10s"],
+    ["mm_calendar_month_arrow", "calendar"],
+    ["mm_calendar_month_swiped", "calendar"],
+    ["mm_calendar_cell_tapped", "calendar"],
+    ["mm_calendar_today_tapped", "calendar"],
+    ["mm_calendar_symbols_toggled", "calendar"],
+    ["mm_calendar_overview_toggled", "calendar"],
+    ["mm_calendar_about_toggled", "calendar"],
+    ["mm_feature_reached", "why"],
+    ["mm_repeat_tap", "deck", "jumpto"],
+    ["mm_repeat_tap", "deck", "locked_surface"],
+    ["mm_settings_legal_link_tapped", "settings", "privacy"],
+    ["mm_settings_legal_link_tapped", "settings", "terms"],
+    ["mm_settings_legal_link_tapped", "settings", "eula"],
+  ].map(([event, source, detail = "none"]) => ({
+    event, source, detail, plan: "none", age: "unknown", n: 2,
+  }));
+  const legacy = { ...entry, rows: [row, { ...row, event: "mm_calendar_date_selected" }] };
+  const current = { ...entry, version: "5.2.1", batch: "ab".repeat(16), rows: controls };
+  const expected = [];
+  for (const packet of [legacy, current]) {
+    assert.equal((await ingestAppMetrics(payload(packet), { redis, env, now })).status, 204);
+    const { keys, args } = redis.writes.at(-1);
+    const day = redis.results.get(keys[0]) ?? {};
+    for (let i = 4; i < args.length; i += 2) day[args[i]] = args[i + 1];
+    redis.results.set(keys[0], day);
+    const { platform, version, build } = packet;
+    for (const count of packet.rows) expected.push({ date: "2026-12-19", platform, version, build, ...count });
+  }
+  const response = await reportAppMetrics(report("?days=1"), { redis, env, now });
+  assert.equal(response.status, 200);
+  const counts = (await response.json()).rows;
+  assert.equal(counts.length, expected.length);
+  assert.deepEqual(new Set(counts), new Set(expected));
+  for (const unsafe of [
+    { detail: "2026-12-19" }, { detail: "12345ms" }, { source: "selected_day_21" },
+    { content_id: "example" }, { note_text: "example" }, { scroll_offset: 42 },
+  ]) {
+    const rows = [controls[0], { ...controls[11], ...unsafe }];
+    assert.equal((await ingestAppMetrics(payload({ ...current, rows }), { redis, env, now })).status, 400);
+  }
+  assert.equal(redis.writes.length, 2);
 });

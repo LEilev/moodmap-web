@@ -179,7 +179,25 @@
     "mm_paywall_price_result",
     "mm_first_paywall_price_result",
     "mm_first_paywall_cta_result",
-    "mm_billing_wait_extended"
+    "mm_billing_wait_extended",
+    "mm_navigation_tab_tapped",
+    "mm_command_deck_tab_reselected",
+    "mm_deck_jump_tapped",
+    "mm_locked_surface_pressed",
+    "mm_why_visible",
+    "mm_why_scrolled",
+    "mm_why_end_reached",
+    "mm_why_closed",
+    "mm_why_duration",
+    "mm_calendar_month_arrow",
+    "mm_calendar_month_swiped",
+    "mm_calendar_cell_tapped",
+    "mm_calendar_today_tapped",
+    "mm_calendar_symbols_toggled",
+    "mm_calendar_overview_toggled",
+    "mm_calendar_about_toggled",
+    "mm_feature_reached",
+    "mm_repeat_tap"
   ],
   "source": [
     "none",
@@ -521,6 +539,12 @@
     "reconnect_recovered",
     "foreground_recovered",
     "closed_loading",
-    "closed_unpriced"
+    "closed_unpriced",
+    "privacy",
+    "terms",
+    "eula",
+    "end_reached",
+    "jumpto",
+    "locked_surface"
   ]
 }

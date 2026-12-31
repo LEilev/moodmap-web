@@ -4,6 +4,7 @@ import React, { act } from "react";
 import { cleanup, fireEvent, render } from "@testing-library/react";
 import { installDom } from "./helpers/dom.mjs";
 import { loadJsx } from "./helpers/load-jsx.mjs";
+import appMetricsSchema from "../src/lib/app-metrics-schema.json" with { type: "json" };
 
 const { default: PrivacyPolicyPage } = await loadJsx("src/app/privacy-policy/page.js");
 let dom;
@@ -21,6 +22,16 @@ function expectActive(container, id) {
     assert.equal(link.classList.contains("bg-white/10"), active);
   }
 }
+
+test("the app usage section lists the current server vocabulary, including older counters, exactly once", () => {
+  const { container } = render(React.createElement(PrivacyPolicyPage));
+  const section = container.querySelector("#section1");
+  assert.ok(section.querySelector("#app-usage"));
+  const names = Array.from(section.querySelectorAll("details li code"), node => node.textContent);
+  assert.deepEqual(names, [...new Set(appMetricsSchema.event)].sort());
+  assert.ok(names.includes("mm_calendar_date_selected"));
+  assert.ok(names.includes("mm_paywall_price_result"));
+});
 
 test("privacy contents release old DOM and bind fresh mobile and desktop links on a return visit", (t) => {
   const observers = [];

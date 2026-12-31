@@ -2,6 +2,7 @@
 import Link from "next/link";
 import pageStyles from "../../components/EditorialPage.module.css";
 import { PRODUCT, CONTENT_UPDATES, displayDate } from "../../lib/product";
+import appMetricsSchema from "../../lib/app-metrics-schema.json";
 import PrivacyPolicyContents from "../../components/PrivacyPolicyContents";
 import { pageMetadata } from "../seo";
 import {
@@ -211,11 +212,26 @@ export default function PrivacyPolicyPage() {
             </ul>
             <h3 id="app-usage" className="mt-4 scroll-mt-32 text-base font-semibold">Optional app usage sharing</h3>
             <p className="mt-2 text-sm leading-relaxed">
-              <strong>Sharing is off by default.</strong> With your consent,
-              MoodMap counts how people use features, return to the app, interact
-              with notifications and reach each step of a purchase. We use the
-              counts to improve the app and find problems. You can decline and
-              still use the app and buy Premium.
+              <strong>Sharing is off by default.</strong> MoodMap starts
+              counting app usage only after you choose to share. If you decline,
+              the app remembers your choice on your phone and sends no usage
+              report about that choice. You can still use the app and buy Premium.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              With your permission, we use counts to find confusing controls,
+              fix errors and understand which features people use. The app can
+              count screen visits, swipes, interactions with notifications and
+              steps in a purchase.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              If you opt in under the updated sharing notice, the app can also
+              count taps on selected controls, including calendar buttons,
+              taps on an already selected tab and repeated taps within one
+              second. It can count when the end of a WHY explanation appears
+              and report how long the explanation was open in broad time ranges.
+              We do not record your screen, tap coordinates or keystrokes.
+              If you opted in under an earlier notice, updating the app alone
+              does not enable these additional counts.
             </p>
             <p className="mt-2 text-sm leading-relaxed">
               Counts can indicate which screen led to an offer, the plan selected,
@@ -230,8 +246,9 @@ export default function PrivacyPolicyPage() {
             <p className="mt-2 text-sm leading-relaxed">
               These counts exclude IP addresses, user and device IDs, RevenueCat
               customer IDs, transaction IDs, receipts, cycle data, reading IDs,
-              note and reminder text, search terms, questions and notification
-              text. We do not sell your data or use these reports for advertising.
+              selected dates, note and reminder text, search terms, questions
+              and notification text. We do not sell your data or use these
+              reports for advertising.
             </p>
             <p className="mt-2 text-sm leading-relaxed">
               Your phone remembers your choice. With sharing on, it stores timing
@@ -242,127 +259,22 @@ export default function PrivacyPolicyPage() {
               totals for up to 90 days from receipt.
             </p>
             <details className="mt-3 text-sm leading-relaxed">
-              <summary className="cursor-pointer underline">All optional usage counters in the updated 5.1.1 app</summary>
-              <p>Each report contains a date bucket on the server, platform, app version, build,
-                counter name, source, plan, installation age range, detail category and count.
-                A random batch code prevents counting retries twice. The list below gives the
-                technical names of all counters allowed by this version. Older builds may differ.</p>
-              <ul className="mt-2 list-inside list-disc">
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_active_day</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_alerts_activate_pressed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_alerts_activation_result</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_alerts_dropdown_shown</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_alerts_entry_tapped</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_alerts_open_premium</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_alerts_warning_continue</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_alerts_warning_dismissed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_alerts_warning_shown</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_analytics_enabled</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_app_error</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_billing_access</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_billing_capability</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_billing_storage_failed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_calendar_open_day</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_checkout_delay</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_checkout_unresolved</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_command_deck_tab_changed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_command_deck_viewed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_day_swiped</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_deck_expanded</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_early_funnel</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_first_cta</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_first_dispatch</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_first_paywall</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_first_prices</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_first_today_visible</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_first_unlock</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_free_move_paywall_opened</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_free_move_why_opened</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_hormone_chart_viewed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notif_opened</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notification_landing_finished</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notifications_check_result</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notifications_check_started</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notifications_daily_result</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notifications_daily_toggled</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notifications_exact_alarm_settings_opened</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notifications_master_changed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notifications_module_master_toggled</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notifications_permission</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notifications_permission_prompt</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notifications_repaired</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notifications_route_viewed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notifications_setting_failed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notifications_sync_completed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notifications_sync_disabled</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notifications_sync_exception</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notifications_sync_failed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notifications_sync_started</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_notifications_system_settings_opened</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_onboarding_completed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_onboarding_live_read_revealed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_onboarding_state_viewed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_optin_day</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_access_prompt</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_after_notification</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_closed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_continue_free</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_cta_blocked</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_cta_ready</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_cta_tapped</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_cta_visible</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_delay</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_depth</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_exit_delay</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_exit_stage</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_offerings_failed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_offerings_loaded</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_plan_selected</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_position</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_pricing_failed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_pricing_loaded</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_requested</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_restore_tapped</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_retry_tapped</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_paywall_screen_viewed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_premium_activated</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_price_delay</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_purchase_blocked</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_purchase_cancelled</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_purchase_completed_no_access</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_purchase_failed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_purchase_sdk_result</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_purchase_started</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_purchase_succeeded</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_restore_completed_no_access</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_restore_failed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_restore_started</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_restore_succeeded</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_science_answer_action</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_science_opened</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_science_question_opened</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_science_search_started</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_science_source_result</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_sdk_delay</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_session_resumed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_session_started</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_settings_share_tapped</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_tab_selected</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_tap_after_notification</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_tap_depth</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_tap_position</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_today_visible</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_top_section_action</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_top_section_toggled</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_unlock_after_notification</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_unlock_depth</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_unlock_position</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_upgrade_blocked</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_upgrade_tapped</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_web_activation_failed</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_web_activation_pending</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_web_activation_started</code></li>
-                <li><code style={{ overflowWrap: "anywhere" }}>mm_web_activation_succeeded</code></li>
+              <summary className="cursor-pointer underline">Technical names of optional app usage counters</summary>
+              <p className="mt-2 text-sm leading-relaxed">
+                These are the counters our server accepts across app versions,
+                including older releases. Your version may use only some of them.
+                For example, <code>mm_calendar_date_selected</code> counts
+                selections without sending the selected date.
+              </p>
+              <p className="mt-2 text-sm leading-relaxed">
+                Each row in the report shows the date we received the counts
+                (UTC), platform, app version, build, counter name, source,
+                plan, installation age range, detail category and count.
+              </p>
+              <ul className="mt-2 list-disc list-inside text-sm leading-relaxed">
+                {[...appMetricsSchema.event].sort().map((name) => (
+                  <li key={name}><code style={{ overflowWrap: "anywhere" }}>{name}</code></li>
+                ))}
               </ul>
             </details>
             <p className="mt-2 text-sm leading-relaxed">
