@@ -239,7 +239,10 @@
     "mm_start_to_today",
     "mm_grant_to_today",
     "mm_activation_delay",
-    "mm_notification_purchase"
+    "mm_notification_purchase",
+    "mm_paywall_feedback",
+    "mm_channel_step",
+    "mm_moves_variant"
   ],
   "source": [
     "none",
@@ -306,7 +309,15 @@
     "nl",
     "sv",
     "da",
-    "unknown"
+    "unknown",
+    "channel_web",
+    "channel_tiktok",
+    "channel_instagram",
+    "channel_youtube",
+    "channel_search",
+    "channel_other",
+    "moves_a",
+    "moves_b"
   ],
   "plan": [
     "none",
@@ -678,6 +689,15 @@
     "why_no_layout",
     "eligible",
     "requested",
-    "active_on_return"
+    "active_on_return",
+    "feedback_shown",
+    "feedback_skipped",
+    "feedback_price",
+    "feedback_value",
+    "feedback_later",
+    "feedback_subscription",
+    "feedback_partner",
+    "feedback_technical",
+    "exposed"
   ]
 }

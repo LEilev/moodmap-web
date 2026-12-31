@@ -76,7 +76,18 @@ const offerLevels = ['none','tabs','any_move','free','why_button','why','end_rea
 const latency = ['less_250ms','less_1s','less_3s','less_10s','less_30s','longer'];
 const group = [weekSlots,entryParts];
 const single = details => [['none'],details];
+const channels = ['channel_web','channel_tiktok','channel_instagram','channel_youtube','channel_search','channel_other'];
+const placements = ['moves_a','moves_b'];
+const answers = ['feedback_shown','feedback_skipped','feedback_price','feedback_value','feedback_later',
+  'feedback_subscription','feedback_partner','feedback_technical'];
+const steps = ['free','why','ready','tap','paid'];
+const decisionDimensions = {
+  mm_paywall_feedback:single(answers),
+  mm_channel_step:[channels,['opened',...steps]],
+  mm_moves_variant:[placements,['exposed',...steps]],
+};
 const r3Dimensions = {
+  ...decisionDimensions,
   mm_entry:group, mm_entry_d1:group, mm_entry_d3:group, mm_entry_d7:group, mm_entry_d30:group,
   mm_entry_lang:[weekSlots,appLanguages], mm_entry_lang_d7:[weekSlots,appLanguages],
   mm_language_step:[appLanguages,['setup','free','why','ready','tap','paid']],
@@ -90,8 +101,9 @@ const r3Dimensions = {
   mm_rating:single(['eligible','requested','unavailable','error','settings','returned']),
   mm_start_to_today:single(latency), mm_grant_to_today:single(latency), mm_activation_delay:single([...latency,'active_on_return']),
 };
-const restrictedSources = new Set([...weekSlots,...appLanguages]);
+const restrictedSources = new Set([...weekSlots,...appLanguages,...channels,...placements]);
 function r3Shape(event,source,plan,age,detail) {
+  if (!Object.hasOwn(decisionDimensions,event) && (answers.includes(detail) || detail==='exposed')) return false;
   if (!Object.hasOwn(r3Dimensions,event)) return !restrictedSources.has(source);
   const [origins,details] = r3Dimensions[event];
   return plan === 'none' && age === 'unknown' && origins.includes(source) && details.includes(detail);

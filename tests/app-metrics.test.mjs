@@ -321,3 +321,19 @@ test("521 groups are closed counters, language and entry week cannot be attached
     {event:"mm_session_started",source:"ko"},
   ]) assert.equal(await status(props),400);
 });
+
+test("Exit choices, link channels and placements permit only their own unlinked groups", async () => {
+  const redis=stub();
+  const base={...row,age:"unknown",plan:"none",source:"none",event:"mm_paywall_feedback",detail:"feedback_shown"};
+  const check=async props=>(await ingestAppMetrics(payload({...entry,rows:[{...base,...props}]}),{redis,env,now})).status;
+  for(const detail of ["shown","price","value","later","subscription","partner","technical","skipped"])
+    assert.equal(await check({detail:"feedback_"+detail}),204);
+  const arm={event:"mm_moves_variant",source:"moves_a",detail:"exposed"};
+  const channel={event:"mm_channel_step",source:"channel_tiktok",detail:"opened"};
+  for(const data of [arm,channel,{...arm,source:"moves_b",detail:"paid"},{...channel,detail:"free"}])
+    assert.equal(await check(data),204);
+  for(const data of [{age:"d0"},{source:"settings"},{plan:"yearly"},{note:"text"},{detail:"feedback_unknown"},
+    {event:"mm_active_day"},{...channel,source:"channel_user"},{...channel,detail:"exposed"},
+    {...arm,source:"channel_search"},{...arm,detail:"feedback_technical"},{...arm,plan:"monthly"}])
+    assert.equal(await check(data),400);
+});

@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Local reporting only. Never import this script into the web app.
 import { pathToFileURL } from "node:url";
+import { dashboard, monthlyCsv, feedbackLabels } from "./usage-dashboard.mjs";
 
 const endpoint = "https://moodmap-app.com/api/app-metrics/report";
 const DAY = 86_400_000;
@@ -9,12 +10,16 @@ const buildPattern = /^(?:unknown|\d{1,10}(?:\.\d{1,10}){0,2})$/;
 const eventPattern = /^mm_[a-z0-9_]{1,61}$/;
 const help = [
   "Bruk  node scripts/report-app-usage.mjs [--days 7] [--end ÅÅÅÅ-MM-DD]",
-  "      [--platform android|ios] [--build 167] [--all | --event mm_why_duration]",
+  "      [--platform android|ios] [--build 167] [--all | --event mm_why_duration | --dashboard | --monthly]",
   "Leser de siste 7 UTC-dagene som standard. Hele perioden må ligge innenfor de siste 90 dagene.",
   "--all viser alle registrerte tellere. --event gir dag, kilde, detalj, plan og installasjonsalder.",
   "Prøv --event mm_move_reach for synlighet eller --event mm_paywall_decision for utfallet ved lukking.",
   "--event mm_paywall_prior_use viser hva som var registrert før tilbudet åpnet.",
   "Bruk --days 60 uten --build for retur fordelt på tidlig produktbruk og appspråk.",
+  "--dashboard lager en privat HTML-rapport for 60 dager som standard. Lagre den utenfor nettstedet.",
+  "CMD  node scripts/report-app-usage.mjs --dashboard > \"%USERPROFILE%\\Downloads\\MoodMap.html\"",
+  "--monthly eksporterer bare summer for hele UTC-måneder fra inntil 90 dager. Bruk > for en lokal CSV.",
+  "En tom celle betyr at datagrunnlaget mangler. Retur følger startmåned og alle bygg per plattform.",
   "Nøkkelen leses bare fra miljøvariabelen MM_METRICS_REPORT_TOKEN.",
 ].join("\n");
 
@@ -25,16 +30,18 @@ function requireValid(ok, message = "Uventet svar fra rapporttjenesten. Ingen de
 
 function options(args, now) {
   const opts = Object.create(null);
+  const flags = ["--all", "--dashboard", "--monthly"];
   for (let i = 0; i < args.length; i++) {
     const name = args[i];
-    requireValid(["--days", "--end", "--platform", "--build", "--all", "--event"].includes(name)
+    requireValid(["--days", "--end", "--platform", "--build", "--event", ...flags].includes(name)
       && !(name in opts), help);
-    opts[name] = name === "--all" ? true : args[++i];
+    opts[name] = flags.includes(name) ? true : args[++i];
     requireValid(opts[name], help);
   }
+  requireValid([...flags, "--event"].filter(key => opts[key]).length <= 1, help);
   const today = day(now);
   const end = opts["--end"] ?? today;
-  const days = opts["--days"] ?? "7";
+  const days = opts["--days"] ?? (opts["--monthly"] ? "90" : opts["--dashboard"] ? "60" : "7");
   const last = Date.parse(end + "T00:00:00Z");
   requireValid(/^\d{4}-\d{2}-\d{2}$/.test(end) && Number.isFinite(last) && day(last) === end
     && /^(?:[1-9]|[1-8]\d|90)$/.test(days), help);
@@ -44,9 +51,13 @@ function options(args, now) {
   requireValid((!platform || ["android", "ios"].includes(platform))
     && (!build || (build.length <= 20 && buildPattern.test(build)))
     && (!event || (eventPattern.test(event) && !opts["--all"])), help);
-  return { first, last, today, platform, build, event, all: opts["--all"] };
+  return { first, last, today, platform, build, event, all: opts["--all"], html: opts["--dashboard"], monthly: opts["--monthly"] };
 }
 
+// Four supported BCP 47 locale strings contain punctuation/capital letters.
+// Only the corresponding R3 language dimensions allow those strings.
+const taggedLanguages = new Set(["pt-BR", "es-419", "zh-Hant", "zh-Hans"]);
+const plainCode = value => /^[a-z0-9_]{1,48}$/.test(value);
 function validRow(row, first, last) {
   if (!row || typeof row !== "object" || Object.keys(row).length !== 10) return false;
   const { date, platform, version, build, event, source, plan, age, detail, n } = row;
@@ -56,7 +67,9 @@ function validRow(row, first, last) {
     && ["android", "ios"].includes(platform) && /^\d{1,4}\.\d{1,4}\.\d{1,4}$/.test(version)
     && build.length <= 20 && buildPattern.test(build) && eventPattern.test(event)
     && ["none", "monthly", "yearly"].includes(plan)
-    && [source, age, detail].every(s => /^[a-z0-9_]{1,48}$/.test(s))
+    && plainCode(age)
+    && (plainCode(source) || (event === "mm_language_step" && taggedLanguages.has(source)))
+    && (plainCode(detail) || (["mm_entry_lang", "mm_entry_lang_d7"].includes(event) && taggedLanguages.has(detail)))
     && Number.isSafeInteger(n) && n > 0 && n <= 40_000_000;
 }
 
@@ -176,6 +189,9 @@ function purchaseSummary(lines, events, n, by, all) {
     describe("mm_paywall_decision", "Utvidet deling · kjent utfall ved lukking", decisions);
     if (all) by("Utfall per kilde og plan", "paywall_decision", ["source", "plan", "detail"]);
   }
+  describe("mm_paywall_feedback", "Frivillig svar ved lukking", feedbackLabels);
+  by("Godkjente kanaler", "channel_step");
+  by("Moves-varianter", "moves_variant");
   describe("mm_paywall_exit_stage", "Trinn ved lukking", exitStages);
   if (all) by("Trinn ved lukking per kilde", "paywall_exit_stage");
   describe("mm_paywall_no_tap_context", "Siste registrerte handling ved synlig knapp uten trykk", beforeExit);
@@ -257,13 +273,9 @@ function r3Summary(lines, events, n) {
 // A slot repeats after 112 days. An entry can arrive up to 24 hours late.
 // A return can arrive during its 24-hour interval or up to one day later.
 // Reconstruct only a seven-day group. Never join or infer individual users.
-function entrySummary(lines, selected, {first,last,today,build}) {
+function entryWeeks(selected, {first,last,today,build}) {
   const relevant=selected.filter(r=>/^mm_entry(?:_d(?:1|3|7|30)|_lang(?:_d7)?)?$/.test(r.event));
-  if (!relevant.length) return;
-  if (build) {
-    lines.push("Returgrupper krever alle bygg fordi appen kan oppdateres mellom besøk. Utelat --build for å se dem.");
-    return;
-  }
+  if (!relevant.length || build) return [];
   const weeks=Object.create(null);
   for (const r of relevant) {
     const offset=Number(r.event.match(/_d(\d+)$/)?.[1]||0);
@@ -280,12 +292,24 @@ function entrySummary(lines, selected, {first,last,today,build}) {
     series[offset]=(series[offset]||0)+r.n;
     group.totals.set(key,series);
   }
+  return Object.values(weeks).sort((a,b)=>a.start-b.start||a.platform.localeCompare(b.platform))
+    .map(group => ({
+      ...group,
+      settled: offset => group.start+(7+offset+2)*DAY<=Math.min(Date.parse(today+"T00:00:00Z"),last+DAY),
+    }));
+}
+
+function entrySummary(lines, selected, opts) {
+  if (!selected.some(row=>row.event.startsWith("mm_entry"))) return;
+  if (opts.build) {
+    lines.push("Returgrupper krever alle bygg fordi appen kan oppdateres mellom besøk. Utelat --build for å se dem.");
+    return;
+  }
   lines.push("", "Retur etter nytt samtykke i onboarding · alle bygg på samme plattform");
   lines.push("Første 30 min. Gruppene overlapper. D1 starter etter 24 timer. Kun hele startuker med avsluttet målevindu og opplastingsfrist.");
   lines.push("Andeler gjelder mottatte tellinger. Tapte sendinger og trukket samtykke kan gi lavere tall. Sammenhengen beviser ikke årsak.");
   let found=false;
-  for (const {start,platform,totals} of Object.values(weeks).sort((a,b)=>a.start-b.start||a.platform.localeCompare(b.platform))) {
-    const settled=offset=>start+(7+offset+2)*DAY<=Math.min(Date.parse(today+"T00:00:00Z"),last+DAY);
+  for (const {start,platform,totals,settled} of entryWeeks(selected,opts)) {
     const base=totals.get("use/all");
     if (!base?.[0] || !settled(1)) continue;
     found=true;
@@ -327,7 +351,9 @@ function summary(rows, { first, last, today, platform, build, event, all }) {
     lines.push("Snarveitrykk kan komme før synlighet måles. Visning etter trykk i samme periode sier ikke hva som utløste den.");
   }
   if (selected.some(r => ["mm_paywall_decision", "mm_paywall_exit_stage", "mm_paywall_no_tap_context"].includes(r.event))) {
-    lines.push("Vi kjenner ikke motivet for å lukke. Flere tellere kan gjelde samme besøk.");
+    lines.push(selected.some(r=>r.event === "mm_paywall_feedback")
+      ? "Frivillige svar gjelder bare dem som svarte. Flere tellere kan gjelde samme besøk."
+      : "Vi kjenner ikke motivet for å lukke. Flere tellere kan gjelde samme besøk.");
   }
   if (selected.some(r => r.event === "mm_purchase_environment")) {
     lines.push("Kun bekreftede kjøp uten prøveperiode kan merkes som test eller produksjon. Noen kjøp mangler miljødata.");
@@ -389,7 +415,13 @@ export async function run(args, env, request, now = Date.now()) {
     "Sett MM_METRICS_REPORT_TOKEN i miljøet før du kjører rapporten.");
   try {
     const rows = await readWindow(opts.first, opts.last, token, request);
-    const result = summary(rows, opts);
+    let result;
+    if (opts.html || opts.monthly) {
+      const selected = rows.filter(r => (!opts.platform || opts.platform === r.platform)
+        && (!opts.build || opts.build === r.build));
+      const weeks = entryWeeks(selected, opts);
+      result = opts.html ? dashboard(selected, opts, weeks) : monthlyCsv(selected, opts, weeks);
+    } else result = summary(rows, opts);
     requireValid(!result.includes(token));
     return result;
   } catch (error) {

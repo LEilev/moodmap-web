@@ -294,6 +294,22 @@ export default function PrivacyPolicyPage() {
               the phone. We receive totals without a user or session identifier.
             </p>
             <p className="mt-2 text-sm leading-relaxed">
+              With the updated sharing choice, we can compare use and purchases
+              for two placements of the Move shortcut. During a test, your phone
+              stores only the assigned placement. If you open MoodMap using one
+              of our campaign links, we can also compare activity by channel.
+              We do not send the link itself. These comparisons cover the next
+              ten minutes in the foreground and the outcome of the first
+              qualifying offer. They do not identify individual installations.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              After leaving a working offer without trying to buy, you may see
+              an optional question. Tapping an answer shares one of six preset
+              reasons. We count displays, skips and responses without the plan
+              or entry screen. You can skip without losing access. A local timer
+              limits the question to once every 30 days on that installation.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
               Counts can indicate which screen led to an offer, the plan selected,
               whether prices loaded, the purchase outcome or the type of error
               or delay. They include platform, app version and build. For some
@@ -316,7 +332,10 @@ export default function PrivacyPolicyPage() {
               counts expire after 24 hours and are discarded when the app next
               processes them. Each upload has a random code. Our database keeps a
               hash of that code for up to 48 hours to detect retries and daily
-              totals for up to 90 days from receipt.
+              totals for up to 90 days from receipt. Separately, we can keep
+              monthly summaries of usage, returns and purchase steps by platform
+              and release for up to 24 months. They exclude individual responses,
+              link channels, account details and event timestamps.
             </p>
             <details className="mt-3 text-sm leading-relaxed">
               <summary className="cursor-pointer underline">Technical names of optional app usage counters</summary>
