@@ -281,3 +281,22 @@ test("reports keep legacy counts alongside bounded interactions across app versi
   }
   assert.equal(redis.writes.length, 2);
 });
+
+test("Today and offer diagnostics reject incompatible dimensions and never accept raw visibility data", async () => {
+  const redis = stub();
+  const exposure = { event: "mm_move_visible", source: "read", age: "unknown", plan: "none", detail: "free", n: 1 };
+  const change = { ...row, event: "mm_paywall_plan_switch", detail: "yearly_to_monthly", plan: "monthly" };
+  const submit = rows => ingestAppMetrics(payload({ ...entry, rows }), { redis, env, now });
+  const valid = [exposure, change, { ...row, event: "mm_paywall_decision", detail: "ready_unseen" },
+    { ...row, event: "mm_purchase_environment", detail: "unknown" }];
+  assert.equal((await submit(valid)).status, 204);
+  for (const bad of [
+    { ...exposure, x: 42 }, { ...exposure, duration: 1200 }, { ...exposure, age: "d0" },
+    { ...exposure, source: "calendar" }, { ...exposure, detail: "monthly_only" },
+    { ...exposure, plan: "monthly" }, { ...change, plan: "yearly" },
+    { ...change, event: "mm_purchase_environment", detail: "today" },
+    { ...change, event: "mm_paywall_decision", detail: "sandbox" },
+    { ...change, environment: "production" }, { ...change, transactionId: "example" },
+  ]) assert.equal((await submit([exposure, bad])).status, 400);
+  assert.equal(redis.writes.length, 1);
+});

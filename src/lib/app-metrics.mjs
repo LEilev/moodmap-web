@@ -46,10 +46,39 @@ function validBuild(platform, version, build) {
     (build === "unknown" || /^\d{1,10}(?:\.\d{1,10}){0,2}$/.test(build));
 }
 
+// New diagnostics have a fixed shape. A code valid for an unrelated
+// counter cannot be used to pass extra dimensions through these rows.
+const delays = ["less_250ms", "less_1s", "less_3s", "less_10s", "less_30s", "longer"];
+const discovery = ["none", "tabs", "any_move", "free", "why_button", "why", "end_reached"];
+const parts = ["free", "premium", "locked", "tabs", "why", "shortcut"];
+const diagnosticDetails = {
+  mm_move_window: ["none"], mm_move_visible: parts, mm_move_reach: [...parts, "any_move"],
+  mm_move_delay: delays.slice(2), mm_move_action: ["locked", "tabs", "why", "shortcut"],
+  mm_move_shortcut_tapped: ["none"], mm_move_shortcut_landed: delays.slice(0, 4), mm_move_how_tapped: ["none"],
+  mm_paywall_scroll_started: ["none"], mm_paywall_scroll_bottom: ["none"], mm_paywall_plan_reselected: ["none"],
+  mm_paywall_price_notice: ["single", "refreshing"], mm_paywall_confirmation_action: ["confirm", "close_button", "system_back"],
+  mm_paywall_prior_use: discovery, mm_tap_prior_use: discovery,
+  mm_paywall_plan_switch: ["monthly_to_yearly", "yearly_to_monthly"],
+  mm_purchase_environment: ["sandbox", "production", "unknown"],
+  mm_paywall_decision: ["no_price", "closed_loading", "price_only", "ready_unseen", "seen_no_tap", "blocked",
+    "tapped", "pending", "cancelled", "failed", "completed_no_access", "success", "access_confirmed"],
+  mm_paywall_no_tap_context: ["switched", "expanded", "legal", "restore", "retry", "checked", "scrolled", "none"],
+  mm_paywall_cta_delay: delays, mm_paywall_cta_exit_delay: delays,
+};
+
 function validDimensions(values) {
   if (values.length !== dimensions.length || !values.every((value, i) =>
     typeof value === "string" && !value.includes("|") && allowed[i].has(value))) return false;
   const [event, source, plan, age, detail] = values;
+  if (Object.hasOwn(diagnosticDetails, event)) {
+    if (!diagnosticDetails[event].includes(detail)) return false;
+    if (event.startsWith("mm_move_")) {
+      if (age !== "unknown" || plan !== "none") return false;
+      if (event === "mm_move_visible") return ["plan", "read", "bond", "self"].includes(source);
+      return source === (event === "mm_move_how_tapped" ? "deck" : "today");
+    }
+    if (event === "mm_paywall_plan_switch") return detail.endsWith("_to_" + plan);
+  }
   const optin = (source === "onboarding" || source === "settings") && plan === "none" && age === "unknown";
   if (event === "mm_optin_day") return optin && ["d1", "d3", "d7", "d30"].includes(detail);
   if (event === "mm_early_funnel") return optin && source === "onboarding" &&

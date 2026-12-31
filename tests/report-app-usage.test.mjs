@@ -131,3 +131,129 @@ test("the standalone CLI prints help and rejects a missing key without making a 
   assert.match(missing.stderr, /MM_METRICS_REPORT_TOKEN/);
   assert.equal(missing.stdout, "");
 });
+
+test("Today periods, qualifying displays and later control use are distinct counts", async () => {
+  const output = await report(["--all"], [
+    row("move_window", 10, { source: "today" }),
+    row("move_reach", 8, { source: "today", detail: "any_move" }),
+    row("move_reach", 7, { source: "today", detail: "free" }),
+    row("move_reach", 5, { source: "today", detail: "locked" }),
+    row("move_reach", 6, { source: "today", detail: "why" }),
+    row("move_action", 2, { source: "today", detail: "why" }),
+    row("move_visible", 5, { source: "bond", detail: "free" }),
+    row("move_visible", 8, { source: "read", detail: "free" }),
+    row("move_delay", 6, { source: "today", detail: "less_3s" }),
+    row("why_visible", 9), row("feature_reached", 4, { detail: "why_button" }),
+  ]);
+  assert.match(output, /målbare perioder på Today 10 · perioder med synlig grep 8/);
+  assert.match(output, /Perioder med synlig innhold  gratis 7 · låst 5 · WHY-knapp 6/);
+  assert.match(output, /trykk etter visning av samme type  låst 0 · WHY-knapp 2/);
+  assert.match(output, /Enkeltvisninger  gratis 13/);
+  assert.match(output, /bond\/free 5 · read\/free 8/);
+  assert.match(output, /Tid til første synlige grep  1–<3 s 6/);
+  assert.match(output, /WHY  vist 9/);
+  assert.doesNotMatch(output, /%/);
+});
+
+test("independent UTC counts do not create a conversion or imply that a missing event was recorded", async () => {
+  const output = await report([], [row("move_action", 4, { detail: "tabs" }), row("paywall_offerings_failed", 9)]);
+  assert.match(output, /Perioder med trykk .*faner 4/);
+  assert.match(output, /Null betyr ingen registreringer/);
+  assert.doesNotMatch(output, /Kjent utfall|Ved lukking|%|NaN|Infinity/);
+  const old = await report([], [row("feature_reached", 2, { detail: "why" }), row("paywall_exit_stage", 3, { detail: "no_price" })]);
+  assert.match(old, /Trinn ved lukking  uten pris 3/);
+  assert.doesNotMatch(old, /målbare perioder|Kjent utfall/);
+});
+
+test("exit results, last actions and store signals stay separate", async () => {
+  const rows = [
+    row("paywall_decision", 4, { source: "bond", plan: "yearly", detail: "seen_no_tap" }),
+    row("paywall_decision", 1, { source: "read", detail: "closed_loading" }),
+    row("paywall_decision", 2, { source: "read", detail: "cancelled" }),
+    row("paywall_exit_stage", 5, { detail: "seen_no_tap" }),
+    row("paywall_no_tap_context", 1, { detail: "switched" }),
+    row("paywall_no_tap_context", 3, { detail: "none" }),
+    row("paywall_cta_delay", 2, { detail: "less_1s" }),
+    row("paywall_cta_exit_delay", 4, { detail: "longer" }),
+    row("paywall_plan_switch", 1, { detail: "monthly_to_yearly" }),
+    row("paywall_scroll_started", 4), row("paywall_scroll_bottom", 1),
+    row("paywall_plan_selected", 3), row("paywall_plan_reselected", 2),
+    row("paywall_confirmation_action", 1, { detail: "system_back" }),
+    row("purchase_cancelled", 2, { source: "read", plan: "monthly" }),
+    row("purchase_failed", 1, { source: "self", detail: "rc_10" }),
+  ];
+  const output = await report([], rows);
+  assert.match(output, /Vi kjenner ikke motivet/);
+  assert.match(output, /Utvidet deling · kjent utfall ved lukking  under prislasting 1 · knapp synlig uten trykk 4 · avbrutt 2/);
+  assert.match(output, /Trinn ved lukking  knapp synlig uten trykk 5/);
+  assert.doesNotMatch(output, /knapp synlig uten trykk 9|%/);
+  assert.match(output, /byttet abonnement 1 · ingen av disse handlingene 3/);
+  assert.match(output, /til første trykk  250–999 ms 2/);
+  assert.match(output, /til lukking uten trykk  ≥30 s 4/);
+  assert.match(output, /måned til år 1/);
+  assert.match(output, /rullet 4 · nådde bunnen 1 · valgte samme plan igjen 2/);
+  assert.match(output, /bekreftelsesskjermen  tilbake 1/);
+  assert.match(output, /Avbrutt kjøp  read\/monthly 2/);
+  assert.match(output, /Kjøpsfeil  self\/rc_10 1/);
+  const full = await report(["--all"], rows);
+  assert.match(full, /bond\/yearly\/seen_no_tap 4/);
+  assert.match(full, /mm_paywall_plan_selected  3/);
+  const focus = await report(["--event", "mm_paywall_decision"], rows);
+  assert.match(focus, /2026-12-30\/bond\/seen_no_tap\/yearly\/unknown 4/);
+  assert.doesNotMatch(focus, /Avbrutt kjøp|Kjøpsfeil/);
+});
+
+test("environment counts come only from the explicit counter and are separate from success", async () => {
+  const output = await report([], [
+    row("purchase_succeeded", 7),
+    row("purchase_environment", 2, { detail: "sandbox" }),
+    row("purchase_environment", 1, { detail: "production" }),
+    row("purchase_environment", 1, { detail: "unknown" }),
+    row("purchase_succeeded", 1, { platform: "ios", build: "1.0.322" }),
+  ]);
+  assert.match(output, /Kjøpsmiljø  test 2 · produksjon 1 · ukjent 1/);
+  assert.match(output, /meldt fullført 7/);
+  assert.doesNotMatch(output.split("iOS 5.2.0")[1], /Kjøpsmiljø/);
+  assert.match(output, /Bekreft inntekt/);
+});
+
+test("prior use takes the milestone measured at offer opening, independently of other WHY counts", async () => {
+  const output = await report(["--all"], [
+    row("paywall_prior_use", 3, { source: "self", plan: "yearly", detail: "none" }),
+    row("paywall_prior_use", 5, { source: "bond", plan: "yearly", detail: "why" }),
+    row("paywall_prior_use", 1, { source: "read", plan: "yearly", detail: "free" }),
+    row("tap_prior_use", 1, { source: "bond", plan: "monthly", detail: "why" }),
+    row("why_end_reached", 9), row("feature_reached", 12, { detail: "why" }),
+    row("paywall_cta_tapped", 4),
+  ]);
+  assert.match(output, /Før tilbudet åpnet · høyeste registrerte nivå siden samtykket/);
+  assert.match(output, /Tilbudsvisninger  WHY vist 5 · gratis grep 1 · ingen slik måling 3/);
+  assert.match(output, /Første kjøpstrykk per visning  WHY vist 1/);
+  assert.match(output, /bond\/monthly\/why 1/);
+  assert.doesNotMatch(output, /%|slutten av WHY 9/);
+  const legacy = await report([], [row("why_end_reached", 6), row("paywall_cta_tapped", 1)]);
+  assert.doesNotMatch(legacy, /Før tilbudet åpnet/);
+});
+
+test("shortcut taps, visible periods and subsequent free Move exposures have independent counters", async () => {
+  const output = await report(["--all"], [
+    row("move_shortcut_tapped", 8, { source: "today" }),
+    row("move_shortcut_landed", 3, { source: "today", detail: "less_3s" }),
+    row("move_window", 7, { source: "today" }),
+    row("move_visible", 9, { detail: "shortcut", source: "today" }),
+    row("move_visible", 11, { detail: "free", source: "plan" }),
+    row("move_reach", 6, { detail: "shortcut", source: "today" }),
+    row("move_action", 4, { detail: "shortcut", source: "today" }),
+  ]);
+  assert.match(output, /godkjente trykk 8 · gratis grep synlig innen 10 s etter trykk 3/);
+  assert.match(output, /Tid fra snarveitrykk til registrert visning  1–<3 s 3/);
+  assert.match(output, /Perioder med synlig innhold  snarvei 6/);
+  assert.match(output, /etter visning av samme type  snarvei 4/);
+  assert.match(output, /Enkeltvisninger  gratis 11 · snarvei 9/);
+  assert.doesNotMatch(output, /%/);
+  const early = await report([], [row("move_shortcut_tapped", 2, { source: "today" })]);
+  assert.match(early, /godkjente trykk 2 · gratis grep synlig innen 10 s etter trykk 0/);
+  assert.doesNotMatch(early, /Perioder med trykk/);
+  const legacy = await report([], [row("move_visible", 8, { detail: "free", source: "plan" })]);
+  assert.doesNotMatch(legacy, /Snarvei til Dagens grep/);
+});

@@ -234,6 +234,39 @@ export default function PrivacyPolicyPage() {
               does not enable these additional counts.
             </p>
             <p className="mt-2 text-sm leading-relaxed">
+              <strong>Visibility on Today.</strong> With that permission, the
+              phone checks whether at least half of a Move or control stays on
+              screen for about one second. It can count a later tap on the same
+              type of control, such as a WHY button, during that visit. It can
+              also count taps on the shortcut to the free Move, even before the
+              visibility check finishes. It counts separately when the free
+              Move meets the visibility threshold within ten seconds of the
+              latest tap during the same visit. These counts cannot tell us
+              whether you read a Move.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              <strong>Before a Premium offer.</strong> The phone can categorize
+              an offer by the furthest step detected since you opted in, such
+              as displaying a free Move, reaching the end of a WHY explanation
+              or no recorded step. It uses that category when counting the
+              offer and, separately, the first tap on its purchase button.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              <strong>When an offer closes.</strong> Your phone can combine
+              actions from one visit into a category, such as leaving while
+              prices load. If the purchase button appeared without a tap,
+              the phone can count the last type of interaction, such as
+              scrolling or switching plans. It groups the time from button
+              display to tap or exit into broad ranges. The report contains
+              no visit ID or sequence of taps.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              The app can also count purchases by environment. It uses a test
+              or production label only when RevenueCat supplies one for a
+              confirmed purchase without a trial. Otherwise it records the
+              environment as unknown.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
               Counts can indicate which screen led to an offer, the plan selected,
               whether prices loaded, the purchase outcome or the type of error
               or delay. They include platform, app version and build. For some
