@@ -286,9 +286,11 @@ export default function PrivacyPolicyPage() {
               can count that change in one of those groups, or separately if
               neither happened. This does not tell us what caused the update.
               We also count whether a review request followed a WHY, an action
-              on Today or time spent there. These totals contain no store URL,
-              individual rating or installation ID. Checking for updates and
-              requesting a review work even when sharing is off.
+              on Today or time spent there. Separately, we count taps on
+              Rate MoodMap in Settings and whether the phone accepted the
+              store link. These totals contain no store URL, individual rating
+              or installation ID. Updates, review requests and the link in
+              Settings work even when sharing is off.
             </p>
             <p className="mt-2 text-sm leading-relaxed">
               For new choices during setup, the phone can group returns by

@@ -759,6 +759,8 @@
     "upd_other",
     "review_why",
     "review_today_action",
-    "review_today_idle"
+    "review_today_idle",
+    "settings_open",
+    "settings_failed"
   ]
 }

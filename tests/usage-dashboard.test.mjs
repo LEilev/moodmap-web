@@ -11,6 +11,20 @@ const row = (event, n, detail="none", fields={}) => ({
 const read = (args, rows, now="2027-01-15") => run(args,{MM_METRICS_REPORT_TOKEN:token},
   async () => Response.json({v:1,rows}),Date.parse(now));
 const show = rows => read(["--dashboard"],rows);
+
+test("manual review links have a separate section without claiming a native prompt, update or rating", async()=>{
+  const manual = [row("rating",8,"settings"), row("rating",7,"settings_open"), row("rating",1,"settings_failed")];
+  const html=await show(manual);
+  assert.match(html,/Vurder MoodMap i Innstillinger/);
+  assert.match(html,/trykk 8 · godtatt av systemet 7 · feil 1/);
+  assert.match(html,/Test vurderingslenken i Innstillinger/);
+  assert.match(html,/bekrefter verken at butikksiden ble vist eller at en vurdering ble sendt/);
+  assert.doesNotMatch(html,/Ber appen om vurdering|Når oppdateringen fram|Vurderingsforespørsel|mm_rating|settings_open/);
+  const opened=await show(manual.slice(0,2));
+  assert.doesNotMatch(opened,/Test vurderingslenken/);
+  assert.doesNotMatch(await show([row("rating",3,"requested")]),/Vurder MoodMap i Innstillinger/);
+});
+
 const csv = async rows => (await read(["--monthly"],rows)).split("\n").slice(1).map(line=>{
   const fields = line.split(";");
   assert.equal(fields.length, monthlyColumns.length);

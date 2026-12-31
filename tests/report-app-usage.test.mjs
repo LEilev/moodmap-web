@@ -327,6 +327,7 @@ test("local release summary covers all version sources, blocking, dismissal and 
     ...notices.map((key,i) => row("update_notice",i+17,{detail:"upd_"+key})),
     row("rating",23,{detail:"unavailable"}),row("rating",24,{detail:"error"}),
     row("rating",25,{detail:"settings"}),row("rating_path",26,{detail:"review_today_action"}),
+    row("rating",19,{detail:"settings_open"}),row("rating",6,{detail:"settings_failed"}),
   ]);
   assert.match(output,/Fullførte versjonskontroller  136/);
   assert.match(output,/Google Play 1 · App Store 3 · server 5 · lagret svar 7 · reservekilde 9/);
@@ -334,7 +335,9 @@ test("local release summary covers all version sources, blocking, dismissal and 
   assert.match(output,/lagret svar stanset varsel 11 · ingen avklaring 12 · uforenlig systemversjon 13 · frakoblet 14 · oppdatering påkrevd 15 · feil 16/);
   assert.match(output,/i kø 17 · utsatt 18 · ventetid før påminnelse 19 · dempet 20/);
   assert.match(output,/senere 21 · lukket 22/);
-  assert.match(output,/utilgjengelig 23 · feil 24 · innstillinger 25/);
+  assert.match(output,/utilgjengelig 23 · feil 24\n/);
+  assert.match(output,/Vurder MoodMap i Innstillinger  trykk 25 · godtatt av systemet 19 · feil 6/);
+  assert.match(output,/Test vurderingslenken i Innstillinger/);
   assert.match(output,/handling på Today 26/);
   assert.match(output,/Kontroller om versjonskilden/);
   assert.match(output,/Undersøk feil i vurderingskallet/);

@@ -47,6 +47,8 @@ test("usage notice distinguishes optional UTC period counts from reports grouped
     "Trials, test purchases and restores do not count as upgrades",
     "No installation identifier is sent with these counts",
     "the day of use, even if the upload arrives later",
+    "count taps on Rate MoodMap in Settings and whether the phone accepted the store link",
+    "no store URL, individual rating or installation ID",
     "90 days from the activity date for active installation counts or from receipt for other counts",
   ]) assert.ok(usage.includes(phrase), phrase);
 });

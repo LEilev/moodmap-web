@@ -308,7 +308,7 @@ export function releaseSignals(n) {
   const reviews = [];
   add(reviews, "Vurderingsforespørsel · R3", rating, {
     eligible:"aktuell", requested:"forespurt", unavailable:"utilgjengelig",
-    returned:"systemkall fullført", error:"feil", settings:"innstillinger",
+    returned:"systemkall fullført", error:"feil",
   });
   add(reviews, "Utløser · nytt samtykke", path, {
     why:"WHY lukket", today_action:"handling på Today", today_idle:"åtte sekunder på Today",
@@ -319,6 +319,15 @@ export function releaseSignals(n) {
     const advice = rating("error") ? "Undersøk feil i vurderingskallet på en fysisk telefon."
       : rating("unavailable") && !rating("requested") ? "Sjekk om butikken støtter vurderingskallet i dette bygget." : "";
     sections.push({ title:"Ber appen om vurdering?", scope:"Vurdering i appen", rows:reviews, notes, advice });
+  }
+  const manual = [];
+  add(manual, "Vurder MoodMap i Innstillinger", rating, {
+    settings:"trykk", settings_open:"godtatt av systemet", settings_failed:"feil",
+  });
+  if (manual.length) {
+    sections.push({ title:"Åpner brukerne vurderingslenken?", scope:"Nytt samtykke til utvidet deling", rows:manual,
+      notes:["Teller handlinger. En godtatt lenke bekrefter verken at butikksiden ble vist eller at en vurdering ble sendt."],
+      advice:rating("settings_failed") ? "Test vurderingslenken i Innstillinger på denne plattformen." : "" });
   }
   return sections;
 }

@@ -107,6 +107,8 @@ const releaseDimensions = {
   ]),
 };
 const releaseDetails = new Set(Object.values(releaseDimensions).flatMap(pair => pair[1]));
+const ratingLinkOutcomes = ['settings_open','settings_failed'];
+const ratingLink = ['settings',...ratingLinkOutcomes];
 const r3Dimensions = {
   ...releaseDimensions,
   ...decisionDimensions,
@@ -120,7 +122,7 @@ const r3Dimensions = {
   mm_notification_use:single(['opened','quick_exit','free','why','multi','same_day','next_day']),
   mm_notification_purchase:single(['ready','tap','paid']),
   mm_quality:single(['localized_load','content_load','settings_save','reminder_save','notification_route','why_open','why_no_layout']),
-  mm_rating:single(['eligible','requested','unavailable','error','settings','returned']),
+  mm_rating:single(['eligible','requested','unavailable','error','returned',...ratingLink]),
   mm_start_to_today:single(latency), mm_grant_to_today:single(latency), mm_activation_delay:single([...latency,'active_on_return']),
 };
 const restrictedSources = new Set([...weekSlots,...appLanguages,...channels,...placements]);
@@ -129,6 +131,7 @@ const uniqueEvents = new Set(schema.event.filter(name => name.startsWith('mm_uni
 const periods = new Set(['r5_day','r5_week','r5_month']);
 const tiers = new Set(['tier_free','tier_premium','tier_trial','tier_test','tier_unknown']);
 function r3Shape(event,source,plan,age,detail) {
+  if (event !== 'mm_rating' && ratingLinkOutcomes.includes(detail)) return false;
   if (releaseDetails.has(detail) && !Object.hasOwn(releaseDimensions,event)) return false;
   if (uniqueEvents.has(event)) return periods.has(source) && tiers.has(detail) && plan==='none' && age==='unknown';
   if (periods.has(source) || tiers.has(detail)) return false;

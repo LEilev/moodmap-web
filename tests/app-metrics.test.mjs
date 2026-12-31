@@ -412,6 +412,15 @@ test("version checks, notices, later launches and review triggers have isolated 
     mm_update_adoption: "after_store after_notice other",
     mm_rating_path: "why today_action today_idle",
   };
+  for (const detail of ["settings","settings_open","settings_failed"]) {
+    assert.equal(await status("mm_rating",detail),204);
+    for (const overrides of [{source:"settings"},{age:"d1"},{plan:"monthly"},{url:"private-link"}])
+      assert.equal(await status("mm_rating",detail,overrides),400);
+    assert.equal(await status("mm_rating_path",detail),400);
+    if (detail!=="settings") assert.equal(await status("mm_today_visible",detail),400);
+  }
+  for (const detail of ["settings_fail","settings_submitted","5 stars","review_why","upd_store_open"])
+    assert.equal(await status("mm_rating",detail),400);
   for (const [event, group] of Object.entries(stages)) {
     for (const action of group.split(" ")) {
       const detail = (event === "mm_rating_path" ? "review_" : "upd_") + action;
