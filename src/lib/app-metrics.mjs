@@ -102,7 +102,13 @@ const r3Dimensions = {
   mm_start_to_today:single(latency), mm_grant_to_today:single(latency), mm_activation_delay:single([...latency,'active_on_return']),
 };
 const restrictedSources = new Set([...weekSlots,...appLanguages,...channels,...placements]);
+// Period, tier and activity date belong exclusively to the opt-in R5 channel.
+const uniqueEvents = new Set(schema.event.filter(name => name.startsWith('mm_unique_')));
+const periods = new Set(['r5_day','r5_week','r5_month']);
+const tiers = new Set(['tier_free','tier_premium','tier_trial','tier_test','tier_unknown']);
 function r3Shape(event,source,plan,age,detail) {
+  if (uniqueEvents.has(event)) return periods.has(source) && tiers.has(detail) && plan==='none' && age==='unknown';
+  if (periods.has(source) || tiers.has(detail)) return false;
   if (!Object.hasOwn(decisionDimensions,event) && (answers.includes(detail) || detail==='exposed')) return false;
   if (!Object.hasOwn(r3Dimensions,event)) return !restrictedSources.has(source);
   const [origins,details] = r3Dimensions[event];
@@ -131,16 +137,34 @@ function validDimensions(values) {
   return true;
 }
 
-function counters(batch) {
-  if (!exactKeys(batch, envelope) || batch.v !== 1 ||
+// A dated packet cannot carry existing receipt-day counters. An R5 phone
+// contributes at most one count per event and period in a packet.
+function counters(batch, now) {
+  const dated = batch?.v === 2;
+  if (dated && (typeof batch.day !== 'string' ||
+      (batch.day !== utcDate(now) && batch.day !== utcDate(now - DAY)))) return null;
+  if (!exactKeys(batch, dated ? [...envelope, "day"] : envelope) || (!dated && batch.v !== 1) ||
       typeof batch.batch !== "string" || !/^[a-f0-9]{32}$/.test(batch.batch) ||
       !validBuild(batch.platform, batch.version, batch.build) ||
       !Array.isArray(batch.rows) || batch.rows.length < 1 || batch.rows.length > BATCH_ROWS) return null;
   const fields = new Map();
+  const seen = new Set();
+  const groups = new Map();
   for (const row of batch.rows) {
     if (!exactKeys(row, rowFields) || !Number.isInteger(row.n) || row.n < 1 || row.n > PER_ROW) return null;
     const values = dimensions.map((key) => row[key]);
-    if (!validDimensions(values)) return null;
+    if (!validDimensions(values) || uniqueEvents.has(row.event) !== dated) return null;
+    if (dated) {
+      const key = row.event + '|' + row.source;
+      if (row.n !== 1 || seen.has(key) ||
+          (groups.has(row.source) && groups.get(row.source) !== row.detail)) return null;
+      if (['mm_unique_new','mm_unique_returning'].includes(row.event) &&
+          seen.has((row.event==='mm_unique_new'?'mm_unique_returning':'mm_unique_new')+'|'+row.source)) return null;
+      if (['mm_unique_installed','mm_unique_install_unknown'].includes(row.event) &&
+          seen.has((row.event==='mm_unique_installed'?'mm_unique_install_unknown':'mm_unique_installed')+'|'+row.source)) return null;
+      groups.set(row.source, row.detail);
+      seen.add(key);
+    }
     const field = [batch.platform, batch.version, batch.build, ...values].join("|");
     // Split client counters can share a cell. Forty rows of 50 permit at most 2,000.
     fields.set(field, (fields.get(field) || 0) + row.n);
@@ -212,19 +236,22 @@ export async function ingestAppMetrics(request, { redis, env, now = Date.now() }
     return reply(400);
   }
   if (!body) return reply(413);
-  const fields = counters(body.value);
+  const fields = counters(body.value, now);
   if (!fields) return reply(400);
 
   const date = utcDate(now);
   const start = Math.floor(now / DAY) * DAY;
+  const bucket = body.value.v === 2 ? body.value.day : date;
+  // Usage retention follows activity UTC midnight. Quotas follow receipt time.
+  const bucketStart = bucket === date ? start : start - DAY;
   const digest = createHash("sha256").update(body.value.batch).digest("hex");
   const keys = [
-    dayKey(date), PREFIX + "once:" + digest,
+    dayKey(bucket), PREFIX + "once:" + digest,
     PREFIX + "minute:" + Math.floor(now / 60000), PREFIX + "volume:" + date,
   ];
   try {
     const status = await redis.eval(record, keys, [
-      (start + 90 * DAY) / 1000, RATE_LIMIT, DAY_LIMIT, FIELD_LIMIT, ...fields,
+      (bucketStart + 90 * DAY) / 1000, RATE_LIMIT, DAY_LIMIT, FIELD_LIMIT, ...fields,
     ]);
     if (status === 1 || status === 0) return reply(204);
     if (status === -1 || status === -2) {
@@ -278,7 +305,7 @@ export async function reportAppMetrics(request, { redis, env, now = Date.now() }
         for (const [field, n] of Object.entries(hash)) {
           const [platform, version, build, ...values] = field.split("|");
           if (!validBuild(platform, version, build) || !validDimensions(values) ||
-              !Number.isSafeInteger(n) || n < 1 || n > DAY_LIMIT * BATCH_ROWS * PER_ROW) return reply(503);
+              !Number.isSafeInteger(n) || n < 1 || n > DAY_LIMIT * (uniqueEvents.has(values[0]) ? 2 : BATCH_ROWS * PER_ROW)) return reply(503);
           if (rows.length >= MAX_REPORT) return reply(413, { error: "shorten_window" });
           const [event, source, plan, age, detail] = values;
           rows.push({ date: group[index], platform, version, build, event, source, plan, age, detail, n });

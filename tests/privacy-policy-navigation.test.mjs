@@ -33,6 +33,24 @@ test("the app usage section lists the current server vocabulary, including older
   assert.ok(names.includes("mm_paywall_price_result"));
 });
 
+test("usage notice distinguishes optional UTC period counts from reports grouped by receipt", () => {
+  const { container } = render(React.createElement(PrivacyPolicyPage));
+  const usage = container.querySelector("#section1").textContent.replace(/\s+/g, " ");
+  for (const phrase of [
+    "only if you accept the notice covering activity dates and access types",
+    "week starting Monday and calendar month, all in UTC",
+    "at most once per measure in each period",
+    "installation time stays on your phone",
+    "installed and used the app on the same UTC date",
+    "access on first use in each period",
+    "free, Premium, trial, test or unknown",
+    "Trials, test purchases and restores do not count as upgrades",
+    "No installation identifier is sent with these counts",
+    "the day of use, even if the upload arrives later",
+    "90 days from the activity date for active installation counts or from receipt for other counts",
+  ]) assert.ok(usage.includes(phrase), phrase);
+});
+
 test("privacy contents release old DOM and bind fresh mobile and desktop links on a return visit", (t) => {
   const observers = [];
   dom.window.IntersectionObserver = class {

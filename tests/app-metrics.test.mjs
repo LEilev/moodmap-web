@@ -337,3 +337,66 @@ test("Exit choices, link channels and placements permit only their own unlinked 
     {...arm,source:"channel_search"},{...arm,detail:"feedback_technical"},{...arm,plan:"monthly"}])
     assert.equal(await check(data),400);
 });
+
+const uniqueRow = (event='mm_unique_active', source='r5_day', detail='tier_free') =>
+  ({event,source,detail,plan:'none',age:'unknown',n:1});
+const dated = { ...entry, v:2, day:'2026-12-18', rows:[uniqueRow()] };
+
+test('R5 delayed uploads use the UTC activity date, but rate limits and deduplication follow receipt',async()=>{
+  const redis=stub();
+  for(const packet of [dated,{...dated,day:'2026-12-19'},entry]){
+    assert.equal((await ingestAppMetrics(payload(packet),{redis,env,now})).status,204);
+  }
+  const [yesterday,today,old]=redis.writes;
+  assert.ok(yesterday.keys[0].endsWith('day:2026-12-18'));
+  assert.ok(today.keys[0].endsWith('day:2026-12-19'));
+  assert.deepEqual(yesterday.keys.slice(1),today.keys.slice(1));
+  assert.deepEqual(today.keys,old.keys);
+  assert.equal(today.args[0]-yesterday.args[0],86400);
+  assert.equal(yesterday.args[0],Date.parse('2026-12-18')/1000+90*86400);
+  assert.ok(yesterday.script.includes('172800'));
+  assert.equal(yesterday.args[4],'android|5.1.1|311|mm_unique_active|r5_day|none|unknown|tier_free');
+  assert.equal(yesterday.args[5],1);
+});
+
+test('R5 ingress never accepts arbitrary dates, identifiers, mixed types, duplicate or incompatible increments',async()=>{
+  const redis=stub(), q=uniqueRow();
+  for(const data of [
+    {...dated,day:undefined}, {...dated,day:'2026-12-20'}, {...dated,day:'2026-12-17'},
+    {...dated,day:['2026-12-18']}, {...dated,day:'2026-12-18T13:45:00Z'}, {...dated,install:'x'},
+    {...dated,v:1}, {...dated,v:3}, {...dated,rows:[row]}, {...dated,rows:[q,row]},
+    {...entry,rows:[q]}, {...entry,day:dated.day}, {...entry,rows:[{...row,detail:'tier_test'}]},
+    {...entry,rows:[{...row,source:'r5_week'}]}, {...dated,rows:[q,q]},
+    {...dated,rows:[q,{...q,event:'mm_unique_move',detail:'tier_trial'}]},
+    {...dated,rows:[uniqueRow('mm_unique_new'),uniqueRow('mm_unique_returning')]},
+    {...dated,rows:[uniqueRow('mm_unique_installed'),uniqueRow('mm_unique_install_unknown')]},
+    ...[{n:2},{n:0},{n:1.1},{user:'x'},{plan:'monthly'},{age:'d0'},{detail:'premium'},
+      {source:'today'},{detail:'tier_other'},{event:'mm_unique_unapproved'}].map(
+        patch=>({...dated,rows:[{...q,...patch}]})),
+  ]) assert.equal((await ingestAppMetrics(payload(data),{redis,env,now})).status,400);
+  assert.equal(redis.writes.length,0);
+});
+
+test('R5 all fixed features and tiers use identical, separate dimensions on ingress and readback',async()=>{
+  const redis=stub();
+  const names=['active','new','returning','installed','install_unknown','move','why','science','calendar',
+    'notification','paywall','offer','upgraded'];
+  const stored={};
+  for(const detail of ['tier_free','tier_premium','tier_trial','tier_test','tier_unknown']){
+    for(const source of ['r5_day','r5_week','r5_month']){
+      for(const key of names){
+        const packet={...dated,rows:[uniqueRow('mm_unique_'+key,source,detail)]};
+        assert.equal((await ingestAppMetrics(payload(packet),{redis,env,now})).status,204);
+        stored[redis.writes.at(-1).args[4]]=1;
+      }
+    }
+  }
+  redis.results.set(redis.writes[0].keys[0],stored);
+  const response=await reportAppMetrics(report('?days=1&end=2026-12-18'),{redis,env,now});
+  assert.equal(response.status,200);
+  const data=await response.json();
+  assert.equal(data.rows.length,195);
+  assert.ok(data.rows.every(r=>r.date===dated.day && r.n===1 && Object.keys(r).length===10));
+  stored[Object.keys(stored)[0]]=40001;
+  assert.equal((await reportAppMetrics(report('?days=1&end=2026-12-18'),{redis,env,now})).status,503);
+});

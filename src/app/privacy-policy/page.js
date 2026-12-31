@@ -287,6 +287,32 @@ export default function PrivacyPolicyPage() {
               confirmed production purchases by previous feature use.
             </p>
             <p className="mt-2 text-sm leading-relaxed">
+              <strong>Active installations.</strong> These additional counts start
+              only if you accept the notice covering activity dates and access types.
+              An earlier choice stays in effect when you update. To see how widely
+              features are used, the app keeps local markers for the current day,
+              week starting Monday and calendar month, all in UTC. Your phone counts
+              this installation at most once per measure in each period. It reports
+              first use or a return relative to earlier periods since you opted in.
+              Separately, it can report whether you installed the app in that
+              period or whether the installation date is unknown. The exact
+              installation time stays on your phone. A same-day count shows
+              that you installed and used the app on the same UTC date.
+              Reinstalling, using another device or opting in again after withdrawal
+              can count as a new installation.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              These counts cover activity, visible Moves and WHY explanations,
+              the calendar, Science, opening notifications, viewing a Premium offer
+              and seeing an available purchase button with a price. The phone sends
+              the UTC date of the activity and groups counts by access on first
+              use in each period (free, Premium, trial, test or unknown). A
+              confirmed purchase that upgrades free access to Premium is counted
+              separately. Trials, test purchases and restores do not count as
+              upgrades. A change in access does not add another active installation
+              in that period. No installation identifier is sent with these counts.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
               The phone can count what follows a tap on an app notification,
               including a quick exit, feature use or an offer in the next ten
               minutes and a later visit that day or the next. It does not use
@@ -317,7 +343,7 @@ export default function PrivacyPolicyPage() {
               The phone can count returns on days 1, 3, 7 and 30 after opting in,
               using UTC days. If you opt in during setup, it can also count which
               purchase steps you reach in the next 30 minutes.
-              Exact installation, choice and activity times stay out of the counts.
+              The counts contain no exact timestamps for installation, consent or use.
             </p>
             <p className="mt-2 text-sm leading-relaxed">
               These counts exclude IP addresses, user and device IDs, RevenueCat
@@ -332,9 +358,11 @@ export default function PrivacyPolicyPage() {
               counts expire after 24 hours and are discarded when the app next
               processes them. Each upload has a random code. Our database keeps a
               hash of that code for up to 48 hours to detect retries and daily
-              totals for up to 90 days from receipt. Separately, we can keep
-              monthly summaries of usage, returns and purchase steps by platform
-              and release for up to 24 months. They exclude individual responses,
+              totals for up to 90 days from the activity date for active installation
+              counts or from receipt for other counts. Separately, we can keep
+              monthly summaries of usage, returns and purchase steps for up to
+              24 months. These can include breakdowns by platform, release or
+              access type. They exclude individual responses,
               link channels, account details and event timestamps.
             </p>
             <details className="mt-3 text-sm leading-relaxed">
@@ -346,9 +374,11 @@ export default function PrivacyPolicyPage() {
                 selections without sending the selected date.
               </p>
               <p className="mt-2 text-sm leading-relaxed">
-                Each row in the report shows the date we received the counts
-                (UTC), platform, app version, build, counter name, source,
-                plan, installation age range, detail category and count.
+                Each row shows a UTC date, platform, app version, build, counter
+                name, source, plan, installation age range, detail category and
+                count. For the active installation measures, the date is the day
+                of use, even if the upload arrives later. For all other measures,
+                the date is the day we received the counts.
               </p>
               <ul className="mt-2 list-disc list-inside text-sm leading-relaxed">
                 {[...appMetricsSchema.event].sort().map((name) => (

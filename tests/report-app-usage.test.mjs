@@ -290,3 +290,29 @@ test("521 incomplete group does not become 0% retention and diagnostics avoid pr
   assert.match(out,/allerede aktiv ved svar 1/);
   assert.match(out,/bekrefter verken vist dialog eller avgitt vurdering/);
 });
+
+test("R5 text uses each calendar source separately and rejects foreign combinations before rendering", async()=>{
+  const item = (metric, n, overrides={}) => row("unique_" + metric, n,
+    { source:"r5_day", detail:"tier_free", ...overrides });
+  const rows = [item("active",4),item("new",1),item("returning",3),item("why",2),
+    item("active",6,{source:"r5_week"}),item("new",6,{source:"r5_week"})];
+  const normal = await report([],rows);
+  assert.match(normal,/DAU 2026-12-30/);
+  assert.match(normal,/WAU 2026-12-28 – 2026-12-31/);
+  assert.match(normal,/Gratis  aktive 4 · nye 1 · tilbake 3/);
+  assert.match(normal,/Så WHY 2/);
+  assert.doesNotMatch(normal,/registrert 22|10 aktive|Henting av abonnementer/);
+  assert.match(await report([],[item("active",4)]),/Ufullstendig datagrunnlag/);
+  const all = await report(["--all"],rows);
+  for (const name of ["active","new","returning","why"]) assert.ok(all.includes("mm_unique_"+name));
+  assert.doesNotMatch(all,/mm_unique_offer|mm_unique_installed/);
+  const build = await report(["--all","--build","167"],rows);
+  assert.match(build,/r5_week  tier_free  mm_unique_active  6/);
+  const focus = await report(["--event","mm_unique_active"],rows);
+  assert.match(focus,/2026-12-30\/r5_day\/tier_free\/none\/unknown 4/);
+  assert.doesNotMatch(focus,/registrert 10/);
+  for (const invalid of [{detail:"tier_other"},{source:"r5_year"},{plan:"monthly"},{age:"d0"},
+    {event:"mm_unique_other"},{event:"mm_why_visible"},{n:40001}]) {
+    await assert.rejects(report([], [item("active",1,invalid)]));
+  }
+});

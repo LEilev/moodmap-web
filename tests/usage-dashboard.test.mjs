@@ -125,3 +125,96 @@ test("Failures separate SDK timeouts, offline, endpoint and unclassified legacy 
   const html=await show(["rc_32","rc_33","rc_35","offer_timeout","offerings_unavailable"].map(code=>row("paywall_offerings_failed",1,code)));
   for(const text of ["Tidsgrense i butikken","Frakoblet","Blokkert tjeneste","Tidsgrense i appen","Annet eller ukjent","5 mislykkede"]) assert.ok(html.includes(text),text);
 });
+
+const unique = (metric, n, period = "day", tier = "free", fields = {}) =>
+  row("unique_" + metric, n, "tier_" + tier, { source: "r5_" + period, ...fields });
+const cohort = (n, ...args) => [unique("active", n, ...args), unique("new", n, ...args)];
+
+test("R5 days, Monday weeks and calendar months use direct counts with frozen access across versions", async () => {
+  const html = await show([
+    ...cohort(31), ...cohort(8, "day", "premium"), ...cohort(2, "day", "unknown"),
+    ...cohort(3, "day", "trial"), ...cohort(88, "day", "test"),
+    ...cohort(29, "day", "free", { date: "2026-12-04" }),
+    ...cohort(5, "week", "free", { date: "2026-12-06" }), // Sunday
+    ...cohort(4, "week", "free", { date: "2026-12-07" }), // Monday
+    ...cohort(18, "month"), unique("active", 2, "month", "free", {date:"2026-12-31", build:"170"}),
+    unique("installed", 13, "month"), unique("install_unknown", 4, "month"),
+    unique("returning", 2, "month", "free", {date:"2026-12-31", build:"170"}),
+    unique("upgraded", 2, "month", "free", {date:"2026-12-31", build:"170"}),
+    unique("why", 11, "month", "free", {date:"2026-12-31", build:"170"}),
+    ...cohort(7, "month", "premium", { platform:"ios" }),
+    unique("why", 2, "month", "premium", { platform:"ios" }),
+    row("why_visible", 950),
+  ]);
+  const section = html.split('<article id="aktive">')[1].split("</article>")[0];
+  assert.match(section, /2026-12-03 · Avsluttet<span>44 aktive/);
+  assert.match(section, /2026-12-04 · Avsluttet<span>29 aktive/);
+  assert.match(section, /2026-11-30 – 2026-12-06 · Avsluttet<span>5 aktive/);
+  assert.match(section, /2026-12-07 – 2026-12-13 · Avsluttet<span>4 aktive/);
+  assert.match(section, /2026-12-01 – 2026-12-31 · Avsluttet<span>20 aktive/);
+  assert.match(section, /11 \/ 20 · 55 %/);
+  assert.match(section, /Nye i R5">18<.*Tilbake">2<.*Installert i perioden">13<.*Ukjent installasjonsdato">4</);
+  assert.match(section, /2 \/ 20 · 10 %/);
+  assert.match(section, /2 \/ 7 · få tall/);
+  for (const label of ["Gratis", "Premium", "Prøveperiode", "Ukjent", "Test"]) assert.ok(section.includes(label));
+  assert.doesNotMatch(section,/950|mm_unique|tier_|<script|NaN|Infinity/);
+});
+
+test("R5 excludes cut-off periods and build-filtered ratios, and distinguishes delayed activity", async () => {
+  const rows = [
+    ...cohort(42,"month","free",{date:"2026-12-31"}),
+    ...cohort(12,"week","free",{date:"2027-01-01"}),
+    ...cohort(7,"day","premium",{date:"2027-01-01"}),
+  ];
+  const current = await read(["--dashboard"], rows, "2027-01-01");
+  assert.match(current,/2026-12-01 – 2026-12-31 · Venter på ettersending/);
+  assert.match(current,/2026-12-28 – 2027-01-01 · Pågår/);
+  assert.match(current,/2027-01-01 · Pågår/);
+  const clipped = await read(["--dashboard","--days","3"], rows, "2027-01-01");
+  assert.doesNotMatch(clipped,/>42 aktive|>12 aktive/);
+  assert.match(clipped, /7 aktive/);
+  const end = await read(["--dashboard","--end","2027-01-01"], rows);
+  assert.doesNotMatch(end,/>12 aktive/);
+  assert.match(end,/42 aktive/);
+  const filtered = await read(["--dashboard","--build","169"],rows);
+  assert.match(filtered,/Utelat byggfilteret/);
+  assert.doesNotMatch(filtered,/42 aktive/);
+  assert.match(await show([unique("active", 12), unique("why", 20)]), /Ufullstendig datagrunnlag/);
+  const lateTest = await show([...cohort(12), unique("why", 2, "day", "test")]);
+  assert.match(lateTest, /12 aktive/);
+  assert.match(lateTest, /Test">Ufullstendig/);
+});
+
+test("R5 MAU archive keeps only settled and coherent monthly groups, together with R3 retention", async () => {
+  const source="wk"+Math.floor(Date.parse("2026-12-03")/604800000)%16;
+  const rows = [
+    row("entry", 11, "all", {source}), ...cohort(24, "month"),
+    unique("active", 3, "month", "free", {build:"170"}),
+    unique("returning",3,"month","free",{build:"170"}),
+    unique("installed",8,"month"), unique("install_unknown",2,"month"),
+    ...cohort(6,"month","test"), unique("why",4,"month"),
+    unique("upgraded",1,"month"), ...cohort(19,"day"), ...cohort(20,"week"),
+    ...cohort(2,"month","trial"), unique("science",3,"month","trial"),
+  ];
+  const out = await csv(rows);
+  assert.equal(out.length, 1);
+  assert.equal(out[0].build, "all");
+  assert.equal(out[0].d1_base, "11");
+  assert.equal(out[0].MAU_FREE_ACTIVE, "27");
+  assert.equal(out[0].MAU_FREE_NEW, "24");
+  assert.equal(out[0].MAU_FREE_RETURNING, "3");
+  assert.equal(out[0].MAU_FREE_INSTALLED, "8");
+  assert.equal(out[0].MAU_FREE_INSTALL_UNKNOWN, "2");
+  assert.equal(out[0].MAU_FREE_WHY, "4");
+  assert.equal(out[0].MAU_FREE_UPGRADED, "1");
+  assert.equal(out[0].MAU_FREE_CALENDAR, "0");
+  assert.equal(out[0].MAU_TEST_ACTIVE, "6");
+  assert.equal(out[0].MAU_TRIAL_ACTIVE, "");
+  assert.equal(out[0].MAU_PREMIUM_ACTIVE, "");
+  const only = cohort(9, "month");
+  for (const now of ["2026-12-31","2027-01-01"]) {
+    assert.equal((await read(["--monthly"],only,now)).split("\n").length,1);
+  }
+  assert.equal((await read(["--monthly"],only,"2027-01-02")).split("\n").length,2);
+  assert.equal((await read(["--monthly","--build","169"],only)).split("\n").length,1);
+});

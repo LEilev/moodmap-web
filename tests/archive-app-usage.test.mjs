@@ -101,3 +101,55 @@ test("rolling window, mature cross-build retention upsert, delimiter and shape v
     line("2026-12",{paywall_views:"=1+1"}),line("2026-12",{paywall_views:"-1"}),
   ]) assert.throws(()=>mergeMonths(before,header+"\n"+row,now));
 });
+
+test("R5 migrates R4 data without inventing MAU values and validates the complete tier before merge",()=>{
+  const oldLength = monthlyColumns.indexOf("MAU_FREE_ACTIVE");
+  assert.equal(oldLength,33);
+  const old = str => str.split(";").slice(0,oldLength).join(";");
+  const all=["android","all","all"];
+  const oldMonth = line("2026-11", {paywall_views:11});
+  const base = line("2026-12", {d1_base:5,d1_returned:3}, all);
+  const previous = [header,oldMonth,base].map(old).join("\n");
+  const data = Object.fromEntries(monthlyColumns.filter(k=>k.startsWith("MAU_FREE_")).map(k=>[k,0]));
+  Object.assign(data,{MAU_FREE_ACTIVE:15,MAU_FREE_NEW:4,MAU_FREE_RETURNING:11,MAU_FREE_WHY:6});
+  const current = header+"\n"+line("2026-12",data,all);
+  const next = mergeMonths(previous,current,now);
+  assert.equal(next,[header,oldMonth,line("2026-12",{...data,d1_base:5,d1_returned:3},all)].join("\n"));
+  assert.equal(mergeMonths(next,current,now),next);
+  for (const bad of [{MAU_FREE_ACTIVE:12},{MAU_FREE_WHY:16},{MAU_FREE_NEW:""},{MAU_TEST_WHY:2}]) {
+    assert.throws(()=>mergeMonths(next,header+"\n"+line("2026-12",{...data,...bad},all),now));
+  }
+  assert.throws(()=>mergeMonths(previous+";",current,now));
+  assert.throws(()=>mergeMonths(previous,header+"\n"+line("2026-12",data),now));
+});
+
+test("R5 90-day archive splits 413s repeatedly, validates each page and preserves a single cross-build MAU",async t=>{
+  const {apply} = await fixture(t);
+  const calls = new Set();
+  const request = async url=>{
+    assert.equal(calls.has(url),false);
+    calls.add(url);
+    const params = new URL(url).searchParams;
+    const days = +params.get("days"), end = Date.parse(params.get("end"));
+    if (days * 220 > 9000) return new Response(null,{status:413});
+    const rows = [];
+    for (let i=0; i<days; i++) {
+      const date = new Date(end - i * 86400000).toISOString().slice(0,10);
+      for (let build = 1; build<=11; build++) for(const detail of ["tier_free","tier_premium","tier_trial","tier_unknown","tier_test"]) {
+        for (const metric of ["active","new","installed","move"]) {
+          rows.push({...sample(1,date),source:"r5_month",detail,build:String(build),event:"mm_unique_"+metric});
+        }
+      }
+    }
+    return Response.json({v:1,rows});
+  };
+  const [csv, html]=await apply(request);
+  assert.equal(calls.size,7);
+  const lines=(await readFile(csv,"utf8")).split("\n");
+  assert.equal(lines.length,3);
+  const dec=lines.find(s=>s.startsWith("2026-12;android;all;all;")).split(";");
+  for (const column of ["MAU_FREE_ACTIVE","MAU_FREE_NEW","MAU_FREE_INSTALLED","MAU_PREMIUM_MOVE","MAU_TEST_ACTIVE"]) {
+    assert.equal(+dec[monthlyColumns.indexOf(column)],31 * 11);
+  }
+  assert.match(await readFile(html,"utf8"),/2026-12-01 – 2026-12-31 · Avsluttet<span>1\s364 aktive/);
+});

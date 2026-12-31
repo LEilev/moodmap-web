@@ -242,7 +242,20 @@
     "mm_notification_purchase",
     "mm_paywall_feedback",
     "mm_channel_step",
-    "mm_moves_variant"
+    "mm_moves_variant",
+    "mm_unique_active",
+    "mm_unique_new",
+    "mm_unique_returning",
+    "mm_unique_installed",
+    "mm_unique_install_unknown",
+    "mm_unique_move",
+    "mm_unique_why",
+    "mm_unique_calendar",
+    "mm_unique_science",
+    "mm_unique_notification",
+    "mm_unique_paywall",
+    "mm_unique_offer",
+    "mm_unique_upgraded"
   ],
   "source": [
     "none",
@@ -317,7 +330,10 @@
     "channel_search",
     "channel_other",
     "moves_a",
-    "moves_b"
+    "moves_b",
+    "r5_day",
+    "r5_week",
+    "r5_month"
   ],
   "plan": [
     "none",
@@ -698,6 +714,11 @@
     "feedback_subscription",
     "feedback_partner",
     "feedback_technical",
-    "exposed"
+    "exposed",
+    "tier_free",
+    "tier_premium",
+    "tier_trial",
+    "tier_test",
+    "tier_unknown"
   ]
 }

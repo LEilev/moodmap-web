@@ -1,4 +1,5 @@
 // Local output for report-app-usage.mjs. No network, secrets, client JS or raw rows.
+import { features, tiers, isUnique, uniquePeriods, activityTotal, validActivityTotal, consistent, uniqueColumns, monthlyValues } from "./unique-usage.mjs";
 const DAY = 86400000;
 const day = ms => new Date(ms).toISOString().slice(0, 10);
 const platformName = value => value === "android" ? "Android" : "iOS";
@@ -80,7 +81,8 @@ const buildColumns = [
   "move_reached", "why_reached", "why_pressed", "shown", "answered", "skipped",
 ];
 const returnColumns = offsets.flatMap(n => ["d" + n + "_base", "d" + n + "_returned"]);
-export const monthlyColumns = ["month", "platform", "version", "build", ...buildColumns, ...returnColumns];
+export const legacyColumns = ["month", "platform", "version", "build", ...buildColumns, ...returnColumns];
+export const monthlyColumns = [...legacyColumns, ...uniqueColumns];
 const available = (has, ...values) => has ? values : values.map(() => "");
 function monthlyBuild(rows) {
   const c = counters(rows);
@@ -100,12 +102,22 @@ export function monthlyCsv(rows, opts, weeks) {
   const nextMonth = month => Date.parse(day(Date.parse(month + "-01") + 32 * DAY).slice(0, 7) + "-01");
   const complete = month => Date.parse(month + "-01") >= opts.first && nextMonth(month) <= end;
   const output = [monthlyColumns.join(";")];
-  for (const { month, platform, version, build, rows: items } of releases(rows, true)) {
+  for (const { month, platform, version, build, rows: items } of releases(rows.filter(r => !isUnique(r)), true)) {
     if (!complete(month)) continue;
     const values = monthlyBuild(items);
-    if (values.some(n => n !== "")) output.push([month, platform, version, build, ...values, ...returnColumns.map(() => "")].join(";"));
+    if (values.some(n => n !== "")) output.push([month, platform, version, build, ...values,
+      ...returnColumns.map(() => ""), ...uniqueColumns.map(() => "")].join(";"));
   }
   const grouped = new Map();
+  // Share the existing cross-build row with mature returns. MAU uses
+  // activity months, independently of the R3 cohort's start week.
+  const months = new Map();
+  for (const period of uniquePeriods(rows, opts)) {
+    if (period.type !== "MAU" || !period.settled) continue;
+    const key = day(period.start).slice(0, 7) + ";" + period.platform;
+    months.set(key, monthlyValues(period));
+    grouped.set(key, []);
+  }
   for (const week of weeks) {
     const month = day(week.start).slice(0, 7);
     if (!complete(month)) continue;
@@ -129,7 +141,8 @@ export function monthlyCsv(rows, opts, weeks) {
       }
       return available(base, base, returned);
     });
-    if (values.some(n => n !== "")) output.push([key, "all", "all", ...buildColumns.map(() => ""), ...values].join(";"));
+    const crossBuild = [...values, ...(months.get(key) ?? uniqueColumns.map(() => ""))];
+    if (crossBuild.some(n => n !== "")) output.push([key, "all", "all", ...buildColumns.map(() => ""), ...crossBuild].join(";"));
   }
   return output.join("\n");
 }
@@ -303,6 +316,71 @@ function paths(rows) {
   return html;
 }
 
+const periodNames = { DAU: "Dag", WAU: "Uke", MAU: "Måned" };
+function activityDetails(period, open) {
+  const { counts, type, range, status } = period;
+  const total = activityTotal(counts);
+  const known = Object.keys(tiers).filter(k => Object.values(counts[k]).some(Boolean));
+  const partial = !validActivityTotal(counts);
+  const show = (k, field) => {
+    const c = counts[k];
+    if (!consistent(c)) return "Ufullstendig";
+    return ratio(c[field], c.active);
+  };
+  const title = periodNames[type] + " · " + range + " · " + status;
+  return `<details class="period"${open ? " open" : ""}>
+    <summary>${esc(title)}<span>${partial ? "Ufullstendig" : total.active ? fmt(total.active) + " aktive" : "Bare test"}</span></summary>
+    ${partial ? '<div class="note">Ufullstendig datagrunnlag. Kontroller ettersendinger eller tapte rader før du sammenligner gruppene.</div>' : ""}
+    ${table(["Tilgang ved start", "Aktive", "Nye i R5", "Tilbake", "Installert i perioden", "Ukjent installasjonsdato", "Gratis → Premium"],
+      known.map(k => [tiers[k], ...["active","new","returning","installed","install_unknown","upgraded"].map(key => fmt(counts[k][key]))]))}
+    ${total.active && !partial ? `<p><b>Uten kjent test</b> · Nye i R5 ${fmt(total.new)} · Tilbake ${fmt(total.returning)} · Gratis → Premium ${fmt(total.upgraded)}</p>` : ""}
+    ${table(["Bruk / aktive", ...known.map(k => tiers[k])],
+      Object.entries(features).filter(([key]) => key !== "upgraded")
+        .map(([key,label]) => [label, ...known.map(k => show(k, key))]))}
+    <p>Fra gratis til Premium blant dem som startet perioden med gratis tilgang · ${esc(known.includes("tier_free")
+      && consistent(counts.tier_free) ? ratio(counts.tier_free.upgraded, counts.tier_free.active) : missing)}</p>
+  </details>`;
+}
+
+function activity(rows, opts) {
+  const head = '<article id="aktive"><div class="over">R5 · Nytt samtykke · Alle bygg</div><h2>Hvor mange bruker MoodMap?</h2>';
+  if (opts.build) return head + "<p>Utelat byggfilteret. Tellingen følger installasjonen gjennom oppdateringer.</p></article>";
+  if (!rows.some(isUnique)) return head + "<p>Ingen registrerte treff for R5. Kontroller appversjon, samtykke og overføring før du tolker dette som manglende bruk.</p></article>";
+  const periods = uniquePeriods(rows, opts);
+  if (!periods.length) return head + "<p>Datofilteret dekker bare deler av periodene. Utvid utvalget for å få med periodestart og periodeslutt.</p></article>";
+  let html = head + `<p>Kortene viser aktive installasjoner i siste målte døgn, uke og måned, uten kjent test.
+    Tilgangen ved første aktivitet avgjør gruppen for hele perioden.</p>
+    <details class="history"><summary>Slik tolker du tallene</summary>
+    <p>Telefonen teller én gang per UTC-døgn, uke fra mandag og kalendermåned. En person kan ha flere enheter, installere på nytt eller gi nytt samtykke.</p>
+    <p>Nye i R5 og tilbake utgjør de aktive. Nye i R5 er først målt i perioden og kan ha hatt appen lenge. Installert i perioden teller aktive der telefonen bekrefter installasjon i samme periode. For døgn gjelder det installasjoner på den viste datoen.</p>
+    <p>Gratis → Premium teller bekreftede produksjonskjøp fra gratis tilgang, uten prøveperioder. Tilgangen kan ha endret seg siden første aktivitet.
+    Dermed kan også en annen startgruppe inneholde en oppgradering. Premium er tilgang og bekrefter ikke betaling.</p></details>`;
+  for (const platform of ["android", "ios"]) {
+    const groups = periods.filter(p => p.platform === platform);
+    if (!groups.length) continue;
+    html += heading("Aktivitetsdato · UTC", platformName(platform));
+    const latest = [];
+    html += '<div class="cards">' + Object.entries(periodNames).map(([type,label]) => {
+      const p = groups.find(x => x.type === type);
+      if (!p) return card(label + " · " + type, missing, "Ingen dekket periode med treff");
+      latest.push(p);
+      const t = activityTotal(p.counts);
+      const split = Object.keys(tiers).filter(k => k !== "tier_test" && p.counts[k].active)
+        .map(k => tiers[k] + " " + fmt(p.counts[k].active)).join(" · ");
+      const valid = validActivityTotal(p.counts);
+      return card(label + " · " + type + " · " + p.status, valid ? t.active ? fmt(t.active) : "Bare test" : "Ufullstendig",
+        p.range + (valid && split ? " · " + split : ""));
+    }).join("") + "</div>";
+    html += latest.map((p,i) => activityDetails(p, i === 0)).join("");
+    const previous = groups.filter(p => !latest.includes(p));
+    if (previous.length) html += '<details class="history"><summary>Tidligere perioder · ' + platformName(platform)
+      + "</summary>" + previous.map(p => activityDetails(p, false)).join("") + "</details>";
+  }
+  return html + `<p>Bare perioder som dekkes av utvalget eller fortsatt pågår vises. Ettersending kan ta opptil ett døgn.
+    En strek eller en utelatt gruppe betyr manglende grunnlag. Funksjonsbruk kan overlappe. Summer aldri dagsverdier til en uke eller måned.</p>
+    <a href="#top">Til toppen ↑</a></article>`;
+}
+
 const styles = `
 :root{--ink:#152f3b;--green:#02695d;--muted:#466068;--line:#d7e0dc;font:16px/1.52 system-ui,sans-serif;color:var(--ink);background:#faf8f3}
 *{box-sizing:border-box}body,h1,h2,h3,p{margin:0}header{background:var(--ink);color:white;padding:34px 0}
@@ -320,6 +398,13 @@ small{color:var(--muted)}.table{overflow-x:auto;margin:15px 0}table{border-colla
 th,td{text-align:right;padding:10px 12px;border-bottom:1px solid var(--line);font-size:.94rem}th:first-child{text-align:left}
 thead th{font-size:.84rem;color:white;background:var(--ink)}tbody th{font-weight:620}tbody tr:nth-child(even){background:#f6f8f7}
 article>a{display:inline-block;margin-top:10px}
+.period{border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+summary{padding:14px 0;font-weight:650;color:var(--green);cursor:pointer}
+summary:hover,summary:focus-visible{text-decoration:underline;text-underline-offset:3px}
+.period summary span{display:inline-block;padding:2px 9px;margin-left:8px;border-radius:8px;background:#eff6f3}
+.history{margin-top:8px;padding:0 16px;background:#f6f8f7;border-radius:12px}
+.period[open],.history[open]{padding-bottom:12px}
+.period summary,.period td,.period th{overflow-wrap:anywhere}
 @media(max-width:760px){.card{flex-basis:145px}thead{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden}
 table,tbody,tr,td,th{display:block}tbody tr{border:1px solid var(--line);margin-bottom:10px;border-radius:10px;padding:8px}
 td{display:flex;justify-content:space-between;gap:16px}td:before{content:attr(data-col);text-align:left;color:var(--muted)}
@@ -328,7 +413,7 @@ th,td{padding:6px}td:last-child{border:0}tbody th{color:var(--green)}}
 tr,.card,.note{break-inside:avoid}h2,h3,.over{break-after:avoid}}
 `;
 export function dashboard(rows, opts, weeks) {
-  const groups = releases(rows);
+  const groups = releases(rows.filter(r => !isUnique(r)));
   const links = groups.map(({platform,version,build},i)=>
     `<a href="#b${i}">${esc(platformName(platform))} ${esc(version)} · ${esc(build)}</a>`).join("");
   return `<!doctype html>
@@ -337,12 +422,13 @@ export function dashboard(rows, opts, weeks) {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MoodMap · Bruk og kjøp</title><style>${styles}</style></head>
 <body id="top"><header><div class="wrap"><span>MoodMap</span> &nbsp; / &nbsp; Privat rapport
-<h1>Bruk og kjøp</h1>${day(opts.first)} – ${day(opts.last)} UTC · mottaksdato${day(opts.last)===opts.today?" · siste dag er ufullstendig":""}
+<h1>Bruk og kjøp</h1>${day(opts.first)} – ${day(opts.last)} UTC · mottaksdato, aktivitetsdato for R5${day(opts.last)===opts.today?" · siste dag er ufullstendig":""}
 </div></header><main>
-<nav aria-label="Hopp til bygg eller retur">${links}<a href="#retur">Retur</a></nav>
+<nav aria-label="Hopp til aktivitet, bygg eller retur"><a href="#aktive">Aktive installasjoner</a>${links}<a href="#retur">Retur</a></nav>
 <p>Vi teller registreringer. Samme person kan bidra flere ganger. Samtykkeomfangene overlapper. Bruk bare nevneren som står ved hvert tall.</p>
 <p>En strek betyr manglende grunnlag. Null betyr ingen mottatte treff. Ved færre enn 20 i nevneren skjules prosenten. Grensen er en lesehjelp og sier ingenting om statistisk sikkerhet.</p>
-${groups.length?groups.map(release).join(""):"<article>Ingen registrerte treff for dette utvalget.</article>"}
+${activity(rows, opts)}
+${groups.length?groups.map(release).join(""):"<article>Ingen registrerte treff fra grunnmåling til R4 i dette utvalget.</article>"}
 ${retention(weeks,opts.build)}
 <footer><small>Kun lokal visning · Tallene er ikke en inntektsrapport. Avstem betalinger mot butikkene.</small></footer>
 </main></body></html>`;

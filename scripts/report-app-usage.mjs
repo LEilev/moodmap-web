@@ -2,6 +2,7 @@
 // Local reporting only. Never import this script into the web app.
 import { pathToFileURL } from "node:url";
 import { dashboard, monthlyCsv, feedbackLabels } from "./usage-dashboard.mjs";
+import { isUnique, uniqueSummary, validUniqueShape } from "./unique-usage.mjs";
 
 const endpoint = "https://moodmap-app.com/api/app-metrics/report";
 const DAY = 86_400_000;
@@ -17,6 +18,8 @@ const help = [
   "--event mm_paywall_prior_use viser hva som var registrert før tilbudet åpnet.",
   "Bruk --days 60 uten --build for retur fordelt på tidlig produktbruk og appspråk.",
   "--dashboard lager en privat HTML-rapport for 60 dager som standard. Lagre den utenfor nettstedet.",
+  "R5 viser aktive installasjoner per UTC-døgn, mandagsuke og kalendermåned på tvers av bygg.",
+  "Velg --event mm_unique_active for å se dagsbidragene til de tre periodene.",
   "CMD  node scripts/report-app-usage.mjs --dashboard > \"%USERPROFILE%\\Downloads\\MoodMap.html\"",
   "--monthly eksporterer bare summer for hele UTC-måneder fra inntil 90 dager. Bruk > for en lokal CSV.",
   "En tom celle betyr at datagrunnlaget mangler. Retur følger startmåned og alle bygg per plattform.",
@@ -70,7 +73,8 @@ function validRow(row, first, last) {
     && plainCode(age)
     && (plainCode(source) || (event === "mm_language_step" && taggedLanguages.has(source)))
     && (plainCode(detail) || (["mm_entry_lang", "mm_entry_lang_d7"].includes(event) && taggedLanguages.has(detail)))
-    && Number.isSafeInteger(n) && n > 0 && n <= 40_000_000;
+    && validUniqueShape(row)
+    && Number.isSafeInteger(n) && n > 0 && n <= (isUnique(row) ? 40_000 : 40_000_000);
 }
 
 async function readWindow(first, last, token, request) {
@@ -336,7 +340,7 @@ function entrySummary(lines, selected, opts) {
 
 function summary(rows, { first, last, today, platform, build, event, all }) {
   const lines = [
-    "MoodMap  " + day(first) + " – " + day(last) + " UTC, mottaksdato" + (day(last) === today ? " (i dag er ufullstendig)" : ""),
+    "MoodMap  " + day(first) + " – " + day(last) + " UTC · mottaksdato, aktivitetsdato for R5" + (day(last) === today ? " (i dag er ufullstendig)" : ""),
     "Bare delte hendelser. Vi kan ikke telle unike brukere eller følge enkeltpersoner.",
     "Null betyr ingen registreringer. Dekningen avhenger av versjon og samtykke.",
     "Samme bygg kan inneholde testkjøp og ekte kjøp. Bekreft inntekt i butikken.",
@@ -358,13 +362,19 @@ function summary(rows, { first, last, today, platform, build, event, all }) {
   if (selected.some(r => r.event === "mm_purchase_environment")) {
     lines.push("Kun bekreftede kjøp uten prøveperiode kan merkes som test eller produksjon. Noen kjøp mangler miljødata.");
   }
-  const groups = groupBy(selected, r => [r.platform, r.version, r.build].join(" "));
+  if (!event) {
+    for (const line of uniqueSummary(selected, {first, last, today, build, all})) lines.push(line);
+  }
+  const groups = groupBy(event ? selected : selected.filter(r => !isUnique(r)), r => [r.platform, r.version, r.build].join(" "));
   for (const key of Object.keys(groups).sort()) {
     const group = groups[key];
     const { platform, version, build } = group[0];
-    lines.push("", (platform === "ios" ? "iOS" : "Android") + " " + version + " · bygg " + build + " · registrert " + sum(group));
+    const unique = isUnique(group[0]);
+    lines.push("", (platform === "ios" ? "iOS" : "Android") + " " + version + " · bygg " + build
+      + (unique ? " · bidrag per aktivitetstype og periode. Ulike perioder kan ikke summeres." : " · registrert " + sum(group)));
     if (event) {
-      lines.push(event + "  (mottatt UTC / kilde / detalj / plan / installasjonsalder)");
+      lines.push(event + (unique ? "  (aktivitetsdato UTC / periode / tilgang / plan / installasjonsalder)"
+        : "  (mottatt UTC / kilde / detalj / plan / installasjonsalder)"));
       for (const date of [...new Set(group.map(r => r.date))].sort()) {
         lines.push("  " + breakdown(group.filter(r => r.date === date), ["date", "source", "detail", "plan", "age"]));
       }

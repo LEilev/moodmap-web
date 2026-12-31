@@ -6,7 +6,8 @@ import { homedir } from "node:os";
 import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { run } from "./report-app-usage.mjs";
-import { monthlyColumns } from "./usage-dashboard.mjs";
+import { legacyColumns, monthlyColumns } from "./usage-dashboard.mjs";
+import { validMonthlyValues } from "./unique-usage.mjs";
 
 const help = [
   "Kjør node scripts/archive-app-usage.mjs én gang i måneden fra moodmap-web.",
@@ -14,6 +15,7 @@ const help = [
   "Leser de siste 90 UTC-dagene med MM_METRICS_REPORT_TOKEN fra miljøet.",
   "Lagrer MoodMap.html og maaneder.csv i MoodMap-rapporter under hjemmemappen.",
   "Beholder inntil 24 avsluttede UTC-måneder. Retur følger startuken på tvers av bygg.",
+  "MAU teller månedens aktive installasjoner etter første tilgangsstatus, med egen gruppe for test.",
   "Hver kjøring oppdaterer rapporten lokalt. Tidligere hull utenfor serverens 90 dager kan ikke fylles.",
   "Behold kontrollfilen. Bruk en kopi hvis du skal redigere regnearket.",
 ].join("\n");
@@ -30,10 +32,15 @@ function check(value, message = "Ugyldig eller ufullstendig arkiv. Ingen nye tal
 }
 function parse(text, now) {
   const [first, ...lines] = text.split("\n");
-  check(first === header);
+  const legacy = first === legacyColumns.join(";");
+  check(legacy || first === header);
   const result = new Map();
   for (const line of lines) {
     const row = line.split(";");
+    if (legacy) {
+      check(row.length === legacyColumns.length);
+      while (row.length < monthlyColumns.length) row.push("");
+    }
     const [month, platform, version, build] = row;
     const key = row.slice(0, 4).join(";");
     check(row.length === monthlyColumns.length && !result.has(key));
@@ -47,7 +54,8 @@ function parse(text, now) {
       if (!row[i]) continue;
       check((i >= boundary) === returns && /^(?:0|[1-9]\d*)$/.test(row[i]) && Number.isSafeInteger(+row[i]));
     }
-    if (returns) for (let i=boundary; i<row.length; i+=2) {
+    if (returns) check(validMonthlyValues(row.slice(legacyColumns.length)));
+    if (returns) for (let i=boundary; i<legacyColumns.length; i+=2) {
       check((!row[i] && !row[i+1]) || (row[i+1] && +row[i] > 0 && +row[i+1] <= +row[i]));
     }
     result.set(key, row);
