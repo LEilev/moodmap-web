@@ -66,10 +66,42 @@ const diagnosticDetails = {
   mm_paywall_cta_delay: delays, mm_paywall_cta_exit_delay: delays,
 };
 
+// Fixed R3 vocabulary. "wk" is a rotating seven-day group, never an ID.
+// Sixteen slots exceed the server's 90-day retention plus upload lag for
+// any single milestone; the report reconstructs the start from day offset.
+const weekSlots = Array.from({length:16},(_,i)=>'wk'+i);
+const appLanguages = ['en','no','de','pt-BR','es-419','fr','it','pl','ja','ko','zh-Hant','zh-Hans','nl','sv','da','unknown'];
+const entryParts = ['all','any_move','free','why','multi'];
+const offerLevels = ['none','tabs','any_move','free','why_button','why','end_reached'];
+const latency = ['less_250ms','less_1s','less_3s','less_10s','less_30s','longer'];
+const group = [weekSlots,entryParts];
+const single = details => [['none'],details];
+const r3Dimensions = {
+  mm_entry:group, mm_entry_d1:group, mm_entry_d3:group, mm_entry_d7:group, mm_entry_d30:group,
+  mm_entry_lang:[weekSlots,appLanguages], mm_entry_lang_d7:[weekSlots,appLanguages],
+  mm_language_step:[appLanguages,['setup','free','why','ready','tap','paid']],
+  mm_qualified_offer:single(offerLevels), mm_qualified_tap:single(offerLevels), mm_qualified_paid:single(offerLevels),
+  mm_today_window:single(['none']),
+  mm_today_part_visible:single(['capacity','hormones','biology','deeper','brief','risk','deck','hormones_lock','brief_lock','risk_lock']),
+  mm_today_depth:single(['p25','p50','p75','p100','no_scroll']),
+  mm_notification_use:single(['opened','quick_exit','free','why','multi','same_day','next_day']),
+  mm_notification_purchase:single(['ready','tap','paid']),
+  mm_quality:single(['localized_load','content_load','settings_save','reminder_save','notification_route','why_open','why_no_layout']),
+  mm_rating:single(['eligible','requested','unavailable','error','settings','returned']),
+  mm_start_to_today:single(latency), mm_grant_to_today:single(latency), mm_activation_delay:single([...latency,'active_on_return']),
+};
+const restrictedSources = new Set([...weekSlots,...appLanguages]);
+function r3Shape(event,source,plan,age,detail) {
+  if (!Object.hasOwn(r3Dimensions,event)) return !restrictedSources.has(source);
+  const [origins,details] = r3Dimensions[event];
+  return plan === 'none' && age === 'unknown' && origins.includes(source) && details.includes(detail);
+}
+
 function validDimensions(values) {
   if (values.length !== dimensions.length || !values.every((value, i) =>
     typeof value === "string" && !value.includes("|") && allowed[i].has(value))) return false;
   const [event, source, plan, age, detail] = values;
+  if (!r3Shape(event,source,plan,age,detail)) return false;
   if (Object.hasOwn(diagnosticDetails, event)) {
     if (!diagnosticDetails[event].includes(detail)) return false;
     if (event.startsWith("mm_move_")) {

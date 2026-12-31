@@ -267,6 +267,33 @@ export default function PrivacyPolicyPage() {
               environment as unknown.
             </p>
             <p className="mt-2 text-sm leading-relaxed">
+              <strong>Additional optional sharing in 5.2.1.</strong> If you accept
+              the notice covering app language, performance and review requests,
+              the phone can count which parts of Today appear, including locked
+              previews, and which scroll thresholds the screen reaches. It uses
+              section headings or the beginning of long sections to estimate
+              visibility. Jumps can also change the scroll position. It can count
+              errors by type, time ranges for opening Today and activating Premium,
+              and requests for a store review. It does not collect your rating.
+              Updating alone does not expand a previous choice.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              For new choices during setup, the phone can group returns by
+              the week you chose to share, your app language and actions in
+              the first 30 minutes, such as opening a WHY. These counts use
+              24-hour intervals from that choice, on days 1, 3, 7 and 30.
+              Language totals also cover setup, first feature use and purchase
+              steps. The phone can count visible purchase buttons, taps and
+              confirmed production purchases by previous feature use.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
+              The phone can count what follows a tap on an app notification,
+              including a quick exit, feature use or an offer in the next ten
+              minutes and a later visit that day or the next. It does not use
+              personal reminders for these counts. The comparisons happen on
+              the phone. We receive totals without a user or session identifier.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
               Counts can indicate which screen led to an offer, the plan selected,
               whether prices loaded, the purchase outcome or the type of error
               or delay. They include platform, app version and build. For some

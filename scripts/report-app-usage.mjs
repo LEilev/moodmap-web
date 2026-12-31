@@ -14,6 +14,7 @@ const help = [
   "--all viser alle registrerte tellere. --event gir dag, kilde, detalj, plan og installasjonsalder.",
   "Prøv --event mm_move_reach for synlighet eller --event mm_paywall_decision for utfallet ved lukking.",
   "--event mm_paywall_prior_use viser hva som var registrert før tilbudet åpnet.",
+  "Bruk --days 60 uten --build for retur fordelt på tidlig produktbruk og appspråk.",
   "Nøkkelen leses bare fra miljøvariabelen MM_METRICS_REPORT_TOKEN.",
 ].join("\n");
 
@@ -200,6 +201,115 @@ function purchaseSummary(lines, events, n, by, all) {
   describe("mm_purchase_environment", "Kjøpsmiljø", { sandbox: "test", production: "produksjon", unknown: "ukjent" });
 }
 
+const sections = {
+  capacity:"Capacity", hormones:"Hormones", biology:"biologi", deeper:"Litt dypere",
+  brief:"Daily Brief", risk:"Risk", deck:"Command Deck", hormones_lock:"låst Hormones",
+  brief_lock:"låst Brief", risk_lock:"låst Risk",
+};
+const levels = { all:"alle", any_move:"grep", free:"gratis grep", why:"WHY vist", multi:"flere kategorier" };
+const terms = {
+  localized_load:"språk", content_load:"innhold", settings_save:"lagring i innstillinger",
+  reminder_save:"lagring av påminnelse", notification_route:"åpning fra varsel",
+  why_open:"WHY mangler innhold", why_no_layout:"ingen målt WHY-visning innen 5 s",
+};
+function r3Summary(lines, events, n) {
+  const show = (key,title,labels) => {
+    if (events["mm_"+key]) lines.push("  "+title+"  "+outcomes(events["mm_"+key],labels));
+  };
+  if (events.mm_today_window || events.mm_today_part_visible || events.mm_today_depth) {
+    lines.push("  Today med utvidet måling  "+n("today_window")+" sammenhengende perioder");
+    show("today_part_visible","Synlige overskrifter, innledninger eller kontroller",sections);
+    show("today_depth","Rulledybde nådd, også ved automatisk hopp",{p25:"25 %",p50:"50 %",p75:"75 %",p100:"100 %",no_scroll:"fikk plass uten rulling"});
+    lines.push("    Hver terskel telles én gang per periode. Synlighet bekrefter ikke lesing.");
+  }
+  const visits = ["qualified_offer","qualified_tap","qualified_paid"];
+  if (visits.some(k=>events["mm_"+k])) {
+    lines.push("  Bruk før tilbudet  synlig kjøpsknapp med pris / første trykk / bekreftet produksjonskjøp");
+    for (const [key,title] of Object.entries(priorUse)) {
+      const totals=visits.map(k=>n(k,key));
+      if (totals.some(Boolean)) lines.push("    "+title+"  "+totals.join(" / "));
+    }
+    lines.push("    Én telling per trinn og tilbud. Test, ukjent kjøpsmiljø, prøveperioder og gjenoppretting gir ingen kjøpskreditt.");
+  }
+  if (events.mm_language_step) {
+    lines.push("  Appspråk  oppsett / første gratisgrep / første WHY / synlig kjøpsknapp / trykk / produksjonskjøp");
+    const langs=groupBy(events.mm_language_step,r=>r.source);
+    for (const code of Object.keys(langs).sort()) {
+      const nums=["setup","free","why","ready","tap","paid"].map(k=>sum(langs[code].filter(r=>r.detail===k)));
+      lines.push("    "+code+"  "+nums.join(" / "));
+    }
+    lines.push("    Første bruk telles siden samtykke. Kjøpssteg telles per tilbud med språket da det åpnet. Språk er ikke land.");
+  }
+  if (events.mm_notification_use || events.mm_notification_purchase) {
+    show("notification_use","Etter varsel",{opened:"åpnet",quick_exit:"rask utgang",free:"gratis grep",why:"WHY",multi:"flere kategorier",same_day:"senere samme dag",next_day:"neste dag"});
+    show("notification_purchase","Tilbud etter varsel",{ready:"synlig kjøpsknapp",tap:"trykk",paid:"produksjonskjøp"});
+    lines.push("    Innen 10 min etter varseltrykk. Rask utgang betyr bakgrunn innen 10 s uten målt engasjement.");
+    lines.push("    Retur er en ny økt minst 30 min senere, synlig i 10 s uten nytt registrert varseltrykk. UTC-dager. Personlige påminnelser utelates.");
+  }
+  show("start_to_today","JS-oppstart til første tilgjengelige Today",timings);
+  show("grant_to_today","Nytt samtykke til tilgjengelig Today",timings);
+  show("activation_delay","Butikksvar til Premium",{active_on_return:"allerede aktiv ved svar",...timings});
+  show("quality","Feil og manglende visningssignal",terms);
+  show("rating","Vurdering",{eligible:"aktuell",requested:"forespurt",unavailable:"utilgjengelig",returned:"systemkall fullført",error:"feil"});
+  if (events.mm_rating) lines.push("    Systemkallet bekrefter verken vist dialog eller avgitt vurdering.");
+}
+
+// A slot repeats after 112 days. An entry can arrive up to 24 hours late.
+// A return can arrive during its 24-hour interval or up to one day later.
+// Reconstruct only a seven-day group. Never join or infer individual users.
+function entrySummary(lines, selected, {first,last,today,build}) {
+  const relevant=selected.filter(r=>/^mm_entry(?:_d(?:1|3|7|30)|_lang(?:_d7)?)?$/.test(r.event));
+  if (!relevant.length) return;
+  if (build) {
+    lines.push("Returgrupper krever alle bygg fordi appen kan oppdateres mellom besøk. Utelat --build for å se dem.");
+    return;
+  }
+  const weeks=Object.create(null);
+  for (const r of relevant) {
+    const offset=Number(r.event.match(/_d(\d+)$/)?.[1]||0);
+    const arrived=Date.parse(r.date+"T00:00:00Z");
+    const latest=Math.floor((arrived-offset*DAY)/(7*DAY));
+    const week=[latest,latest-1].find(w=>"wk"+(w%16)===r.source);
+    if (week==null) continue;
+    const start=week*7*DAY;
+    if (start<first || arrived>=start+(7+offset+(offset?2:1))*DAY) continue;
+    const group=weeks[r.platform+":"+week]??={start,platform:r.platform,totals:new Map()};
+    const prefix=r.event.includes("_lang")?"lang/":"use/";
+    const key=prefix+r.detail;
+    const series=group.totals.get(key)??{};
+    series[offset]=(series[offset]||0)+r.n;
+    group.totals.set(key,series);
+  }
+  lines.push("", "Retur etter nytt samtykke i onboarding · alle bygg på samme plattform");
+  lines.push("Første 30 min. Gruppene overlapper. D1 starter etter 24 timer. Kun hele startuker med avsluttet målevindu og opplastingsfrist.");
+  lines.push("Andeler gjelder mottatte tellinger. Tapte sendinger og trukket samtykke kan gi lavere tall. Sammenhengen beviser ikke årsak.");
+  let found=false;
+  for (const {start,platform,totals} of Object.values(weeks).sort((a,b)=>a.start-b.start||a.platform.localeCompare(b.platform))) {
+    const settled=offset=>start+(7+offset+2)*DAY<=Math.min(Date.parse(today+"T00:00:00Z"),last+DAY);
+    const base=totals.get("use/all");
+    if (!base?.[0] || !settled(1)) continue;
+    found=true;
+    lines.push("  "+platform+"  "+day(start)+" – "+day(start+6*DAY));
+    function print(label,series,compare=false,offsets=[1,3,7,30]) {
+      const get=k=>compare?(base[k]||0)-(series?.[k]||0):series?.[k]||0;
+      const total=get(0);
+      const cells=offsets.filter(settled).map(k=>{
+        const count=get(k);
+        const invalid=count<0 || count>total || total>base[0] || count>(base[k]||0);
+        return "D"+k+" "+(invalid?"ufullstendig":count+"/"+total+" ("+Math.round(100*count/total)+" %)");
+      });
+      if (total>0 && cells.length) lines.push("    "+label+"  "+cells.join(" · "));
+    }
+    for (const [key,title] of Object.entries(levels)) {
+      const series=totals.get("use/"+key);
+      print(title,series);
+      if (key==="any_move" || key==="why") print(key==="why"?"ingen målt WHY":"ingen synlige grep målt",series,true);
+    }
+    for (const [key,series] of totals) if (key.startsWith("lang/")) print("Språk ved valg "+key.slice(5),series,false,[7]);
+  }
+  if (!found) lines.push("Ingen fullførte startuker i utvalget ennå. Bruk --days 60 uten byggfilter.");
+}
+
 function summary(rows, { first, last, today, platform, build, event, all }) {
   const lines = [
     "MoodMap  " + day(first) + " – " + day(last) + " UTC, mottaksdato" + (day(last) === today ? " (i dag er ufullstendig)" : ""),
@@ -244,6 +354,7 @@ function summary(rows, { first, last, today, platform, build, event, all }) {
       `  Deling slått på ${n("analytics_enabled")} · onboarding fullført ${n("onboarding_completed")} · aktive bruksdager ${n("active_day")}`,
     );
     moveSummary(lines, events, by, all);
+    r3Summary(lines, events, n);
     lines.push(
       `  Henting av abonnementer, også automatisk  OK ${n("paywall_offerings_loaded")} · feil ${n("paywall_offerings_failed")}`,
       `  Kjøpsskjerm  vist ${n("paywall_screen_viewed")} · pris lastet ${n("paywall_pricing_loaded")} · prisfeil ${n("paywall_pricing_failed")} · lukket uten pris ${n("paywall_exit_stage","no_price")}`,
@@ -265,6 +376,7 @@ function summary(rows, { first, last, today, platform, build, event, all }) {
       for (const name of Object.keys(events).sort()) lines.push("    " + name + "  " + sum(events[name]));
     }
   }
+  if (!event) entrySummary(lines,selected,{first,last,today,build});
   return lines.join("\n");
 }
 

@@ -300,3 +300,24 @@ test("Today and offer diagnostics reject incompatible dimensions and never accep
   ]) assert.equal((await submit([exposure, bad])).status, 400);
   assert.equal(redis.writes.length, 1);
 });
+
+test("521 groups are closed counters, language and entry week cannot be attached to other events", async () => {
+  const redis = stub();
+  const base = { ...row, age:"unknown", source:"none", plan:"none" };
+  const status = async props => (await ingestAppMetrics(payload({ ...entry, rows:[{ ...base,...props }] }),{ redis,env,now })).status;
+  for (const [event,source,detail] of [
+    ["entry","wk0","all"], ["entry_d7","wk15","multi"], ["entry_lang_d7","wk12","pt-BR"],
+    ["language_step","zh-Hans","ready"], ["qualified_offer","none","why_button"],
+    ["qualified_paid","none","end_reached"], ["quality","none","why_no_layout"],
+    ["today_depth","none","p50"], ["rating","none","requested"],
+  ]) assert.equal(await status({ event:"mm_"+event,source,detail }),204,event);
+  for (const props of [
+    {event:"mm_entry_d7", source:"wk16", detail:"all"},
+    {event:"mm_entry_lang",source:"wk1",detail:"en-US"},
+    {event:"mm_language_step",source:"ja",detail:"end_reached"},
+    {event:"mm_rating",detail:"submitted"}, {event:"mm_entry",source:"wk2",detail:"why",age:"d1"},
+    {event:"mm_qualified_paid",detail:"free",plan:"yearly"}, {event:"mm_today_depth",detail:0.67},
+    {event:"mm_qualified_tap",detail:"why",source:"ja"}, {event:"mm_active_day",source:"wk5"},
+    {event:"mm_session_started",source:"ko"},
+  ]) assert.equal(await status(props),400);
+});

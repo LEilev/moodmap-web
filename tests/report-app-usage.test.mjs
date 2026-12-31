@@ -257,3 +257,36 @@ test("shortcut taps, visible periods and subsequent free Move exposures have ind
   const legacy = await report([], [row("move_visible", 8, { detail: "free", source: "plan" })]);
   assert.doesNotMatch(legacy, /Snarvei til Dagens grep/);
 });
+
+test("521 return covers complete entry groups across builds and keeps zeros, overlapping flags and language separate",async()=>{
+  const week = Date.parse("2026-11-12T00:00:00Z");
+  const source = "wk"+(Math.floor(week/604800000)%16);
+  const g=(event,n,detail,offset=0)=>row(event,n,{detail,source,build:offset?"169":"168",date:new Date(week+offset*86400000).toISOString().slice(0,10)});
+  const rows=[g("entry",20,"all"),g("entry",5,"why"),g("entry_lang",4,"no"),
+    g("entry_d7",7,"all",8),g("entry_d7",3,"why",8),g("entry_lang_d7",2,"no",8)];
+  const out=await report(["--days","60"],rows);
+  assert.match(out,/2026-11-12 – 2026-11-18/);
+  assert.match(out,/WHY vist.*D7 3\/5 \(60 %\)/);
+  assert.match(out,/ingen målt WHY.*D7 4\/15 \(27 %\)/);
+  assert.match(out,/Språk ved valg no.*D7 2\/4/);
+  assert.match(out,/alle .*D30 0\/20/);
+  assert.doesNotMatch(await report(["--days","60","--build","168"],rows),/D7 3\/5/);
+  assert.doesNotMatch(await report(["--days","60","--event","mm_entry"],rows),/D7 3\/5/);
+});
+test("521 incomplete group does not become 0% retention and diagnostics avoid promises of actual reviews",async()=>{
+  const source="wk"+(Math.floor(now/604800000)%16);
+  const out=await report(["--days","14"],[
+    row("entry",3,{source,detail:"all"}),row("rating",1,{detail:"requested"}),
+    row("qualified_offer",4,{detail:"free"}),row("qualified_tap",2,{detail:"free"}),
+    row("qualified_paid",1,{detail:"free"}),row("language_step",4,{source:"no",detail:"ready"}),
+    row("notification_use",1,{detail:"free"}),row("today_window",2),row("today_depth",1,{detail:"p50"}),
+    row("activation_delay",1,{detail:"active_on_return"}),
+  ]);
+  assert.match(out,/Ingen fullførte startuker/);
+  assert.doesNotMatch(out,/D1 0\/3/);
+  assert.match(out,/gratis grep  4 \/ 2 \/ 1/);
+  assert.match(out,/no  0 \/ 0 \/ 0 \/ 4 \/ 0 \/ 0/);
+  assert.match(out,/50 % 1/);
+  assert.match(out,/allerede aktiv ved svar 1/);
+  assert.match(out,/bekrefter verken vist dialog eller avgitt vurdering/);
+});
