@@ -400,3 +400,28 @@ test('R5 all fixed features and tiers use identical, separate dimensions on ingr
   stored[Object.keys(stored)[0]]=40001;
   assert.equal((await reportAppMetrics(report('?days=1&end=2026-12-18'),{redis,env,now})).status,503);
 });
+
+test("version checks, notices, later launches and review triggers have isolated bounded values", async () => {
+  const redis = stub();
+  const status = async (event, detail, overrides={}) => (await ingestAppMetrics(payload({
+    ...entry, rows:[{event,detail,age:"unknown",source:"none",plan:"none",n:1,...overrides}],
+  }), {redis,env,now})).status;
+  const stages = {
+    mm_update_check: "play_available play_current apple_available apple_current web_available web_current cache_available cache_current cache_veto fallback_available fallback_current unavailable incompatible offline required check_error",
+    mm_update_notice: "queued shown reminder later dismiss store_tap store_open store_fail snoozed muted deferred required_tap required_open required_fail",
+    mm_update_adoption: "after_store after_notice other",
+    mm_rating_path: "why today_action today_idle",
+  };
+  for (const [event, group] of Object.entries(stages)) {
+    for (const action of group.split(" ")) {
+      const detail = (event === "mm_rating_path" ? "review_" : "upd_") + action;
+      assert.equal(await status(event,detail),204,detail);
+      assert.equal(await status("mm_today_visible",detail),400);
+      assert.equal(await status(event,detail,{source:"risk"}),400);
+      assert.equal(await status(event,detail,{plan:"yearly"}),400);
+      assert.equal(await status(event,detail,{age:"d0"}),400);
+    }
+    for (const detail of ["submitted", "5.2.1", "user input", "none", "https://example.invalid"])
+      assert.equal(await status(event,detail),400);
+  }
+});

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Local reporting only. Never import this script into the web app.
 import { pathToFileURL } from "node:url";
-import { dashboard, monthlyCsv, feedbackLabels } from "./usage-dashboard.mjs";
+import { dashboard, monthlyCsv, feedbackLabels, releaseSignals } from "./usage-dashboard.mjs";
 import { isUnique, uniqueSummary, validUniqueShape } from "./unique-usage.mjs";
 
 const endpoint = "https://moodmap-app.com/api/app-metrics/report";
@@ -270,8 +270,12 @@ function r3Summary(lines, events, n) {
   show("grant_to_today","Nytt samtykke til tilgjengelig Today",timings);
   show("activation_delay","Butikksvar til Premium",{active_on_return:"allerede aktiv ved svar",...timings});
   show("quality","Feil og manglende visningssignal",terms);
-  show("rating","Vurdering",{eligible:"aktuell",requested:"forespurt",unavailable:"utilgjengelig",returned:"systemkall fullført",error:"feil"});
-  if (events.mm_rating) lines.push("    Systemkallet bekrefter verken vist dialog eller avgitt vurdering.");
+  for (const { title, scope, rows, notes, advice } of releaseSignals(n)) {
+    lines.push("  " + title + " · " + scope);
+    if (advice) lines.push("    " + advice);
+    for (const [label, counts] of rows) lines.push("    " + label + "  " + counts);
+    for (const note of notes) lines.push("    " + note);
+  }
 }
 
 // A slot repeats after 112 days. An entry can arrive up to 24 hours late.

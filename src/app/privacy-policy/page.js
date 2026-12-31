@@ -278,6 +278,19 @@ export default function PrivacyPolicyPage() {
               Updating alone does not expand a previous choice.
             </p>
             <p className="mt-2 text-sm leading-relaxed">
+              If you accept the notice that mentions update checks, we also
+              count their outcomes, update notices displayed, reminders,
+              dismissals, taps and whether the phone could open a store link.
+              The phone remembers locally whether an update notice appeared or
+              a store link opened. The next time it runs a newer version, it
+              can count that change in one of those groups, or separately if
+              neither happened. This does not tell us what caused the update.
+              We also count whether a review request followed a WHY, an action
+              on Today or time spent there. These totals contain no store URL,
+              individual rating or installation ID. Checking for updates and
+              requesting a review work even when sharing is off.
+            </p>
+            <p className="mt-2 text-sm leading-relaxed">
               For new choices during setup, the phone can group returns by
               the week you chose to share, your app language and actions in
               the first 30 minutes, such as opening a WHY. These counts use

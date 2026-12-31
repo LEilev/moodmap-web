@@ -218,3 +218,47 @@ test("R5 MAU archive keeps only settled and coherent monthly groups, together wi
   assert.equal((await read(["--monthly"],only,"2027-01-02")).split("\n").length,2);
   assert.equal((await read(["--monthly","--build","169"],only)).split("\n").length,1);
 });
+
+test("release decisions separate checks, disjoint impressions, actions, newer builds and rating consent", async () => {
+  const ios = { platform:"ios", version:"5.2.2", build:"1.0.331" };
+  const signals = [
+    row("update_check",13,"upd_play_available"),row("update_check",39,"upd_play_current"),
+    row("update_check",5,"upd_cache_veto"),row("update_notice",17,"upd_queued"),
+    row("update_notice",8,"upd_shown"),row("update_notice",3,"upd_reminder"),
+    row("update_notice",7,"upd_store_tap"),row("update_notice",6,"upd_store_open"),
+    row("update_notice",1,"upd_store_fail"),row("update_notice",3,"upd_required_tap"),
+    row("update_notice",2,"upd_required_open"),row("update_notice",1,"upd_required_fail"),
+    row("rating",23,"eligible"),row("rating",21,"requested"),row("rating",20,"returned"),
+    row("rating_path",2,"review_why"),row("rating_path",3,"review_today_action"),row("rating_path",1,"review_today_idle"),
+    row("update_adoption",10,"upd_after_store",ios),row("update_adoption",5,"upd_after_notice",ios),
+    row("update_adoption",2,"upd_other",ios),
+  ];
+  const html = await show(signals);
+  const [,first,second] = html.split(/<article id="b\d+">/);
+  const android = first.split("</article>")[0];
+  const apple = second.split("</article>")[0];
+  assert.match(android,/Android 5\.2\.1/);
+  assert.match(android,/Fullførte versjonskontroller.*57/);
+  assert.match(android,/Google Play 13/);
+  assert.match(android,/Google Play 39/);
+  assert.match(android,/lagret svar stanset varsel 5/);
+  assert.match(android,/i kø 17/);
+  assert.match(android,/11 i alt · første visning 8 · påminnelse 3/);
+  assert.match(android,/trykk 7 · godtatt av systemet 6 · feil 1/);
+  assert.match(android,/trykk 3 · godtatt av systemet 2 · feil 1/);
+  assert.match(android,/Test butikklenken/);
+  assert.match(android,/aktuell 23 · forespurt 21 · systemkall fullført 20/);
+  assert.match(android,/WHY lukket 2 · handling på Today 3 · åtte sekunder på Today 1/);
+  assert.match(android,/R3 omfatter også eldre samtykker/);
+  assert.match(android,/Stjerner registreres ikke/);
+  assert.doesNotMatch(android,/etter godtatt butikklenke|annen overgang/);
+  assert.match(apple,/iOS 5\.2\.2/);
+  assert.match(apple,/etter godtatt butikklenke 10 · etter varsel 5 · annen overgang 2/);
+  assert.match(apple,/ingen årsakssammenheng/);
+  assert.doesNotMatch(apple,/10 \/ 7|Google Play|Ber appen om vurdering/);
+  assert.doesNotMatch(html,/mm_update_|mm_rating|upd_play_available/);
+
+  const prior = [row("qualified_offer",4,"free")];
+  assert.doesNotMatch(await show(prior),/Når oppdateringen fram|Ber appen om vurdering/);
+  assert.equal(await read(["--monthly"],prior.concat(signals)),await read(["--monthly"],prior));
+});

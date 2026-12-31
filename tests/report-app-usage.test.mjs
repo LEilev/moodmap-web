@@ -316,3 +316,39 @@ test("R5 text uses each calendar source separately and rejects foreign combinati
     await assert.rejects(report([], [item("active",1,invalid)]));
   }
 });
+
+test("local release summary covers all version sources, blocking, dismissal and review failures", async () => {
+  const checks = ["play_available","play_current","apple_available","apple_current","web_available","web_current",
+    "cache_available","cache_current","fallback_available","fallback_current","cache_veto","unavailable",
+    "incompatible","offline","required","check_error"];
+  const notices = ["queued","deferred","snoozed","muted","later","dismiss"];
+  const output = await report([], [
+    ...checks.map((key,i) => row("update_check",i+1,{detail:"upd_"+key})),
+    ...notices.map((key,i) => row("update_notice",i+17,{detail:"upd_"+key})),
+    row("rating",23,{detail:"unavailable"}),row("rating",24,{detail:"error"}),
+    row("rating",25,{detail:"settings"}),row("rating_path",26,{detail:"review_today_action"}),
+  ]);
+  assert.match(output,/Fullførte versjonskontroller  136/);
+  assert.match(output,/Google Play 1 · App Store 3 · server 5 · lagret svar 7 · reservekilde 9/);
+  assert.match(output,/Google Play 2 · App Store 4 · server 6 · lagret svar 8 · reservekilde 10/);
+  assert.match(output,/lagret svar stanset varsel 11 · ingen avklaring 12 · uforenlig systemversjon 13 · frakoblet 14 · oppdatering påkrevd 15 · feil 16/);
+  assert.match(output,/i kø 17 · utsatt 18 · ventetid før påminnelse 19 · dempet 20/);
+  assert.match(output,/senere 21 · lukket 22/);
+  assert.match(output,/utilgjengelig 23 · feil 24 · innstillinger 25/);
+  assert.match(output,/handling på Today 26/);
+  assert.match(output,/Kontroller om versjonskilden/);
+  assert.match(output,/Undersøk feil i vurderingskallet/);
+  assert.doesNotMatch(output,/Visninger av oppdateringsvarselet/);
+});
+
+test("queue is not an impression, and raw detail view remains independent of release advice", async () => {
+  const rows = [row("update_notice",4,{detail:"upd_queued"}),row("rating",2,{detail:"unavailable"})];
+  const summary = await report([],rows);
+  assert.match(summary,/ingen visning ble registrert/);
+  assert.match(summary,/Sjekk om butikken støtter/);
+  assert.doesNotMatch(summary,/R3 omfatter også eldre samtykker/);
+  const details = await report(["--event","mm_update_notice"],rows);
+  assert.match(details,/upd_queued/);
+  assert.doesNotMatch(details,/Når oppdateringen fram|Ber appen om vurdering/);
+  assert.doesNotMatch(await report([],[row("session_started",1)]),/Når oppdateringen fram|Ber appen om vurdering/);
+});

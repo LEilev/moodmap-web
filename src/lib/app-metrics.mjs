@@ -86,7 +86,29 @@ const decisionDimensions = {
   mm_channel_step:[channels,['opened',...steps]],
   mm_moves_variant:[placements,['exposed',...steps]],
 };
+const releaseDimensions = {
+  mm_update_check:single([
+    'upd_play_available','upd_play_current','upd_apple_available','upd_apple_current',
+    'upd_web_available','upd_web_current','upd_cache_available','upd_cache_current',
+    'upd_cache_veto','upd_fallback_available','upd_fallback_current','upd_unavailable',
+    'upd_incompatible','upd_offline','upd_required','upd_check_error',
+  ]),
+  mm_update_notice:single([
+    'upd_queued','upd_shown','upd_reminder','upd_later',
+    'upd_dismiss','upd_store_tap','upd_store_open','upd_store_fail',
+    'upd_snoozed','upd_muted','upd_deferred','upd_required_tap',
+    'upd_required_open','upd_required_fail',
+  ]),
+  mm_update_adoption:single([
+    'upd_after_store','upd_after_notice','upd_other',
+  ]),
+  mm_rating_path:single([
+    'review_why','review_today_action','review_today_idle',
+  ]),
+};
+const releaseDetails = new Set(Object.values(releaseDimensions).flatMap(pair => pair[1]));
 const r3Dimensions = {
+  ...releaseDimensions,
   ...decisionDimensions,
   mm_entry:group, mm_entry_d1:group, mm_entry_d3:group, mm_entry_d7:group, mm_entry_d30:group,
   mm_entry_lang:[weekSlots,appLanguages], mm_entry_lang_d7:[weekSlots,appLanguages],
@@ -107,6 +129,7 @@ const uniqueEvents = new Set(schema.event.filter(name => name.startsWith('mm_uni
 const periods = new Set(['r5_day','r5_week','r5_month']);
 const tiers = new Set(['tier_free','tier_premium','tier_trial','tier_test','tier_unknown']);
 function r3Shape(event,source,plan,age,detail) {
+  if (releaseDetails.has(detail) && !Object.hasOwn(releaseDimensions,event)) return false;
   if (uniqueEvents.has(event)) return periods.has(source) && tiers.has(detail) && plan==='none' && age==='unknown';
   if (periods.has(source) || tiers.has(detail)) return false;
   if (!Object.hasOwn(decisionDimensions,event) && (answers.includes(detail) || detail==='exposed')) return false;

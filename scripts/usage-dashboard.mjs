@@ -254,6 +254,79 @@ function discovery(c) {
   }));
   return html + "<p>Minst halve området på skjermen i omtrent ett sekund. Handling gjelder samme type i samme periode. Lav synlighet med mange trykk etter visning gir grunn til å teste plasseringen. Synlighet beviser ingen lesing.</p>";
 }
+// Shared by the local dashboard and terminal. These are independent counts.
+// A version check can precede a display in a different reporting window.
+// A higher version is always observed under its own release and build.
+export function releaseSignals(n) {
+  const sections = [];
+  const check = key => n("update_check", "upd_" + key);
+  const notice = key => n("update_notice", "upd_" + key);
+  const adopted = key => n("update_adoption", "upd_" + key);
+  const rating = key => n("rating", key);
+  const path = key => n("rating_path", "review_" + key);
+  const add = (rows, label, read, labels) => {
+    const values = Object.entries(labels).map(([key, name]) => [name, read(key)]).filter(([,count]) => count);
+    if (values.length) rows.push([label, values.map(([name,count]) => name + " " + fmt(count)).join(" · ")]);
+  };
+  const rows = [];
+  if (n("update_check")) rows.push(["Fullførte versjonskontroller", fmt(n("update_check"))]);
+  const sources = { play:"Google Play", apple:"App Store", web:"server", cache:"lagret svar", fallback:"reservekilde" };
+  for (const [suffix,label] of [["available","Ny versjon meldt"],["current","Ingen nyere versjon meldt"]]) {
+    add(rows, label, key => check(key + "_" + suffix), sources);
+  }
+  add(rows, "Andre kontrollutfall", check, {
+    cache_veto:"lagret svar stanset varsel", unavailable:"ingen avklaring", incompatible:"uforenlig systemversjon",
+    offline:"frakoblet", required:"oppdatering påkrevd", check_error:"feil",
+  });
+  add(rows, "Før visning", notice, {
+    queued:"i kø", deferred:"utsatt", snoozed:"ventetid før påminnelse", muted:"dempet",
+  });
+  const displays = notice("shown") + notice("reminder");
+  if (displays) rows.push(["Visninger av oppdateringsvarselet", fmt(displays) + " i alt · første visning " +
+    fmt(notice("shown")) + " · påminnelse " + fmt(notice("reminder"))]);
+  add(rows, "Valg i varselet", notice, { later:"senere", dismiss:"lukket" });
+  add(rows, "Butikklenke i varselet", notice, { store_tap:"trykk", store_open:"godtatt av systemet", store_fail:"feil" });
+  add(rows, "Butikklenke ved påkrevd oppdatering", notice, {
+    required_tap:"trykk", required_open:"godtatt av systemet", required_fail:"feil",
+  });
+  add(rows, "Første observerte bruk av høyere versjon", adopted, {
+    after_store:"etter godtatt butikklenke", after_notice:"etter varsel", other:"annen overgang",
+  });
+  if (rows.length) {
+    const advice = notice("store_fail") || notice("required_fail") ? "Test butikklenken på denne plattformen."
+      : check("check_error") || check("unavailable") ? "Kontroller om versjonskilden svarer for dette bygget."
+      : notice("queued") && !displays ? "Appen la varsler i kø, men ingen visning ble registrert i utvalget. Sjekk når Today kan vise varselet."
+      : "";
+    const notes = [];
+    if (n("update_check")) notes.push("Hver fullførte kontroll gir ett utfall. En tilgjengelig versjon kan være meldt uten at varselet vises.");
+    if (check("web_available") || check("web_current")) notes.push("Server betyr manuelt angitt versjon, brukt som reserve på Android.");
+    if (check("fallback_available") || check("fallback_current")) notes.push("Reservekilden brukes når den vanlige versjonskontrollen svikter.");
+    if (n("update_notice")) notes.push("Kø og visning telles separat. En godtatt butikklenke bekrefter bare at systemet tok imot den.");
+    if (n("update_adoption")) notes.push("Versjonsbyttet telles på den nye versjonen og kan skyldes automatisk oppdatering. Tallene viser ingen årsakssammenheng og gir ingen konverteringsrate.");
+    sections.push({ title:"Når oppdateringen fram?", scope:"Nytt samtykke til utvidet deling", rows, notes, advice });
+  }
+  const reviews = [];
+  add(reviews, "Vurderingsforespørsel · R3", rating, {
+    eligible:"aktuell", requested:"forespurt", unavailable:"utilgjengelig",
+    returned:"systemkall fullført", error:"feil", settings:"innstillinger",
+  });
+  add(reviews, "Utløser · nytt samtykke", path, {
+    why:"WHY lukket", today_action:"handling på Today", today_idle:"åtte sekunder på Today",
+  });
+  if (reviews.length) {
+    const notes = ["Systemkallet bekrefter verken vist dialog eller avgitt vurdering. Stjerner registreres ikke."];
+    if (n("rating_path")) notes.push("Utløseren telles kun ved en forespørsel med nytt utvidet samtykke. R3 omfatter også eldre samtykker. Hold utvalgene adskilt.");
+    const advice = rating("error") ? "Undersøk feil i vurderingskallet på en fysisk telefon."
+      : rating("unavailable") && !rating("requested") ? "Sjekk om butikken støtter vurderingskallet i dette bygget." : "";
+    sections.push({ title:"Ber appen om vurdering?", scope:"Vurdering i appen", rows:reviews, notes, advice });
+  }
+  return sections;
+}
+function signalPanel(c) {
+  return releaseSignals(c.count).map(({ title, scope, rows, notes, advice }) =>
+    heading(scope, title) + (advice ? '<div class="note">' + esc(advice) + "</div>" : "") +
+    table(["Trinn", "Mottatte tellinger"], rows) + "<p>" + esc(notes.join(" ")) + "</p>").join("");
+}
 function release({platform, version, build, rows}, i) {
   const c = counters(rows);
   return `<article id="b${i}">
@@ -266,7 +339,7 @@ function release({platform, version, build, rows}, i) {
     ${card("Grep synlig",ratio(c.moves,c.windows),"Av målbare perioder · utvidet")}</div>
     ${pricing(c,platform==="android")}${funnel(c)}
     ${heading("Frivillig svar", "Hva svarte de som lukket?")}${feedback(c)}
-    ${discovery(c)}${paths(rows)}
+    ${discovery(c)}${paths(rows)}${signalPanel(c)}
     <a href="#top">Til toppen ↑</a>
   </article>`;
 }
